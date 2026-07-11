@@ -1,0 +1,16 @@
+import type { Metadata } from "next";
+import "./globals.css";
+
+const description = "Containerised, bulk, reefer, bonded and regulated cargo logistics across South Africa and Southern Africa.";
+
+export const metadata: Metadata = {
+  title: { default: "Dynamic Solvents | Southern Africa Logistics", template: "%s | Dynamic Solvents" },
+  description,
+  icons: { icon: "/dynamic-solvents-logo.png", shortcut: "/dynamic-solvents-logo.png" },
+  openGraph: { title: "Dynamic Solvents | Southern Africa Logistics", description, images: [{ url: "/og.png", width: 1200, height: 630 }], type: "website" },
+  twitter: { card: "summary_large_image", title: "Dynamic Solvents | Southern Africa Logistics", description, images: ["/og.png"] },
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body>{children}</body></html>;
+}

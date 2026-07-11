@@ -1,0 +1,6 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowRight, DownloadSimple, FileText, PageHero, SiteFooter, SiteHeader } from "../site-components";
+
+export default function ProfilePage(){return <><SiteHeader/><main><PageHero eyebrow="Company profile & documents" title="The information your team needs to review us." body="Request company, registration, safety and operational documents for procurement or supplier onboarding."/><section className="shell section-pad document-grid"><article><FileText/><h2>Company profile</h2><p>The full approved company profile will be published here when supplied by Dynamic Solvents.</p><Link className="button button-secondary" href="/contact">Request the profile <ArrowRight/></Link></article><article><DownloadSimple/><h2>Official letterhead</h2><p>View the supplied Dynamic Solvents letterhead and brand identity reference.</p><a className="button button-secondary" href="/dynamic-solvents-letterhead.pdf" target="_blank" rel="noreferrer">View letterhead <ArrowRight/></a></article><article><FileText/><h2>Compliance documents</h2><p>Request the relevant documents for your cargo movement or supplier onboarding process.</p><Link className="button button-secondary" href="/safety-compliance">Review compliance <ArrowRight/></Link></article></section></main><SiteFooter/></>}

@@ -1,0 +1,10 @@
+"use client";
+
+import Image from "next/image";
+import { FinalCta, PageHero, SiteFooter, SiteHeader, Check } from "../site-components";
+
+export default function AboutPage() {
+  return <><SiteHeader /><main><PageHero eyebrow="About Dynamic Solvents" title="A logistics partner built around accountable delivery." body="We help businesses move containerised, bulk, reefer and regulated cargo across South Africa and Southern Africa." />
+    <section className="two-column shell section-pad"><div><p className="eyebrow">Our commitment</p><h2>Operational discipline from request to handover.</h2><p className="lead">Dynamic Solvents plans each movement around cargo requirements, route, documentation and delivery timing. Our promise is simple: on time, in full, with no errors.</p><ul className="check-list"><li><Check /> Human-reviewed cargo requirements</li><li><Check /> Clear route and handling confirmation</li><li><Check /> Safety and documentation at every handover</li><li><Check /> Responsive communication throughout</li></ul></div><div className="rounded-image"><Image src="/hero-port-truck.png" fill sizes="(max-width: 900px) 100vw, 50vw" alt="Dynamic Solvents logistics operation" /></div></section>
+    <section className="values-section"><div className="shell"><p className="eyebrow">What guides us</p><h2>Trust is earned in the details.</h2><div className="value-grid"><article><span>01</span><h3>Reliability</h3><p>Plans and communication built around the realities of your cargo and route.</p></article><article><span>02</span><h3>Safety</h3><p>Handling and documentation requirements reviewed before movement.</p></article><article><span>03</span><h3>Professionalism</h3><p>A responsive, accountable partner for procurement and operations teams.</p></article></div></div></section><FinalCta /></main><SiteFooter /></>;
+}
