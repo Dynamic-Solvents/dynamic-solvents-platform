@@ -3,7 +3,7 @@ import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } fr
 import handler from "vinext/server/app-router-entry";
 
 interface Env {
-  ASSETS: Fetcher;
+  ASSETS?: Fetcher;
   DB: D1Database;
   IMAGES: {
     input(stream: ReadableStream): {
@@ -30,6 +30,15 @@ const worker = {
     const url = new URL(request.url);
 
     if (url.pathname === "/_vinext/image") {
+      // Local preview and current Sites configuration do not provide an ASSETS
+      // binding. Images are delivered directly by app/site-image.tsx; fail
+      // closed for stale optimizer URLs instead of throwing a runtime overlay.
+      if (!env.ASSETS) {
+        return new Response("Image optimisation is not configured.", {
+          status: 404,
+          headers: { "cache-control": "no-store" },
+        });
+      }
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
       return handleImageOptimization(request, {
         fetchAsset: (path) => env.ASSETS.fetch(new Request(new URL(path, request.url))),

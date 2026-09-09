@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { ArrowRight, PageHero, ShieldCheck, SiteFooter, SiteHeader } from "../site-components";
+
+export default function StaffLoginPage(){return <><SiteHeader/><main><PageHero eyebrow="Private shipment portal" title="Controlled access for staff, clients and drivers." body="The secure portal is being prepared for invited users with role- and shipment-scoped access." action={false}/><section className="shell section-pad empty-state"><ShieldCheck/><h2>Private access is coming.</h2><p>Staff and client organisations will use invitation-only secure email links. Drivers will receive short-lived phone or WhatsApp access for assigned jobs only.</p><Link className="button button-primary" href="/operations">View the interface preview <ArrowRight/></Link></section></main><SiteFooter/></>}

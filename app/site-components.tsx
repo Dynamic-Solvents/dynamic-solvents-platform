@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "./site-image";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -26,10 +26,11 @@ import {
 } from "@phosphor-icons/react";
 
 const nav = [
-  ["Home", "/"],
   ["About", "/about"],
   ["Services", "/services"],
+  ["Industries", "/industries"],
   ["Safety & Compliance", "/safety-compliance"],
+  ["Resources", "/resources"],
   ["Careers", "/careers"],
   ["Contact", "/contact"],
 ];
@@ -48,8 +49,9 @@ export function SiteHeader() {
             <Link key={href} href={href}>{label}</Link>
           ))}
         </nav>
+        <Link className="staff-link" href="/staff-login">Staff login <ArrowRight /></Link>
         <Link className="button button-primary header-quote" href="/request-a-quote">
-          Request a quote <ArrowRight weight="bold" />
+          Start an enquiry <ArrowRight weight="bold" />
         </Link>
         <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation">
           {open ? <X /> : <List />}
@@ -60,6 +62,7 @@ export function SiteHeader() {
           {nav.map(([label, href]) => (
             <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
           ))}
+          <Link href="/staff-login" onClick={() => setOpen(false)}>Staff login</Link>
           <Link className="button button-primary" href="/request-a-quote" onClick={() => setOpen(false)}>Request a quote</Link>
         </nav>
       )}
@@ -74,7 +77,7 @@ export function SiteFooter() {
         <div className="footer-brand">
           <Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" />
           <p>Reliable containerised, bulk and reefer logistics across South Africa and Southern Africa.</p>
-          <span>On time. In full. No errors.</span>
+          <span>Freight planning with care.</span>
         </div>
         <div>
           <h3>Services</h3>
@@ -85,24 +88,43 @@ export function SiteFooter() {
           <Link href="/services#dangerous">Dangerous goods</Link>
         </div>
         <div>
+          <h3>Industries</h3>
+          <Link href="/industries">Importers</Link>
+          <Link href="/industries">Exporters</Link>
+          <Link href="/industries">Port & depot movements</Link>
+          <Link href="/industries">Customer deliveries</Link>
+          <Link href="/industries">Procurement teams</Link>
+        </div>
+        <div>
           <h3>Company</h3>
           <Link href="/about">About</Link>
           <Link href="/safety-compliance">Safety & compliance</Link>
           <Link href="/company-profile">Company profile</Link>
           <Link href="/faqs">FAQs</Link>
           <Link href="/careers">Careers</Link>
+          <Link href="/contact">Contact</Link>
+        </div>
+        <div>
+          <h3>Resources</h3>
+          <Link href="/faqs">FAQs</Link>
+          <Link href="/resources">Insights & news</Link>
+          <Link href="/resources">Case studies</Link>
+          <Link href="/company-profile">Company profile</Link>
+          <Link href="/legal/paia">PAIA manual</Link>
         </div>
         <div>
           <h3>Contact</h3>
-          <Link href="/contact"><Phone /> Phone details pending confirmation</Link>
-          <Link href="/contact"><EnvelopeSimple /> Email details pending confirmation</Link>
-          <span className="footer-line"><MapPin /> Johannesburg, South Africa</span>
+          <span className="footer-line"><MapPin /> Cape Town, South Africa</span>
+          <Link href="tel:+27218739008"><Phone /> 021 873 9008</Link>
+          <Link href="mailto:info@dynamicsolvents.co.za"><EnvelopeSimple /> info@dynamicsolvents.co.za</Link>
+          <Link href="https://wa.me/27642288544"><Phone /> WhatsApp: 064 228 8544</Link>
           <Link className="footer-quote" href="/request-a-quote">Request a quote <ArrowRight /></Link>
+          <Link className="footer-quote" href="/staff-login">Staff login <ArrowRight /></Link>
         </div>
       </div>
       <div className="footer-bottom shell">
-        <span>© 2026 Dynamic Solvents (Pty) Ltd.</span>
-        <span>Privacy policy&nbsp;&nbsp;|&nbsp;&nbsp;Terms & conditions</span>
+        <span>© 2026 Dynamic Solvents (Pty) Ltd. · Company Reg. No. 2021/480980/07</span>
+        <nav aria-label="Legal"><Link href="/legal/privacy">Privacy policy</Link><Link href="/legal/terms">Terms & conditions</Link><Link href="/legal/popia">POPIA / Privacy notice</Link><Link href="/legal/cookies">Cookie policy</Link><Link href="/legal/accessibility">Accessibility</Link></nav>
       </div>
     </footer>
   );
@@ -117,7 +139,7 @@ export function PageHero({ eyebrow, title, body, action = true }: { eyebrow: str
           <h1>{title}</h1>
           <p className="page-hero-copy">{body}</p>
         </div>
-        {action && <Link className="button button-primary" href="/request-a-quote">Request a quote <ArrowRight weight="bold" /></Link>}
+        {action && <Link className="button button-primary" href="/request-a-quote">Start an enquiry <ArrowRight weight="bold" /></Link>}
       </div>
     </section>
   );
@@ -133,7 +155,7 @@ export const capabilities = [
 ];
 
 export const services = [
-  { id: "containerised", icon: Package, title: "Containerised deliveries", body: "FCL, LCL and container movements between ports, customers and depots across South and Southern Africa." },
+  { id: "containerised", icon: Package, title: "Containerised deliveries", body: "Container movements between ports, customers and depots across South and Southern Africa." },
   { id: "bulk", icon: Truck, title: "Bulk load deliveries", body: "Planned transport for bulk commodities and high-volume cargo, matched to route and handling requirements." },
   { id: "reefer", icon: Snowflake, title: "Reefer container deliveries", body: "Time-sensitive, temperature-controlled container transport for perishable and sensitive cargo." },
   { id: "bonded", icon: ShieldCheck, title: "Bonded & non-bonded cargo", body: "Controlled cargo movement supported by route, customs and documentation requirements." },
@@ -142,19 +164,9 @@ export const services = [
 ];
 
 export function QuoteForm() {
-  const [submitted, setSubmitted] = useState(false);
-
   return (
-    <form className="quote-form" onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}>
-      {submitted ? (
-        <div className="form-success" role="status">
-          <span><Check weight="bold" /></span>
-          <h2>Request prepared</h2>
-          <p>Your details have been captured in this prototype. The live site will route submissions to the Dynamic Solvents team for review.</p>
-          <button type="button" className="button button-secondary" onClick={() => setSubmitted(false)}>Submit another request</button>
-        </div>
-      ) : (
-        <>
+    <form className="quote-form" onSubmit={(event) => event.preventDefault()}>
+        <p className="form-preview-note" role="note">Preview only: entries are not sent, submitted or captured; they are not transmitted or saved.</p>
           <fieldset>
             <legend>Contact details</legend>
             <div className="field-grid">
@@ -182,11 +194,9 @@ export function QuoteForm() {
             </div>
             <label>Additional information<textarea name="notes" rows={4} placeholder="Tell us about access, timing, documentation or special handling needs." /></label>
           </fieldset>
-          <label className="consent"><input required type="checkbox" /> <span>I consent to Dynamic Solvents using these details to assess and respond to this request.</span></label>
-          <button className="button button-primary submit-button" type="submit">Submit quote request <ArrowRight weight="bold" /></button>
-          <p className="form-note"><ShieldCheck /> Final pricing, cargo acceptance and equipment availability are confirmed by the operations team.</p>
-        </>
-      )}
+          <label className="consent"><input required type="checkbox" /> <span>I understand this preview does not transmit or save entered details.</span></label>
+          <button className="button button-primary submit-button" type="submit">Preview only — no submission <ArrowRight weight="bold" /></button>
+          <p className="form-note"><ShieldCheck /> This interaction demonstrates the form layout only; no information leaves your browser.</p>
     </form>
   );
 }

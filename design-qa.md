@@ -1,3 +1,26 @@
+# Revised design QA — 7 September 2026
+
+The report below is archived evidence for the previous design, not the current redesign. Its passing findings do not apply to the new target.
+
+Current selected visual: `C:\Users\DellUser\.codex\generated_images\019f511d-adcf-7570-8aae-298a6ab3c4d2\exec-927847e6-21c9-4740-b341-a58bd383c15e.png` (864 × 1821 full-page desktop concept). Intended checks: 1440 × 1000 desktop and 390 × 844 mobile, 1× density, normal/reduced-motion states.
+
+Current blockers:
+
+- [P1] The page still uses repeated provisional imagery, not the selected port/reefer/bulk/people/Cape Town imagery. The user-operated Gemini workflow begins with `docs/media/01-hero-keyframe.md`; no final hero film is supplied.
+- Copy: unsupported office/network claims were removed; images are illustrative and legal pages are labelled drafts. Final factual copy awaits the client information pack.
+
+Post-fix implementation evidence:
+
+- Desktop: `C:\Users\DellUser\Documents\Codex\dynamic_solvents\site\output\playwright\home-desktop-full.png`, 1440 × 4440 pixels from a 1440 × 1000 CSS viewport at 1× density.
+- Mobile menu: `C:\Users\DellUser\Documents\Codex\dynamic_solvents\site\output\playwright\home-mobile-menu.png`, 390 × 844 pixels from the same CSS viewport and 1× density.
+- Normalised full-view comparison: `C:\Users\DellUser\Documents\Codex\dynamic_solvents\site\output\playwright\editorial-comparison.png`; source and implementation were each normalised to 864 pixels wide and placed side by side on a 1728 × 2664 canvas. The source ends at 1821 pixels because the implementation adds the approved milestone and portal-development sections.
+
+The matched comparison confirms the Archivo/Inter Tight editorial hierarchy, white-space rhythm, light palette, compact controls, isolated header/footer logos and asymmetric section flow. The implementation deliberately uses original, provisional copy rather than replicating unsupported mock claims. Browser checks found no horizontal overflow at either viewport, all images loaded after direct delivery, the complete mobile menu opened, reduced-motion left zero hidden reveal sections, and the console reported zero errors/warnings in the fresh session.
+
+Comparison history: the first capture showed a development overlay caused by a stale optimiser URL and did not qualify. The Worker now returns a safe no-store 404 when its optional asset binding is absent, while every app image renders a direct static URL. A fresh browser session then loaded every image without the overlay. Final QA remains blocked only by the P1 production-media gap above; repeat the same comparison after approved Gemini assets replace the provisional images.
+
+## Archived previous-design evidence
+
 **Source and evidence**
 
 - Source visual truth: `C:\Users\DellUser\.codex\generated_images\019f511d-adcf-7570-8aae-298a6ab3c4d2\exec-a090efb5-d2e9-464c-8e5b-c99a037b1891.png`
@@ -37,4 +60,6 @@
 - Replace pending phone/email text when the client supplies final contact routing.
 - Connect quote and contact submissions to the approved email, CRM or database before public launch.
 
-final result: passed
+Previous design result: passed (superseded; not valid for the current implementation).
+
+final result: blocked
