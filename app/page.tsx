@@ -17,17 +17,16 @@ function MediaImage({ name, alt, sizes }: { name: string; alt: string; sizes: st
 }
 
 export default function Home() {
-  return <><MotionEffects/><SiteHeader/><main className="editorial-home">
-    <section className="editorial-hero">
-      <div className="hero-media"><BackgroundVideo clip="hero-terminal-v1" label="terminal"><picture><source media="(max-width: 900px)" srcSet="/media/hero-port-mobile.avif" type="image/avif"/><source media="(max-width: 900px)" srcSet="/media/hero-port-mobile.webp" type="image/webp"/><source srcSet="/media/hero-port-start.avif" type="image/avif"/><Image src="/media/hero-port-start.webp" fill priority sizes="100vw" alt="Illustrative image of a container truck and protected pedestrian activity at a port"/></picture></BackgroundVideo></div>
-      <div className="hero-title" data-reveal><p className="eyebrow">South & Southern Africa logistics</p><h1>Freight<br/><span>that</span><br/>moves<br/>industry<i>.</i></h1><p className="hero-summary">Containerised, bulk and reefer logistics<br/>across Southern Africa.</p><strong>Careful planning. Clear handovers.</strong><Link className="button button-primary hero-quote" href="/request-a-quote">Request a quote <ArrowRight weight="bold"/></Link></div>
-      <div className="hero-dots" aria-hidden="true"><b/><i/><i/><i/><i/></div>
+  return <><MotionEffects/><SiteHeader overlayForHomeHero/><main className="editorial-home">
+    <section className="editorial-hero regional-hero" aria-labelledby="home-hero-title">
+      <div className="hero-media" aria-hidden="true"><picture><source srcSet="/media/hero-regional-road-branded-v4.avif" type="image/avif"/><Image src="/media/hero-regional-road-branded-v4.webp" fill priority sizes="100vw" alt=""/></picture></div>
+      <div className="hero-title" data-reveal><p className="eyebrow">Southern Africa logistics</p><h1 id="home-hero-title">Freight that<br/>moves industry<i>.</i></h1><p className="hero-summary">Containerised, bulk and reefer logistics across Southern Africa.</p><strong>Careful planning. Clear handovers.</strong><Link className="button button-primary hero-quote" href="/request-a-quote">Request a quote <ArrowRight weight="bold"/></Link></div>
     </section>
 
     <section className="story-grid shell" data-reveal>
       <div className="story-copy"><p className="kicker">Our story</p><h2>Your cargo.<br/>Our starting point.</h2><p>We help importers, exporters and businesses create clarity and control across complex cargo movements in South and Southern Africa.</p><Link href="/about">Our approach <ArrowRight/></Link></div>
-      <figure className="story-small"><MediaImage name="vessel-overhead" sizes="(max-width: 560px) 100vw, 30vw" alt="Illustrative overhead view of a container vessel"/></figure>
-      <figure className="story-tall"><MediaImage name="story-truck" sizes="(max-width: 560px) 100vw, 34vw" alt="Illustrative road freight truck at dawn"/></figure>
+      <figure className="story-small"><MediaImage name="vessel-overhead" sizes="(max-width: 900px) 50vw, 34vw" alt="Illustrative overhead view of a container vessel"/></figure>
+      <figure className="story-tall"><MediaImage name="story-truck-branded-v3" sizes="(max-width: 900px) 50vw, 34vw" alt="Illustrative container truck with Dynamic Solvents branding on the cab"/></figure>
     </section>
 
     <section className="services-showcase shell" data-reveal>

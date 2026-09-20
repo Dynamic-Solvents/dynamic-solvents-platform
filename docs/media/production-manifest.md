@@ -1,6 +1,6 @@
-# Website media delivery — 9 September 2026
+# Website media delivery — 20 September 2026
 
-Fourteen generated masters are retained in `output/media/masters/`. Twelve website stills are installed as AVIF/WebP in `public/media/`; two end frames are production inputs. The genuine logo remains unchanged and is composed into `public/media/social-sharing.png` at 1200 × 630. Built-in generation was used; exact model/version is not exposed, so Images 2.5 and Sunburst are unverified.
+Sixteen generated masters are catalogued. Fourteen website stills are installed as AVIF/WebP in `public/media/`; two end frames are production inputs. The genuine logo remains unchanged and is composed into `public/media/social-sharing.png` at 1200 × 630. Built-in generation was used; exact model/version is not exposed, so Images 2.5 and Sunburst are unverified.
 
 | Order | Asset | Master composition | Branding |
 | --- | --- | --- | --- |
@@ -17,6 +17,8 @@ Fourteen generated masters are retained in `output/media/masters/`. Twelve websi
 | 11 | Human operations/handover | 3:2 landscape | Unbranded |
 | 12 | Compliance inspection | 3:2 landscape, approved procedure cues | No certification marks |
 | 13 | Cape Town closing landscape | 16:9; original illustrative Table Bay view | Unbranded |
+| 14 | Current homepage hero | 16:9 coastal road; illustrative regional scene | Genuine logo on cab door only; trailer blank |
+| 15 | Branded story truck | 4:5 portrait, equal displayed frame with vessel image | Genuine logo on cab door only; trailer blank |
 
 For each asset, retain prompt, model/version, reference rights, approval date, master dimensions and whether it is generated. Generated people must not be described as real employees. Logos are composited from the original if generated lettering is not exact. Strip unused audio from web derivatives; do not remove provenance metadata from retained masters. Export responsive AVIF/WebP stills and supported MP4/WebM video with static posters only after approval.
 

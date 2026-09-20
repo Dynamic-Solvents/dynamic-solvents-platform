@@ -35,11 +35,11 @@ const nav = [
   ["Contact", "/contact"],
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ overlayForHomeHero = false }: { overlayForHomeHero?: boolean }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${overlayForHomeHero ? " site-header-home-overlay" : ""}`}>
       <div className="header-inner">
         <Link href="/" className="brand" aria-label="Dynamic Solvents home">
           <Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" priority />

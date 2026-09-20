@@ -1,7 +1,7 @@
 {
   "created": "2026-09-09",
   "generator": "Built-in image generator; exact model not exposed. Images 2.5 and Sunburst are unverified.",
-  "status": "Fourteen generated masters complete; website derivatives and video frame kits prepared. Videos await user generation and review.",
+  "status": "Sixteen generated masters catalogued; website derivatives and approved video frame kits prepared.",
   "sourceDirectory": "C:/Users/DellUser/.codex/generated_images/01a07dc7-b9e0-7222-a351-7d52964dd4ec",
   "assets": [
     {"name":"hero-port-start","source":"exec-99b4e79a-fea0-4e22-a9d5-11b0ab155536.png","ratio":"16:9","brief":"Full white container truck in right middle distance; six protected workers in three pairs; quiet upper-left headline area; pale dawn port."},
@@ -17,6 +17,8 @@
     {"name":"compliance","source":"exec-4492d9bd-2206-4ce0-b0e0-6d23b3c52811.png","ratio":"3:2","brief":"Cargo review desk, plain papers, hand holding pen, navy folder and white hard hat. No invented certificate."},
     {"name":"road-freight-start","source":"exec-745508bf-5a49-4e5d-81a8-a7e8c01d07a3.png","ratio":"16:9","brief":"Fixed aerial regional road, one white truck travelling away through muted dry landscape; lateral-placement correction applied."},
     {"name":"road-freight-end","source":"exec-5f5c7809-b20a-432b-af69-25480e666b71.png","ratio":"16:9","brief":"Matching aerial end frame, truck farther along road and smaller with distance; confirm lane continuity in generated video."},
-    {"name":"cape-town","source":"exec-6e8dd4ce-a011-484b-83b7-0c157491c038.png","ratio":"16:9","brief":"Original generated coastal scene inspired by view across Table Bay from Bloubergstrand; illustrative, not a surveyed photographic record."}
+    {"name":"cape-town","source":"exec-6e8dd4ce-a011-484b-83b7-0c157491c038.png","ratio":"16:9","brief":"Original generated coastal scene inspired by view across Table Bay from Bloubergstrand; illustrative, not a surveyed photographic record."},
+    {"name":"hero-regional-road-branded-v4","source":"hero-regional-road-branded-v4.png","ratio":"16:9","brief":"Selected illustrative coastal-road hero; the supplied genuine Dynamic Solvents logo is placed on the truck cab door only, and the trailer remains unbranded."},
+    {"name":"story-truck-branded-v3","source":"story-truck-branded-v3.png","ratio":"4:5","brief":"Illustrative freight truck for the home story section; the supplied genuine Dynamic Solvents logo is placed on the cab door only, and the trailer remains unbranded."}
   ]
 }

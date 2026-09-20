@@ -7,7 +7,7 @@ const read = (name) => readFile(new URL(`../app/${name}`, import.meta.url), "utf
 test("all public media exists in both delivery formats within size budgets", async () => {
   const manifest = JSON.parse(await readFile(new URL("../docs/media/generated-assets.json", import.meta.url), "utf8"));
   const names = manifest.assets.filter(asset => !asset.name.endsWith("-end")).map(asset => asset.name);
-  assert.equal(new Set(names).size, 12);
+  assert.equal(new Set(names).size, 14);
   for (const name of names) {
     for (const extension of ["webp", "avif"]) {
       const info = await stat(new URL(`../public/media/${name}.${extension}`, import.meta.url));
@@ -22,19 +22,19 @@ test("all public media exists in both delivery formats within size budgets", asy
 
 test("home places the commissioned media collection without provisional photographs", async () => {
   const home = await read("page.tsx");
-  for (const name of ["hero-port-start", "hero-port-mobile", "story-truck", "vessel-overhead", "service-container", "service-reefer", "service-bulk", "service-coordination", "human-handover", "compliance", "cape-town", "road-freight-start"]) {
+  for (const name of ["hero-regional-road-branded-v4", "story-truck-branded-v3", "vessel-overhead", "service-container", "service-reefer", "service-bulk", "service-coordination", "human-handover", "compliance", "cape-town", "road-freight-start"]) {
     assert.ok(home.includes(name), `Missing placement for ${name}`);
   }
   assert.doesNotMatch(home, /hero-port-truck\.png|container-yard\.png|compliance-dossier\.png/);
 });
 
-test("approved videos are gated, play once and preserve static art direction", async () => {
+test("regional road hero uses optimized stills and the supporting video remains gated", async () => {
   const home = await read("page.tsx");
-  assert.match(home, /media="\(max-width: 900px\)"/);
-  assert.match(home, /image\/avif/);
-  assert.match(home, /hero-port-mobile\.webp/);
+  assert.match(home, /hero-regional-road-branded-v4\.avif/);
+  assert.match(home, /hero-regional-road-branded-v4\.webp/);
+  assert.doesNotMatch(home, /hero-port-(?:start|mobile)/);
   assert.doesNotMatch(home, /data-parallax/);
-  assert.equal((home.match(/<BackgroundVideo/g) ?? []).length, 2);
+  assert.equal((home.match(/<BackgroundVideo/g) ?? []).length, 1);
   const player = await read("background-video.tsx");
   for (const contract of ["IntersectionObserver", "visibilitychange", "prefers-reduced-motion", "saveData", "onEnded", "onError", "playsInline", "muted", "preload=\"none\"", "aria-label", "Pause", "Resume"]) {
     assert.ok(player.includes(contract), `Missing playback contract: ${contract}`);
