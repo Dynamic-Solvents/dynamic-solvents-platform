@@ -17,8 +17,8 @@ test("login uses password auth and does not expose public registration", async (
   assert.match(actions, /signInWithPassword/);
   assert.match(actions, /resetPasswordForEmail/);
   assert.match(actions, /updateUser\(\{ password \}\)/);
-  assert.match(actions, /auth\/callback/);
-  assert.match(actions, /next=\/login\/reset/);
+  assert.match(actions, /flowType: "implicit"/);
+  assert.match(actions, /redirectTo: new URL\("\/login", siteUrl\)/);
   assert.doesNotMatch(`${page}\n${actions}`, /signUp\s*\(/);
 });
 

@@ -1,7 +1,10 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { safePostAuthRedirect } from "../../lib/supabase/safe-redirect";
+import { createClient } from "@supabase/supabase-js";
+import { parseAccountName, parseNewPassword } from "../../lib/supabase/auth-input";
+import { createSupabaseAdminClient } from "../../lib/supabase/admin";
+import { getSupabasePublicConfig } from "../../lib/supabase/env";
 import { createSupabaseServerClient } from "../../lib/supabase/server";
 
 export type AuthActionState = { message?: string };
@@ -21,28 +24,63 @@ export async function login(_state: AuthActionState, formData: FormData): Promis
   const { error } = await client.auth.signInWithPassword({ email, password });
   if (error) return { message: "The email or password is incorrect, or the account is unavailable." };
 
-  const requested = formData.get("next");
-  redirect(safePostAuthRedirect(requested, process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"));
+  redirect(formData.get("next") === "/client" ? "/login/continue?next=/client" : "/login/continue");
 }
 
 export async function requestPasswordReset(_state: AuthActionState, formData: FormData): Promise<AuthActionState> {
   const email = emailFrom(formData);
-  if (email) {
-    const client = await createSupabaseServerClient();
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-    if (!siteUrl) return { message: "Password recovery is temporarily unavailable. Please contact a portal administrator." };
-    await client.auth.resetPasswordForEmail(email, { redirectTo: `${siteUrl}/auth/callback?next=/login/reset` });
+  if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    return { message: "Enter a valid account email address." };
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  if (!siteUrl) return { message: "Password recovery is temporarily unavailable. Please contact a portal administrator." };
+  try {
+    const { url, publishableKey } = getSupabasePublicConfig();
+    // Implicit recovery links work when the email opens on a different browser or device.
+    const client = createClient(url, publishableKey, {
+      auth: { flowType: "implicit", autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+    });
+    const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: new URL("/login", siteUrl).toString() });
+    if (error) return { message: "We could not send the recovery email right now. Please try again shortly." };
+  } catch {
+    return { message: "Password recovery is temporarily unavailable. Please try again shortly." };
   }
   return { message: "If that address is eligible, password recovery instructions will arrive by email." };
 }
 
 export async function updatePassword(_state: AuthActionState, formData: FormData): Promise<AuthActionState> {
-  const password = formData.get("password");
-  const confirmation = formData.get("confirmation");
-  if (typeof password !== "string" || password.length < 12 || password.length > 128 || password !== confirmation)
+  const password = parseNewPassword(formData.get("password"), formData.get("confirmation"));
+  if (!password)
     return { message: "Use a matching password of at least 12 characters." };
   const client = await createSupabaseServerClient();
+  const { data: { user } } = await client.auth.getUser();
+  if (!user?.email || !user.email_confirmed_at)
+    return { message: "This recovery session is invalid or expired. Request a new recovery email." };
   const { error } = await client.auth.updateUser({ password });
-  if (error) return { message: "The recovery session is invalid or expired. Request a new recovery email." };
-  redirect("/operations");
+  if (error) return { message: "We could not save that password. Try a stronger password or request a new recovery email." };
+  redirect("/login/continue");
+}
+
+export async function setupAccount(_state: AuthActionState, formData: FormData): Promise<AuthActionState> {
+  const name = parseAccountName(formData.get("name"));
+  const password = parseNewPassword(formData.get("password"), formData.get("confirmation"));
+  if (!name) return { message: "Enter your full name (2–160 characters)." };
+  if (!password) return { message: "Use a matching password of at least 12 characters." };
+
+  const client = await createSupabaseServerClient();
+  const { data: { user } } = await client.auth.getUser();
+  if (!user?.email || !user.email_confirmed_at)
+    return { message: "This invitation has expired. Ask your administrator for a new invitation." };
+
+  const admin = createSupabaseAdminClient();
+  const { error: nameError } = await admin.from("organization_memberships")
+    .update({ display_name: name }).eq("user_id", user.id).eq("is_active", true);
+  if (nameError) return { message: "We could not save your name. Please try again." };
+
+  const { error } = await client.auth.updateUser({ password, data: { full_name: name } });
+  if (error) return { message: "We could not save your password. Please try again or request a new invitation." };
+
+  const { error: invitationError } = await admin.from("staff_invitations")
+    .update({ status: "accepted" }).eq("invited_user_id", user.id).eq("status", "pending");
+  if (invitationError) console.error("Could not mark a staff invitation accepted", invitationError);
+  redirect("/login/continue");
 }

@@ -34,6 +34,12 @@
 .recoveryButton:hover{background:#e7f2fb}
 .recoveryStatus{margin:0!important;color:#234e3e!important}
 .accessNote{margin:28px 0 0;padding-top:22px;border-top:1px solid #dce5eb;color:#637481;font-size:.86rem;line-height:1.5}
+.accountEmail{display:grid;gap:5px;margin:0 0 6px;padding:16px;background:#f4f8fb;border:1px solid #d7e3ec;border-radius:4px;overflow-wrap:anywhere}
+.accountEmail span{color:#526473;font-size:.78rem;font-weight:700}
+.accountEmail strong{color:#1a2c3b;font-size:.96rem}
+.fieldHint{margin:-9px 0 2px;color:#637481;font-size:.82rem}
+.supportLink{color:#124f7a;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.pendingActions{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:24px}
 .brandPanel{position:relative;display:flex;align-items:flex-end;min-height:660px;overflow:hidden;background:#091b2d;color:#fff}
 .brandImage,.brandImage img{position:absolute;inset:0;width:100%;height:100%}
 .brandImage img{object-fit:cover;object-position:68% center}

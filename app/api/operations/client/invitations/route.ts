@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   const { data: existing } = await admin.from("client_invitations").select("id").eq("client_organization_id", clientId)
     .eq("canonical_email", email).eq("status", "pending").maybeSingle();
   if (existing) return NextResponse.json({ error: "An invitation is already pending." }, { status: 409 });
-  const redirectTo = `${process.env.NEXT_PUBLIC_SITE_URL ?? new URL(request.url).origin}/login?next=/client`;
+  const redirectTo = `${process.env.NEXT_PUBLIC_SITE_URL ?? new URL(request.url).origin}/login`;
   const { data: invited, error: inviteError } = await admin.auth.admin.inviteUserByEmail(email, { redirectTo });
   if (inviteError || !invited.user) return NextResponse.json({ error: "Invitation could not be sent." }, { status: 503 });
   const { error: membershipError } = await admin.from("client_memberships").upsert({

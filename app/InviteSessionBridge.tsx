@@ -9,29 +9,27 @@ export function InviteSessionBridge() {
     const invite = parseInviteFragment(window.location.hash);
     if (invite.kind === "none") return;
 
-    const query = new URLSearchParams(window.location.search);
-    const destination = query.get("next") === "/client" ? "/client" : "/operations";
     window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
 
     if (invite.kind === "error") {
-      window.location.replace("/login?error=invite");
+      window.location.replace("/login?error=link");
       return;
     }
 
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
     if (!url || !key) {
-      window.location.replace("/login?error=invite");
+      window.location.replace("/login?error=link");
       return;
     }
 
     try {
       const client = createBrowserClient(url, key, { auth: { detectSessionInUrl: false } });
       void client.auth.setSession({ access_token: invite.accessToken, refresh_token: invite.refreshToken })
-        .then(({ error }) => window.location.replace(error ? "/login?error=invite" : destination))
-        .catch(() => window.location.replace("/login?error=invite"));
+        .then(({ error }) => window.location.replace(error ? "/login?error=link" : invite.flow === "invite" ? "/login/setup" : "/login/reset"))
+        .catch(() => window.location.replace("/login?error=link"));
     } catch {
-      window.location.replace("/login?error=invite");
+      window.location.replace("/login?error=link");
     }
   }, []);
 
