@@ -40,6 +40,10 @@
 .fieldHint{margin:-9px 0 2px;color:#637481;font-size:.82rem}
 .supportLink{color:#124f7a;font-weight:750;text-decoration:underline;text-underline-offset:3px}
 .pendingActions{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:24px}
+.handoffBackdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(9,27,45,.78)}
+.handoffPanel{width:min(100%,480px);padding:clamp(26px,5vw,46px);border-radius:5px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.25);color:#1a2c3b}
+.handoffPanel h2{margin:0 0 16px;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.15}
+.handoffPanel>p:not(.eyebrow){margin:0;color:#526473;line-height:1.55}
 .brandPanel{position:relative;display:flex;align-items:flex-end;min-height:660px;overflow:hidden;background:#091b2d;color:#fff}
 .brandImage,.brandImage img{position:absolute;inset:0;width:100%;height:100%}
 .brandImage img{object-fit:cover;object-position:68% center}

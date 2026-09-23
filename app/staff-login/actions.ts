@@ -69,7 +69,7 @@ export async function setupAccount(_state: AuthActionState, formData: FormData):
   const client = await createSupabaseServerClient();
   const { data: { user } } = await client.auth.getUser();
   if (!user?.email || !user.email_confirmed_at)
-    return { message: "This invitation has expired. Ask your administrator for a new invitation." };
+    return { message: "This email session is invalid or expired. Request a new email link." };
 
   const admin = createSupabaseAdminClient();
   const { error: nameError } = await admin.from("organization_memberships")

@@ -1,5 +1,34 @@
 import { expect, test } from "@playwright/test";
 
+test("verified invitation fragment reaches account setup using runtime public configuration", async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 1180 });
+  const payload = Buffer.from(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 })).toString("base64url");
+  const accessToken = `eyJhbGciOiJIUzI1NiJ9.${payload}.test-signature`;
+  await page.route("**/api/auth/config", (route) => route.fulfill({
+    status: 200, contentType: "application/json",
+    body: JSON.stringify({ url: "https://auth-test.supabase.co", publishableKey: "public-test-key" }),
+  }));
+  await page.route("https://auth-test.supabase.co/auth/v1/user", (route) => route.fulfill({
+    status: 200, contentType: "application/json",
+    headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" },
+    body: JSON.stringify({ id: "00000000-0000-4000-8000-000000000001", email: "invited@example.com", email_confirmed_at: new Date().toISOString(), app_metadata: {}, user_metadata: {}, aud: "authenticated" }),
+  }));
+  await page.route("**/api/auth/session", (route) => route.fulfill({ status: 200, contentType: "application/json", body: '{"authenticated":true}' }));
+  await page.route("**/login/setup", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<h1>Set up your account.</h1>" }));
+
+  await page.goto(`/login#access_token=${accessToken}&refresh_token=test-refresh&type=invite`);
+  await expect(page).toHaveURL(/\/login\/setup$/);
+  await expect(page.getByRole("heading", { name: "Set up your account." })).toBeVisible();
+});
+
+test("temporary handoff failure offers retry without calling the link expired", async ({ page }) => {
+  await page.route("**/api/auth/config", (route) => route.fulfill({ status: 503, contentType: "application/json", body: '{"error":"unavailable"}' }));
+  await page.goto("/login#access_token=temporary&refresh_token=temporary&type=invite");
+  await expect(page.getByRole("heading", { name: "We could not finish signing you in." })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
+  await expect(page).not.toHaveURL(/access_token=/);
+});
+
 function collectBrowserErrors(page, baseURL) {
   const errors = [];
   const localOrigin = new URL(baseURL).origin;
