@@ -12,7 +12,8 @@ test("login uses password auth and does not expose public registration", async (
   ]);
 
   assert.match(form, /type=["']email["']/i);
-  assert.match(form, /type=["']password["']/i);
+  assert.match(form, /type=\{showPassword \? ["']text["'] : ["']password["']\}/i);
+  assert.match(form, /aria-label=\{showPassword \? ["']Hide password["'] : ["']Show password["']\}/i);
   assert.match(actions, /signInWithPassword/);
   assert.match(actions, /resetPasswordForEmail/);
   assert.match(actions, /updateUser\(\{ password \}\)/);
