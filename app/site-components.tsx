@@ -3,6 +3,7 @@
 import Image from "./site-image";
 import Link from "next/link";
 import { useState } from "react";
+import { EnquiryForm } from "./enquiry-form";
 import {
   ArrowRight,
   Buildings,
@@ -49,9 +50,9 @@ export function SiteHeader({ overlayForHomeHero = false }: { overlayForHomeHero?
             <Link key={href} href={href}>{label}</Link>
           ))}
         </nav>
-        <Link className="staff-link" href="/staff-login">Staff login <ArrowRight /></Link>
+        <Link className="staff-link" href="/login">Login</Link>
         <Link className="button button-primary header-quote" href="/request-a-quote">
-          Start an enquiry <ArrowRight weight="bold" />
+          Start an enquiry
         </Link>
         <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation">
           {open ? <X /> : <List />}
@@ -62,7 +63,7 @@ export function SiteHeader({ overlayForHomeHero = false }: { overlayForHomeHero?
           {nav.map(([label, href]) => (
             <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
           ))}
-          <Link href="/staff-login" onClick={() => setOpen(false)}>Staff login</Link>
+          <Link href="/login" onClick={() => setOpen(false)}>Login</Link>
           <Link className="button button-primary" href="/request-a-quote" onClick={() => setOpen(false)}>Request a quote</Link>
         </nav>
       )}
@@ -119,7 +120,7 @@ export function SiteFooter() {
           <Link href="mailto:info@dynamicsolvents.co.za"><EnvelopeSimple /> info@dynamicsolvents.co.za</Link>
           <Link href="https://wa.me/27642288544"><Phone /> WhatsApp: 064 228 8544</Link>
           <Link className="footer-quote" href="/request-a-quote">Request a quote <ArrowRight /></Link>
-          <Link className="footer-quote" href="/staff-login">Staff login <ArrowRight /></Link>
+          <Link className="footer-quote" href="/login">Login</Link>
         </div>
       </div>
       <div className="footer-bottom shell">
@@ -139,7 +140,7 @@ export function PageHero({ eyebrow, title, body, action = true }: { eyebrow: str
           <h1>{title}</h1>
           <p className="page-hero-copy">{body}</p>
         </div>
-        {action && <Link className="button button-primary" href="/request-a-quote">Start an enquiry <ArrowRight weight="bold" /></Link>}
+        {action && <Link className="button button-primary" href="/request-a-quote">Start an enquiry</Link>}
       </div>
     </section>
   );
@@ -165,8 +166,7 @@ export const services = [
 
 export function QuoteForm() {
   return (
-    <form className="quote-form" onSubmit={(event) => event.preventDefault()}>
-        <p className="form-preview-note" role="note">Preview only: entries are not sent, submitted or captured; they are not transmitted or saved.</p>
+    <EnquiryForm className="quote-form" kind="quote">
           <fieldset>
             <legend>Contact details</legend>
             <div className="field-grid">
@@ -179,7 +179,7 @@ export function QuoteForm() {
           <fieldset>
             <legend>Cargo and route</legend>
             <div className="field-grid">
-              <label>Service type<select required defaultValue=""><option value="" disabled>Select a service</option><option>Containerised delivery</option><option>Bulk load delivery</option><option>Reefer container</option><option>Bonded cargo</option><option>Dangerous goods</option><option>Import / export container</option></select><CaretDown /></label>
+              <label>Service type<select required name="serviceType" defaultValue=""><option value="" disabled>Select a service</option><option>Containerised delivery</option><option>Bulk load delivery</option><option>Reefer container</option><option>Bonded cargo</option><option>Dangerous goods</option><option>Import / export container</option></select><CaretDown /></label>
               <label>Cargo description<input required name="cargo" placeholder="Type, volume or container details" /></label>
               <label>Collection address<input required name="collection" /></label>
               <label>Delivery address<input required name="delivery" /></label>
@@ -190,14 +190,13 @@ export function QuoteForm() {
           <fieldset>
             <legend>Handling requirements</legend>
             <div className="check-grid">
-              {['Bonded cargo','Reefer / temperature control','Dangerous goods','Import / export movement'].map((label) => <label key={label}><input type="checkbox" /> <span>{label}</span></label>)}
+              {[['Bonded cargo','bonded'],['Reefer / temperature control','reefer'],['Dangerous goods','dangerousGoods'],['Import / export movement','importExport']].map(([label,name]) => <label key={name}><input type="checkbox" name={name} /> <span>{label}</span></label>)}
             </div>
             <label>Additional information<textarea name="notes" rows={4} placeholder="Tell us about access, timing, documentation or special handling needs." /></label>
           </fieldset>
-          <label className="consent"><input required type="checkbox" /> <span>I understand this preview does not transmit or save entered details.</span></label>
-          <button className="button button-primary submit-button" type="submit">Preview only — no submission <ArrowRight weight="bold" /></button>
-          <p className="form-note"><ShieldCheck /> This interaction demonstrates the form layout only; no information leaves your browser.</p>
-    </form>
+          <label className="consent"><input required type="checkbox" name="consent" /> <span>I agree that these details may be used to respond to my enquiry.</span></label>
+          <p className="form-note"><ShieldCheck /> Your details are used only to assess and respond to this enquiry.</p>
+    </EnquiryForm>
   );
 }
 

@@ -32,17 +32,32 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
+      - name: Install operator browser engines
+        run: npx playwright install --with-deps chromium webkit msedge
+
       - name: Lint
         run: npm run lint
 
+      - name: Typecheck
+        run: npm run typecheck
+
       - name: Run tests
         run: npm test
+
+      - name: Exercise careers, sources, fleet, and client projection gates
+        run: npm run test:phase-gates
 
       - name: Enforce operations-domain coverage
         run: npm run test:coverage
 
       - name: Build production bundle
         run: npm run build
+
+      - name: Smoke-test production assets and hydration
+        run: npm run test:production-smoke
+
+      - name: Verify operator task flow across browser device profiles
+        run: npm run test:operator-devices
 
   dependency-audit:
     name: Dependency audit

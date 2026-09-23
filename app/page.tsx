@@ -20,7 +20,7 @@ export default function Home() {
   return <><MotionEffects/><SiteHeader overlayForHomeHero/><main className="editorial-home">
     <section className="editorial-hero regional-hero" aria-labelledby="home-hero-title">
       <div className="hero-media" aria-hidden="true"><picture><source srcSet="/media/hero-regional-road-branded-v4.avif" type="image/avif"/><Image src="/media/hero-regional-road-branded-v4.webp" fill priority sizes="100vw" alt=""/></picture></div>
-      <div className="hero-title" data-reveal><p className="eyebrow">Southern Africa logistics</p><h1 id="home-hero-title">Freight that<br/>moves industry<i>.</i></h1><p className="hero-summary">Containerised, bulk and reefer logistics across Southern Africa.</p><strong>Careful planning. Clear handovers.</strong><Link className="button button-primary hero-quote" href="/request-a-quote">Request a quote <ArrowRight weight="bold"/></Link></div>
+      <div className="hero-title" data-reveal><p className="eyebrow">South & Southern Africa logistics</p><h1 id="home-hero-title">Freight that<br/>moves industry<i>.</i></h1><p className="hero-summary">Containerised, bulk and reefer logistics across Southern Africa.</p><strong>Careful planning. Clear handovers.</strong><Link className="button button-primary hero-quote" href="/request-a-quote">Request a quote <ArrowRight weight="bold"/></Link></div>
     </section>
 
     <section className="story-grid shell" data-reveal>
@@ -45,7 +45,7 @@ export default function Home() {
       <figure className="operations-doc"><MediaImage name="compliance" sizes="(max-width: 900px) 100vw, 50vw" alt="Illustrative cargo documentation review"/></figure>
     </section>
 
-    <section className="portal-introduction shell" data-reveal><p className="kicker">Operations portal</p><h2>In development.</h2><p>A staff-only workspace is being designed for future shipment visibility. It is not connected to live systems, customer data or staff access.</p><Link className="text-link" href="/staff-login">View development status <ArrowRight/></Link></section>
+    <section className="portal-introduction shell" data-reveal><p className="kicker">Operations portal</p><h2>Protected staff access.</h2><p>The staff-only workspace is available to authorised accounts. Shipment records will remain empty until operational data is approved and enabled.</p><Link className="text-link" href="/login">Login</Link></section>
 
     <section className="cape-band"><MediaImage name="cape-town" sizes="100vw" alt="Illustrative coastal landscape inspired by Cape Town"/><div className="shell"><p>Based in</p><h2>Cape Town<i>.</i></h2><span>South Africa</span></div></section>
   </main><SiteFooter/></>;

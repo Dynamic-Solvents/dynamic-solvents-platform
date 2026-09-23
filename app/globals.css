@@ -116,7 +116,7 @@ h2{font-size:clamp(2rem,3.5vw,3.35rem)}
 .footer-brand img{display:block;width:178px;height:auto;max-height:126px;object-fit:contain;margin:0 0 12px;filter:none}
 .footer-brand p{font-size:.8rem;color:#c5ced6;max-width:290px;margin-bottom:10px}
 .footer-brand span{font-size:.72rem;color:var(--blue)}
-.footer-quote{margin-top:10px!important;color:#343a40!important;font-weight:800!important}
+.footer-quote{margin-top:10px!important;color:#fff!important;font-weight:800!important}
 .footer-bottom{display:flex;justify-content:space-between;padding:18px 0;border-top:1px solid #222a32;color:#78838d;font-size:.68rem}
 
 .page-hero{background:#000;color:#fff;border-top:1px solid #202832}
@@ -201,6 +201,9 @@ h2{font-size:clamp(2rem,3.5vw,3.35rem)}
 .contact-layout>div:first-child p{color:var(--muted)}
 .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:var(--soft);padding:32px}
 .contact-form .full{grid-column:1/-1}
+.form-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.form-status{min-height:1.4em;margin:0;font-size:.78rem}.form-status.success{color:#246c4d}.form-status.error{color:#a82822}.submit-button:disabled{cursor:wait;opacity:.65}
+.form-errors{grid-column:1/-1;border-left:3px solid #a82822;background:#fff4f2;color:#761c18;padding:14px 18px;font-size:.88rem}.form-errors ul{margin:8px 0 0;padding-left:20px}.form-errors li+li{margin-top:4px}.form-errors button{border:0;padding:0;background:transparent;color:inherit;text-align:left;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font:inherit}.form-errors button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .document-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .document-grid article{border:1px solid var(--line);padding:34px;display:flex;min-height:360px;flex-direction:column;align-items:flex-start}
 .document-grid svg{width:44px;height:44px;color:var(--blue-dark);margin-bottom:50px}
@@ -340,3 +343,6 @@ h1,h2,h3{font-family:"Archivo",Arial,sans-serif}
   .story-grid{grid-template-columns:minmax(0,1fr);padding-top:48px}
   .story-copy,.story-small,.story-tall{grid-column:1}
 }
+/* Careers listings, application form and private administration */
+.career-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px;text-align:left}.career-list article,.career-admin-card{border:1px solid #d9dee3;padding:24px;background:#fff}.career-list h3,.career-admin-card h3{margin:8px 0 16px;font-size:1.35rem}.career-list p,.career-admin-card p{line-height:1.5;color:var(--muted)}.career-detail,.career-admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}.career-detail h2{margin:0 0 15px}.career-detail h2:not(:first-child){margin-top:36px}.preserve-lines{white-space:pre-line;line-height:1.65}.career-form{display:grid;gap:15px;align-content:start}.career-form label{display:grid;gap:7px;font-weight:600}.career-form input:not([type=checkbox]),.career-form textarea,.career-admin select{width:100%;border:1px solid #aeb8c2;border-radius:3px;padding:12px;font:inherit;background:#fff}.career-form .consent{display:flex;align-items:flex-start;font-weight:400;line-height:1.4}.career-form .consent input{margin-top:4px}.career-form button{justify-self:start}.career-admin h1{font-size:clamp(2.2rem,5vw,4rem)}.career-admin-card{margin:12px 0}.career-admin-card button{margin-right:8px;margin-bottom:8px;padding:8px 13px;cursor:pointer}.career-applicants{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px}.career-applicants h2{grid-column:1/-1}@media(max-width:760px){.career-detail,.career-admin-grid{grid-template-columns:1fr}}
+.source-workspace h1{font-size:clamp(2.2rem,5vw,4rem)}.source-workspace section{margin-top:38px}.source-upload{max-width:560px}.source-ref-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}.source-ref-form label{display:grid;gap:6px}.source-ref-form input,.source-ref-form select,.source-workspace select{width:100%;padding:10px;border:1px solid #aeb8c2;background:#fff}.source-workspace button{cursor:pointer;padding:10px 15px;margin:8px 8px 0 0}.source-workspace .career-admin-card{overflow-wrap:anywhere}

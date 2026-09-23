@@ -32,19 +32,15 @@ test("home imagery is explicitly illustrative and does not imply staffing or a C
   );
 });
 
-test("public forms are labelled preview-only and cannot show a captured-submission success state", async () => {
+test("public forms submit through the protected enquiry endpoint", async () => {
   const [contact, shared] = await Promise.all([
     readAppFile("contact/page.tsx"),
     readAppFile("site-components.tsx"),
   ]);
   const formSource = `${contact}\n${shared}`;
 
-  assert.match(formSource, /preview(?:\s|-)?only/i);
-  assert.match(formSource, /not (?:sent|submitted|captured)/i);
-  assert.doesNotMatch(
-    formSource,
-    /form-success|Enquiry prepared|Request prepared|setSent|setSubmitted|has been captured/i,
-  );
+  assert.match(formSource, /EnquiryForm/);
+  assert.doesNotMatch(formSource, /preview(?:\s|-)?only|not (?:sent|submitted|captured)/i);
 });
 
 test("public contact location is Cape Town, South Africa", async () => {
@@ -133,6 +129,18 @@ test("footer exposes complete navigation and only pre-launch legal facts", async
   assert.doesNotMatch(shared, /ISO\s*\d|B-BBEE|\d+\s+years|\d+\s+vehicles/i);
 });
 
+test("public navigation uses Login and omits decorative arrows from Login and Start an enquiry", async () => {
+  const shared = await readAppFile("site-components.tsx");
+
+  assert.doesNotMatch(shared, /Staff login/i);
+  assert.match(shared, /href="\/login"/);
+  assert.doesNotMatch(shared, /href="\/staff-login"/);
+  assert.match(shared, />Login<\/Link>/);
+  assert.match(shared, />Start an enquiry<\/Link>/);
+  assert.doesNotMatch(shared, />Login\s*<ArrowRight/i);
+  assert.doesNotMatch(shared, />Start an enquiry\s*<ArrowRight/i);
+});
+
 test("approved contact, operating hours, and company-profile facts are published", async () => {
   const [contact, profile, about] = await Promise.all([
     readAppFile("contact/page.tsx"),
@@ -166,4 +174,44 @@ test("public copy does not promote unverified industries, fleet formats, or docu
   assert.doesNotMatch(publicCopy, /\bFCL\b|\bLCL\b|with no errors|Energy & chemicals|Mining & minerals/i);
   assert.doesNotMatch(publicCopy, /documents (?:are )?available on request/i);
   assert.match(publicCopy, /subject to cargo, route and operational review/i);
+});
+
+test("homepage hero follows the selected regional-road concept and retains the real logo", async () => {
+  const [home, shared, css] = await Promise.all([
+    readAppFile("page.tsx"),
+    readAppFile("site-components.tsx"),
+    readAppFile("globals.css"),
+  ]);
+
+  assert.match(home, /className="editorial-hero regional-hero"/);
+  assert.match(home, /hero-regional-road-branded-v4\.avif/);
+  assert.match(home, /hero-regional-road-branded-v4\.webp/);
+  assert.match(home, /Freight that<br\s*\/>moves industry<i>\./);
+  assert.match(home, /<SiteHeader overlayForHomeHero\s*\/>/);
+  assert.match(home, /story-truck-branded-v3/);
+  assert.match(home, /name="vessel-overhead" sizes="\(max-width: 900px\) 50vw, 34vw"/);
+  assert.match(home, /name="story-truck-branded-v3" sizes="\(max-width: 900px\) 50vw, 34vw"/);
+  assert.match(css, /\.regional-hero/);
+  assert.match(css, /\.site-header-home-overlay/);
+  assert.match(css, /\.regional-hero \.hero-title h1\{[^}]*font-family:"Archivo",Arial[^}]*font-weight:800[^}]*text-transform:uppercase/s);
+  assert.match(css, /\.story-grid\{grid-template-columns:minmax\(0,1\.1fr\) minmax\(0,1fr\) minmax\(0,1fr\);align-items:start\}/);
+  assert.match(css, /\.story-grid\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(css, /\.story-grid \.story-small,\.story-grid \.story-tall\{[^}]*aspect-ratio:4\/3/);
+  assert.match(shared, /src="\/dynamic-solvents-logo\.png"/);
+  assert.match(shared, /site-header-home-overlay/);
+
+  const mediaCatalog = JSON.parse(await readFile(new URL("../docs/media/generated-assets.json", import.meta.url), "utf8"));
+  for (const name of ["hero-regional-road-branded-v4", "story-truck-branded-v3"]) {
+    const asset = mediaCatalog.assets.find((entry) => entry.name === name);
+    assert.match(asset?.brief ?? "", /genuine Dynamic Solvents logo is composited on the truck cab (?:side|door) only; container remains unbranded/);
+  }
+
+  for (const untouchedSection of [
+    /Your cargo\.<br\/>Our starting point\./,
+    /className="services-showcase shell"/,
+    /className="milestone-section shell"/,
+    /className="cape-band"/,
+  ]) {
+    assert.match(home, untouchedSection);
+  }
 });

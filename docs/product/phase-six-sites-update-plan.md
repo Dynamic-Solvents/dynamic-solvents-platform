@@ -1,0 +1,9 @@
+# Phase 6 Sites update milestone
+
+Requested 23 September 2026. Publish the current implementation to the existing Dynamic Solvents Site, then perform the live end-to-end checks. The two-week/20-movement pilot remains a later operational release gate. This milestone does not assert that those gates passed.
+
+1. Reconcile the existing Site source commit with the current dirty local checkout, preserve all prior work, and prepare one reviewable source commit. Run the repository checks and production build on that exact source.
+2. On the connected Supabase backend, compare the seven recorded foundation migrations with their local equivalents. Apply only the missing additive operations, driver, careers, Phase 4, client portal, Phase 6 and security-view migrations in order. Check resulting schema, grants, storage buckets and advisor findings. Do not run a database reset or destructive restore on the connected backend.
+3. Configure the existing public Site's required runtime values. Keep service credentials as Sites secrets. Confirm the public URL, backend URL and publishable key point to the intended project. Do not enable Navis retrieval or Ezitrack polling without permission and operating rules. Leave unavailable worker-dependent functionality clearly described until its runner and sender are configured.
+4. Use the Sites source workflow to push the exact prepared source, save and deploy a new version to the existing Site audience, and confirm the deployment reaches a successful URL. Retain the prior Sites version for application rollback.
+5. After the update, run synthetic authenticated client, staff, driver, document, enquiry and offline journeys on the published URL; record failures and fix or roll back any launch blocker. Obtain a separate decision before inviting real client users or treating the portal as operationally released.

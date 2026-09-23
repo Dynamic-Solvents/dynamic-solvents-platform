@@ -110,3 +110,114 @@ export interface Alert {
   readonly acknowledgedBy?: string;
   readonly acknowledgedAt?: string;
 }
+
+export type ExternalSourceSystem =
+  | "transnet"
+  | "shipping_line"
+  | "sars"
+  | "clearing_agent"
+  | "internal"
+  | "ais";
+
+export type ExternalSourceChannel =
+  | "api"
+  | "edi"
+  | "sftp"
+  | "mailbox"
+  | "scheduled_report"
+  | "portal_export"
+  | "email"
+  | "portal_automation"
+  | "manual_verification"
+  | "ocr"
+  | "ais_feed";
+
+export type ExternalEventType =
+  | "container_discharged"
+  | "terminal_available"
+  | "terminal_unavailable"
+  | "terminal_hold_applied"
+  | "terminal_hold_released"
+  | "stack_opened"
+  | "stack_closed"
+  | "appointment_created"
+  | "appointment_amended"
+  | "appointment_cancelled"
+  | "gate_in"
+  | "export_gate_in"
+  | "gate_out"
+  | "container_loaded"
+  | "container_shut_out"
+  | "vessel_eta"
+  | "vessel_arrived"
+  | "vessel_departed"
+  | "vessel_rolled"
+  | "last_free_date_changed"
+  | "storage_commenced"
+  | "terminal_disruption"
+  | "carrier_release_confirmed"
+  | "customs_cleared"
+  | "driver_assigned"
+  | "delivery_completed";
+
+export type ExternalEventClassification = "actual" | "estimated" | "planned";
+export type ExternalEventChangeType = "original" | "amendment" | "correction" | "cancellation" | "reversal";
+export type ExternalEventMatchMethod =
+  | "container_terminal_booking"
+  | "container_terminal_bill_of_lading"
+  | "container_terminal_time_window"
+  | "manual_verified";
+export type ExternalEventReconciliationStatus =
+  | "pending"
+  | "applied"
+  | "duplicate"
+  | "conflict"
+  | "stale"
+  | "rejected";
+
+export interface ExternalEvent {
+  readonly id: string;
+  readonly sourceSystem: ExternalSourceSystem;
+  readonly sourceChannel: ExternalSourceChannel;
+  readonly providerEventId?: string;
+  readonly containerNumber?: string;
+  readonly bookingReference?: string;
+  readonly billOfLadingReference?: string;
+  readonly shipmentReference?: string;
+  readonly terminalCode?: string;
+  readonly facilityCode?: string;
+  readonly vesselName?: string;
+  readonly vesselImo?: string;
+  readonly voyageReference?: string;
+  readonly eventType: ExternalEventType;
+  readonly reason?: string;
+  readonly eventClassification: ExternalEventClassification;
+  readonly effectiveAt: string;
+  readonly sourceTimezone: string;
+  readonly ingestedAt: string;
+  readonly publishedAt?: string;
+  readonly changeType: ExternalEventChangeType;
+  readonly rawPayloadHash: string;
+  readonly evidenceReference: string;
+  readonly parserVersion: string;
+  readonly fieldConfidence: Readonly<Record<string, number>>;
+  readonly matchMethod: ExternalEventMatchMethod;
+  readonly reconciliationStatus: ExternalEventReconciliationStatus;
+  readonly supersedesEventId?: string;
+}
+
+export type AdapterHealth = "healthy" | "degraded" | "stale" | "failed" | "disabled";
+
+export interface AdapterSyncState {
+  readonly sourceIdentifier: string;
+  readonly lastSuccessfulConnectionAt?: string;
+  readonly cursor?: string;
+  readonly feedLagSeconds?: number;
+  readonly recordsRetrieved: number;
+  readonly recordsApplied: number;
+  readonly recordsConflicted: number;
+  readonly recordsRejected: number;
+  readonly authenticationExpiresAt?: string;
+  readonly health: AdapterHealth;
+  readonly failureReason?: string;
+}

@@ -7,7 +7,7 @@ const read = (name) => readFile(new URL(`../app/${name}`, import.meta.url), "utf
 test("all public media exists in both delivery formats within size budgets", async () => {
   const manifest = JSON.parse(await readFile(new URL("../docs/media/generated-assets.json", import.meta.url), "utf8"));
   const names = manifest.assets.filter(asset => !asset.name.endsWith("-end")).map(asset => asset.name);
-  assert.equal(new Set(names).size, 14);
+  assert.equal(new Set(names).size, 16);
   for (const name of names) {
     for (const extension of ["webp", "avif"]) {
       const info = await stat(new URL(`../public/media/${name}.${extension}`, import.meta.url));
@@ -25,14 +25,17 @@ test("home places the commissioned media collection without provisional photogra
   for (const name of ["hero-regional-road-branded-v4", "story-truck-branded-v3", "vessel-overhead", "service-container", "service-reefer", "service-bulk", "service-coordination", "human-handover", "compliance", "cape-town", "road-freight-start"]) {
     assert.ok(home.includes(name), `Missing placement for ${name}`);
   }
+  assert.doesNotMatch(home, /hero-port-start|hero-port-mobile/);
   assert.doesNotMatch(home, /hero-port-truck\.png|container-yard\.png|compliance-dossier\.png/);
 });
 
-test("regional road hero uses optimized stills and the supporting video remains gated", async () => {
+test("homepage uses optimized regional-road hero still while the remaining approved video stays gated", async () => {
   const home = await read("page.tsx");
   assert.match(home, /hero-regional-road-branded-v4\.avif/);
   assert.match(home, /hero-regional-road-branded-v4\.webp/);
-  assert.doesNotMatch(home, /hero-port-(?:start|mobile)/);
+  assert.match(home, /alt=""/);
+  assert.doesNotMatch(home, /hero-terminal-v1/);
+  assert.match(home, /image\/avif/);
   assert.doesNotMatch(home, /data-parallax/);
   assert.equal((home.match(/<BackgroundVideo/g) ?? []).length, 1);
   const player = await read("background-video.tsx");
@@ -42,7 +45,7 @@ test("regional road hero uses optimized stills and the supporting video remains 
   assert.doesNotMatch(player, /\bloop[ =]/);
   const css = await read("globals.css");
   assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.match(css, /\.hero-media img\{object-position:center center;transform:none\}/);
+  assert.match(css, /\.regional-hero \.hero-media img\{object-position:center 54%;transform:none\}/);
 });
 
 test("delivery videos and actual frame posters exist within web budgets", async () => {

@@ -1,6 +1,15 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowRight, PageHero, SiteFooter, SiteHeader } from "../site-components";
+import { careersAdmin } from "../../lib/careers/server";
 
-export default function CareersPage(){return <><SiteHeader/><main><PageHero eyebrow="Careers" title="Move Southern Africa with us." body="We value safety-minded, accountable people who understand that every handover matters." action={false}/><section className="empty-state shell section-pad"><span>Careers at Dynamic Solvents</span><h2>No public vacancies are listed right now.</h2><p>You can still introduce yourself and tell us about your experience. We’ll keep the conversation focused on future opportunities.</p><Link className="button button-primary" href="/contact">Contact the team <ArrowRight/></Link></section></main><SiteFooter/></>}
+export const dynamic = "force-dynamic";
+export default async function CareersPage() {
+  let vacancies: { id: string; title: string; location: string; employment_type: string; closing_date: string | null }[] = [];
+  let unavailable = false;
+  try {
+    const result = await careersAdmin().from("published_career_vacancies").select("id,title,location,employment_type,closing_date").order("published_at", { ascending: false });
+    if (result.error) throw result.error;
+    vacancies = result.data ?? [];
+  } catch { unavailable = true; }
+  return <><SiteHeader/><main><PageHero eyebrow="Careers" title="Move Southern Africa with us." body="We value safety-minded, accountable people who understand that every handover matters." action={false}/><section className="empty-state shell section-pad"><span>Careers at Dynamic Solvents</span>{unavailable ? <><h2>Vacancies are temporarily unavailable.</h2><p>Please try again shortly.</p></> : vacancies.length === 0 ? <><h2>No public vacancies are listed right now.</h2><p>Check back for future opportunities.</p><Link className="button button-primary" href="/contact">Contact the team <ArrowRight/></Link></> : <><h2>Current opportunities</h2><div className="career-list">{vacancies.map((vacancy) => <article key={vacancy.id}><p>{vacancy.location} · {vacancy.employment_type}</p><h3>{vacancy.title}</h3>{vacancy.closing_date && <p>Applications close {vacancy.closing_date}</p>}<Link className="text-link" href={`/careers/${vacancy.id}`}>View vacancy <ArrowRight/></Link></article>)}</div></>}</section></main><SiteFooter/></>;
+}

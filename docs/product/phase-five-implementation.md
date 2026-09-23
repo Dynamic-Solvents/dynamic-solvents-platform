@@ -1,0 +1,9 @@
+# Phase 5 implementation
+
+The additive migration `20260922150000_client_portal_reporting.sql` adds client links to jobs, requests, public updates and explicit document shares. Apply it after the phase 4 migration. All new tables deny direct anonymous and authenticated access; server commands check the active operator membership, client link and document scan/verification state.
+
+The client portal at `/client` supports request submission and accepted job timelines. A client can only read records for their active organisation. The document endpoint checks membership, organisation, job and share state for every download, then streams the verified file with no persistent URL. Staff can link a client request to an accepted job, publish an update or staff-confirmed ETA, share a verified clean document, and revoke a share. Administrators can create client organisations, invite members and revoke memberships. Invitations become accepted when the invited authenticated user first enters the portal.
+
+The director overview at `/operations/director` reports open work, active assignment counts against registered vehicles, current absences, subcontractor grants and evidence gaps with drill-down identifiers. It explicitly marks physical vehicle availability, deadline timeliness and cost exposure unavailable until their inputs are verified. Loaded-row limits are shown so counts cannot silently appear complete.
+
+Before pilot use, apply migrations to a disposable Supabase environment and run cross-organisation request, job, and file access tests with two invited clients. Verify reassignment and membership revocation on direct API/file URLs. The current local environment has no disposable database connection, so these database-level acceptance checks remain open. No migration or invitation was sent to production by this implementation.

@@ -1,6 +1,6 @@
-# Website media delivery — 20 September 2026
+# Website media delivery — 9 September 2026
 
-Sixteen generated masters are catalogued. Fourteen website stills are installed as AVIF/WebP in `public/media/`; two end frames are production inputs. The genuine logo remains unchanged and is composed into `public/media/social-sharing.png` at 1200 × 630. Built-in generation was used; exact model/version is not exposed, so Images 2.5 and Sunburst are unverified.
+Eighteen approved image masters are catalogued; two non-production v2 branding iterations are also retained in `output/media/masters/` but are not used or exported. Sixteen website stills are installed as AVIF/WebP in `public/media/`; two end frames are production inputs. The genuine logo remains unchanged and is composed into `public/media/social-sharing.png` at 1200 × 630 and onto the cab doors in the branded regional-road stills; the containers remain unbranded. Built-in generation was used; exact model/version is not exposed, so Images 2.5 and Sunburst are unverified.
 
 | Order | Asset | Master composition | Branding |
 | --- | --- | --- | --- |
@@ -17,8 +17,10 @@ Sixteen generated masters are catalogued. Fourteen website stills are installed 
 | 11 | Human operations/handover | 3:2 landscape | Unbranded |
 | 12 | Compliance inspection | 3:2 landscape, approved procedure cues | No certification marks |
 | 13 | Cape Town closing landscape | 16:9; original illustrative Table Bay view | Unbranded |
-| 14 | Current homepage hero | 16:9 coastal road; illustrative regional scene | Genuine logo on cab door only; trailer blank |
-| 15 | Branded story truck | 4:5 portrait, equal displayed frame with vessel image | Genuine logo on cab door only; trailer blank |
+| 14 | Regional-road homepage hero | 16:9 coastal-mountain composition; illustrative South African scenery | Unbranded |
+| 15 | Regional-road homepage hero, branded | 16:9; genuine supplied logo on cab side only | Container unbranded |
+| 16 | Our-story truck, branded | 4:5 source; genuine supplied logo on cab door only | Container unbranded |
+| 17 | Regional-road homepage hero, closer cab framing | 16:9; genuine supplied logo on visible cab door only | Container unbranded |
 
 For each asset, retain prompt, model/version, reference rights, approval date, master dimensions and whether it is generated. Generated people must not be described as real employees. Logos are composited from the original if generated lettering is not exact. Strip unused audio from web derivatives; do not remove provenance metadata from retained masters. Export responsive AVIF/WebP stills and supported MP4/WebM video with static posters only after approval.
 
@@ -26,16 +28,18 @@ Production packet: [VIDEO-INSTRUCTIONS.md](VIDEO-INSTRUCTIONS.md). Four exact16:
 
 See [asset record](generated-assets.json) for source filenames and briefs; `output/media/export-report.json` records dimensions. See [reusable prompt set](image-prompts.md). Wide generated masters are1672 × 941; JPEG frames have a tiny consistent crop to1664 × 936. No native4K claim is made.
 
-The homepage integrates silent, play-once footage with static mobile (900px and below), reduced-motion, save-data and playback-error fallbacks. The road clip mounts only on entering view. Manual pause persists across scrolling; hidden/offscreen playback pauses. Actual final-frame images hold the completed clips without looping. Eligible desktop loading images are extracted from the finished videos; approved stills remain the non-video fallback.
+The homepage hero uses the new static regional-road still in AVIF/WebP; the previous terminal clip is retained but no longer placed there. The separate regional-trade section integrates silent, play-once footage with static mobile (900px and below), reduced-motion, save-data and playback-error fallbacks. That road clip mounts only on entering view. Manual pause persists across scrolling; hidden/offscreen playback pauses. Its actual final-frame image holds the completed clip without looping.
 
-## Approved video delivery
+## Approved video and image delivery
 
 | Placement | Delivery file | Frames / frame rate | Duration | Bytes |
 | --- | --- | --- | --- | --- |
-| Homepage hero | `public/media/hero-terminal-v1.mp4` | 192 / 24fps | 8.00s | 3,984,139 |
+| Homepage hero | `public/media/hero-regional-road-branded-v4.avif` + `.webp` | 1672 × 941 still | — | 120,300 / 210,270 |
+| Our-story truck | `public/media/story-truck-branded-v3.avif` + `.webp` | 1122 × 1402 still | — | 96,137 / 169,774 |
 | Regional trade | `public/media/regional-road-v1.mp4` | 222 / 30fps | 7.40s | 3,786,125 |
+| Retained prior port hero | `public/media/hero-terminal-v1.mp4` | 192 / 24fps | 8.00s | 3,984,139 |
 
-Both are 1920 × 1080 H.264/yuv420p, CRF23, slow preset, MP4 fast-start, with audio removed. No video frame was trimmed, retimed, or duplicated. Earlier Windows/browser metadata rounded the road clip to about 7.43 seconds; decoding confirms its visual stream has 222 frames (7.40 seconds). The original uploads remain untouched in Downloads: `Truck_passing_workers_at_terminal_202609092009.mp4` and `Video Project 4.mp4`.
+Both video files are 1920 × 1080 H.264/yuv420p, CRF23, slow preset, MP4 fast-start, with audio removed. No video frame was trimmed, retimed, or duplicated. Earlier Windows/browser metadata rounded the road clip to about 7.43 seconds; decoding confirms its visual stream has 222 frames (7.40 seconds). The original uploads remain untouched in Downloads: `Truck_passing_workers_at_terminal_202609092009.mp4` and `Video Project 4.mp4`.
 
 First/last WebP images are named after each delivery file with `-first` and `-last` suffixes. They were extracted from decoded frames 0/191 and 0/221, respectively. Use a new filename version when replacing clips so cached visitors receive the update.
 
