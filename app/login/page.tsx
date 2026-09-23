@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default async function LoginPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams;
   const denied = params.error === "unauthorised";
+  const inviteError = params.error === "invite";
   const recoveryError = params.error === "recovery";
   const next = typeof params.next === "string" && params.next.startsWith("/") && !params.next.startsWith("//")
     ? params.next
@@ -21,6 +22,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     <h1>Login</h1>
     <p>Authorised staff and invited clients can sign in with their email and password.</p>
     {denied && <p role="alert">Your account does not have active staff access. Contact a portal administrator.</p>}
+    {inviteError && <p role="alert">The invitation link is invalid or expired. Sign in if your account is already set up, or ask an administrator for a new invitation.</p>}
     {recoveryError && <p role="alert">The recovery link is invalid or expired. Request a new password recovery email.</p>}
     <LoginForm next={next} />
   </section></main><SiteFooter /></>;

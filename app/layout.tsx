@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { InviteSessionBridge } from "./InviteSessionBridge";
 import "@fontsource/archivo/700.css";
 import "@fontsource/archivo/800.css";
 import "@fontsource/inter-tight/400.css";
@@ -17,5 +18,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body><InviteSessionBridge />{children}</body></html>;
 }
