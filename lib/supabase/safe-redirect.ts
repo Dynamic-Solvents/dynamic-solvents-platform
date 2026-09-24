@@ -1,8 +1,8 @@
-const ALLOWED_POST_AUTH_PATHS = new Set(["/operations", "/client", "/login/reset"]);
+const ALLOWED_POST_AUTH_PATHS = new Set(["/operations", "/client", "/login/reset", "/account-security", "/settings"]);
 const DEFAULT_POST_AUTH_PATH = "/operations";
 
 export function safePostAuthRedirect(requested: unknown, trustedOrigin: string): string {
-  if (typeof requested !== "string" || !requested.startsWith("/") || requested.startsWith("//"))
+  if (typeof requested !== "string" || !requested.startsWith("/") || requested.startsWith("//") || requested.includes("\\"))
     return DEFAULT_POST_AUTH_PATH;
 
   try {

@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { createSupabaseAdminClient } from "../../../../lib/supabase/admin";
 import { getStaffMembership, requirePortalAdmin } from "../../../../lib/supabase/auth";
+import { readLimitedJson } from "../../../../lib/enquiries/read-limited-json";
 
 const headers = { "cache-control": "private, no-store" };
-const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{12}$/i;
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const sameOrigin = (request: Request) => request.headers.get("origin") === new URL(request.url).origin;
 export async function GET() {
   const actor = await getStaffMembership();
@@ -25,9 +26,11 @@ export async function POST(request: Request) {
   if (!sameOrigin(request)) return NextResponse.json({ error: "Invalid request." }, { status: 403, headers });
   const actor = await requirePortalAdmin();
   if (!actor) return NextResponse.json({ error: "Administrator access is required." }, { status: 403, headers });
+  const body = await readLimitedJson(request, 4096);
+  if (!body.ok || !body.value || typeof body.value !== "object" || Array.isArray(body.value))
+    return NextResponse.json({ error: "Invalid schedule." }, { status: !body.ok && body.reason === "too_large" ? 413 : 400, headers });
   try {
-    if (Number(request.headers.get("content-length") ?? 0) > 4096) throw new Error("Too large.");
-    const value = await request.json() as { action?: unknown; memberId?: unknown; startsAt?: unknown; endsAt?: unknown };
+    const value = body.value as { action?: unknown; memberId?: unknown; startsAt?: unknown; endsAt?: unknown };
     if (!uuid.test(String(value.memberId))) throw new Error("Invalid member.");
     const starts = String(value.startsAt ?? ""), ends = String(value.endsAt ?? "");
     if (!Number.isFinite(Date.parse(starts)) || !Number.isFinite(Date.parse(ends)) || !/[Tt]/.test(starts) || !/[Tt]/.test(ends)) throw new Error("Invalid period.");
@@ -42,8 +45,11 @@ export async function PATCH(request: Request) {
   if (!sameOrigin(request)) return NextResponse.json({ error: "Invalid request." }, { status: 403, headers });
   const actor = await getStaffMembership();
   if (!actor) return NextResponse.json({ error: "Staff access is required." }, { status: 403, headers });
+  const body = await readLimitedJson(request, 1024);
+  if (!body.ok || !body.value || typeof body.value !== "object" || Array.isArray(body.value))
+    return NextResponse.json({ error: "Invalid alert." }, { status: !body.ok && body.reason === "too_large" ? 413 : 400, headers });
   try {
-    const value = await request.json() as { alertId?: unknown };
+    const value = body.value as { alertId?: unknown };
     if (!uuid.test(String(value.alertId))) throw new Error("Invalid alert.");
     const result = await createSupabaseAdminClient().rpc("acknowledge_phase4_alert", { p_actor: actor.membership.id, p_alert: value.alertId });
     if (result.error) throw result.error;

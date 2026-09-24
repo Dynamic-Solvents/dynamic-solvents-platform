@@ -1,0 +1,36 @@
+// Aggregate health only. Never log rows, personal data, or error response bodies.
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { countRows, documentQueues } from "./check-document-queues.mjs";
+
+const emailQueues = [
+  { name: "enquiry_email", table: "enquiry_notification_outbox", time: "created_at" },
+  { name: "career_email", table: "career_email_outbox", time: "created_at" },
+  { name: "operations_email", table: "notification_outbox", time: "created_at" },
+];
+const documentTimes = { driver_scans: "received_at", career_scans: "submitted_at", operations_scans: "created_at", source_reports: "created_at" };
+
+export async function monitorQueues(baseUrl, key, now = Date.now(), fetcher = fetch) {
+  const cutoff = new Date(now - 2 * 60 * 60 * 1000).toISOString();
+  const rows = [];
+  for (const queue of documentQueues) {
+    const stale = await countRows(baseUrl, key, queue.table, { ...queue.filters, [documentTimes[queue.name]]: `lt.${cutoff}` }, fetcher);
+    rows.push({ queue: queue.name, stale, deadLetters: 0 });
+  }
+  rows.push({ queue: "source_reports_processing", stale: await countRows(baseUrl, key, "source_report_imports", { status: "eq.processing", updated_at: `lt.${cutoff}` }, fetcher), deadLetters: 0 });
+  for (const queue of emailQueues) {
+    const stale = await countRows(baseUrl, key, queue.table, { status: "in.(pending,failed,processing)", [queue.time]: `lt.${cutoff}` }, fetcher);
+    const deadLetters = await countRows(baseUrl, key, queue.table, { status: "eq.dead_letter" }, fetcher);
+    rows.push({ queue: queue.name, stale, deadLetters });
+  }
+  return { rows, unhealthy: rows.some((row) => row.stale > 0 || row.deadLetters > 0) };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!baseUrl || !key || new URL(baseUrl).protocol !== "https:") throw new Error("Queue monitor configuration missing or insecure.");
+  const result = await monitorQueues(baseUrl, key);
+  for (const row of result.rows) console.log(JSON.stringify(row));
+  if (result.unhealthy) process.exitCode = 1;
+}

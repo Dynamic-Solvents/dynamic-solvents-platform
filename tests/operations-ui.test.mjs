@@ -11,7 +11,7 @@ test("operations workspace requires server-verified staff membership", async () 
   ]);
 
   assert.match(page, /requireStaffMembership/);
-  assert.match(portal, /Secure session/);
+  assert.match(portal, /WorkspaceShell identity/);
   assert.match(portal, /No active jobs/);
   assert.doesNotMatch(portal, /Interface preview|fictional shipment/i);
 });
@@ -28,12 +28,15 @@ test("operations workspace exposes the phase-one job workflow", async () => {
 });
 
 test("portal administrators receive the bounded staff invitation surface", async () => {
-  const portal = await readFile(new URL("OperationsPortal.tsx", operationsRoot), "utf8");
+  const [portal, access] = await Promise.all([
+    readFile(new URL("OperationsPortal.tsx", operationsRoot), "utf8"),
+    readFile(new URL("StaffAccessPanel.tsx", operationsRoot), "utf8"),
+  ]);
   assert.match(portal, /portal_admin/);
-  assert.match(portal, /Invite staff/);
-  assert.match(portal, /\/api\/staff\/invitations/);
-  assert.match(portal, /Staff/);
-  assert.match(portal, /Portal administrator/);
+  assert.match(portal, /canManageStaff && <StaffAccessPanel/);
+  assert.doesNotMatch(portal.match(/const canManageStaff = (.*);/)?.[1] ?? "", /director_manager/);
+  assert.match(access, /Grant access/);
+  assert.match(access, /\/api\/staff\/invitations/);
 });
 
 test("operations styles provide responsive and reduced-motion behavior", async () => {

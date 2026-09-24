@@ -1,10 +1,12 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
 import styles from "./operations.module.css";
-type Job = { id:string; job_number:string; status:string; version:number; operations_movements:{id:string}[] };
+type Stop = {id:string;sequence_number:number;stop_type?:string;name:string;progress_status?:string;progress_report_id?:string|null;exception_reason?:string|null};
+type Movement = {id:string;status:string;version:number;service_type?:string;direction?:string;operations_stops:Stop[]};
+type Job = { id:string; job_number:string; status:string; version:number; operations_movements:Movement[] };
 type Member = { id:string; display_name:string; role:string };
 type Access = {id:string;movement_id:string;assignee_name:string;assignee_type:string;expires_at:string;revoked_at:string|null;redeemed_at:string|null};
-type Report = {id:string;access_id:string;kind:string;observed_at:string;received_at:string;payload:{note?:string;temperature?:number;unit?:string};hasProof:boolean;scan_status:string;review_status:string;review_note?:string};
+type Report = {id:string;access_id:string;kind:string;observed_at:string;received_at:string;payload:{note?:string;temperature?:number;unit?:string;stopId?:string};hasProof:boolean;scan_status:string;review_status:string;review_note?:string};
 type Execution = {access:Access[];reports:Report[];absences:{id:string;driver_membership_id:string;starts_at:string;ends_at:string}[]};
 export function ExecutionPanel({jobs,members,onChanged}:{jobs:Job[];members:Member[];onChanged:()=>Promise<void>}) {
   const [data,setData]=useState<Execution>({access:[],reports:[],absences:[]});
@@ -30,6 +32,21 @@ export function ExecutionPanel({jobs,members,onChanged}:{jobs:Job[];members:Memb
     await send({action:"assign",movementId,expectedVersion:job.version,assigneeType:type,assigneeName:type==="driver"?driver?.display_name:form.get("assigneeName"),driverMembershipId:form.get("driverMembershipId"),vehicleReference:form.get("vehicleReference"),instructions:form.get("instructions"),operationsContact:form.get("operationsContact"),expiresAt:new Date(Date.now()+Number(form.get("hours"))*3600000).toISOString()});
   }
   async function review(event:FormEvent<HTMLFormElement>,reportId:string) {event.preventDefault();const form=new FormData(event.currentTarget);await send({action:"review",reportId,decision:form.get("decision"),note:form.get("note")});}
+  async function stopCommand(event:FormEvent<HTMLFormElement>,job:Job,movement:Movement,stop:Stop) {
+    event.preventDefault();const form=new FormData(event.currentTarget);const reportId=String(form.get("reportId")||"");
+    const exceptionReason=String(form.get("exceptionReason")||"").trim();
+    setPending(true);setMessage("");
+    try {
+      const response=await fetch("/api/operations/movements",{method:"PATCH",headers:{"content-type":"application/json"},
+        body:JSON.stringify({action:"stop_complete",movementId:movement.id,stopId:stop.id,
+          expectedMovementVersion:movement.version,expectedJobVersion:job.version,
+          reportId:reportId||null,exceptionReason:exceptionReason||null})});
+      const result=await response.json() as {error?:string};
+      if(!response.ok)throw new Error(result.error||"Stop progress could not be recorded.");
+      setMessage("Reviewed stop progress recorded.");await onChanged();
+    } catch(error){setMessage(error instanceof Error?error.message:"Connection failed. Reload before retrying.");}
+    finally{setPending(false);}
+  }
   async function absence(event:FormEvent<HTMLFormElement>) {event.preventDefault();const form=new FormData(event.currentTarget);await send({action:"absence",driverId:form.get("driverId"),startsAt:new Date(String(form.get("startsAt"))).toISOString(),endsAt:new Date(String(form.get("endsAt"))).toISOString()});}
   const eligible=jobs.filter(j=>["accepted","planned","ready","dispatched","partially_completed"].includes(j.status));
   return <section className={styles.sectionBlock}>
@@ -65,5 +82,26 @@ export function ExecutionPanel({jobs,members,onChanged}:{jobs:Job[];members:Memb
       {r.review_status==="pending" && <form onSubmit={e=>void review(e,r.id)}><label>Review decision<select name="decision"><option value="rejected">Reject / request correction</option>{(!r.hasProof || r.scan_status==="clean") && <option value="verified">Verify report</option>}</select></label><label>Review reason<input name="note" required minLength={3} maxLength={1000}/></label><button type="submit" disabled={pending}>Save review</button></form>}
       {r.review_note && <p>Review: {r.review_note}</p>}
     </article>)}</div>
+    <h3>Reviewed stop progress</h3>
+    <p>Complete stops in route order after verifying the matching driver report. A manager may record a reasoned evidence exception.</p>
+    {jobs.flatMap(job=>job.operations_movements.filter(m=>m.status==="dispatched").map(movement=>{
+      const stops=[...movement.operations_stops].sort((a,b)=>a.sequence_number-b.sequence_number);
+      return <section key={movement.id}><h4>{job.job_number} · {movement.service_type||"movement"} {movement.direction||""}</h4><ol>{stops.map((stop,index)=>{
+        const priorIncomplete=stops.slice(0,index).some(s=>s.progress_status!=="completed");
+        const candidates=data.reports.filter(report=>report.review_status==="verified"&&(!report.hasProof||report.scan_status==="clean")&&
+          data.access.some(access=>access.id===report.access_id&&access.movement_id===movement.id)&&
+          (stop.stop_type==="pickup"?report.kind==="collected"&&report.payload.stopId===stop.id:
+            stop.stop_type==="delivery"?report.kind==="completion"&&
+              (report.payload.stopId===stop.id||(!report.payload.stopId&&stops.filter(s=>s.stop_type==="delivery").length===1)):
+              ["arrived","collected"].includes(report.kind)&&report.payload.stopId===stop.id));
+        return <li key={stop.id}>{stop.name} · {stop.stop_type} · {stop.progress_status}
+          {stop.exception_reason&&` · exception: ${stop.exception_reason}`}
+          {stop.progress_status!=="completed"&&<form onSubmit={event=>void stopCommand(event,job,movement,stop)}>
+            <label>Verified report<select name="reportId" defaultValue=""><option value="">Choose report or manager exception</option>{candidates.map(report=><option key={report.id} value={report.id}>{report.kind} · {new Date(report.observed_at).toLocaleString()} · {report.id.slice(0,8)}</option>)}</select></label>
+            <label>Manager exception reason (instead of report)<input name="exceptionReason" minLength={10} maxLength={500}/></label>
+            <button type="submit" disabled={pending||priorIncomplete}>Complete stop</button></form>}
+        </li>;
+      })}</ol></section>;
+    }))}
   </section>;
 }

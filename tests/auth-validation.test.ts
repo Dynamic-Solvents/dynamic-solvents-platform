@@ -29,20 +29,23 @@ test("staff invitation authorization requires an allowed administrator role and 
 });
 
 test("invitation input is normalised and constrained to staff roles", () => {
-  assert.deepEqual(parseInvitation({ email: " Admin@Example.COM ", role: "portal_admin" }), {
+  const requestId = "11111111-1111-4111-8111-111111111111";
+  assert.deepEqual(parseInvitation({ email: " Admin@Example.COM ", role: "administrator", requestId }), {
     email: "admin@example.com",
-    role: "portal_admin",
+    role: "administrator", requestId,
   });
-  assert.deepEqual(parseInvitation({ email: "staff@example.com", role: "staff" }), {
+  assert.deepEqual(parseInvitation({ email: "staff@example.com", role: "coordinator", requestId }), {
     email: "staff@example.com",
-    role: "staff",
+    role: "coordinator", requestId,
   });
 });
 
 test("invitation input rejects invalid email and roles", () => {
-  assert.equal(parseInvitation({ email: "not-an-email", role: "staff" }), null);
-  assert.equal(parseInvitation({ email: "admin@example.com", role: "administrator" }), null);
-  assert.equal(parseInvitation({ email: "a@b.com", role: "staff", extra: true }), null);
+  const requestId = "11111111-1111-4111-8111-111111111111";
+  assert.equal(parseInvitation({ email: "not-an-email", role: "coordinator", requestId }), null);
+  assert.equal(parseInvitation({ email: "admin@example.com", role: "portal_admin", requestId }), null);
+  assert.equal(parseInvitation({ email: "a@b.com", role: "coordinator", requestId, extra: true }), null);
+  assert.equal(parseInvitation({ email: "a@b.com", role: "coordinator" }), null);
 });
 
 test("account setup validates the name and matching password at the server boundary", () => {

@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getClientScope } from "../../../lib/operations/client-portal";
-import { getStaffMembership } from "../../../lib/supabase/auth";
+import { getPreMfaStaffMembership } from "../../../lib/supabase/auth";
+import { requiresStaffMfa } from "../../../lib/account-security/policy";
 import { createSupabaseServerClient } from "../../../lib/supabase/server";
+import { createSupabaseAdminClient } from "../../../lib/supabase/admin";
 import { AuthPageShell } from "../AuthPageShell";
 import styles from "../login.module.css";
 
@@ -16,8 +18,18 @@ export default async function ContinuePage({ searchParams }: { searchParams: Pro
   const params = await searchParams;
   const preferClient = params.next === "/client";
   if (preferClient && await getClientScope()) redirect("/client");
-  if (await getStaffMembership()) redirect("/operations");
+  const staff = await getPreMfaStaffMembership();
+  if (staff) {
+    if (requiresStaffMfa(staff.membership.role)) {
+      const { data, error } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (error || data?.currentLevel !== "aal2") redirect("/account-security?next=/operations");
+    }
+    redirect("/operations");
+  }
   if (await getClientScope()) redirect("/client");
+  const external = await createSupabaseAdminClient().from("organization_memberships").select("id")
+    .eq("user_id", user.id).eq("is_active", true).in("role", ["driver", "subcontractor"]).limit(1);
+  if (!external.error && external.data?.length) redirect("/assignments");
 
   return <AuthPageShell title="Access is being checked." intro="Your account is ready, but there is no active workspace assignment for this email yet.">
     <div className={styles.accountEmail}><span>Signed in as</span><strong>{user.email}</strong></div>

@@ -31,11 +31,11 @@ test("operations checks the user and active membership on the server", async () 
   assert.match(page, /requireStaffMembership/);
   assert.doesNotMatch(page, /operations-data/);
   assert.doesNotMatch(page, /identityConfigured/);
-  assert.match(auth, /\/login\?next=\/operations/);
+  assert.match(auth, /\/account-security\?next=\/operations/);
   assert.match(auth, /\/login\?error=unauthorised/);
 });
 
-test("staff invitations are administrator-only, generic, MFA-protected, and audited", async () => {
+test("staff invitations use the verified administrator gate and reserved generation command", async () => {
   const [route, auth, adminAccess] = await Promise.all([
     readFile(new URL("app/api/staff/invitations/route.ts", root), "utf8"),
     readFile(new URL("lib/supabase/auth.ts", root), "utf8"),
@@ -44,8 +44,10 @@ test("staff invitations are administrator-only, generic, MFA-protected, and audi
 
   assert.match(route, /requirePortalAdmin/);
   assert.match(route, /headers\.get\(["']origin["']\)/);
-  assert.match(route, /inviteUserByEmail/);
-  assert.match(route, /staff_invitation_created/);
+  assert.match(route, /generateLink/);
+  assert.match(route, /reserve_invitation_generation/);
+  assert.match(route, /finalize_staff_invitation_generation/);
+  assert.match(route, /p_request_id: requestId/);
   assert.match(route, /We could not create that invitation/);
   assert.doesNotMatch(route, /SUPABASE_SERVICE_ROLE_KEY[^\n]+NEXT_PUBLIC/);
   assert.match(auth, /getAuthenticatorAssuranceLevel/);
