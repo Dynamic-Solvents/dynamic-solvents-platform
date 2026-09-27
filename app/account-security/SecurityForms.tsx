@@ -7,7 +7,7 @@ import styles from "./security.module.css";
 
 type Factor = { id: string; name: string };
 
-export function SecurityForms({ factors, level, email, privileged, returnPath }: { factors: Factor[]; level: string | null; email: string; privileged: boolean; returnPath: string }) {
+export function SecurityForms({ factors, level, email, privileged, returnPath, signInMode }: { factors: Factor[]; level: string | null; email: string; privileged: boolean; returnPath: string; signInMode: boolean }) {
   const router = useRouter();
   const [enrollment, setEnrollment] = useState<SecurityActionState>({});
   const [enrolling, setEnrolling] = useState(false);
@@ -45,7 +45,7 @@ export function SecurityForms({ factors, level, email, privileged, returnPath }:
       <p className={styles.note}>Lost your authenticator? Contact an administrator for an identity checked recovery process. Email or password recovery does not reset MFA.</p>
     </section>}
 
-    <section className={styles.card} aria-labelledby="security-mfa-title">
+    {(!signInMode || !needsChallenge) && <section className={styles.card} aria-labelledby="security-mfa-title">
       <h2 id="security-mfa-title">Authenticator app</h2>
       {factors.length ? <p>{factors.length} confirmed authenticator{factors.length === 1 ? "" : "s"} on this account.</p> : <p>{privileged ? "Your staff role requires an authenticator before workspace access." : "Add an authenticator for stronger account protection."}</p>}
       {canAdd && !enrollment.enrollment && <button type="button" onClick={() => void startEnrollment()} disabled={enrolling}>{enrolling ? "Starting…" : "Add authenticator"}</button>}
@@ -63,16 +63,16 @@ export function SecurityForms({ factors, level, email, privileged, returnPath }:
           <button type="submit" disabled={verifying}>{verifying ? "Checking…" : "Enable authenticator"}</button>
         </form>
       </div>}
-      {level === "aal2" && factors.length > 0 && <form action={removeAction} className={styles.form}>
+      {!signInMode && level === "aal2" && factors.length > 0 && <form action={removeAction} className={styles.form}>
         <label htmlFor="remove-factor">Remove an authenticator</label>
         <select id="remove-factor" name="factorId" required>{factors.map(factor => <option value={factor.id} key={factor.id}>{factor.name}</option>)}</select>
         {privileged && factors.length === 1 && <p className={styles.note}>Add and confirm a replacement before removing your last authenticator.</p>}
         {removeState.message && <p role={removeState.success ? "status" : "alert"}>{removeState.message}</p>}
         <button type="submit" disabled={removing || (privileged && factors.length === 1)}>{removing ? "Removing…" : "Remove selected authenticator"}</button>
       </form>}
-    </section>
+    </section>}
 
-    <section className={styles.card} aria-labelledby="security-email-title">
+    {!signInMode && <section className={styles.card} aria-labelledby="security-email-title">
       <h2 id="security-email-title">Email address</h2>
       <p>Current verified email: <strong>{email}</strong></p>
       <p>Supabase will send confirmation links. Your current email remains active until confirmation is complete.</p>
@@ -82,7 +82,7 @@ export function SecurityForms({ factors, level, email, privileged, returnPath }:
         {emailState.message && <p role={emailState.success ? "status" : "alert"}>{emailState.message}</p>}
         <button type="submit" disabled={emailing || needsChallenge || (privileged && level !== "aal2")}>{emailing ? "Requesting…" : "Request email change"}</button>
       </form>
-    </section>
+    </section>}
     {level === "aal2" && <a className={styles.returnLink} href={returnPath}>Continue to workspace →</a>}
   </div>;
 }

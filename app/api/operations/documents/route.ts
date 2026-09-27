@@ -10,13 +10,26 @@ const MAX_REQUEST_BYTES = MAX_BYTES + 64 * 1024;
 const MIME = new Set(["application/pdf","image/jpeg","image/png"]);
 function sameOrigin(request: Request) { return request.headers.get("origin") === new URL(request.url).origin; }
 
-export async function GET() {
+export async function GET(request: Request) {
   const actor = await getStaffMembership();
   if (!actor) return NextResponse.json({ error: "Staff access required." }, { status: 403 });
-  const { data, error } = await createSupabaseAdminClient().from("source_documents")
+  const jobId = new URL(request.url).searchParams.get("jobId");
+  if (jobId && !validUuid(jobId)) return NextResponse.json({ error: "Invalid job." }, { status: 400 });
+  const admin = createSupabaseAdminClient();
+  let linkedIds: string[] | null = null;
+  if (jobId) {
+    const { data: links, error: linkError } = await admin.from("operations_job_documents").select("document_id")
+      .eq("organization_id", actor.membership.organization_id).eq("job_id", jobId)
+      .order("linked_at", { ascending: false }).limit(100);
+    if (linkError) return NextResponse.json({ error: "Documents unavailable." }, { status: 503 });
+    linkedIds = (links ?? []).map((link) => link.document_id);
+    if (!linkedIds.length) return NextResponse.json({ documents: [] });
+  }
+  let query = admin.from("source_documents")
     .select("id,original_filename,status,scan_status,created_at")
-    .eq("organization_id", actor.membership.organization_id).eq("source", "upload")
-    .order("created_at", { ascending: false }).limit(100);
+    .eq("organization_id", actor.membership.organization_id).eq("source", "upload");
+  if (linkedIds) query = query.in("id", linkedIds);
+  const { data, error } = await query.order("created_at", { ascending: false }).limit(100);
   return error ? NextResponse.json({ error: "Documents unavailable." }, { status: 503 }) : NextResponse.json({ documents: data ?? [] });
 }
 export async function POST(request: Request) {

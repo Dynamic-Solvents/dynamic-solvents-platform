@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { requireStaffMembership } from "../../../lib/supabase/auth";
+import { getWorkspaceIdentity } from "../../../lib/profile/server";
+import { WorkspaceShell } from "../../workspace/WorkspaceShell";
 import { EnquiryQueue } from "./EnquiryQueue";
 
 export const metadata: Metadata = { title: "Enquiries | Operations", robots: { index: false, follow: false } };
 
 export default async function EnquiriesPage() {
-  const identity = await requireStaffMembership();
-  return <EnquiryQueue role={identity.membership.role} />;
+  await requireStaffMembership();
+  const workspaceIdentity = await getWorkspaceIdentity("staff");
+  if (!workspaceIdentity) throw new Error("Staff workspace identity unavailable");
+  return <WorkspaceShell identity={workspaceIdentity}><EnquiryQueue canTriageEnquiries={workspaceIdentity.capabilities.canTriageEnquiries} /></WorkspaceShell>;
 }

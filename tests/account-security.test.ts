@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { hasStaffAccess, parseNewEmail, parseTotpCode, safeSecurityReturnPath } from "../lib/account-security/policy";
+import { hasStaffAccess, parseNewEmail, parseTotpCode, safeSecurityReturnPath, safeWorkspaceReturnPath } from "../lib/account-security/policy";
 import { safePostAuthRedirect } from "../lib/supabase/safe-redirect";
 
 test("privileged staff need an aal2 session", () => {
@@ -36,6 +36,9 @@ test("TOTP and email input are bounded", () => {
 
 test("return target rejects external and nested redirects", () => {
   assert.equal(safeSecurityReturnPath("/operations"), "/operations");
+  assert.equal(safeSecurityReturnPath("/operations/jobs/a84bc821-79c9-4e31-8922-3fcb7b1c2e71"), "/operations/jobs/a84bc821-79c9-4e31-8922-3fcb7b1c2e71");
   assert.equal(safeSecurityReturnPath("//evil.example"), "/settings");
   assert.equal(safeSecurityReturnPath("/operations?next=https://evil.example"), "/settings");
+  assert.equal(safeWorkspaceReturnPath("/operations/jobs/not-a-uuid"), "/operations");
+  assert.equal(safeWorkspaceReturnPath("/\\evil.example"), "/operations");
 });

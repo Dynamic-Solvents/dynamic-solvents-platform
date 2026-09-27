@@ -65,6 +65,13 @@ test("renders the branded not-found page with a clear route home", async () => {
   assert.match(html, /src="\/dynamic-solvents-logo\.png"[^>]*alt="Dynamic Solvents"/i);
 });
 
+test("does not expose the local synthetic review workspace in production", async () => {
+  const response = await render("/local-review");
+  assert.equal(response.status, 404);
+  const html = await response.text();
+  assert.doesNotMatch(html, /Local review|Synthetic Reviewer|DS-SYN-/i);
+});
+
 test("stale image-optimizer requests fail safely without a hosting asset binding", async () => {
   const response = await render("/_vinext/image?url=%2Fhero-port-truck.png&w=640&q=75", {});
   assert.equal(response.status, 404);

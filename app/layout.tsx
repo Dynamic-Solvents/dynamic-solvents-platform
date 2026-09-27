@@ -3,9 +3,11 @@ import { InviteSessionBridge } from "./InviteSessionBridge";
 import "@fontsource/archivo/700.css";
 import "@fontsource/archivo/800.css";
 import "@fontsource/inter-tight/400.css";
+import "@fontsource/inter-tight/500.css";
 import "@fontsource/inter-tight/600.css";
 import "@fontsource/inter-tight/700.css";
 import "./globals.css";
+import "./workspace/workspace-typography.css";
 
 const description = "Containerised, bulk, reefer, bonded and regulated cargo logistics across South Africa and Southern Africa.";
 

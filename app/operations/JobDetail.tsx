@@ -1,0 +1,318 @@
+"use client";
+
+import Link from "next/link";
+import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, ArrowClockwise } from "@phosphor-icons/react";
+import styles from "./job-detail.module.css";
+import formStyles from "./operations.module.css";
+import { OperationsDocumentsPanel } from "./OperationsDocumentsPanel";
+import { ExecutionPanel } from "./ExecutionPanel";
+
+type Member = { id: string; display_name: string; role: string };
+type Stop = { id: string; sequence_number: number; stop_type: string; name: string; address_text: string; progress_status: string; progress_report_id: string | null; exception_reason: string | null };
+type Movement = { id: string; sequence_number: number; status: string; version: number; service_type?: string; direction?: string; handling_requirements?: string[]; container_reference?: string | null; operations_stops: Stop[] };
+type Job = { id: string; job_number: string; client_name: string; customer_reference: string | null; service_type: string; direction: string; status: string; cargo_summary: string; container_reference: string | null; handling_requirements: string[]; primary_owner_membership_id: string; backup_owner_membership_id: string; version: number; operations_movements: Movement[] };
+type ReadinessFact = { id: string; movement_id: string; code: string; source_document_id: string | null; source_fact_id: string | null; review_note: string; verified_at: string };
+type DetailPayload = { job?: Job; members?: Member[]; readinessFacts?: ReadinessFact[]; error?: string };
+type Review = { kind: "job" | "movement"; id: string; action: string; label: string };
+
+const JOB_ACTIONS: Record<string, { action: string; label: string }> = {
+  draft: { action: "accept", label: "job acceptance" },
+  accepted: { action: "plan", label: "planning" },
+  completed: { action: "close", label: "job closure" },
+};
+const STATUS_LABELS: Record<string, string> = {
+  draft: "Draft", accepted: "Accepted", planned: "Planned", ready: "Ready", dispatched: "Dispatched",
+  partially_completed: "Partially completed", completed: "Completed", closed: "Closed", cancelled: "Cancelled",
+};
+const FACT_LABELS: Record<string, string> = {
+  cargo_checked: "Cargo checked", carrier_release: "Carrier release", customs_cleared: "Customs cleared",
+  terminal_available: "Terminal availability", empty_container_collected: "Empty container collected", vgm_cutoff: "VGM cutoff",
+  terminal_acceptance: "Terminal acceptance", reefer_setpoint: "Reefer setpoint", dangerous_goods_docs: "Dangerous-goods documents", bonded_docs: "Bonded documents",
+};
+
+export function JobDetail({ jobId }: { jobId: string }) {
+  const [job, setJob] = useState<Job | null>(null);
+  const [loadedJobId, setLoadedJobId] = useState("");
+  const [members, setMembers] = useState<Member[]>([]);
+  const [facts, setFacts] = useState<ReadinessFact[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
+  const [loadError, setLoadError] = useState("");
+  const [review, setReview] = useState<Review | null>(null);
+  const [evidenceReference, setEvidenceReference] = useState("");
+  const [pending, setPending] = useState(false);
+  const [message, setMessage] = useState("");
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const executionJobs = useMemo(() => job ? [job] : [], [job]);
+
+  const load = useCallback(async () => {
+    setLoading(true); setLoadError(""); setNotFound(false);
+    try {
+      const response = await fetch(`/api/operations/jobs/${encodeURIComponent(jobId)}`, { cache: "no-store" });
+      const data = await response.json().catch(() => ({})) as DetailPayload;
+      if (response.status === 404) { setNotFound(true); setJob(null); setLoadedJobId(jobId); return; }
+      if (!response.ok || !data.job) throw new Error(data.error ?? "Job details are unavailable. Retry shortly.");
+      setJob(data.job); setMembers(data.members ?? []); setFacts(data.readinessFacts ?? []); setLoadedJobId(jobId);
+    } catch (error) {
+      setJob(null); setLoadedJobId(jobId); setLoadError(error instanceof Error ? error.message : "Job details are unavailable. Retry shortly.");
+    } finally { setLoading(false); }
+  }, [jobId]);
+
+  useEffect(() => {
+    let active = true;
+    void (async () => {
+      try {
+        const response = await fetch(`/api/operations/jobs/${encodeURIComponent(jobId)}`, { cache: "no-store" });
+        const data = await response.json().catch(() => ({})) as DetailPayload;
+        if (!active) return;
+        if (response.status === 404) { setNotFound(true); setJob(null); setLoadedJobId(jobId); }
+        else if (!response.ok || !data.job) { setLoadError(data.error ?? "Job details are unavailable. Retry shortly."); setJob(null); setLoadedJobId(jobId); }
+        else { setJob(data.job); setMembers(data.members ?? []); setFacts(data.readinessFacts ?? []); setLoadedJobId(jobId); }
+      } catch (error) {
+        if (active) { setJob(null); setLoadedJobId(jobId); setLoadError(error instanceof Error ? error.message : "Job details are unavailable. Retry shortly."); }
+      } finally { if (active) setLoading(false); }
+    })();
+    return () => { active = false; };
+  }, [jobId]);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (review && dialog && !dialog.open) dialog.showModal();
+    if (!review && dialog?.open) dialog.close();
+  }, [review]);
+
+  async function runReviewedCommand(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!job || !review || pending) return;
+    const selected = review;
+    const evidence = evidenceReference.trim();
+    if (selected.kind === "job" && selected.action === "close" && !evidence) return;
+    setPending(true); setMessage("");
+    try {
+      const endpoint = selected.kind === "job" ? "/api/operations/jobs" : "/api/operations/movements";
+      const body = selected.kind === "job"
+        ? { jobId: job.id, expectedVersion: job.version, action: selected.action, ...(selected.action === "close" ? { evidenceReference: evidence } : {}) }
+        : { movementId: selected.id, expectedMovementVersion: job.operations_movements.find((movement) => movement.id === selected.id)?.version,
+            expectedJobVersion: job.version, action: selected.action };
+      const response = await fetch(endpoint, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const result = await response.json().catch(() => ({})) as { error?: string };
+      if (response.status === 409) {
+        setReview(null); setEvidenceReference("");
+        await load();
+        setMessage("The record changed or a prerequisite needs attention. Review the refreshed job before trying again.");
+        return;
+      }
+      if (!response.ok) throw new Error(result.error ?? "The action could not be saved. Your evidence is still here; retry when ready.");
+      setReview(null); setEvidenceReference("");
+      await load();
+      setMessage(`${selected.label} recorded.`);
+    } catch (error) {
+      setMessage(error instanceof TypeError ? "The connection failed. Your review and evidence are still here; retry when ready."
+        : error instanceof Error ? error.message : "The connection failed. Your review and evidence are still here; retry when ready.");
+    } finally { setPending(false); }
+  }
+
+  const detailLoading = loading || loadedJobId !== jobId;
+  if (detailLoading) return <main className={styles.content}><p role="status" aria-live="polite">Loading job…</p></main>;
+  if (notFound) return <main className={styles.content}><Link href="/operations" className={styles.back}><ArrowLeft aria-hidden="true" /> Back to jobs</Link><section className={styles.notice}><h1>Job not found</h1><p>This job is unavailable in your organisation, or it no longer exists.</p></section></main>;
+  if (!job) return <main className={styles.content}><Link href="/operations" className={styles.back}><ArrowLeft aria-hidden="true" /> Back to jobs</Link><section className={styles.notice} role="alert"><h1>Job details unavailable</h1><p>{loadError}</p><button type="button" onClick={() => void load()}><ArrowClockwise aria-hidden="true" /> Retry</button></section></main>;
+
+  const primaryOwner = members.find((member) => member.id === job.primary_owner_membership_id)?.display_name ?? "Unassigned";
+  const backupOwner = members.find((member) => member.id === job.backup_owner_membership_id)?.display_name ?? "Unassigned";
+  const action = JOB_ACTIONS[job.status];
+  const targetMovement = review?.kind === "movement" ? job.operations_movements.find((movement) => movement.id === review.id) : undefined;
+
+  return <main className={styles.content}>
+    <Link href="/operations" className={styles.back}><ArrowLeft aria-hidden="true" /> Back to jobs</Link>
+    <header className={styles.heading}>
+      <div><p className={styles.kicker}>Job {job.job_number}</p><div className={styles.titleLine}><h1>{job.client_name}</h1><span className={styles.status}>{STATUS_LABELS[job.status] ?? job.status.replaceAll("_", " ")}</span></div>
+        <p>{job.service_type.replaceAll("_", " ")} · {job.direction.replaceAll("_", " ")}{job.customer_reference ? ` · Ref ${job.customer_reference}` : ""}</p></div>
+      <div className={styles.headingActions}><button type="button" className={styles.secondaryButton} onClick={() => void load()} disabled={loading}><ArrowClockwise aria-hidden="true" /> Refresh</button>
+        {action && <button type="button" className={styles.primaryButton} onClick={() => { setEvidenceReference(""); setReview({ kind: "job", id: job.id, ...action }); }}>{action.action === "accept" ? "Accept job" : action.action === "plan" ? "Confirm plan" : "Close job"}</button>}</div>
+    </header>
+
+    {message && <p className={styles.message} role="status">{message}</p>}
+    {loadError && <div className={styles.error} role="alert"><p>{loadError}</p><button type="button" onClick={() => void load()}>Retry refresh</button></div>}
+
+    <section className={styles.reviewPanel} aria-labelledby="job-overview-title">
+      <div className={styles.sectionTitle}><div><p className={styles.kicker}>Job overview</p><h2 id="job-overview-title">Cargo and ownership</h2></div><small>Record version {job.version}</small></div>
+      <p className={styles.cargo}>{job.cargo_summary}</p>
+      {job.container_reference && <p>Container reference: <strong>{job.container_reference}</strong></p>}
+      <dl className={styles.ownerFacts}><div><dt>Primary owner</dt><dd>{primaryOwner}</dd></div><div><dt>Backup owner</dt><dd>{backupOwner}</dd></div></dl>
+      {!!job.handling_requirements.length && <div className={styles.tags} aria-label="Handling requirements">{job.handling_requirements.map((item) => <span key={item}>{item.replaceAll("_", " ")}</span>)}</div>}
+    </section>
+
+    <section className={styles.section} aria-labelledby="movements-title">
+      <div className={styles.sectionTitle}><div><p className={styles.kicker}>Route execution</p><h2 id="movements-title">Movements and stops</h2></div></div>
+      {job.operations_movements.length === 0 ? <p className={styles.empty}>No movements recorded for this job.</p> : <div className={styles.movementList}>
+        {[...job.operations_movements].sort((a, b) => a.sequence_number - b.sequence_number).map((movement) => {
+          const orderedStops = [...movement.operations_stops].sort((a, b) => a.sequence_number - b.sequence_number);
+          const movementAction = movement.status === "planned" ? { action: "mark_ready", label: "readiness", button: "Confirm readiness" }
+            : movement.status === "ready" ? { action: "dispatch", label: "dispatch", button: "Review and dispatch" }
+              : movement.status === "dispatched" ? { action: "complete", label: "completion", button: "Review completion" } : null;
+          return <article key={movement.id} className={styles.movement}>
+            <header className={styles.movementHeading}><div><h3>Movement {movement.sequence_number}</h3><p>{movement.service_type ?? job.service_type} · {movement.direction ?? job.direction}{movement.container_reference ? ` · ${movement.container_reference}` : ""}</p></div><span className={styles.status}>{STATUS_LABELS[movement.status] ?? movement.status.replaceAll("_", " ")}</span></header>
+            {orderedStops.length ? <ol className={styles.stops}>{orderedStops.map((stop) => <li key={stop.id}>
+              <div><strong>{stop.name}</strong><span>{stop.stop_type.replaceAll("_", " ")} · {stop.address_text}</span></div>
+              <p>Progress: {stop.progress_status.replaceAll("_", " ")}{stop.exception_reason ? ` · ${stop.exception_reason}` : ""}</p>
+              {stop.progress_report_id && <small>Reviewed report: {stop.progress_report_id}</small>}
+            </li>)}</ol> : <p className={styles.empty}>No stops recorded.</p>}
+            {movementAction && <button type="button" className={movement.status === "ready" ? styles.primaryButton : styles.secondaryButton} onClick={() => setReview({ kind: "movement", id: movement.id, action: movementAction.action, label: movementAction.label })}>{movementAction.button}</button>}
+            {movement.status === "planned" && <ReadinessForm movementId={movement.id} onSaved={load} />}
+            <ReadinessFacts facts={facts.filter((fact) => fact.movement_id === movement.id)} />
+          </article>;
+        })}
+      </div>}
+      {["draft", "accepted", "planned"].includes(job.status) && <AddMovementForm job={job} onSaved={load} />}
+    </section>
+
+    <ExecutionPanel jobs={executionJobs} members={members} onChanged={load} showAdmin={false} />
+
+    <div className={styles.supportGrid}>
+      <section className={styles.section}><ChargeForm jobId={job.id} /></section>
+      <OperationsDocumentsPanel jobId={job.id} jobNumber={job.job_number} />
+    </div>
+
+    {review && <dialog ref={dialogRef} aria-labelledby="review-title" className={styles.dialog}
+      onCancel={(event) => { event.preventDefault(); if (!pending) setReview(null); }}
+      onMouseDown={(event) => { if (event.target === event.currentTarget && !pending) setReview(null); }}>
+        <h2 id="review-title" tabIndex={-1} autoFocus>Review before {review.label}</h2>
+        <p>Confirm the selected record and current evidence before saving this action.</p>
+        <dl className={styles.reviewFacts}><div><dt>Job</dt><dd>{job.job_number} · {job.client_name}</dd></div><div><dt>Current status</dt><dd>{STATUS_LABELS[job.status] ?? job.status}</dd></div>
+          {review.kind === "movement" && <><div><dt>Movement</dt><dd>{targetMovement?.sequence_number ?? "—"}</dd></div><div><dt>Movement status</dt><dd>{targetMovement ? STATUS_LABELS[targetMovement.status] ?? targetMovement.status : "Unavailable"}</dd></div></>}
+        </dl>
+        {review.kind === "movement" && targetMovement && <section className={styles.reviewEvidence}><h3>{review.action === "dispatch" ? "Readiness facts" : review.action === "complete" ? "Stops and completion evidence" : "Current movement"}</h3>
+          {review.action === "complete" ? targetMovement.operations_stops.map((stop) => <p key={stop.id}>{stop.name}: {stop.progress_status.replaceAll("_", " ")}{stop.progress_report_id ? ` · report ${stop.progress_report_id}` : " · no reviewed report linked"}{stop.exception_reason ? ` · ${stop.exception_reason}` : ""}</p>) :
+            facts.filter((fact) => fact.movement_id === targetMovement.id).map((fact) => <p key={fact.id}>{FACT_LABELS[fact.code] ?? fact.code.replaceAll("_", " ")} · {fact.review_note} · reviewed {new Date(fact.verified_at).toLocaleString()}{fact.source_document_id ? ` · document ${fact.source_document_id}` : ""}</p>)}
+          {review.action === "dispatch" && !facts.some((fact) => fact.movement_id === targetMovement.id) && <p>No reviewed readiness facts are recorded yet. The command will be checked again against server prerequisites.</p>}
+          {review.action === "complete" && !targetMovement.operations_stops.length && <p>No stops are available to review.</p>}
+        </section>}
+        {review.kind === "job" && review.action === "close" && <section className={styles.reviewEvidence}><h3>Completion evidence</h3>
+          {job.operations_movements.flatMap((movement) => movement.operations_stops).map((stop) => <p key={stop.id}>{stop.name}: {stop.progress_status.replaceAll("_", " ")}{stop.progress_report_id ? ` · report ${stop.progress_report_id}` : " · no reviewed report linked"}</p>)}
+          {!job.operations_movements.some((movement) => movement.operations_stops.length > 0) && <p>No stop evidence is linked to this job yet.</p>}
+          <label className={styles.evidenceLabel} htmlFor="closure-evidence">Completion evidence reference</label>
+          <input id="closure-evidence" value={evidenceReference} onChange={(event) => setEvidenceReference(event.target.value)} maxLength={240} required placeholder="Reference the reviewed proof" />
+        </section>}
+        {message && <p className={styles.error} role="alert">{message}</p>}
+        <form onSubmit={runReviewedCommand} className={styles.dialogActions}>
+          <button type="button" className={styles.secondaryButton} disabled={pending} onClick={() => setReview(null)}>Cancel</button>
+          <button type="submit" className={styles.primaryButton} disabled={pending || (review.kind === "job" && review.action === "close" && !evidenceReference.trim())}>
+            {pending ? "Saving…" : `Confirm ${review.label}`}
+          </button>
+        </form>
+    </dialog>}
+  </main>;
+}
+
+function ReadinessFacts({ facts }: { facts: ReadinessFact[] }) {
+  return <details className={styles.facts}><summary>Readiness facts ({facts.length})</summary>
+    {facts.length ? <ul>{facts.map((fact) => <li key={fact.id}><strong>{FACT_LABELS[fact.code] ?? fact.code.replaceAll("_", " ")}</strong> · {fact.review_note}
+      {fact.source_document_id && <> · document <code>{fact.source_document_id}</code></>}{fact.source_fact_id && <> · source fact <code>{fact.source_fact_id}</code></>}
+      <small>Reviewed {new Date(fact.verified_at).toLocaleString()}</small></li>)}</ul> : <p>No reviewed readiness facts recorded.</p>}
+  </details>;
+}
+
+function AddMovementForm({ job, onSaved }: { job: Job; onSaved: () => Promise<void> }) {
+  const [count, setCount] = useState(2); const [pending, setPending] = useState(false); const [error, setError] = useState("");
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); if (pending) return;
+    const formElement = event.currentTarget; const form = new FormData(formElement);
+    const stops = Array.from({ length: count }, (_, index) => ({ type: form.get(`type${index}`), name: form.get(`name${index}`), address: form.get(`address${index}`) }));
+    setPending(true); setError("");
+    try {
+      const response = await fetch("/api/operations/movements", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
+        jobId: job.id, expectedVersion: job.version, stops, handlingRequirements: form.getAll("handlingRequirements"), containerReference: form.get("containerReference"),
+        serviceType: form.get("serviceType"), direction: form.get("direction"),
+      }) });
+      const result = await response.json().catch(() => ({})) as { error?: string };
+      if (!response.ok) throw new Error(result.error ?? "Movement could not be added. Your entries are still here; retry when ready.");
+      formElement.reset(); await onSaved();
+    } catch (cause) { setError(cause instanceof TypeError ? "The connection failed. Your entries are still here; retry when ready."
+      : cause instanceof Error ? cause.message : "The connection failed. Your entries are still here; retry when ready."); }
+    finally { setPending(false); }
+  }
+  return <details className={styles.formDisclosure}><summary>Add movement</summary><form onSubmit={submit} className={formStyles.jobForm}>
+    {Array.from({ length: count }, (_, index) => <fieldset key={index}><legend>Stop {index + 1}</legend>
+      <label>Type<select name={`type${index}`} defaultValue={index === 0 ? "pickup" : "delivery"}><option value="pickup">Pickup</option><option value="delivery">Delivery</option><option value="terminal">Terminal</option><option value="depot">Depot</option><option value="customer">Customer</option><option value="border">Border</option><option value="other">Other</option></select></label>
+      <label>Name<input name={`name${index}`} required maxLength={160} /></label><label>Address<input name={`address${index}`} required maxLength={500} /></label></fieldset>)}
+    <div className={styles.stopControls}><button type="button" disabled={pending || count >= 12} onClick={() => setCount((value) => Math.min(value + 1, 12))}>Add stop</button><button type="button" disabled={pending || count <= 2} onClick={() => setCount((value) => Math.max(value - 1, 2))}>Remove last stop</button></div>
+    <label>Container reference (optional)<input name="containerReference" maxLength={32} /></label>
+    <label>Movement service<select name="serviceType" defaultValue=""><option value="">Same as job ({job.service_type})</option><option value="containerised">Containerised</option><option value="bulk">Bulk</option><option value="reefer">Reefer</option><option value="general_road">General road</option></select></label>
+    <label>Movement direction<select name="direction" defaultValue=""><option value="">Same as job ({job.direction})</option><option value="import">Import</option><option value="export">Export</option><option value="domestic">Domestic</option><option value="cross_border">Cross border</option></select></label>
+    <fieldset><legend>Movement handling</legend>{["reefer", "bonded", "dangerous_goods"].map((item) => <label key={item}><input type="checkbox" name="handlingRequirements" value={item} /> {item.replaceAll("_", " ")}</label>)}</fieldset>
+    <button type="submit" className={styles.primaryButton} disabled={pending}>{pending ? "Saving…" : "Save movement"}</button>{error && <p role="alert">{error}</p>}
+  </form></details>;
+}
+
+function ReadinessForm({ movementId, onSaved }: { movementId: string; onSaved: () => Promise<void> }) {
+  const [pending, setPending] = useState(false); const [message, setMessage] = useState("");
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); if (pending) return;
+    const form = new FormData(event.currentTarget); setPending(true); setMessage("");
+    try {
+      const response = await fetch("/api/operations/movements", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "readiness", movementId, code: form.get("code"), documentId: form.get("documentId"), note: form.get("note") }) });
+      const result = await response.json().catch(() => ({})) as { error?: string };
+      if (!response.ok) throw new Error(result.error ?? "Readiness could not be saved. Your entries are still here; retry when ready.");
+      setMessage("Readiness fact recorded."); await onSaved();
+    } catch (error) { setMessage(error instanceof TypeError ? "The connection failed. Your entries are still here; retry when ready."
+      : error instanceof Error ? error.message : "The connection failed. Your entries are still here; retry when ready."); }
+    finally { setPending(false); }
+  }
+  return <details className={styles.formDisclosure}><summary>Record reviewed readiness fact</summary><form onSubmit={submit} className={formStyles.jobForm}>
+    <label>Fact<select name="code">{Object.keys(FACT_LABELS).map((code) => <option key={code} value={code}>{FACT_LABELS[code]}</option>)}</select></label>
+    <label>Verified document ID (required except cargo check)<input name="documentId" /></label><label>Review note<input name="note" required minLength={3} maxLength={500} /></label>
+    <button type="submit" className={styles.secondaryButton} disabled={pending}>{pending ? "Saving…" : "Record fact"}</button>{message && <p role="status">{message}</p>}
+  </form></details>;
+}
+
+function ChargeForm({ jobId }: { jobId: string }) {
+  const [message, setMessage] = useState("");
+  const [charges, setCharges] = useState<{ id: string; amount_minor: number; currency: string; description: string; supersedes_id: string | null }[]>([]);
+  const [loading, setLoading] = useState(true); const [pending, setPending] = useState(false);
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      const response = await fetch(`/api/operations/charges?jobId=${encodeURIComponent(jobId)}`, { cache: "no-store" });
+      const result = await response.json().catch(() => ({})) as { charges?: typeof charges; error?: string };
+      if (!response.ok) throw new Error(result.error ?? "Charges are unavailable. Retry shortly.");
+      setCharges(result.charges ?? []); setMessage("");
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Charges are unavailable. Retry shortly."); }
+    finally { setLoading(false); }
+  }, [jobId]);
+  useEffect(() => {
+    let active = true;
+    void fetch(`/api/operations/charges?jobId=${encodeURIComponent(jobId)}`, { cache: "no-store" })
+      .then(async (response) => ({ response, body: await response.json().catch(() => ({})) as { charges?: typeof charges; error?: string } }))
+      .then(({ response, body }) => {
+        if (!active) return;
+        if (!response.ok) setMessage(body.error ?? "Charges are unavailable. Retry shortly.");
+        else { setCharges(body.charges ?? []); setMessage(""); }
+      })
+      .catch(() => { if (active) setMessage("Charges are unavailable. Retry shortly."); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [jobId]);
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); if (pending) return;
+    const form = new FormData(event.currentTarget); setPending(true); setMessage("");
+    try {
+      const response = await fetch("/api/operations/charges", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jobId,
+        amountMinor: Number(form.get("amountMinor")), currency: form.get("currency"), sourceDocumentId: form.get("sourceDocumentId"), description: form.get("description") }) });
+      const result = await response.json().catch(() => ({})) as { error?: string };
+      if (!response.ok) throw new Error(result.error ?? "Charge could not be recorded. Your entries are still here; retry when ready.");
+      setMessage("Sourced internal charge recorded."); await load();
+    } catch (error) { setMessage(error instanceof TypeError ? "The connection failed. Your entries are still here; retry when ready."
+      : error instanceof Error ? error.message : "The connection failed. Your entries are still here; retry when ready."); }
+    finally { setPending(false); }
+  }
+  return <><h2>Internal charges</h2><p>Charges require a verified source document and are checked by the server before saving.</p>
+    <details className={styles.formDisclosure}><summary>Record internal charge</summary><form onSubmit={submit} className={formStyles.jobForm}>
+      <label>Amount in minor units (for example, cents)<input name="amountMinor" type="number" min={0} step={1} required /></label>
+      <label>Currency (ISO 4217)<input name="currency" defaultValue="ZAR" pattern="[A-Za-z]{3}" maxLength={3} required /></label>
+      <label>Verified source document ID<input name="sourceDocumentId" required /></label><label>Description<input name="description" required minLength={3} maxLength={240} /></label>
+      <button type="submit" className={styles.secondaryButton} disabled={pending}>{pending ? "Saving…" : "Record charge"}</button>{message && <p role="status">{message}</p>}
+    </form></details>
+    {message && <p role="status">{message}</p>}
+    {loading ? <p>Loading charges…</p> : charges.length ? <ul className={styles.chargeList}>{charges.map((charge) => <li key={charge.id}>{charge.description} · {charge.amount_minor} minor units {charge.currency}{charge.supersedes_id && " · amendment"}</li>)}</ul> : <p>No internal charges recorded.</p>}
+  </>;
+}

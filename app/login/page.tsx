@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LoginForm } from "../staff-login/LoginForm";
 import { AuthPageShell } from "./AuthPageShell";
 import styles from "./login.module.css";
+import { safeWorkspaceReturnPath } from "../../lib/account-security/policy";
 
 export const metadata: Metadata = {
   title: "Sign in",
@@ -15,9 +16,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const inviteError = params.error === "invite" || params.error === "link";
   const recoveryError = params.error === "recovery";
   const sessionError = params.error === "session";
-  const next = typeof params.next === "string" && params.next.startsWith("/") && !params.next.startsWith("//")
-    ? params.next
-    : "/operations";
+  const next = safeWorkspaceReturnPath(params.next);
 
   return <AuthPageShell title="Welcome back." intro="Sign in with the email and password linked to your invitation.">
         {denied && <p className={styles.pageAlert} role="alert">Your account does not have access to this workspace. Contact your Dynamic Solvents administrator.</p>}

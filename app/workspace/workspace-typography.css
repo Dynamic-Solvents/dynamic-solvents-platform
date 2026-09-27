@@ -1,0 +1,204 @@
+:root {
+  --workspace-font-family: "Inter Tight", Arial, "Helvetica Neue", sans-serif;
+  --workspace-title-size: 26px;
+  --workspace-title-line: 32px;
+  --workspace-section-size: 18px;
+  --workspace-section-line: 24px;
+  --workspace-record-size: 15px;
+  --workspace-record-line: 21px;
+  --workspace-body-size: 14px;
+  --workspace-body-line: 21px;
+  --workspace-mobile-body-size: 15px;
+  --workspace-mobile-body-line: 22px;
+  --workspace-dense-size: 14px;
+  --workspace-dense-line: 20px;
+  --workspace-label-size: 13px;
+  --workspace-label-line: 18px;
+  --workspace-button-size: 14px;
+  --workspace-button-line: 20px;
+  --workspace-meta-size: 12px;
+  --workspace-meta-line: 17px;
+  --workspace-table-head-line: 16px;
+  --workspace-kpi-size: 22px;
+  --workspace-kpi-line: 28px;
+}
+
+[data-workspace] {
+  font-family: var(--workspace-font-family);
+  font-size: var(--workspace-body-size);
+  line-height: 1.45;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+[data-workspace] :is(button, input, select, textarea) {
+  font-family: inherit;
+  font-kerning: inherit;
+  font-feature-settings: inherit;
+}
+
+[data-workspace] nav a {
+  font-size: var(--workspace-label-size);
+  line-height: var(--workspace-label-line);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+[data-workspace] nav p {
+  font-size: var(--workspace-meta-size);
+  line-height: var(--workspace-table-head-line);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+[data-workspace] aside > a {
+  font-size: var(--workspace-meta-size);
+  line-height: var(--workspace-table-head-line);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+[data-workspace] aside :is(strong, small) {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+[data-workspace] aside strong {
+  font-size: var(--workspace-label-size);
+  line-height: 20px;
+  font-weight: 600;
+}
+
+[data-workspace] aside small {
+  font-size: var(--workspace-meta-size);
+  line-height: var(--workspace-meta-line);
+  font-weight: 400;
+}
+
+[data-workspace] aside button,
+[data-workspace] header button {
+  font-size: var(--workspace-button-size);
+  line-height: var(--workspace-button-line);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+[data-workspace] main {
+  font-size: var(--workspace-body-size);
+  line-height: var(--workspace-body-line);
+}
+
+[data-workspace] main :is(h1, h2, h3, p, li, dd, td, small, a, code) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-workspace] main h1 {
+  font-size: var(--workspace-title-size);
+  line-height: var(--workspace-title-line);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+[data-workspace] main h2 {
+  font-size: var(--workspace-section-size);
+  line-height: var(--workspace-section-line);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+[data-workspace] main h3 {
+  font-size: var(--workspace-record-size);
+  line-height: var(--workspace-record-line);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+[data-workspace] main :is(p, li, dd, td) {
+  font-size: var(--workspace-body-size);
+  line-height: var(--workspace-body-line);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[data-workspace] main :is(small, dt, th, code, time) {
+  font-size: var(--workspace-meta-size);
+  line-height: var(--workspace-meta-line);
+}
+
+[data-workspace] main th {
+  line-height: var(--workspace-table-head-line);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+[data-workspace] main label {
+  font-size: var(--workspace-label-size);
+  line-height: var(--workspace-label-line);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+[data-workspace] main :is(input, select, textarea) {
+  font-size: var(--workspace-body-size);
+  line-height: var(--workspace-body-line);
+  font-weight: 400;
+}
+
+[data-workspace] main button {
+  font-size: var(--workspace-button-size);
+  line-height: var(--workspace-button-line);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+[data-workspace] main :is(nav a, summary) {
+  font-size: var(--workspace-label-size);
+  line-height: var(--workspace-label-line);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+[data-workspace] main a {
+  font-size: var(--workspace-body-size);
+  line-height: var(--workspace-dense-line);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+[data-workspace] main strong {
+  font-weight: 600;
+}
+
+[data-workspace] main :is(table, dl, code, time) {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+@media (max-width: 760px) {
+  [data-workspace] main {
+    font-size: var(--workspace-mobile-body-size);
+    line-height: var(--workspace-mobile-body-line);
+  }
+
+  [data-workspace] main h1 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  [data-workspace] main :is(p, li, dd) {
+    font-size: var(--workspace-mobile-body-size);
+    line-height: var(--workspace-mobile-body-line);
+  }
+
+  [data-workspace] main td {
+    font-size: var(--workspace-dense-size);
+    line-height: var(--workspace-dense-line);
+  }
+
+  [data-workspace] main :is(input, select, textarea) {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}

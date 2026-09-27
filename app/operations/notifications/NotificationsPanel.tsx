@@ -1,15 +1,105 @@
 "use client";
-import { useEffect, useState, type FormEvent } from "react";
+
+import { useCallback, useEffect, useState, type FormEvent } from "react";
+
 type Alert = { id: string; title: string; status: string; acknowledgement_due_at: string | null; escalation_level: number };
 type Failure = { id: string; alert_id: string; status: string; attempt_count: number; last_error: string | null };
 type Issue = { id: string; alert_id: string; escalation_level: number; reason: string };
 type Member = { id: string; display_name: string; role: string };
 type Duty = { id: string; director_membership_id: string; starts_at: string; ends_at: string };
-export function NotificationsPanel({ isAdmin }: { isAdmin: boolean }) {
-  const [alerts, setAlerts] = useState<Alert[]>([]), [outbox, setOutbox] = useState<Failure[]>([]), [issues, setIssues] = useState<Issue[]>([]), [roster, setRoster] = useState<Duty[]>([]), [members, setMembers] = useState<Member[]>([]), [message, setMessage] = useState("");
-  async function load() { const response = await fetch("/api/operations/notifications", { cache: "no-store" }); const result = await response.json() as { alerts?: Alert[]; outbox?: Failure[]; issues?: Issue[]; roster?: Duty[]; members?: Member[]; error?: string }; if (!response.ok) throw new Error(result.error ?? "Could not load alerts."); setAlerts(result.alerts ?? []); setOutbox(result.outbox ?? []); setIssues(result.issues ?? []); setRoster(result.roster ?? []); setMembers(result.members ?? []); }
-  useEffect(() => { let active = true; void fetch("/api/operations/notifications", { cache: "no-store" }).then(async (response) => ({ response, result: await response.json() as { alerts?: Alert[]; outbox?: Failure[]; issues?: Issue[]; roster?: Duty[]; members?: Member[]; error?: string } })).then(({ response, result }) => { if (!active) return; if (!response.ok) { setMessage(result.error ?? "Could not load alerts."); return; } setAlerts(result.alerts ?? []); setOutbox(result.outbox ?? []); setIssues(result.issues ?? []); setRoster(result.roster ?? []); setMembers(result.members ?? []); }).catch(() => { if (active) setMessage("Could not load alerts."); }); return () => { active = false; }; }, []);
-  async function acknowledge(id: string) { const response = await fetch("/api/operations/notifications", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ alertId: id }) }); const result = await response.json() as { error?: string }; if (!response.ok) { setMessage(result.error ?? "Acknowledgement failed."); return; } await load(); setMessage("Alert acknowledged in the portal."); }
-  async function schedule(event: FormEvent<HTMLFormElement>, action: "duty" | "absence") { event.preventDefault(); const form = new FormData(event.currentTarget); const response = await fetch("/api/operations/notifications", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, memberId: form.get("memberId"), startsAt: new Date(String(form.get("startsAt"))).toISOString(), endsAt: new Date(String(form.get("endsAt"))).toISOString() }) }); const result = await response.json() as { error?: string }; if (!response.ok) { setMessage(result.error ?? "Schedule failed."); return; } await load(); setMessage("Schedule saved."); }
-  return <><section><h2>Open and recent alerts</h2>{alerts.length === 0 && <p>No critical alerts.</p>}{alerts.map((alert) => <article className="career-admin-card" key={alert.id}><h3>{alert.title}</h3><p>{alert.status} · acknowledgement due {alert.acknowledgement_due_at ? new Date(alert.acknowledgement_due_at).toLocaleString() : "not set"} · escalation level {alert.escalation_level}</p>{alert.status === "open" && <button onClick={() => void acknowledge(alert.id)}>Acknowledge</button>}</article>)}</section><section><h2>Delivery failures</h2>{outbox.length === 0 && <p>No pending delivery failures.</p>}{outbox.map((item) => <p key={item.id}>Alert {item.alert_id}: {item.status}, attempt {item.attempt_count}{item.last_error ? ` · ${item.last_error}` : ""}</p>)}</section><section><h2>Escalation gaps</h2>{issues.length === 0 && <p>No recorded gaps.</p>}{issues.map((issue) => <p key={issue.id}>Alert {issue.alert_id}, level {issue.escalation_level}: {issue.reason}</p>)}</section><section><h2>Duty roster</h2>{roster.length === 0 && <p>No future duty cover recorded. Escalation to a director cannot be delivered without one.</p>}{roster.map((duty) => <p key={duty.id}>{members.find((member) => member.id === duty.director_membership_id)?.display_name ?? "Director"}: {new Date(duty.starts_at).toLocaleString()}–{new Date(duty.ends_at).toLocaleString()}</p>)}</section>{isAdmin && <section className="career-admin-grid"><form className="career-form" onSubmit={(event) => void schedule(event, "duty")}><h2>Schedule director duty</h2><label>Director<select name="memberId" required defaultValue=""><option value="" disabled>Select director</option>{members.filter((member) => ["administrator", "director_manager"].includes(member.role)).map((member) => <option key={member.id} value={member.id}>{member.display_name}</option>)}</select></label><label>Starts<input name="startsAt" type="datetime-local" required/></label><label>Ends<input name="endsAt" type="datetime-local" required/></label><button>Save duty period</button></form><form className="career-form" onSubmit={(event) => void schedule(event, "absence")}><h2>Record staff absence</h2><label>Member<select name="memberId" required defaultValue=""><option value="" disabled>Select member</option>{members.map((member) => <option key={member.id} value={member.id}>{member.display_name}</option>)}</select></label><label>Starts<input name="startsAt" type="datetime-local" required/></label><label>Ends<input name="endsAt" type="datetime-local" required/></label><button>Save absence</button></form></section>}{message && <p role="status">{message}</p>}</>;
+type NotificationResult = { alerts?: Alert[]; outbox?: Failure[]; issues?: Issue[]; roster?: Duty[]; members?: Member[]; error?: string };
+
+export function NotificationsPanel({ canManageDutySchedule }: { canManageDutySchedule: boolean }) {
+  const [alerts, setAlerts] = useState<Alert[]>([]);
+  const [outbox, setOutbox] = useState<Failure[]>([]);
+  const [issues, setIssues] = useState<Issue[]>([]);
+  const [roster, setRoster] = useState<Duty[]>([]);
+  const [members, setMembers] = useState<Member[]>([]);
+  const [message, setMessage] = useState("");
+  const [loadError, setLoadError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [pending, setPending] = useState("");
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setLoadError("");
+    try {
+      const response = await fetch("/api/operations/notifications", { cache: "no-store" });
+      const result = await response.json().catch(() => ({})) as NotificationResult;
+      if (!response.ok) throw new Error(result.error ?? "Could not load alerts.");
+      setAlerts(result.alerts ?? []);
+      setOutbox(result.outbox ?? []);
+      setIssues(result.issues ?? []);
+      setRoster(result.roster ?? []);
+      setMembers(result.members ?? []);
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : "Could not load alerts. Check your connection and retry.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { const timer = window.setTimeout(() => { void load(); }, 0); return () => window.clearTimeout(timer); }, [load]);
+
+  async function acknowledge(id: string) {
+    if (pending) return;
+    setPending(id);
+    setMessage("");
+    try {
+      const response = await fetch("/api/operations/notifications", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ alertId: id }) });
+      const result = await response.json().catch(() => ({})) as { error?: string };
+      if (!response.ok) throw new Error(result.error ?? "Acknowledgement failed. Retry when ready.");
+      await load();
+      setMessage("Alert acknowledged in the portal.");
+    } catch (error) {
+      setMessage(error instanceof TypeError ? "Connection failed. The alert was not confirmed; retry when ready."
+        : error instanceof Error ? error.message : "Acknowledgement failed. Retry when ready.");
+    } finally {
+      setPending("");
+    }
+  }
+
+  async function schedule(event: FormEvent<HTMLFormElement>, action: "duty" | "absence") {
+    event.preventDefault();
+    if (pending) return;
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    const start = new Date(String(values.get("startsAt")));
+    const end = new Date(String(values.get("endsAt")));
+    if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || end <= start) {
+      setMessage("Choose a valid end time after the start time.");
+      return;
+    }
+    setPending(action);
+    setMessage("");
+    try {
+      const response = await fetch("/api/operations/notifications", { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action, memberId: values.get("memberId"), startsAt: start.toISOString(), endsAt: end.toISOString() }) });
+      const result = await response.json().catch(() => ({})) as { error?: string };
+      if (!response.ok) throw new Error(result.error ?? "Schedule failed. Your entries are still here; retry when ready.");
+      form.reset();
+      await load();
+      setMessage(action === "duty" ? "Director duty period saved." : "Staff absence saved.");
+    } catch (error) {
+      setMessage(error instanceof TypeError ? "Connection failed. Your entries are still here; retry when ready."
+        : error instanceof Error ? error.message : "Schedule failed. Your entries are still here; retry when ready.");
+    } finally {
+      setPending("");
+    }
+  }
+
+  if (loading) return <p role="status">Loading notifications…</p>;
+  if (loadError) return <div role="alert"><p>{loadError}</p><button type="button" onClick={() => void load()}>Retry loading notifications</button></div>;
+
+  return <div aria-busy={Boolean(pending)}>
+    {message && <p role="status" aria-live="polite">{message}</p>}
+    <section><h2>Open and recent alerts</h2>{alerts.length === 0 ? <p>No critical alerts.</p> : alerts.map((alert) => <article className="career-admin-card" key={alert.id}><h3>{alert.title}</h3><p>{alert.status.replaceAll("_", " ")} · acknowledgement due {alert.acknowledgement_due_at ? new Date(alert.acknowledgement_due_at).toLocaleString("en-ZA") : "not set"} · escalation level {alert.escalation_level}</p>{alert.status === "open" && <button type="button" onClick={() => void acknowledge(alert.id)} disabled={Boolean(pending)}>{pending === alert.id ? "Saving…" : "Acknowledge"}</button>}</article>)}</section>
+    <section><h2>Delivery failures</h2>{outbox.length === 0 ? <p>No pending delivery failures.</p> : outbox.map((item) => <p key={item.id}>Alert {item.alert_id}: {item.status}, attempt {item.attempt_count}{item.last_error ? ` · ${item.last_error}` : ""}</p>)}</section>
+    <section><h2>Escalation gaps</h2>{issues.length === 0 ? <p>No recorded gaps.</p> : issues.map((issue) => <p key={issue.id}>Alert {issue.alert_id}, level {issue.escalation_level}: {issue.reason}</p>)}</section>
+    <section><h2>Duty roster</h2>{roster.length === 0 ? <p>No future duty cover recorded. Escalation to a director cannot be delivered without one.</p> : roster.map((duty) => <p key={duty.id}>{members.find((member) => member.id === duty.director_membership_id)?.display_name ?? "Director"}: {new Date(duty.starts_at).toLocaleString("en-ZA")}–{new Date(duty.ends_at).toLocaleString("en-ZA")}</p>)}</section>
+    {canManageDutySchedule && <section className="career-admin-grid">
+      <form className="career-form" onSubmit={(event) => void schedule(event, "duty")} aria-busy={pending === "duty"}><h2>Schedule director duty</h2><label>Director<select name="memberId" required defaultValue=""><option value="" disabled>Select director</option>{members.filter((member) => ["administrator", "director_manager"].includes(member.role)).map((member) => <option key={member.id} value={member.id}>{member.display_name}</option>)}</select></label><label>Starts<input name="startsAt" type="datetime-local" required /></label><label>Ends<input name="endsAt" type="datetime-local" required /></label><button disabled={Boolean(pending)}>{pending === "duty" ? "Saving…" : "Save duty period"}</button></form>
+      <form className="career-form" onSubmit={(event) => void schedule(event, "absence")} aria-busy={pending === "absence"}><h2>Record staff absence</h2><label>Member<select name="memberId" required defaultValue=""><option value="" disabled>Select member</option>{members.map((member) => <option key={member.id} value={member.id}>{member.display_name}</option>)}</select></label><label>Starts<input name="startsAt" type="datetime-local" required /></label><label>Ends<input name="endsAt" type="datetime-local" required /></label><button disabled={Boolean(pending)}>{pending === "absence" ? "Saving…" : "Save absence"}</button></form>
+    </section>}
+  </div>;
 }

@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "../../lib/supabase/server";
 import { getPreMfaStaffMembership } from "../../lib/supabase/auth";
+import { getWorkspaceIdentity } from "../../lib/profile/server";
 import { requiresStaffMfa, safeSecurityReturnPath } from "../../lib/account-security/policy";
 import { AuthPageShell } from "../login/AuthPageShell";
+import { WorkspaceShell } from "../workspace/WorkspaceShell";
 import { SecurityForms } from "./SecurityForms";
 import styles from "./security.module.css";
 
@@ -17,14 +19,16 @@ export default async function AccountSecurityPage({ searchParams }: { searchPara
     client.auth.mfa.listFactors(), client.auth.mfa.getAuthenticatorAssuranceLevel(), getPreMfaStaffMembership(), searchParams,
   ]);
   const privileged = Boolean(staff && requiresStaffMfa(staff.membership.role));
-  return <AuthPageShell title="Account security" intro="Manage your verified email and authenticator app.">
-    {factorError || assuranceError || !factors || !assurance ? <p className={styles.alert} role="alert">Account security is unavailable right now. Please reload or try again later.</p> :
-      <SecurityForms
-        email={user.email ?? ""}
-        factors={factors.totp.map((factor, index) => ({ id: factor.id, name: factor.friendly_name || `Authenticator ${index + 1}` }))}
-        level={assurance.currentLevel}
-        privileged={privileged}
-        returnPath={safeSecurityReturnPath(params.next)}
-      />}
-  </AuthPageShell>;
+  const returnPath = safeSecurityReturnPath(params.next);
+  const signInMode = returnPath.startsWith("/operations");
+  const content = factorError || assuranceError || !factors || !assurance ? <p className={styles.alert} role="alert">Account security is unavailable right now. Please reload or try again later.</p> :
+    <SecurityForms email={user.email ?? ""} factors={factors.totp.map((factor, index) => ({ id: factor.id, name: factor.friendly_name || `Authenticator ${index + 1}` }))}
+      level={assurance.currentLevel} privileged={privileged} returnPath={returnPath} signInMode={signInMode} />;
+  if (signInMode) return <AuthPageShell title="Verify your sign-in" intro="Confirm or set up your authenticator to continue to the workspace.">{content}</AuthPageShell>;
+  const identity = await getWorkspaceIdentity();
+  if (!identity) redirect("/login/continue");
+  return <WorkspaceShell identity={identity}><main className={styles.workspacePage}>
+    <header className={styles.workspaceHeader}><p className={styles.eyebrow}>Account</p><h1>Account security</h1><p>Manage your verified email and authenticator app.</p></header>
+    {content}
+  </main></WorkspaceShell>;
 }

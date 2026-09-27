@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getClientScope } from "../../../lib/operations/client-portal";
 import { getPreMfaStaffMembership } from "../../../lib/supabase/auth";
-import { requiresStaffMfa } from "../../../lib/account-security/policy";
+import { requiresStaffMfa, safeWorkspaceReturnPath } from "../../../lib/account-security/policy";
 import { createSupabaseServerClient } from "../../../lib/supabase/server";
 import { createSupabaseAdminClient } from "../../../lib/supabase/admin";
 import { AuthPageShell } from "../AuthPageShell";
@@ -16,15 +16,16 @@ export default async function ContinuePage({ searchParams }: { searchParams: Pro
   const { data: { user } } = await client.auth.getUser();
   if (!user) redirect("/login");
   const params = await searchParams;
-  const preferClient = params.next === "/client";
+  const next = safeWorkspaceReturnPath(params.next);
+  const preferClient = next === "/client";
   if (preferClient && await getClientScope()) redirect("/client");
   const staff = await getPreMfaStaffMembership();
   if (staff) {
     if (requiresStaffMfa(staff.membership.role)) {
       const { data, error } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
-      if (error || data?.currentLevel !== "aal2") redirect("/account-security?next=/operations");
+      if (error || data?.currentLevel !== "aal2") redirect(`/account-security?next=${encodeURIComponent(next)}`);
     }
-    redirect("/operations");
+    redirect(next.startsWith("/operations") ? next : "/operations");
   }
   if (await getClientScope()) redirect("/client");
   const external = await createSupabaseAdminClient().from("organization_memberships").select("id")

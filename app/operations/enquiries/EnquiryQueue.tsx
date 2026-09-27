@@ -11,86 +11,99 @@ type Member = { id: string; display_name: string; role: string };
 type History = { id: number; enquiry_id: string; actor_membership_id: string; action: string; note: string | null; created_at: string };
 type Queue = { enquiries: Enquiry[]; members: Member[]; history: History[]; canTriage: boolean };
 
-export function EnquiryQueue({ role }: { role: string }) {
+export function EnquiryQueue({ canTriageEnquiries }: { canTriageEnquiries: boolean }) {
   const [data, setData] = useState<Queue>({ enquiries: [], members: [], history: [], canTriage: false });
   const [message, setMessage] = useState("");
+  const [loadError, setLoadError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [pending, setPending] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
-  const settingsManager = ["administrator", "portal_admin", "director_manager"].includes(role);
+  const settingsManager = canTriageEnquiries;
   const manager = settingsManager || data.canTriage;
   const load = useCallback(async () => {
-    const response = await fetch("/api/operations/enquiries", { cache: "no-store" });
-    const result = await response.json().catch(() => ({})) as Queue & { error?: string };
-    if (response.ok) { setData(result); setMessage(""); }
-    else setMessage(result.error ?? "Could not load enquiries.");
-    setLoading(false);
+    setLoading(true);
+    setLoadError("");
+    try {
+      const response = await fetch("/api/operations/enquiries", { cache: "no-store" });
+      const result = await response.json().catch(() => ({})) as Queue & { error?: string };
+      if (!response.ok) throw new Error(result.error ?? "Could not load enquiries.");
+      setData(result);
+      setMessage("");
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : "Could not load enquiries. Check your connection and retry.");
+    } finally {
+      setLoading(false);
+    }
   }, []);
-  useEffect(() => {
-    let active = true;
-    void fetch("/api/operations/enquiries", { cache: "no-store" })
-      .then(async (response) => {
-        const result = await response.json().catch(() => ({})) as Queue & { error?: string };
-        if (active) {
-          if (response.ok) { setData(result); setMessage(""); }
-          else setMessage(result.error ?? "Could not load enquiries.");
-          setLoading(false);
-        }
-      })
-      .catch(() => { if (active) { setMessage("Could not load enquiries."); setLoading(false); } });
-    return () => { active = false; };
-  }, []);
+  useEffect(() => { const timer = window.setTimeout(() => { void load(); }, 0); return () => window.clearTimeout(timer); }, [load]);
   const current = data.enquiries.find((item) => item.id === selected) ?? data.enquiries[0];
   const memberName = (id: string | null) => data.members.find((m) => m.id === id)?.display_name ?? "Unassigned";
   async function submit(command: Record<string, unknown>): Promise<boolean> {
-    if (!current) return false;
+    if (!current || pending) return false;
+    setPending(true);
     setMessage("Saving…");
-    const response = await fetch("/api/operations/enquiries", { method: "PATCH", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ enquiryId: current.id, expectedVersion: current.version, ...command }) });
-    const result = await response.json().catch(() => ({})) as { error?: string };
-    if (!response.ok) { setMessage(result.error ?? "Could not save this enquiry."); return false; }
-    await load();
-    return true;
+    try {
+      const response = await fetch("/api/operations/enquiries", { method: "PATCH", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ enquiryId: current.id, expectedVersion: current.version, ...command }) });
+      const result = await response.json().catch(() => ({})) as { error?: string };
+      if (response.status === 409) {
+        await load();
+        setMessage("This enquiry changed while you were reviewing it. The record has been refreshed; review it again before saving.");
+        return false;
+      }
+      if (!response.ok) throw new Error(result.error ?? "Could not save this enquiry. Your entries are still here; retry when ready.");
+      await load();
+      setMessage("Changes saved.");
+      return true;
+    } catch (error) {
+      setMessage(error instanceof TypeError ? "Connection failed. Your entries are still here; retry when ready."
+        : error instanceof Error ? error.message : "Could not save this enquiry. Your entries are still here; retry when ready.");
+      return false;
+    } finally {
+      setPending(false);
+    }
   }
   return <main className={styles.shell}>
-    <header><Link href="/operations">← Operations</Link><h1>Enquiries</h1><p>{manager ? "Triage, assign and follow up on public requests." : "Your assigned enquiries and follow-ups."}</p>
-      {settingsManager && <p><Link href="/operations/enquiries/triage">Configure owners and reminder calendar</Link></p>}</header>
-    <p role="status">{message}</p>
+    <header className={styles.header}><p className={styles.kicker}>Operations</p><h1>Enquiries</h1><p>{manager ? "Triage, assign and follow up on public requests." : "Your assigned enquiries and follow-ups."}</p>
+      {settingsManager && <Link className={styles.configLink} href="/operations/enquiries/triage">Configure owners and reminders <span aria-hidden="true">→</span></Link>}</header>
+    {message && <p className={styles.feedback} role="status" aria-live="polite">{message}</p>}
     <div className={styles.layout}>
-      <aside className={styles.list} aria-label="Enquiry queue">
-        {loading ? <p>Loading enquiries…</p> : data.enquiries.length === 0 ? <p>No enquiries in your queue.</p> :
+      <aside className={styles.list} aria-label="Enquiry queue" aria-busy={loading}>
+        <div className={styles.listHeader}><h2>Queue</h2><button type="button" onClick={() => void load()} disabled={loading || pending}>{loading ? "Loading…" : "Refresh"}</button></div>
+        {loading ? <p className={styles.state} role="status">Loading enquiries…</p> : loadError ? <div className={styles.errorState} role="alert"><p>{loadError}</p><button type="button" onClick={() => void load()}>Retry loading enquiries</button></div> : data.enquiries.length === 0 ? <p className={styles.state}>No enquiries in your queue.</p> :
           data.enquiries.map((item) => <button type="button" key={item.id} className={item.id === current?.id ? styles.selected : ""} onClick={() => setSelected(item.id)}>
-            <strong>{item.subject}</strong><span>{item.name} · {item.status.replaceAll("_", " ")}</span><small>{new Date(item.created_at).toLocaleString("en-ZA")}</small>
+            <strong>{item.subject}</strong><span>{item.name}</span><small><span className={styles.status} data-status={item.status}>{item.status.replaceAll("_", " ")}</span><time dateTime={item.created_at}>{new Date(item.created_at).toLocaleDateString("en-ZA")}</time></small>
           </button>)}
       </aside>
-      {current && <article className={styles.detail} key={current.id}>
-        <h2>{current.subject}</h2><p><strong>{current.name}</strong> · <a href={`mailto:${current.email}`}>{current.email}</a>{current.phone && <> · {current.phone}</>}</p>
+      {current && !loading && !loadError && <article className={styles.detail} key={current.id} aria-busy={pending}>
+        <div className={styles.detailHeader}><div><p className={styles.kicker}>{current.kind.replaceAll("_", " ")}</p><h2>{current.subject}</h2></div><span className={styles.status} data-status={current.status}>{current.status.replaceAll("_", " ")}</span></div>
+        <p className={styles.contact}><strong>{current.name}</strong><a href={`mailto:${current.email}`}>{current.email}</a>{current.phone && <a href={`tel:${current.phone}`}>{current.phone}</a>}</p>
         {current.company && <p>Company: {current.company}</p>}
         <p className={styles.message}>{current.message}</p>
         {Object.keys(current.details ?? {}).length > 0 && <dl>{Object.entries(current.details).map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{String(value)}</dd></div>)}</dl>}
-        <p>Status: <strong>{current.status.replaceAll("_", " ")}</strong>{current.outcome && <> · {current.outcome}</>}{current.linked_job_id && <> · <Link href="/operations">Linked draft job</Link></>}</p>
-        <p>Assignee: {memberName(current.assigned_membership_id)} · Follow-up: {current.followup_at ? new Date(current.followup_at).toLocaleString("en-ZA") : "Not set"} · Version {current.version}</p>
+        <div className={styles.facts}><p><span>Assignee</span><strong>{memberName(current.assigned_membership_id)}</strong></p><p><span>Next follow-up</span><strong>{current.followup_at ? new Date(current.followup_at).toLocaleString("en-ZA") : "Not set"}</strong></p>{current.outcome && <p><span>Outcome</span><strong>{current.outcome.replaceAll("_", " ")}</strong></p>}{current.linked_job_id && <p><span>Linked record</span><Link href={`/operations/jobs/${current.linked_job_id}`}>Open linked job</Link></p>}</div>
         {current.status !== "closed" && <section className={styles.actions} aria-label="Enquiry actions">
-          {manager && <CommandForm title="Assign or reassign" action="assign" members={data.members} onSubmit={submit} />}
+          {manager && <CommandForm title="Assign or reassign" action="assign" members={data.members} onSubmit={submit} pending={pending} />}
           {current.assigned_membership_id && <>
-            <CommandForm title="Record note" action="note" onSubmit={submit} />
-            <CommandForm title="Mark in progress" action="progress" onSubmit={submit} />
-            <CommandForm title="Await customer" action="await_customer" onSubmit={submit} />
+            <CommandForm title="Record note" action="note" onSubmit={submit} pending={pending} />
+            <CommandForm title="Mark in progress" action="progress" onSubmit={submit} pending={pending} />
+            <CommandForm title="Await customer" action="await_customer" onSubmit={submit} pending={pending} />
           </>}
           {manager && <>
-            <CommandForm title="Close enquiry" action="close" onSubmit={submit} />
-            {current.assigned_membership_id && <ConvertForm enquiry={current} members={data.members} onSubmit={submit} />}
+            <CommandForm title="Close enquiry" action="close" onSubmit={submit} pending={pending} />
+            {current.assigned_membership_id && <ConvertForm enquiry={current} members={data.members} onSubmit={submit} pending={pending} />}
           </>}
         </section>}
         {current.status === "closed" && current.outcome !== "converted" && manager &&
-          <section className={styles.actions} aria-label="Reopen enquiry"><CommandForm title="Reopen enquiry" action="reopen" members={data.members} onSubmit={submit} /></section>}
-        <section><h3>History</h3><ol>{data.history.filter((event) => event.enquiry_id === current.id).map((event) =>
-          <li key={event.id}>{new Date(event.created_at).toLocaleString("en-ZA")} · {memberName(event.actor_membership_id)} · {event.action}{event.note && <> — {event.note}</>}</li>)}</ol></section>
+          <section className={styles.actions} aria-label="Reopen enquiry"><CommandForm title="Reopen enquiry" action="reopen" members={data.members} onSubmit={submit} pending={pending} /></section>}
+        <section className={styles.history}><h3>History</h3>{data.history.filter((event) => event.enquiry_id === current.id).length ? <ol>{data.history.filter((event) => event.enquiry_id === current.id).map((event) =>
+          <li key={event.id}><time dateTime={event.created_at}>{new Date(event.created_at).toLocaleString("en-ZA")}</time><span>{memberName(event.actor_membership_id)} · {event.action.replaceAll("_", " ")}{event.note && <> — {event.note}</>}</span></li>)}</ol> : <p>No changes recorded yet.</p>}</section>
       </article>}
     </div>
   </main>;
 }
 
-function CommandForm({ title, action, members, onSubmit }: { title: string; action: string; members?: Member[]; onSubmit: (value: Record<string, unknown>) => Promise<boolean> }) {
+function CommandForm({ title, action, members, onSubmit, pending }: { title: string; action: string; members?: Member[]; onSubmit: (value: Record<string, unknown>) => Promise<boolean>; pending: boolean }) {
   async function handle(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); const form = event.currentTarget; const values = new FormData(form);
     const saved = await onSubmit({ action, assigneeId: values.get("assigneeId"),
@@ -103,11 +116,11 @@ function CommandForm({ title, action, members, onSubmit }: { title: string; acti
     {["assign", "progress", "await_customer", "reopen"].includes(action) && <label>Next follow-up<input name="followupAt" type="datetime-local" required /></label>}
     {action === "close" && <label>Outcome<select name="outcome" required><option value="">Choose outcome</option><option value="declined">Declined</option><option value="spam">Spam</option><option value="resolved">Resolved</option></select></label>}
     <label>Note<textarea name="note" maxLength={4000} required={["note", "await_customer", "close", "reopen"].includes(action)} /></label>
-    <button type="submit">{title}</button>
+    <button type="submit" disabled={pending}>{pending ? "Saving…" : title}</button>
   </form>;
 }
 
-function ConvertForm({ enquiry, members, onSubmit }: { enquiry: Enquiry; members: Member[]; onSubmit: (value: Record<string, unknown>) => Promise<boolean> }) {
+function ConvertForm({ enquiry, members, onSubmit, pending }: { enquiry: Enquiry; members: Member[]; onSubmit: (value: Record<string, unknown>) => Promise<boolean>; pending: boolean }) {
   const [key, setKey] = useState(() => crypto.randomUUID());
   async function handle(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); const values = new FormData(event.currentTarget);
@@ -133,6 +146,6 @@ function ConvertForm({ enquiry, members, onSubmit }: { enquiry: Enquiry; members
     <label>Backup owner<select name="backupOwnerId" required><option value="">Choose backup</option>{owners.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</select></label>
     <label>Pickup name<input name="pickupName" required maxLength={160} /></label><label>Pickup address<input name="pickupAddress" defaultValue={String(enquiry.details.collection ?? "")} required maxLength={500} /></label>
     <label>Delivery name<input name="deliveryName" required maxLength={160} /></label><label>Delivery address<input name="deliveryAddress" defaultValue={String(enquiry.details.delivery ?? "")} required maxLength={500} /></label>
-    <label>Conversion note<textarea name="note" required maxLength={4000} /></label><button type="submit">Create linked draft job</button>
+    <label>Conversion note<textarea name="note" required maxLength={4000} /></label><button type="submit" disabled={pending}>{pending ? "Saving…" : "Create linked draft job"}</button>
   </form>;
 }

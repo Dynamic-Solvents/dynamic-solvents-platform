@@ -31,8 +31,10 @@ test("operations checks the user and active membership on the server", async () 
   assert.match(page, /requireStaffMembership/);
   assert.doesNotMatch(page, /operations-data/);
   assert.doesNotMatch(page, /identityConfigured/);
-  assert.match(auth, /\/account-security\?next=\/operations/);
+  assert.match(auth, /account-security\?next=\$\{encodeURIComponent\(safeReturnPath\)\}/);
   assert.match(auth, /\/login\?error=unauthorised/);
+  assert.match(auth, /if \(!user\) redirect\(`\/login\?next=/);
+  assert.match(auth, /findPreMfaStaffMembership\(client, user\.id/);
 });
 
 test("staff invitations use the verified administrator gate and reserved generation command", async () => {
