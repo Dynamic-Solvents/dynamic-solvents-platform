@@ -2,229 +2,169 @@
 
 import Image from "../site-image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Bell,
-  CaretDown,
-  Check,
-  CheckCircle,
-  Clock,
-  FileArrowUp,
-  FileText,
-  House,
-  ListChecks,
-  LockKey,
-  MagnifyingGlass,
-  ShieldCheck,
-  SignOut,
-  Truck,
-  UserCircle,
-  Warning,
-  X,
-} from "@phosphor-icons/react";
-import { activity, documents, shipments, type Shipment } from "./operations-data";
+import { canReadEnquiryInbox } from "../../lib/enquiries/access";
+import { ArrowClockwise, Plus, ShieldCheck, SignOut, UserCircle } from "@phosphor-icons/react";
+import { FormEvent, useCallback, useEffect, useState } from "react";
 import styles from "./operations.module.css";
+import { ExecutionPanel } from "./ExecutionPanel";
+import { OperationsDocumentsPanel } from "./OperationsDocumentsPanel";
+import { ClientOperationsPanel } from "./ClientOperationsPanel";
+import { StaffAccessPanel } from "./StaffAccessPanel";
 
-type Role = "Director" | "Operations controller" | "Coordinator" | "Client viewer" | "Driver" | "Finance";
-type View = "overview" | "shipments" | "documents" | "client" | "driver";
+type Props = { displayName: string; email: string; role: string };
+type Member = { id: string; display_name: string; role: string };
+type Stop = { id: string; sequence_number: number; name: string; address_text: string };
+type Movement = { id: string; sequence_number: number; status: string; version: number; operations_stops: Stop[] };
+type Job = { id: string; job_number: string; client_name: string; service_type: string; direction: string; status: string; cargo_summary: string; handling_requirements: string[]; primary_owner_membership_id: string; backup_owner_membership_id: string; version: number; operations_movements: Movement[] };
 
-const roles: Role[] = ["Director", "Operations controller", "Coordinator", "Client viewer", "Driver", "Finance"];
+const NEXT_ACTION: Record<string, { action: string; label: string }> = {
+  draft: { action: "accept", label: "Accept job" }, accepted: { action: "plan", label: "Confirm plan" },
+  completed: { action: "close", label: "Close with evidence" },
+};
 
-export function OperationsPortal({ identityConfigured }: { identityConfigured: boolean }) {
-  const [previewOpen, setPreviewOpen] = useState(false);
-  const [role, setRole] = useState<Role>("Operations controller");
-  const [view, setView] = useState<View>("overview");
-  const [selected, setSelected] = useState<Shipment>(shipments[0]);
-  const [acknowledged, setAcknowledged] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [toast, setToast] = useState("");
-
-  const visibleShipments = useMemo(
-    () => role === "Driver"
-      ? shipments.filter((shipment) => shipment.id === "DEMO-2415")
-      : role === "Client viewer"
-        ? shipments.filter((shipment) => shipment.customer === "Demo consignee A")
-        : shipments,
-    [role],
-  );
-
-  function notify(message: string) {
-    setToast(message);
-    window.setTimeout(() => setToast(""), 3200);
+export function OperationsPortal({ displayName, email, role }: Props) {
+  const isAdmin = ["administrator", "portal_admin", "director_manager"].includes(role);
+  const [jobs, setJobs] = useState<Job[]>([]); const [members, setMembers] = useState<Member[]>([]);
+  const [loading, setLoading] = useState(true); const [message, setMessage] = useState(""); const [showCreate, setShowCreate] = useState(false);
+  const load = useCallback(async () => {
+    setLoading(true); const response = await fetch("/api/operations/jobs", { cache: "no-store" });
+    const result = await response.json().catch(() => ({})) as { jobs?: Job[]; members?: Member[]; error?: string };
+    if (response.ok) { setJobs(result.jobs ?? []); setMembers(result.members ?? []); setMessage(""); } else setMessage(result.error ?? "Operations data is unavailable.");
+    setLoading(false);
+  }, []);
+  useEffect(() => {
+    let active = true;
+    void fetch("/api/operations/jobs", { cache: "no-store" })
+      .then(async (response) => ({ response, result: await response.json().catch(() => ({})) as { jobs?: Job[]; members?: Member[]; error?: string } }))
+      .then(({ response, result }) => {
+        if (!active) return;
+        if (response.ok) { setJobs(result.jobs ?? []); setMembers(result.members ?? []); }
+        else setMessage(result.error ?? "Operations data is unavailable.");
+        setLoading(false);
+      });
+    return () => { active = false; };
+  }, []);
+  async function command(job: Job) {
+    const next = NEXT_ACTION[job.status]; if (!next) return;
+    const evidenceReference = next.action === "close" ? window.prompt("Enter the proof-of-delivery or completion evidence reference")?.trim() : undefined;
+    if (next.action === "close" && !evidenceReference) return;
+    setMessage("Saving…");
+    const response = await fetch("/api/operations/jobs", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ jobId: job.id, expectedVersion: job.version, action: next.action, evidenceReference }) });
+    const result = await response.json().catch(() => ({})) as { error?: string };
+    if (!response.ok) { setMessage(result.error ?? "The command could not be saved."); return; }
+    await load();
   }
-
-  if (!previewOpen) {
-    return (
-      <main className={styles.signInShell}>
-        <section className={styles.signInPanel}>
-          <Link href="/" className={styles.backLink}><ArrowLeft /> Public website</Link>
-          <Image className={styles.logo} src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" priority />
-          <div className={styles.signInCopy}>
-            <p className={styles.kicker}>Private operations</p>
-            <h1>Every deadline.<br />Clearly owned.</h1>
-            <p>A control workspace for shipment readiness, collection deadlines and accountable handovers.</p>
-          </div>
-          <div className={styles.configNotice} role="status">
-            <ShieldCheck />
-            <div>
-              <strong>{identityConfigured ? "Identity configuration detected" : "Configuration required"}</strong>
-              <p>Invitation-only email access, client organisation permissions and phone-based driver access are not enabled in this interface preview.</p>
-            </div>
-          </div>
-          <button className={styles.accessButton} type="button" disabled>
-            <LockKey /> Email me a secure sign-in link
-          </button>
-          <button className={styles.driverAccessButton} type="button" disabled><Truck /> Driver phone / WhatsApp access</button>
-          <button className={styles.previewButton} type="button" onClick={() => setPreviewOpen(true)}>
-            Open interface preview <ArrowRight />
-          </button>
-          <p className={styles.prototypeNote}><span>Interface preview</span> No live shipment data. All records and people shown are fictional.</p>
-        </section>
-        <aside className={styles.signInVisual} aria-hidden="true">
-          <div className={styles.visualGrid} />
-          <div className={styles.signalCard}><span>READY</span><strong>Collection window protected</strong><small>Owner and backup notified</small></div>
-          <div className={styles.routeLine}><i /><i /><i /><i /></div>
-          <p>CONTROL / VISIBILITY / ACTION</p>
-        </aside>
-      </main>
-    );
+  async function movementCommand(job: Job, movement: Movement, action: string) {
+    setMessage("Saving movement…");
+    const response = await fetch("/api/operations/movements", { method: "PATCH", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ movementId: movement.id, expectedMovementVersion: movement.version, expectedJobVersion: job.version, action }) });
+    const result = await response.json().catch(() => ({})) as { error?: string };
+    if (!response.ok) { setMessage(result.error ?? "Movement could not be updated."); return; }
+    await load();
   }
+  return <main className={styles.appShell}>
+    <aside className={styles.sidebar}><Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" /><nav aria-label="Operations navigation"><span>Action board</span><Link href="/operations/sources">Source reports</Link><Link href="/operations/fleet">Fleet visibility</Link><Link href="/operations/notifications">Critical alerts</Link>{canReadEnquiryInbox(role) && <Link href="/operations/enquiries">Enquiry inbox</Link>}{isAdmin && <Link href="/operations/careers">Careers administration</Link>}{isAdmin && <a href="#staff-access">Staff access</a>}</nav><div className={styles.sidebarStatus}><span><i /> Secure session</span><small>Staff access verified</small></div><form action="/api/auth/logout" method="post"><button className={styles.exitButton} type="submit"><SignOut /> Logout</button></form></aside>
+    <section className={styles.workspace}><header className={styles.topbar}><div><p>Private operations</p><strong>Action board</strong></div><div className={styles.topActions}><span className={styles.roleSelect}><UserCircle /> {displayName}</span></div></header>
+      <div className={styles.content}><section className={styles.pageHeading}><div><p className={styles.kicker}>Operational control</p><h1>Jobs and movements</h1><p>Signed in as {email}. Changes are recorded against your staff identity.</p></div><button className={styles.newButton} type="button" onClick={() => setShowCreate((value) => !value)}><Plus /> New job</button></section>
+        {showCreate && <CreateJobForm members={members} onCreated={async () => { setShowCreate(false); await load(); }} />}{message && <p className={styles.statusMessage} role="status">{message}</p>}
+        <section className={styles.sectionBlock}><div className={styles.sectionTitle}><div><p className={styles.kicker}>Live records</p><h2>Operations queue</h2></div><button type="button" onClick={() => void load()}><ArrowClockwise /> Refresh</button></div>
+          {loading ? <p>Loading jobs…</p> : jobs.length === 0 ? <div className={styles.reviewNotice}><ShieldCheck /><div><strong>No active jobs</strong><p>Create the first job from a confirmed client instruction.</p></div></div> : <div className={styles.jobGrid}>{jobs.map((job) => <JobCard key={job.id} job={job} members={members} onCommand={() => void command(job)} onMovementCommand={(movement, action) => void movementCommand(job, movement, action)} onChanged={load} />)}</div>}
+        </section><OperationsDocumentsPanel jobs={jobs}/><ExecutionPanel jobs={jobs} members={members} onChanged={load}/><ClientOperationsPanel jobs={jobs} isDirector={isAdmin}/>{isAdmin && <StaffAccessPanel />}<p><Link href="/">Return to the public website</Link></p>
+      </div></section>
+  </main>;
+}
 
-  function openShipment(shipment: Shipment) {
-    setSelected(shipment);
-    setDrawerOpen(true);
+function JobCard({ job, members, onCommand, onMovementCommand, onChanged }: { job: Job; members: Member[]; onCommand: () => void; onMovementCommand: (movement: Movement, action: string) => void; onChanged: () => Promise<void> }) {
+  const owner = (id: string) => members.find((member) => member.id === id)?.display_name ?? "Unknown";
+  const next = NEXT_ACTION[job.status];
+  return <article className={styles.jobCard}><header><div><small>{job.job_number}</small><h3>{job.client_name}</h3></div><span className={styles.jobStatus}>{job.status.replaceAll("_", " ")}</span></header><p>{job.cargo_summary}</p><dl><div><dt>Service</dt><dd>{job.service_type} · {job.direction}</dd></div><div><dt>Owners</dt><dd>{owner(job.primary_owner_membership_id)} / {owner(job.backup_owner_membership_id)}</dd></div></dl>
+    {[...job.operations_movements].sort((a,b)=>a.sequence_number-b.sequence_number).map((movement) => <section key={movement.id}><h4>Movement {movement.sequence_number} · {movement.status}</h4><ol className={styles.stopList}>{[...movement.operations_stops].sort((a,b)=>a.sequence_number-b.sequence_number).map((stop) => <li key={stop.id}><strong>{stop.name}</strong><span>{stop.address_text}</span></li>)}</ol>
+      {!["draft","closed","cancelled"].includes(job.status) && <p>{movement.status === "planned" ? <button type="button" onClick={() => onMovementCommand(movement,"mark_ready")}>Confirm readiness</button> : movement.status === "ready" ? <button type="button" onClick={() => onMovementCommand(movement,"dispatch")}>Dispatch movement</button> : movement.status === "dispatched" ? <button type="button" onClick={() => onMovementCommand(movement,"complete")}>Complete with reviewed proof</button> : null}</p>}
+      {movement.status === "planned" && <ReadinessForm movementId={movement.id} onChanged={onChanged}/>}</section>)}
+    {job.handling_requirements.length > 0 && <div className={styles.tagList}>{job.handling_requirements.map((item) => <span key={item}>{item.replaceAll("_", " ")}</span>)}</div>}
+    {["draft","accepted","planned"].includes(job.status) && <AddMovementForm job={job} onChanged={onChanged}/>}
+    <ChargeForm jobId={job.id}/>
+    <footer>{next && <button type="button" onClick={onCommand}>{next.label}</button>}<small>Version {job.version}</small></footer></article>;
+}
+
+function ChargeForm({ jobId }: { jobId: string }) {
+  const [message, setMessage] = useState("");
+  const [charges, setCharges] = useState<{ id: string; amount_minor: number; currency: string; description: string; supersedes_id: string | null }[]>([]);
+  const loadCharges = useCallback(async () => {
+    const response = await fetch(`/api/operations/charges?jobId=${jobId}`, { cache: "no-store" });
+    if (response.ok) { const data = await response.json() as { charges: typeof charges }; setCharges(data.charges); }
+  }, [jobId]);
+  useEffect(() => { let active = true;
+    void fetch(`/api/operations/charges?jobId=${jobId}`, { cache: "no-store" }).then(async (response) => {
+      if (!response.ok) return; const data = await response.json() as { charges: typeof charges };
+      if (active) setCharges(data.charges);
+    });
+    return () => { active = false; };
+  }, [jobId]);
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); const form = new FormData(event.currentTarget);
+    const response = await fetch("/api/operations/charges", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jobId, amountMinor: Number(form.get("amountMinor")), currency: form.get("currency"),
+        sourceDocumentId: form.get("sourceDocumentId"), description: form.get("description") }) });
+    const result = await response.json().catch(() => ({})) as { error?: string };
+    setMessage(response.ok ? "Sourced internal charge recorded." : result.error ?? "Charge could not be recorded.");
+    if (response.ok) await loadCharges();
   }
+  return <details><summary>Record internal charge</summary><form onSubmit={submit} className={styles.jobForm}>
+    <label>Amount in minor units (for example, cents) <input name="amountMinor" type="number" min={0} step={1} required/></label>
+    <label>Currency (ISO 4217) <input name="currency" defaultValue="ZAR" pattern="[A-Za-z]{3}" maxLength={3} required/></label>
+    <label>Verified source document ID <input name="sourceDocumentId" required/></label>
+    <label>Description <input name="description" required minLength={3} maxLength={240}/></label>
+    <button type="submit">Record charge</button>{message && <p role="status">{message}</p>}</form>
+    <ul>{charges.map((charge) => <li key={charge.id}>{charge.description} · {charge.amount_minor} minor units {charge.currency}{charge.supersedes_id && " · amendment"}</li>)}</ul></details>;
+}
 
-  function chooseRole(nextRole: Role) {
-    setRole(nextRole);
-    setDrawerOpen(false);
-    setView(nextRole === "Driver" ? "driver" : nextRole === "Client viewer" ? "client" : "overview");
+function AddMovementForm({ job, onChanged }: { job: Job; onChanged: () => Promise<void> }) {
+  const [count, setCount] = useState(2); const [message, setMessage] = useState("");
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); const form = new FormData(event.currentTarget);
+    const stops = Array.from({ length: count }, (_, index) => ({ type: form.get(`type${index}`), name: form.get(`name${index}`), address: form.get(`address${index}`) }));
+    const response = await fetch("/api/operations/movements", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jobId: job.id, expectedVersion: job.version, stops, handlingRequirements: form.getAll("handlingRequirements"), containerReference: form.get("containerReference") }) });
+    const result = await response.json().catch(() => ({})) as { error?: string };
+    if (response.ok) { setMessage(""); await onChanged(); } else setMessage(result.error ?? "Movement could not be added.");
   }
-
-  return (
-    <main className={styles.appShell}>
-      <aside className={styles.sidebar}>
-        <Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" />
-        <nav aria-label="Operations navigation">
-          <button className={view === "overview" ? styles.navActive : ""} onClick={() => setView("overview")}><House /> Control centre</button>
-          <button className={view === "shipments" ? styles.navActive : ""} onClick={() => setView("shipments")}><ListChecks /> Shipments <span>3</span></button>
-          {role !== "Client viewer" && role !== "Driver" && <button className={view === "documents" ? styles.navActive : ""} onClick={() => setView("documents")}><FileText /> Document review <span>1</span></button>}
-          {role === "Driver" && <button className={view === "driver" ? styles.navActive : ""} onClick={() => setView("driver")}><Truck /> Driver workspace</button>}
-        </nav>
-        <div className={styles.sidebarStatus}>
-          <span><i /> Preview environment</span>
-          <small>Integrations are disconnected</small>
-        </div>
-        <button className={styles.exitButton} onClick={() => setPreviewOpen(false)}><SignOut /> Exit preview</button>
-      </aside>
-
-      <section className={styles.workspace}>
-        <header className={styles.topbar}>
-          <div><p>Saturday, 06 September</p><strong>{role === "Driver" ? "My assigned work" : role === "Client viewer" ? "Client shipment tracking" : "Operations control centre"}</strong></div>
-          <div className={styles.topActions}>
-            <label className={styles.search}><MagnifyingGlass /><input aria-label="Search demo records" placeholder="Search shipments" /></label>
-            <button className={styles.iconButton} aria-label="Notifications"><Bell /><span /></button>
-            <label className={styles.roleSelect}><UserCircle /><select value={role} onChange={(event) => chooseRole(event.target.value as Role)}>{roles.map((item) => <option key={item}>{item}</option>)}</select><CaretDown /></label>
-          </div>
-        </header>
-
-        <div className={styles.previewBar}><ShieldCheck /> Interface preview · no live systems connected</div>
-
-        {view === "overview" && (
-          <div className={styles.content}>
-            <section className={styles.pageHeading}>
-              <div><p className={styles.kicker}>Live operating picture</p><h1>Good morning, Lerato.</h1><p>One shipment needs acknowledgement before storage exposure begins.</p></div>
-              <button className={styles.newButton} onClick={() => notify("New shipment form is available in the production build plan.")}>New shipment <ArrowRight /></button>
-            </section>
-
-            <section className={styles.metricStrip} aria-label="Operations summary">
-              <article><span className={styles.metricIconCritical}><Warning /></span><div><small>Action required</small><strong>{acknowledged ? "0" : "1"}</strong><p>{acknowledged ? "Critical queue acknowledged" : "Acknowledgement overdue in 08:42"}</p></div></article>
-              <article><span><Clock /></span><div><small>At risk</small><strong>1</strong><p>Due within the next 24 hours</p></div></article>
-              <article><span><Truck /></span><div><small>In motion</small><strong>1</strong><p>Transport booked or dispatched</p></div></article>
-              <article><span><FileText /></span><div><small>Needs review</small><strong>1</strong><p>Source fields require confirmation</p></div></article>
-            </section>
-
-            {!acknowledged && (
-              <section className={styles.criticalBanner}>
-                <span><Warning weight="fill" /></span>
-                <div><p>ACTION REQUIRED · IMPORT</p><h2>{shipments[0].container} is ready for collection</h2><small>Last free today at 14:00 · potential exposure {shipments[0].exposure}</small></div>
-                <button onClick={() => { setAcknowledged(true); notify("Acknowledged. The audit event has been added to this preview."); }}><Check /> Acknowledge</button>
-                <button className={styles.bannerLink} onClick={() => openShipment(shipments[0])}>Open shipment <ArrowRight /></button>
-              </section>
-            )}
-
-            {acknowledged && <div className={styles.resolvedBanner}><CheckCircle weight="fill" /> Critical alert acknowledged in this preview. Pickup ownership remains visible until gate-out is confirmed.</div>}
-
-            <section className={styles.sectionBlock}>
-              <div className={styles.sectionTitle}><div><p className={styles.kicker}>Priority queue</p><h2>What needs attention</h2></div><button onClick={() => setView("shipments")}>View all shipments <ArrowRight /></button></div>
-              <ShipmentTable shipments={visibleShipments} onOpen={openShipment} />
-            </section>
-
-            <div className={styles.bottomGrid}>
-              <section className={styles.sectionBlock}>
-                <div className={styles.sectionTitle}><div><p className={styles.kicker}>Handover health</p><h2>Today’s controls</h2></div></div>
-                <div className={styles.controlList}>
-                  <div><CheckCircle /><span><strong>Duty coverage assigned</strong><small>Primary and backup coverage through 23:59</small></span><b>Covered</b></div>
-                  <div><Warning /><span><strong>Document review queue</strong><small>One work order has four unverified fields</small></span><b className={styles.warnText}>Review</b></div>
-                  <div><CheckCircle /><span><strong>Notification worker</strong><small>Preview state · provider connections disabled</small></span><b>Healthy</b></div>
-                </div>
-              </section>
-              <section className={`${styles.sectionBlock} ${styles.activityBlock}`}>
-                <div className={styles.sectionTitle}><div><p className={styles.kicker}>Audit trail</p><h2>Recent activity</h2></div></div>
-                {activity.slice(0, 3).map((item) => <div className={styles.activityRow} key={item.time}><time>{item.time}</time><span><strong>{item.title}</strong><small>{item.detail}</small></span></div>)}
-              </section>
-            </div>
-          </div>
-        )}
-
-        {view === "shipments" && <ListView shipments={visibleShipments} onOpen={openShipment} />}
-        {view === "documents" && <DocumentsView notify={notify} />}
-        {view === "client" && <ClientView shipment={visibleShipments[0]} />}
-        {view === "driver" && <DriverView notify={notify} />}
-      </section>
-
-      {drawerOpen && <ShipmentDrawer shipment={selected} acknowledged={acknowledged} onClose={() => setDrawerOpen(false)} onAcknowledge={() => { setAcknowledged(true); notify("Shipment acknowledged in this preview."); }} />}
-      {toast && <div className={styles.toast} role="status"><CheckCircle weight="fill" /> {toast}</div>}
-    </main>
-  );
+  return <details><summary>Add movement</summary><form onSubmit={submit} className={styles.jobForm}>
+    {Array.from({ length: count }, (_, index) => <fieldset key={index}><legend>Stop {index + 1}</legend>
+      <label>Type <select name={`type${index}`} defaultValue={index === 0 ? "pickup" : "delivery"}><option value="pickup">Pickup</option><option value="delivery">Delivery</option><option value="terminal">Terminal</option><option value="depot">Depot</option><option value="customer">Customer</option><option value="border">Border</option><option value="other">Other</option></select></label>
+      <label>Name <input name={`name${index}`} required maxLength={160}/></label><label>Address <input name={`address${index}`} required maxLength={500}/></label></fieldset>)}
+    <button type="button" onClick={() => setCount((value) => Math.min(value + 1, 12))} disabled={count >= 12}>Add stop</button><button type="button" onClick={() => setCount((value) => Math.max(value - 1, 2))} disabled={count <= 2}>Remove last stop</button>
+    <label>Container reference (optional) <input name="containerReference" maxLength={32}/></label>
+    <fieldset><legend>Movement handling</legend>{["reefer","bonded","dangerous_goods"].map((item) => <label key={item}><input type="checkbox" name="handlingRequirements" value={item}/> {item.replaceAll("_"," ")}</label>)}</fieldset>
+    <button type="submit">Save movement</button>{message && <p role="alert">{message}</p>}</form></details>;
 }
 
-function ClientView({ shipment }: { shipment: Shipment }) {
-  return <div className={styles.content}><section className={styles.pageHeading}><div><p className={styles.kicker}>Client shipment tracking</p><h1>Your movements.</h1><p>A read-only view of shipments assigned to your organisation.</p></div></section><section className={styles.driverCard}><div className={styles.driverCardTop}><span><Truck/></span><div><p>{shipment.id} · {shipment.movement}</p><h2>{shipment.container}</h2><small>{shipment.state}</small></div><b>{shipment.deadline}</b></div><div className={styles.driverRoute}><i/><div><small>ROUTE</small><strong>{shipment.route}</strong><span>{shipment.deadlineLabel}</span></div><i/><div><small>NEXT UPDATE</small><strong>Movement milestone</strong><span>Updates appear after the operations team confirms them.</span></div></div></section><section className={styles.reviewNotice}><FileText/><div><strong>Authorised documents</strong><p>Only documents approved for your organisation appear here. Operational notes, internal alerts and other customers remain private.</p></div></section></div>;
+function ReadinessForm({ movementId, onChanged }: { movementId: string; onChanged: () => Promise<void> }) {
+  const [message, setMessage] = useState("");
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); const form = new FormData(event.currentTarget);
+    const response = await fetch("/api/operations/movements", { method: "PATCH", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action: "readiness", movementId, code: form.get("code"), documentId: form.get("documentId"), note: form.get("note") }) });
+    const result = await response.json().catch(() => ({})) as { error?: string };
+    setMessage(response.ok ? "Readiness fact recorded." : result.error ?? "Readiness fact could not be saved.");
+    if (response.ok) await onChanged();
+  }
+  return <details><summary>Record reviewed readiness fact</summary><form onSubmit={submit} className={styles.jobForm}>
+    <label>Fact <select name="code">{["cargo_checked","carrier_release","customs_cleared","terminal_available","empty_container_collected","vgm_cutoff","terminal_acceptance","reefer_setpoint","dangerous_goods_docs","bonded_docs"].map((code) => <option key={code} value={code}>{code.replaceAll("_"," ")}</option>)}</select></label>
+    <label>Verified document ID (required except cargo check) <input name="documentId"/></label><label>Review note <input name="note" required minLength={3} maxLength={500}/></label>
+    <button type="submit">Record fact</button>{message && <p role="status">{message}</p>}</form></details>;
 }
 
-function ShipmentTable({ shipments: rows, onOpen }: { shipments: Shipment[]; onOpen: (shipment: Shipment) => void }) {
-  return (
-    <div className={styles.tableWrap}>
-      <table>
-        <thead><tr><th>Shipment</th><th>Movement</th><th>Status</th><th>Critical deadline</th><th>Owner</th><th>Risk</th><th><span className={styles.srOnly}>Open</span></th></tr></thead>
-        <tbody>{rows.map((shipment) => <tr key={shipment.id}>
-          <td><button className={styles.shipmentName} onClick={() => onOpen(shipment)}><strong>{shipment.container}</strong><small>{shipment.id} · {shipment.customer}</small></button></td>
-          <td>{shipment.movement}</td><td><span className={styles.statusDot}><i />{shipment.state}</span></td>
-          <td><strong className={shipment.risk === "critical" ? styles.dangerText : ""}>{shipment.deadline}</strong><small className={styles.cellSub}>{shipment.deadlineLabel}</small></td>
-          <td>{shipment.owner}</td><td><span className={`${styles.risk} ${styles[shipment.risk.replace("-", "")]}`}>{shipment.risk.replace("-", " ")}</span></td>
-          <td><button className={styles.rowArrow} aria-label={`Open ${shipment.id}`} onClick={() => onOpen(shipment)}><ArrowRight /></button></td>
-        </tr>)}</tbody>
-      </table>
-    </div>
-  );
-}
-
-function ListView({ shipments: rows, onOpen }: { shipments: Shipment[]; onOpen: (shipment: Shipment) => void }) {
-  return <div className={styles.content}><section className={styles.pageHeading}><div><p className={styles.kicker}>Movement register</p><h1>Shipments</h1><p>Every active movement, deadline and accountable owner.</p></div></section><section className={styles.sectionBlock}><ShipmentTable shipments={rows} onOpen={onOpen} /></section></div>;
-}
-
-function DocumentsView({ notify }: { notify: (message: string) => void }) {
-  return <div className={styles.content}><section className={styles.pageHeading}><div><p className={styles.kicker}>Human verification</p><h1>Document review</h1><p>Extracted values remain drafts until an authorised person confirms them.</p></div><button className={styles.newButton} onClick={() => notify("Upload opened in preview mode; no file was transmitted.")}><FileArrowUp /> Upload source</button></section><section className={styles.sectionBlock}><div className={styles.documentList}>{documents.map((document) => <article key={document.name}><FileText /><div><strong>{document.name}</strong><small>{document.kind} · {document.reviewer}</small></div><span className={document.status === "Needs review" ? styles.needsReview : styles.verified}>{document.status}</span><button onClick={() => notify(`${document.name} opened in review preview.`)}>Review <ArrowRight /></button></article>)}</div></section><section className={styles.reviewNotice}><Warning /><div><strong>Readiness and last-free deadlines are never auto-confirmed.</strong><p>OCR suggestions display source evidence and confidence, but require a recorded human decision.</p></div></section></div>;
-}
-
-function DriverView({ notify }: { notify: (message: string) => void }) {
-  const job = shipments[2];
-  return <div className={styles.content}><section className={styles.pageHeading}><div><p className={styles.kicker}>Driver workspace</p><h1>One assigned job.</h1><p>Only work assigned to this driver identity appears here.</p></div></section><section className={styles.driverCard}><div className={styles.driverCardTop}><span><Truck /></span><div><p>{job.id} · {job.movement}</p><h2>{job.container}</h2><small>{job.state}</small></div><b>Today · 11:00</b></div><div className={styles.driverRoute}><i /><div><small>COLLECT</small><strong>Cape Town Port</strong><span>Collection window 10:30–11:00</span></div><i /><div><small>DELIVER</small><strong>Bellville, Cape Town</strong><span>Contact shown after secure sign-in</span></div></div><div className={styles.driverActions}><button onClick={() => notify("Job acknowledged in this preview.")}><Check /> Acknowledge job</button><button onClick={() => notify("Evidence picker opened in preview mode; no file was transmitted.")}><FileArrowUp /> Upload collection evidence</button></div></section></div>;
-}
-
-function ShipmentDrawer({ shipment, acknowledged, onClose, onAcknowledge }: { shipment: Shipment; acknowledged: boolean; onClose: () => void; onAcknowledge: () => void }) {
-  return <div className={styles.drawerBackdrop} onMouseDown={onClose}><aside className={styles.drawer} onMouseDown={(event) => event.stopPropagation()} aria-label="Shipment details"><header><div><p>{shipment.id} · {shipment.movement}</p><h2>{shipment.container}</h2></div><button onClick={onClose} aria-label="Close shipment"><X /></button></header><div className={styles.drawerAlert}><Warning /><div><small>{shipment.risk.toUpperCase()}</small><strong>{shipment.deadlineLabel}</strong><span>{shipment.exposure}</span></div>{shipment.risk === "critical" && !acknowledged && <button onClick={onAcknowledge}>Acknowledge</button>}</div><dl className={styles.shipmentFacts}><div><dt>Route</dt><dd>{shipment.route}</dd></div><div><dt>Owner</dt><dd>{shipment.owner}</dd></div><div><dt>Backup</dt><dd>{shipment.backup}</dd></div><div><dt>Verified source</dt><dd>{shipment.source}</dd></div></dl><section className={styles.timeline}><p className={styles.kicker}>Activity timeline</p><h3>Traceable from intake to handover</h3>{activity.map((item, index) => <div key={item.time}><span className={index === 0 ? styles.timelineActive : ""}><i /></span><time>{item.time}</time><p><strong>{item.title}</strong><small>{item.detail}</small></p></div>)}</section><footer><button onClick={onClose}>Close</button><button onClick={() => window.print()}>Export activity <ArrowRight /></button></footer></aside></div>;
+function CreateJobForm({ members, onCreated }: { members: Member[]; onCreated: () => Promise<void> }) {
+  const [pending, setPending] = useState(false); const [error, setError] = useState("");
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setPending(true); setError(""); const form = new FormData(event.currentTarget);
+    const response = await fetch("/api/operations/jobs", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ clientName: form.get("clientName"), customerReference: form.get("customerReference"), serviceType: form.get("serviceType"), direction: form.get("direction"), cargoSummary: form.get("cargoSummary"), containerReference: form.get("containerReference"), handlingRequirements: form.getAll("handlingRequirements"), primaryOwnerId: form.get("primaryOwnerId"), backupOwnerId: form.get("backupOwnerId"), stops: [{ type: "pickup", name: form.get("pickupName"), address: form.get("pickupAddress") }, { type: "delivery", name: form.get("deliveryName"), address: form.get("deliveryAddress") }] }) });
+    const result = await response.json().catch(() => ({})) as { error?: string }; setPending(false); if (!response.ok) { setError(result.error ?? "The job could not be created."); return; } await onCreated();
+  }
+  return <section className={styles.sectionBlock}><div className={styles.sectionTitle}><div><p className={styles.kicker}>Confirmed instruction</p><h2>Create job</h2></div></div><form className={styles.jobForm} onSubmit={submit}>
+    <label>Client name<input name="clientName" required maxLength={160} /></label><label>Customer reference<input name="customerReference" maxLength={160} /></label><label>Service<select name="serviceType"><option value="containerised">Containerised</option><option value="bulk">Bulk</option><option value="reefer">Reefer</option><option value="general_road">General road</option></select></label><label>Direction<select name="direction"><option value="import">Import</option><option value="export">Export</option><option value="domestic">Domestic</option><option value="cross_border">Cross-border</option></select></label><label className={styles.wideField}>Cargo summary<textarea name="cargoSummary" required maxLength={500} /></label><label>Container reference (optional)<input name="containerReference" maxLength={32} /></label>
+    <label>Primary owner<select name="primaryOwnerId" required defaultValue=""><option value="" disabled>Select owner</option>{members.map((member) => <option key={member.id} value={member.id}>{member.display_name}</option>)}</select></label><label>Backup owner<select name="backupOwnerId" required defaultValue=""><option value="" disabled>Select backup</option>{members.map((member) => <option key={member.id} value={member.id}>{member.display_name}</option>)}</select></label><label>Pickup name<input name="pickupName" required maxLength={160} /></label><label>Pickup address<input name="pickupAddress" required maxLength={500} /></label><label>Delivery name<input name="deliveryName" required maxLength={160} /></label><label>Delivery address<input name="deliveryAddress" required maxLength={500} /></label>
+    <fieldset className={styles.wideField}><legend>Handling requirements</legend>{["reefer","bonded","non_bonded","dangerous_goods"].map((value) => <label key={value}><input type="checkbox" name="handlingRequirements" value={value} /> {value.replaceAll("_", " ")}</label>)}</fieldset><button className={styles.newButton} type="submit" disabled={pending}>{pending ? "Creating…" : "Create job"}</button>{error && <p role="alert">{error}</p>}
+  </form></section>;
 }

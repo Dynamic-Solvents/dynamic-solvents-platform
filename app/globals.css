@@ -201,6 +201,9 @@ h2{font-size:clamp(2rem,3.5vw,3.35rem)}
 .contact-layout>div:first-child p{color:var(--muted)}
 .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:var(--soft);padding:32px}
 .contact-form .full{grid-column:1/-1}
+.form-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.form-status{min-height:1.4em;margin:0;font-size:.78rem}.form-status.success{color:#246c4d}.form-status.error{color:#a82822}.submit-button:disabled{cursor:wait;opacity:.65}
+.form-errors{grid-column:1/-1;border-left:3px solid #a82822;background:#fff4f2;color:#761c18;padding:14px 18px;font-size:.88rem}.form-errors ul{margin:8px 0 0;padding-left:20px}.form-errors li+li{margin-top:4px}.form-errors button{border:0;padding:0;background:transparent;color:inherit;text-align:left;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font:inherit}.form-errors button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .document-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .document-grid article{border:1px solid var(--line);padding:34px;display:flex;min-height:360px;flex-direction:column;align-items:flex-start}
 .document-grid svg{width:44px;height:44px;color:var(--blue-dark);margin-bottom:50px}
@@ -293,3 +296,53 @@ h1,h2,h3{font-family:"Archivo",Arial,sans-serif}
 @media(max-width:900px){.milestone-section{grid-template-columns:1fr;gap:30px}.milestone-section ol{max-width:760px}.hero-media [data-parallax]{transform:none!important}}
 @media(max-width:560px){.milestone-section{padding-top:54px;padding-bottom:54px}.milestone-section ol{grid-template-columns:1fr}.milestone-section li{min-height:0}.milestone-section li span{margin-bottom:22px}.hero-quote{width:auto}.footer-main a,.footer-main .footer-line,.footer-bottom{font-size:.84rem}}
 @media(max-width:820px){.contact-availability{flex-direction:column;padding-bottom:42px}}
+
+/* Homepage-only transparent navigation over the coastal freight hero. */
+.site-header-home-overlay{position:absolute;inset:0 0 auto;z-index:50;background:transparent;color:#132c4a;border:0;box-shadow:none}
+.site-header-home-overlay .header-inner{height:96px}
+.site-header-home-overlay .desktop-nav a,.site-header-home-overlay .staff-link,.site-header-home-overlay .menu-button{color:#132c4a;text-shadow:0 1px 10px rgba(255,255,255,.45)}
+.site-header-home-overlay .mobile-nav{background:rgba(247,250,252,.92);color:#132c4a;border-top:1px solid rgba(19,44,74,.16);backdrop-filter:blur(10px)}
+.site-header-home-overlay .mobile-nav>a:not(.button){border-color:rgba(19,44,74,.16)}
+
+/* Homepage hero: coastal regional-freight treatment from the selected concept. */
+.regional-hero{height:min(820px,100svh);min-height:650px;background:#dce7ee}
+.regional-hero .hero-media picture{position:absolute;inset:0}
+.regional-hero .hero-media img{object-position:center 54%;transform:none}
+.regional-hero .hero-media:after{background:linear-gradient(90deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.46) 37%,rgba(255,255,255,.05) 68%,rgba(255,255,255,.02) 100%)}
+.regional-hero .hero-title{left:max(38px,calc((100vw - 1420px)/2 + 30px));top:15%;max-width:min(850px,calc(100% - 96px))}
+.regional-hero .hero-title .eyebrow{color:#243f5f;font-size:.74rem;letter-spacing:.12em;margin-bottom:20px}
+.regional-hero .hero-title h1{max-width:850px;margin:0;color:#132c4a;font-family:"Archivo",Arial,sans-serif;font-size:clamp(3.25rem,6.3vw,5.4rem);font-weight:800;line-height:.9;letter-spacing:-.075em;text-transform:uppercase}
+.regional-hero .hero-title h1 i{color:#245383;font-style:normal}
+.regional-hero .hero-summary{max-width:550px;margin:24px 0 12px;color:#243b54;font-size:1.05rem;line-height:1.5}
+.regional-hero .hero-title strong{display:block;color:#223a53;font-size:.78rem;font-weight:700;letter-spacing:.03em;text-transform:none}
+.regional-hero .hero-quote{min-height:52px;margin-top:22px;padding-inline:26px;border-color:#1b4f7d;border-radius:999px;background:#1b4f7d;color:#fff;font-size:.88rem;font-weight:700;letter-spacing:0;text-transform:none}
+.regional-hero .hero-quote:hover,.regional-hero .hero-quote:focus-visible{transform:translateY(-1px);border-color:#143b5e;background:#143b5e;color:#fff}
+.regional-hero .hero-quote:focus-visible{outline:3px solid #132c4a;outline-offset:4px}
+.story-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);align-items:start}
+.story-grid .story-small,.story-grid .story-tall{height:auto;aspect-ratio:4/3}
+@media(max-width:900px){
+  .regional-hero{height:min(760px,100svh);min-height:640px}
+  .site-header-home-overlay .header-inner{height:82px;width:calc(100% - 28px)}
+  .regional-hero .hero-media img{object-position:72% 56%}
+  .regional-hero .hero-media:after{background:linear-gradient(180deg,rgba(247,250,252,.84) 0%,rgba(247,250,252,.62) 48%,rgba(247,250,252,.14) 100%)}
+  .regional-hero .hero-title{top:118px;left:24px;max-width:calc(100% - 48px)}
+  .regional-hero .hero-title h1{max-width:720px;font-size:clamp(3.1rem,7.6vw,5rem)}
+  .story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .story-copy{grid-column:1/-1}
+}
+@media(max-width:560px){
+  .regional-hero{height:min(720px,100svh);min-height:620px}
+  .regional-hero .hero-media img{object-position:76% 54%}
+  .regional-hero .hero-media:after{background:linear-gradient(180deg,rgba(247,250,252,.88) 0%,rgba(247,250,252,.68) 45%,rgba(247,250,252,.12) 100%),linear-gradient(90deg,rgba(247,250,252,.2),transparent 85%)}
+  .regional-hero .hero-title{top:108px;left:22px;max-width:calc(100% - 44px)}
+  .regional-hero .hero-title .eyebrow{margin-bottom:18px;font-size:.66rem}
+  .regional-hero .hero-title h1{font-size:clamp(2.35rem,10.2vw,3.35rem);line-height:.94;letter-spacing:-.065em}
+  .regional-hero .hero-summary{margin-top:22px;font-size:.96rem}
+  .regional-hero .hero-title strong{font-size:.73rem}
+  .regional-hero .hero-quote{margin-top:18px}
+  .story-grid{grid-template-columns:minmax(0,1fr);padding-top:48px}
+  .story-copy,.story-small,.story-tall{grid-column:1}
+}
+/* Careers listings, application form and private administration */
+.career-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px;text-align:left}.career-list article,.career-admin-card{border:1px solid #d9dee3;padding:24px;background:#fff}.career-list h3,.career-admin-card h3{margin:8px 0 16px;font-size:1.35rem}.career-list p,.career-admin-card p{line-height:1.5;color:var(--muted)}.career-detail,.career-admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}.career-detail h2{margin:0 0 15px}.career-detail h2:not(:first-child){margin-top:36px}.preserve-lines{white-space:pre-line;line-height:1.65}.career-form{display:grid;gap:15px;align-content:start}.career-form label{display:grid;gap:7px;font-weight:600}.career-form input:not([type=checkbox]),.career-form textarea,.career-admin select{width:100%;border:1px solid #aeb8c2;border-radius:3px;padding:12px;font:inherit;background:#fff}.career-form .consent{display:flex;align-items:flex-start;font-weight:400;line-height:1.4}.career-form .consent input{margin-top:4px}.career-form button{justify-self:start}.career-admin h1{font-size:clamp(2.2rem,5vw,4rem)}.career-admin-card{margin:12px 0}.career-admin-card button{margin-right:8px;margin-bottom:8px;padding:8px 13px;cursor:pointer}.career-applicants{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px}.career-applicants h2{grid-column:1/-1}@media(max-width:760px){.career-detail,.career-admin-grid{grid-template-columns:1fr}}
+.source-workspace h1{font-size:clamp(2.2rem,5vw,4rem)}.source-workspace section{margin-top:38px}.source-upload{max-width:560px}.source-ref-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}.source-ref-form label{display:grid;gap:6px}.source-ref-form input,.source-ref-form select,.source-workspace select{width:100%;padding:10px;border:1px solid #aeb8c2;background:#fff}.source-workspace button{cursor:pointer;padding:10px 15px;margin:8px 8px 0 0}.source-workspace .career-admin-card{overflow-wrap:anywhere}

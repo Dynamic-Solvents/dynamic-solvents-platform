@@ -54,6 +54,17 @@ test("server-renders the global footer and legal navigation", async () => {
     assert.match(html, new RegExp(`href="${href}"`));
 });
 
+test("renders the branded not-found page with a clear route home", async () => {
+  const response = await render("/this-page-does-not-exist");
+  assert.equal(response.status, 404);
+
+  const html = await response.text();
+  assert.match(html, /The page you are looking for is not here\./i);
+  assert.match(html, /address may be mistyped|page may have moved/i);
+  assert.match(html, /href="\/"[^>]*>Back to home<\/a>/i);
+  assert.match(html, /src="\/dynamic-solvents-logo\.png"[^>]*alt="Dynamic Solvents"/i);
+});
+
 test("stale image-optimizer requests fail safely without a hosting asset binding", async () => {
   const response = await render("/_vinext/image?url=%2Fhero-port-truck.png&w=640&q=75", {});
   assert.equal(response.status, 404);

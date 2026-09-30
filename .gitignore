@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/test-results/
+/playwright-report/
 
 # next.js
 /.next/
@@ -46,3 +48,6 @@ next-env.d.ts
 /qa-*.png
 /.playwright-cli/
 /output/
+
+# local Supabase CLI state
+/supabase/.temp/

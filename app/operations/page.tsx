@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { OperationsPortal } from "./OperationsPortal";
+import { requireStaffMembership } from "../../lib/supabase/auth";
 
 export const metadata: Metadata = {
-  title: "Operations Portal Preview",
-  description: "A non-production preview of the Dynamic Solvents shipment-control workspace.",
+  title: "Operations Portal",
+  description: "Private Dynamic Solvents operations workspace.",
   robots: { index: false, follow: false },
 };
 
-export default function OperationsPage() {
-  const identityConfigured = Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
-  );
-
-  return <OperationsPortal identityConfigured={identityConfigured} />;
+export default async function OperationsPage() {
+  const identity = await requireStaffMembership();
+  return <OperationsPortal
+    displayName={identity.membership.display_name}
+    email={identity.email}
+    role={identity.membership.role}
+  />;
 }

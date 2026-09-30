@@ -4,53 +4,41 @@ import test from "node:test";
 
 const operationsRoot = new URL("../app/operations/", import.meta.url);
 
-test("operations prototype is explicitly configuration-gated and non-production", async () => {
+test("operations workspace requires server-verified staff membership", async () => {
   const [page, portal] = await Promise.all([
     readFile(new URL("page.tsx", operationsRoot), "utf8"),
     readFile(new URL("OperationsPortal.tsx", operationsRoot), "utf8"),
   ]);
 
-  assert.match(page, /NEXT_PUBLIC_SUPABASE_URL/);
-  assert.match(page, /NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY/);
-  assert.match(portal, /Interface preview/);
-  assert.match(portal, /No live shipment data/);
-  assert.doesNotMatch(portal, /password/i);
-  assert.doesNotMatch(`${page}\n${portal}`, /Microsoft 365|MICROSOFT_/i);
-  assert.match(portal, /secure sign-in link/i);
-  assert.match(portal, /phone \/ WhatsApp/i);
+  assert.match(page, /requireStaffMembership/);
+  assert.match(portal, /Secure session/);
+  assert.match(portal, /No active jobs/);
+  assert.doesNotMatch(portal, /Interface preview|fictional shipment/i);
 });
 
-test("operations prototype exposes the no-miss control surfaces", async () => {
+test("operations workspace exposes the phase-one job workflow", async () => {
   const portal = await readFile(new URL("OperationsPortal.tsx", operationsRoot), "utf8");
 
-  assert.match(portal, /Action required/);
-  assert.match(portal, /Acknowledge/);
-  assert.match(portal, /Last free/);
-  assert.match(portal, /Document review/);
-  assert.match(portal, /Activity timeline/);
-  assert.match(portal, /Driver workspace/);
-  assert.match(portal, /Upload collection evidence/);
+  assert.match(portal, /New job/);
+  assert.match(portal, /\/api\/operations\/jobs/);
+  assert.match(portal, /Primary owner/);
+  assert.match(portal, /Backup owner/);
+  assert.match(portal, /Close with evidence/);
+  assert.doesNotMatch(portal, /DEMO-|fictional shipment/i);
 });
 
-test("operations prototype includes role-aware staff, client and driver views", async () => {
-  const [portal, data] = await Promise.all([
+test("portal administrators receive staff grant and management controls", async () => {
+  const [portal, panel] = await Promise.all([
     readFile(new URL("OperationsPortal.tsx", operationsRoot), "utf8"),
-    readFile(new URL("operations-data.ts", operationsRoot), "utf8"),
+    readFile(new URL("StaffAccessPanel.tsx", operationsRoot), "utf8"),
   ]);
-
-  for (const role of ["Director", "Operations controller", "Coordinator", "Client viewer", "Driver", "Finance"])
-    assert.match(portal, new RegExp(role));
-
-  assert.match(portal, /Client shipment tracking/i);
-  assert.match(portal, /authorised documents/i);
-  assert.match(portal, /read-only/i);
-
-  const clientView = portal.match(/function ClientView[\s\S]+?\n}\n\n(?=function ShipmentTable)/)?.[0] ?? "";
-  assert.doesNotMatch(clientView, /ShipmentTable|owner|backup|exposure|verified source|activity timeline/i);
-
-  assert.match(data, /DEMO-/);
-  assert.match(data, /Demo consignee/);
-  assert.doesNotMatch(data, /CPT8006642|Go Chill|Ocean Network Express/i);
+  assert.match(portal, /portal_admin/);
+  assert.match(portal, /StaffAccessPanel/);
+  assert.match(panel, /\/api\/staff\/invitations/);
+  assert.match(panel, /\/api\/staff\/access/);
+  assert.match(panel, /Grant access/);
+  assert.match(panel, /Save role/);
+  assert.match(panel, /Revoke/);
 });
 
 test("operations styles provide responsive and reduced-motion behavior", async () => {
