@@ -84,7 +84,8 @@ export const siteSpec: SiteSpec = {
     return {
       ...page,
       hero,
-      sections: page.sections.map((section) => {
+      sections: page.sections.filter(section => teamIsPublished
+        || !(["home", "about"].includes(page.key) && section.id === "people")).map((section) => {
         const blocks = copy?.sections.find((entry) => entry.id === section.id)?.blocks;
         return {
           ...section,

@@ -122,6 +122,20 @@ test("Team remains six empty profile records until real names, roles, biographie
   assert.doesNotMatch(team, /Chijioke|Suzan/);
 });
 
+test("complete Team profiles cannot publish without explicit release approval", async () => {
+  const [{ transpileModule, ModuleKind }, { runInNewContext }, source] = await Promise.all([
+    import("typescript"), import("node:vm"), readApp("public-site/team-content.ts"),
+  ]);
+  const profiles = Array.from({ length: 6 }, (_, index) => ({
+    id: `synthetic-${index}`, name: "Synthetic person", role: "Synthetic role", bio: "Test biography", image: "/synthetic-test-only.png",
+  }));
+  const output = { exports: {}, Array: { from: () => profiles } };
+  runInNewContext(transpileModule(source, { compilerOptions: { module: ModuleKind.CommonJS } }).outputText, output);
+  assert.ok(output.exports.teamMembers.every(member => member.name && member.role && member.bio && member.image));
+  assert.equal(output.exports.teamReleaseEnabled, false);
+  assert.equal(output.exports.teamIsPublished, false);
+});
+
 test("public metadata describes South Africa and sub-Saharan Africa without narrowing the region", async () => {
   const [layout, specText, navigationText] = await Promise.all([
     readApp("layout.tsx"), readDesign("SITE-SPEC.json"), readApp("public-site/navigation.json"),

@@ -1,0 +1,99 @@
+{
+  "date": "2026-10-04",
+  "timezone": "Africa/Johannesburg",
+  "version": 17,
+  "url": "https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site",
+  "readOnly": true,
+  "results": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "buttons": [
+        {
+          "label": "Request a quote",
+          "background": "rgb(40, 112, 163)",
+          "color": "rgb(255, 255, 255)",
+          "border": "rgb(40, 112, 163)",
+          "size": {
+            "width": 350,
+            "height": 48.390625
+          },
+          "opacity": "1"
+        },
+        {
+          "label": "Explore services",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(40, 112, 163)",
+          "border": "rgb(40, 112, 163)",
+          "size": {
+            "width": 350,
+            "height": 48.390625
+          },
+          "opacity": "1"
+        }
+      ],
+      "homePeople": "People who take care of the details.\n\nClear communication, practical planning and accountability support every enquiry.\n\nKnow the cargo\n\nListen, ask the right questions and focus on what needs to move.\n\nClarify the route\n\nReview collection, delivery, handling and documentation requirements.\n\nKeep the next step clear\n\nCommunicate what is required before arrangements are confirmed.",
+      "teamLinkCount": 0,
+      "overflow": false,
+      "loader": {
+        "text": "Loading page",
+        "art": {
+          "width": 249.59375,
+          "height": 249.59375
+        },
+        "motion": "orbit"
+      },
+      "aboutStatus": 200,
+      "aboutPeople": "People behind the plan.\n\nExplore the people and working principles behind Dynamic Solvents.\n\nCareers",
+      "teamStatus": 404,
+      "teamDocumentTitle": "Dynamic Solvents | Freight across sub-Saharan Africa"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "buttons": [
+        {
+          "label": "Request a quote",
+          "background": "rgb(40, 112, 163)",
+          "color": "rgb(255, 255, 255)",
+          "border": "rgb(40, 112, 163)",
+          "size": {
+            "width": 195,
+            "height": 48.390625
+          },
+          "opacity": "1"
+        },
+        {
+          "label": "Explore services",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(40, 112, 163)",
+          "border": "rgb(40, 112, 163)",
+          "size": {
+            "width": 197,
+            "height": 48.390625
+          },
+          "opacity": "1"
+        }
+      ],
+      "homePeople": "People who take care of the details.\n\nClear communication, practical planning and accountability support every enquiry.\n\nKnow the cargo\n\nListen, ask the right questions and focus on what needs to move.\n\nClarify the route\n\nReview collection, delivery, handling and documentation requirements.\n\nKeep the next step clear\n\nCommunicate what is required before arrangements are confirmed.",
+      "teamLinkCount": 0,
+      "overflow": false,
+      "loader": {
+        "text": "Loading page",
+        "art": {
+          "width": 320,
+          "height": 320
+        },
+        "motion": "orbit"
+      },
+      "aboutStatus": 200,
+      "aboutPeople": "People behind the plan.\n\nExplore the people and working principles behind Dynamic Solvents.\n\nCareers",
+      "teamStatus": 404,
+      "teamDocumentTitle": "Dynamic Solvents | Freight across sub-Saharan Africa"
+    }
+  ]
+}

@@ -819,7 +819,8 @@
 
 /* Portalled outside animated public ancestors: genuine pending navigation only. */
 .ps-navigation-loading{box-sizing:border-box;position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:#143650;color:#f6f5f0;pointer-events:auto;font-family:"Inter Tight",Arial,sans-serif;animation:ps-loader-enter 160ms ease both}
-.ps-navigation-loading .ps-loader-art{display:block;flex:none;width:min(320px,64vw,62vh);width:min(320px,64vw,62dvh);height:auto;overflow:visible}
+.ps-navigation-loading .ps-loader-art{display:block;flex:none;width:min(128px,40vw,44vh);width:min(128px,40vw,44dvh);height:auto;overflow:visible}
+@media(min-width:600px){.ps-navigation-loading .ps-loader-art{width:min(160px,32vw,44vh);width:min(160px,32vw,44dvh)}}
 .ps-loader-road{fill:none;stroke:#54acff;stroke-width:6;opacity:.2}
 .ps-loader-road-line{fill:none;stroke:#54acff;stroke-width:1.5}
 .ps-loader-orbit{transform-origin:180px 180px}
@@ -831,7 +832,7 @@
 .ps-loader-cabin{fill:#54acff;stroke:#f6f5f0;stroke-width:1}
 .ps-loader-windshield{fill:#143650}
 .ps-loader-lights{fill:none;stroke:#f6f5f0;stroke-width:1.5}
-.ps-navigation-loading p{font-size:16px;line-height:24px;margin:20px 0 0;text-align:center}
+.ps-navigation-loading .ps-loader-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
 @keyframes ps-truck-orbit{to{transform:rotate(360deg)}}
 @keyframes ps-loader-enter{from{opacity:0}to{opacity:1}}
 @starting-style{
@@ -867,6 +868,11 @@
 @media(hover:hover) and (pointer:fine){.public-site .ps-action:hover svg{transform:translateX(3px)}}
 
 .public-site .ps-hero-actions .ps-button>svg{width:20px;height:20px;flex:none}
+/* The Home secondary action stays readable over every photograph crop. */
+.public-site[data-page="home"] #public-opening .ps-hero-actions .ps-button-quiet{background:#f6f5f0;color:#143650;border:2px solid #143650;padding-block:11px;min-height:48px;font-size:16px;font-weight:700}
+.public-site[data-page="home"] #public-opening .ps-hero-actions .ps-button-quiet:focus-visible{outline:3px solid #143650;outline-offset:3px;box-shadow:0 0 0 3px #f6f5f0}
+@media(hover:hover) and (pointer:fine){.public-site[data-page="home"] #public-opening .ps-hero-actions .ps-button-quiet:hover{background:#eae9e3;border-color:#143650;color:#143650}}
+.public-site[data-page="home"] #public-opening .ps-hero-actions .ps-button-quiet:active{background:#eae9e3;border-color:#143650;color:#143650}
 .public-site[data-page="login"] .ps-main{background:var(--ps-ivory)}
 .public-site .ps-legal-status{margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--ps-rule);scroll-margin-top:112px}
 .public-site .ps-legal-status p{max-width:78ch;font-size:14px;line-height:22px;margin:0}

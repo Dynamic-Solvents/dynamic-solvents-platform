@@ -56,6 +56,7 @@ test("server-renders all approved public routes from complete page data", async 
     assert.match(html, /class="ps-footer"/, `${path} includes the shared footer`);
     assert.match(html, /href="(?:https:\/\/[^"\s]+)?\/dynamic-solvents-logo\.png"/, `${path} uses the genuine logo`);
     assert.doesNotMatch(html, /data-page="coming-soon"|Your site is taking shape|react-loading-skeleton/i);
+    assert.doesNotMatch(html, /href="\/meet-the-team"/, `${path} does not advertise the withheld Team page`);
   }
 });
 
@@ -99,8 +100,12 @@ test("stale image-optimizer requests fail safely without a hosting asset binding
 });
 
  test("deferred Team is not published or advertised", async () => {
-   const home = await (await render()).text();
-   assert.doesNotMatch(home, /href="\/meet-the-team"/);
+   for (const [path, retained] of [["/", ["services", "coverage", "process", "resources", "cta"]], ["/about", ["approach", "facts", "principles", "region", "cta"]]]) {
+     const html = await (await render(path)).text();
+     assert.doesNotMatch(html, /href="\/meet-the-team"/);
+     assert.doesNotMatch(html, /<section\b[^>]*\bid="people"/, `${path} omits the Team teaser markup`);
+     for (const id of retained) assert.match(html, new RegExp(`<section\\b[^>]*\\bid="${id}"`), `${path} retains ${id}`);
+   }
    assert.equal((await render("/meet-the-team")).status, 404);
  });
  test("expanded legal text and real source links are present in server HTML", async () => {

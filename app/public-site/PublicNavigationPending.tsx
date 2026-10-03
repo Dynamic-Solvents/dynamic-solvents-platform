@@ -61,7 +61,7 @@ function LoadingSurface({ visible, tokenId }: { visible: boolean; tokenId: numbe
         </g>
       </g>
     </svg>
-    <p>Loading page</p>
+    <span className="ps-loader-status">Loading</span>
   </div>;
 }
 

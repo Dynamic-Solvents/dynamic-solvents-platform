@@ -6,5 +6,8 @@ export const teamMembers = Array.from({ length: 6 }, (_, index) => ({
   image: null as string | null,
 }));
 
-export const teamIsPublished = teamMembers.length > 0
+// Profiles stay private until a separate instruction approves their public release.
+export const teamReleaseEnabled = false;
+
+export const teamIsPublished = teamReleaseEnabled && teamMembers.length > 0
   && teamMembers.every(member => Boolean(member.name && member.role && member.bio && member.image));
