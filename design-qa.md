@@ -23,3 +23,5 @@ After these corrections, the application was rebuilt and recaptured. The respons
 The old prototype reserves screen height for body sections; that spacing is superseded by PLAN-REVISION.md. Native form controls, the specified shorter field/section spacing, richer legal text and deferred Team links are deliberate differences. Full and focused comparisons in `qa/` retain those contexts.
 
 Remaining factual, operational and dependency exceptions are recorded separately in `docs/release/public-site-incorporation-result-2026-10-03.md` and `FINAL-VALIDATION.json`; this visual pass does not turn them into production-acceptance results.
+
+Final hosted-cookie disclosure follow-up: the observed essential Cloudflare security cookie is documented. Typecheck and all nine rendered tests (including a fresh build) pass again; focused 320/390/1440px cookie layouts pass with zero overflow/page errors and their screenshots were inspected. No P0/P1/P2 presentation discrepancy remains.

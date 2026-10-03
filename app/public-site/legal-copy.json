@@ -769,7 +769,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "This public website uses no optional analytics or advertising cookies. Essential cookies support authorised sign-in when requested, and browser storage records your cookie-notice choice. Requested driver features also use device storage for offline assignments and reports."
+                "text": "This public website uses no optional analytics or advertising cookies. Essential hosting protection may set a Cloudflare security cookie. Essential cookies also support authorised sign-in when requested, and browser storage records your cookie-notice choice. Requested driver features also use device storage for offline assignments and reports."
               }
             ]
           },
@@ -803,6 +803,24 @@
               {
                 "type": "text",
                 "text": "The public notice record is checked for version and expiry on reading. Clearing browser site data removes it; blocking storage leaves an in-memory fallback for the visit. The authenticated and driver inventory remains subject to final runtime verification and company retention confirmation."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The hosted public site was observed setting __cf_bm for security. Cloudflare describes this cookie as expiring after 30 minutes of continuous inactivity. See the "
+              },
+              {
+                "type": "link",
+                "text": "hosting provider’s cookie documentation",
+                "href": "https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/"
+              },
+              {
+                "type": "text",
+                "text": " for its purpose and handling. This is hosting protection, not optional analytics or advertising."
               }
             ]
           }

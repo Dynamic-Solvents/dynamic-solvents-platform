@@ -75,7 +75,8 @@
     "consentLoadingChecks": 18,
     "navigationLegalCases": 30,
     "horizontalOverflow": 0,
-    "pageErrors": 0
+    "pageErrors": 0,
+    "hostingCookieFocusedCases": 3
   },
   "legal": {
     "documents": 6,
@@ -87,7 +88,8 @@
       "Information Officer designation/contact/registration",
       "retention schedule",
       "request ownership and complete processor/transfer arrangements"
-    ]
+    ],
+    "hostingSecurityCookie": "__cf_bm observed in live response; HttpOnly/Secure, observed 30-minute expiry; official Cloudflare documentation checked200"
   },
   "deferred": {
     "team": "Source and six null records retained; route404 and excluded from navigation/sitemap",
