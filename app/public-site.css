@@ -681,8 +681,8 @@
   .public-site .ps-header[data-public-navigation] .ps-header-inner{gap:16px}
   .public-site .ps-header[data-public-navigation] .ps-brand,.public-site .ps-header[data-public-navigation] .ps-brand img{width:64px;height:auto}
   .public-site .ps-header[data-public-navigation] .ps-desktop-nav,.public-site .ps-header[data-public-navigation] .ps-login-link{display:none}
-  .public-site .ps-header[data-public-navigation] .ps-header-quote{margin-left:auto;padding-inline:16px;min-height:48px;font-size:16px;width:auto;max-width:none}
-  .public-site .ps-header[data-public-navigation] .ps-mobile-menu{display:block;position:static;color:inherit}
+  .public-site .ps-header[data-public-navigation] .ps-header-quote{display:none}
+  .public-site .ps-header[data-public-navigation] .ps-mobile-menu{display:block;position:static;color:inherit;margin-left:auto}
   .public-site .ps-header[data-public-navigation] .ps-mobile-menu>summary{display:grid;place-items:center;width:48px;height:48px;min-height:48px;position:relative;border-radius:4px;padding:0}
   .public-site .ps-header[data-public-navigation] .ps-menu-toggle-icons{position:relative;width:24px;height:24px;display:block}
   .public-site .ps-header[data-public-navigation] .ps-menu-toggle-icons svg{position:absolute;inset:0;width:24px;height:24px;display:block;transition:opacity 300ms var(--ps-nav-ease),transform 300ms var(--ps-nav-ease)}

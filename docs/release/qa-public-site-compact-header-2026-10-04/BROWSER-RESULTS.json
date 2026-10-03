@@ -1,0 +1,105 @@
+{
+  "base": "http://127.0.0.1:4192",
+  "results": [
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "collapsed": true,
+      "headerQuoteVisible": false,
+      "menuQuoteRetained": true
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "collapsed": true,
+      "headerQuoteVisible": false,
+      "menuQuoteRetained": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "collapsed": true,
+      "headerQuoteVisible": false,
+      "menuQuoteRetained": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "collapsed": true,
+      "headerQuoteVisible": false,
+      "menuQuoteRetained": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "collapsed": true,
+      "headerQuoteVisible": false,
+      "menuQuoteRetained": true
+    },
+    {
+      "viewport": [
+        1099,
+        900
+      ],
+      "collapsed": true,
+      "headerQuoteVisible": false,
+      "menuQuoteRetained": true
+    },
+    {
+      "viewport": [
+        1100,
+        900
+      ],
+      "collapsed": false,
+      "headerQuoteVisible": true,
+      "menuQuoteRetained": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "collapsed": false,
+      "headerQuoteVisible": true,
+      "menuQuoteRetained": true
+    },
+    {
+      "viewport": [
+        1440,
+        500
+      ],
+      "collapsed": true,
+      "headerQuoteVisible": false,
+      "menuQuoteRetained": true
+    },
+    {
+      "viewport": [
+        1440,
+        501
+      ],
+      "collapsed": false,
+      "headerQuoteVisible": true,
+      "menuQuoteRetained": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "collapsed": true,
+      "headerQuoteVisible": false,
+      "menuQuoteRetained": true
+    }
+  ],
+  "errors": []
+}

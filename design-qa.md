@@ -35,3 +35,15 @@ Seven destinations pass actual Chrome 200% tab zoom. All 23 retained consent/loa
 Complete synthetic profiles cannot bypass the false Team release flag. Server-rendered checks cover absent teaser markup/links, retained neighbouring sections, Team 404 and sitemap omission. Typecheck passes; lint has zero errors and eleven unchanged prototype warnings, with zero findings in changed files/new QA scripts. UI 44/44; domain 67/67; rendered tests and fresh build 9/9.
 
 This pass covers presentation/interaction in Chromium; physical Safari and the existing separate production mail-delivery, staff-MFA acceptance and company-domain tracks are not newly certified.
+
+## Published verification
+
+The same checked source is live as public Sites version 18. All 41 focused browser checks pass again on the public origin. Four clean unstubbed navigations have no console/page errors or failed assets. Publication and live evidence are in the scoped release directory. No application code changed after the local pass.
+
+## Subsequent compact-header amendment — 4 October 2026
+
+The user's subsequent request supersedes the retained Quote button in collapsed header states. Only the shared collapse media rule changes: hide `.ps-header-quote` and move `.ps-mobile-menu` to the right with an automatic left margin. Expanded desktop navigation, hero quote actions and the Quote link inside the compact menu remain available.
+
+Source/render evidence: `qa-public-site-loader-cta-team-2026-10-04/live/home-390.png` and `qa-public-site-compact-header-2026-10-04/header-390x844.png`, combined at 804 × 844 pixels in `comparison-mobile.png` and opened together. Both inputs use 390 × 844 CSS pixels, density 1. The latest image intentionally removes the header Quote action; typography, photography, logo, hero composition and the readable secondary button match. Desktop 1440 × 900 and landscape 844 × 390 captures were also opened. No new image assets or font/colour changes; no P0/P1/P2 findings.
+
+Eleven browser cases pass, covering 320/360/390/768/1024 widths, both 1099/1100 width boundary states, 1440 × 500/501 height boundary states, ordinary desktop and landscape. Hidden header action is skipped in keyboard focus; the menu Quote link and Escape close remain functional; no overflow/page errors. UI 44/44 and rendered tests/fresh build 9/9 pass. Final result remains passed for the revised header.
