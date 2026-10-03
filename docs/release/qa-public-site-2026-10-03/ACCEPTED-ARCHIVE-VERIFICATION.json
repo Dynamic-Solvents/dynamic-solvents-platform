@@ -1,0 +1,19 @@
+{
+  "archive": "/workspace/dynamic-solvents-sites-release/outputs/dynamic-solvents-public-release-2026-10-03-final.tar",
+  "sha256": "de752cb2cb3895e3024d97b27d943b6438a6da9886a4a7a94799ad0334221813",
+  "bytes": 41246720,
+  "files": 487,
+  "roots": [
+    ".openai",
+    "dist"
+  ],
+  "workerEntry": "dist/server/index.js",
+  "source": "Packaging script output; all 487 file hashes match the frozen final build with supported folder layout",
+  "credentialFindings": 0,
+  "excluded": [
+    "source",
+    "design/reference packs",
+    "environment files",
+    "local .wrangler preview state"
+  ]
+}
