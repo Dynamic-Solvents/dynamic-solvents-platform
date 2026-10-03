@@ -1,0 +1,19 @@
+
+> site-creator-vinext-starter@0.1.0 test:production-smoke
+> playwright test --config playwright.config.mjs
+
+[WebServer] ▲ [WARNING] Proxy environment variables detected. We'll use your proxy for fetch requests.
+[WebServer] 
+[WebServer] 
+
+Running 5 tests using 1 worker
+
+(node:135100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/production-smoke.spec.mjs:3:1 › verified invitation fragment reaches account setup using runtime public configuration (1.9s)
+  ✓  2 tests/production-smoke.spec.mjs:24:1 › temporary handoff failure offers retry without calling the link expired (1.3s)
+  ✓  3 tests/production-smoke.spec.mjs:49:1 › production Worker serves CSS, JavaScript, and media with correct content types (2.2s)
+  ✓  4 tests/production-smoke.spec.mjs:96:1 › mobile navigation hydrates and the branded 404 returns home (2.4s)
+  ✓  5 tests/production-smoke.spec.mjs:116:1 › enquiry validation names invalid fields, associates errors, and preserves entries (2.0s)
+
+  5 passed (18.4s)

@@ -97,12 +97,12 @@ test("mobile navigation hydrates and the branded 404 returns home", async ({ pag
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/", { waitUntil: "networkidle" });
 
-  const menuButton = page.getByRole("button", { name: "Toggle navigation" });
+  const menuButton = page.locator('.ps-mobile-menu > summary');
   await expect(menuButton).toBeVisible();
   await expect(menuButton).toHaveAttribute("aria-expanded", "false");
   await menuButton.click();
   await expect(menuButton).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Compact primary navigation" })).toBeVisible();
 
   const notFoundResponse = await page.goto("/this-page-does-not-exist", { waitUntil: "networkidle" });
   expect(notFoundResponse?.status()).toBe(404);
@@ -110,12 +110,12 @@ test("mobile navigation hydrates and the branded 404 returns home", async ({ pag
   await expect(page.getByRole("img", { name: "Dynamic Solvents" })).toBeVisible();
   await page.getByRole("link", { name: "Back to home" }).click();
   await expect(page).toHaveURL(new URL("/", baseURL).toString());
-  await expect(page.getByRole("button", { name: "Toggle navigation" })).toBeVisible();
+  await expect(page.locator('.ps-mobile-menu > summary')).toBeVisible();
 });
 
 test("enquiry validation names invalid fields, associates errors, and preserves entries", async ({ page }) => {
   await page.goto("/contact", { waitUntil: "networkidle" });
-  const form = page.locator("form.contact-form");
+  const form = page.locator("form.ps-contact-form");
   await form.evaluate((element) => {
     element.noValidate = true;
     element.querySelectorAll("[required]").forEach((control) => control.removeAttribute("required"));

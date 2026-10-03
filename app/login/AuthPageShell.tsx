@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { SiteFooter, SiteHeader } from "../site-components";
+import { PublicFrame } from "../public-site/PublicPage";
 import styles from "./login.module.css";
 
 export function AuthPageShell({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
-  return <><SiteHeader /><main className={styles.page}><div className={styles.layout}>
+  return <PublicFrame includeMotion={false}><div id="public-opening" className={styles.page}><div className={styles.layout}>
     <section className={styles.formPanel} aria-labelledby="auth-title"><div className={styles.formContent}>
       <p className={styles.eyebrow}>Dynamic Solvents workspace</p>
       <h1 id="auth-title">{title}</h1>
@@ -23,5 +23,5 @@ export function AuthPageShell({ title, intro, children }: { title: string; intro
       </div>
       <small className={styles.imageNote}>Illustrative image</small>
     </aside>
-  </div></main><SiteFooter /></>;
+  </div></div></PublicFrame>;
 }

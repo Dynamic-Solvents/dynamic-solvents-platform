@@ -148,7 +148,7 @@ export function EnquiryForm({ kind, className, children }: { kind: "contact" | "
   }
 
   const errorEntries = Object.entries(fieldErrors);
-  return <form ref={formRef} className={className} onSubmit={submit} onInvalid={handleInvalid} onChange={handleChange} aria-busy={status === "sending"}>
+  return <form ref={formRef} className={className} onSubmit={submit} onInvalid={handleInvalid} onChange={handleChange} aria-busy={status === "sending"} data-no-motion="">
     <label className="form-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
     {errorEntries.length > 0 && <div className="form-errors" role="alert" aria-labelledby={`enquiry-${kind}-errors-title`}>
       <strong id={`enquiry-${kind}-errors-title`}>Please check these details:</strong>
@@ -157,7 +157,7 @@ export function EnquiryForm({ kind, className, children }: { kind: "contact" | "
       </li>)}</ul>
     </div>}
     {children}
-    <button className="button button-primary submit-button" type="submit" disabled={status === "sending"}>
+    <button className="ps-button ps-button-primary submit-button" type="submit" disabled={status === "sending"}>
       {status === "sending" ? "Sending…" : "Send enquiry"}
     </button>
     <p className={`form-status ${status}`} role="status" aria-live="polite">{message}</p>

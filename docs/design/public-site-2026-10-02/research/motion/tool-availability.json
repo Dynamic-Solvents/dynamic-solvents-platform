@@ -1,0 +1,84 @@
+{
+  "checkedAt": "2026-10-02",
+  "scope": "Read-only installed-capability checks; no dependencies or skills installed.",
+  "cloudSkillCount": 177,
+  "executorSkillCount": 0,
+  "sourceNamedSkillsPresent": [],
+  "sourceNamedMcpToolsPresent": [],
+  "namedPackSkills": [
+    "brand-intake",
+    "motion-brief-writer",
+    "launch-video",
+    "apple-launch-film",
+    "vox-explainer",
+    "animated-chart",
+    "milestone-reveal",
+    "motion-effects",
+    "title-sequence-3d",
+    "model-showdown",
+    "newsletter-promo",
+    "loop-cover",
+    "reel-export"
+  ],
+  "availableSeparateRelatedSkills": [
+    {
+      "name": "creative-production:intake",
+      "package": "skill://Plugin_9e6ca248b5248191ac8c599038990ad9/intake"
+    },
+    {
+      "name": "creative-production:produce",
+      "package": "skill://Plugin_9e6ca248b5248191ac8c599038990ad9/produce"
+    },
+    {
+      "name": "figma:figma-implement-motion",
+      "package": "skill://plugin_connector_68df038e0ba48191908c8434991bbac2/figma-implement-motion"
+    },
+    {
+      "name": "figma:figma-use-motion",
+      "package": "skill://plugin_connector_68df038e0ba48191908c8434991bbac2/figma-use-motion"
+    }
+  ],
+  "installedProjectPackages": {
+    "gsap": "3.15.0",
+    "@playwright/test": "1.63.0",
+    "playwright": "1.63.0"
+  },
+  "declaredProjectPackages": {
+    "gsap": "^3.13.0"
+  },
+  "notResolvedProjectPackages": [
+    "hyperframes",
+    "remotion",
+    "three",
+    "motion",
+    "framer-motion"
+  ],
+  "commands": {
+    "hyperframes": null,
+    "claude": null,
+    "ffmpeg": "/usr/bin/ffmpeg",
+    "ffprobe": "/usr/bin/ffprobe"
+  },
+  "python": {
+    "numpyAvailable": true
+  },
+  "standardSkillDirectories": {
+    "projectAgents": "absent",
+    "projectClaude": "absent",
+    "workspaceAgents": "absent",
+    "workspaceClaude": "absent",
+    "homeAgents": "absent",
+    "homeClaude": "absent",
+    "homeCodex": [
+      "builtins",
+      "remote-skills"
+    ]
+  },
+  "captionClaimsNotRuntimeProof": [
+    "Claude Opus 5.5",
+    "Claude Code",
+    "After Effects absence",
+    "60fps rendered output",
+    "motion quality ratings"
+  ]
+}

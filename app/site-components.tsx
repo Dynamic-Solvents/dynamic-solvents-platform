@@ -2,214 +2,199 @@
 
 import Image from "./site-image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { EnquiryForm } from "./enquiry-form";
 import {
-  ArrowRight,
-  Buildings,
-  CalendarBlank,
-  CaretDown,
-  Check,
-  ClipboardText,
-  DownloadSimple,
-  EnvelopeSimple,
-  FileText,
-  GlobeHemisphereEast,
-  List,
-  MapPin,
-  Package,
-  Phone,
-  ShieldCheck,
-  Snowflake,
-  Truck,
-  Warning,
-  X,
+  ArrowRight, Buildings, CalendarBlank, CaretDown, Check, ClipboardText, DownloadSimple,
+  EnvelopeSimple, FileText, GlobeHemisphereEast, List, MapPin, Package, Phone,
+  ShieldCheck, Snowflake, Truck, Warning, X, UserCircle,
 } from "@phosphor-icons/react";
+import { publicControls, publicFacts, publicFooter, publicNavigation, type MenuLink } from "./public-site/navigation";
 
-const nav = [
-  ["About", "/about"],
-  ["Services", "/services"],
-  ["Industries", "/industries"],
-  ["Safety & Compliance", "/safety-compliance"],
-  ["Resources", "/resources"],
-  ["Careers", "/careers"],
-  ["Contact", "/contact"],
-];
+type HeaderProps = { overlayForHomeHero?: boolean; theme?: "light" | "dark"; mobileTheme?: "light" | "home" };
+type GroupLink = MenuLink & { description?: string };
+type MenuColumn = { label: string; links: GroupLink[] };
+type NavigationShape = {
+  company: GroupLink[];
+  services: { overview: GroupLink; groups: MenuColumn[]; support: GroupLink[] };
+  resources: { overview: GroupLink; groups: MenuColumn[] };
+  coverage: GroupLink; contact: GroupLink; login: GroupLink; primary: GroupLink;
+};
+const nav = publicNavigation as unknown as NavigationShape;
+const footer = publicFooter as unknown as { summary: string; company: MenuLink[]; explore: MenuLink[]; resources: MenuLink[]; legal: MenuLink[]; copyright: string };
+const facts = publicFacts as unknown as { company: string; location: string; telephone: string; telephoneHref: string; email: string; emailHref: string; whatsapp: string; whatsappHref: string; hours: string };
+const controls = publicControls as unknown as { narrowQuoteLabel: string };
 
-export function SiteHeader({ overlayForHomeHero = false }: { overlayForHomeHero?: boolean }) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <header className={`site-header${overlayForHomeHero ? " site-header-home-overlay" : ""}`}>
-      <div className="header-inner">
-        <Link href="/" className="brand" aria-label="Dynamic Solvents home">
-          <Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" priority />
-        </Link>
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          {nav.map(([label, href]) => (
-            <Link key={href} href={href}>{label}</Link>
-          ))}
-        </nav>
-        <Link className="staff-link" href="/login">Login</Link>
-        <Link className="button button-primary header-quote" href="/request-a-quote">
-          Start an enquiry
-        </Link>
-        <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation">
-          {open ? <X /> : <List />}
-        </button>
-      </div>
-      {open && (
-        <nav className="mobile-nav" aria-label="Mobile navigation">
-          {nav.map(([label, href]) => (
-            <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
-          ))}
-          <Link href="/login" onClick={() => setOpen(false)}>Login</Link>
-          <Link className="button button-primary" href="/request-a-quote" onClick={() => setOpen(false)}>Request a quote</Link>
-        </nav>
-      )}
-    </header>
-  );
+function SiteLink({ entry, onClick, className, children }: { entry: MenuLink; onClick?: () => void; className?: string; children?: ReactNode }) {
+  const content = children ?? entry.label;
+  return entry.href.startsWith("http") || entry.href.startsWith("mailto:") || entry.href.startsWith("tel:")
+    ? <a href={entry.href} onClick={onClick} className={className} target={entry.href.startsWith("http") ? "_blank" : undefined} rel={entry.href.startsWith("http") ? "noreferrer" : undefined}>{content}</a>
+    : <Link href={entry.href} onClick={onClick} className={className}>{content}</Link>;
 }
 
+function MenuPanel({ overview, groups, support, onNavigate }: { overview: GroupLink; groups: MenuColumn[]; support?: GroupLink[]; onNavigate: () => void }) {
+  return <div className="ps-menu-position"><div className="ps-menu-panel" role="region" aria-label={overview.label + " links"}>
+    <SiteLink entry={overview} onClick={onNavigate} className="ps-menu-overview"><FileText aria-hidden="true" /><span><strong>{overview.label}</strong><small>{overview.description}</small></span><ArrowRight aria-hidden="true" /></SiteLink>
+    <div className="ps-menu-columns">{groups.map((group) => <div key={group.label} className="ps-menu-column">
+      <h3>{group.label}</h3>
+      {group.links.map((entry) => <SiteLink key={entry.href} entry={entry} onClick={onNavigate} className="ps-menu-entry"><span><strong>{entry.label}</strong>{entry.description && <small>{entry.description}</small>}</span><ArrowRight aria-hidden="true" /></SiteLink>)}
+    </div>)}</div>
+    {support && <div className="ps-menu-support">{support.map((entry) => <SiteLink key={entry.href} entry={entry} onClick={onNavigate} className="ps-menu-entry"><span><strong>{entry.label}</strong></span><ArrowRight aria-hidden="true" /></SiteLink>)}</div>}
+  </div></div>;
+}
+
+function SimpleMenuPanel({ links, label, onNavigate }: { links: GroupLink[]; label: string; onNavigate: () => void }) {
+  return <div className="ps-menu-position"><div className="ps-menu-panel ps-company-panel" role="region" aria-label={label + " links"}>
+    {links.map((entry) => <SiteLink key={entry.href} entry={entry} onClick={onNavigate} className="ps-menu-entry"><span><strong>{entry.label}</strong></span><ArrowRight aria-hidden="true" /></SiteLink>)}
+  </div></div>;
+}
+
+export function SiteHeader({ overlayForHomeHero = false, theme, mobileTheme }: HeaderProps) {
+  const pathname = usePathname();
+  const headerRef = useRef<HTMLElement | null>(null);
+  const activeTheme = theme ?? "light";
+  const compactTheme = mobileTheme ?? (overlayForHomeHero ? "home" : "light");
+
+  function closeAll() {
+    headerRef.current?.querySelectorAll("details[open]").forEach((element) => { (element as HTMLDetailsElement).open = false; });
+  }
+  function closeSummaryFocus(event: ReactKeyboardEvent<HTMLElement>) {
+    if (event.key !== "Escape") return;
+    const details = (event.target as HTMLElement).closest("details");
+    if (!details?.open) return;
+    event.preventDefault();
+    const shouldReturn = details.contains(document.activeElement);
+    details.open = false;
+    if (shouldReturn) details.querySelector("summary")?.focus();
+  }
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    closeAll();
+    header.classList.add("ps-header-enhanced");
+    const onScroll = () => header.classList.toggle("ps-header-scrolled", window.scrollY >= 48);
+    const onPointer = (event: PointerEvent) => { if (!header.contains(event.target as Node)) closeAll(); };
+    const onFocusOut = (event: FocusEvent) => {
+      const details = (event.target as HTMLElement | null)?.closest("details");
+      const next = event.relatedTarget as Node | null;
+      if (details?.open && (!next || !details.contains(next))) details.open = false;
+    };
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      const details = (event.target as HTMLElement | null)?.closest("details");
+      if (!details?.open) return;
+      const restore = details.contains(document.activeElement);
+      details.open = false;
+      if (restore) details.querySelector("summary")?.focus();
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("pointerdown", onPointer);
+    header.addEventListener("focusout", onFocusOut);
+    header.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("pointerdown", onPointer);
+      header.removeEventListener("focusout", onFocusOut);
+      header.removeEventListener("keydown", onKey);
+      header.classList.remove("ps-header-enhanced", "ps-header-scrolled");
+    };
+  }, [pathname]);
+
+  return <header ref={headerRef} className={"ps-header ps-header--" + activeTheme} data-hero-theme={activeTheme} data-mobile-theme={compactTheme}>
+    <div className="ps-header-inner ps-shell">
+      <Link href="/" className="ps-brand" aria-label="Dynamic Solvents home" onClick={closeAll}><Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" priority /></Link>
+      <nav className="ps-desktop-nav" aria-label="Primary navigation">
+        <details name="public-desktop-menu" className="ps-nav-disclosure" data-motion-menu onKeyDown={closeSummaryFocus}><summary aria-controls="ps-company-menu">Company <CaretDown aria-hidden="true" /></summary><div id="ps-company-menu"><SimpleMenuPanel label="Company" links={nav.company} onNavigate={closeAll} /></div></details>
+        <details name="public-desktop-menu" className="ps-nav-disclosure" data-motion-menu onKeyDown={closeSummaryFocus}><summary aria-controls="ps-services-menu">Services <CaretDown aria-hidden="true" /></summary><div id="ps-services-menu"><MenuPanel overview={nav.services.overview} groups={nav.services.groups} support={nav.services.support} onNavigate={closeAll} /></div></details>
+        <SiteLink entry={nav.coverage} onClick={closeAll} />
+        <details name="public-desktop-menu" className="ps-nav-disclosure" data-motion-menu onKeyDown={closeSummaryFocus}><summary aria-controls="ps-resources-menu">Resources <CaretDown aria-hidden="true" /></summary><div id="ps-resources-menu"><MenuPanel overview={nav.resources.overview} groups={nav.resources.groups} onNavigate={closeAll} /></div></details>
+        <SiteLink entry={nav.contact} onClick={closeAll} />
+      </nav>
+      <Link className="ps-login-link" href={nav.login.href} onClick={closeAll}><UserCircle aria-hidden="true" />{nav.login.label}</Link>
+      <Link className="ps-button ps-button-primary ps-header-quote" href={nav.primary.href} onClick={closeAll} data-narrow-label={controls.narrowQuoteLabel}>{nav.primary.label}</Link>
+      <details className="ps-mobile-menu" data-motion-menu onKeyDown={closeSummaryFocus}>
+        <summary aria-label="Navigation menu"><span className="ps-mobile-menu-label">Menu</span><List className="ps-menu-open-icon" aria-hidden="true" /><X className="ps-menu-close-icon" aria-hidden="true" /></summary>
+        <div className="ps-mobile-menu-panel">
+          <details name="public-mobile-group" data-motion-menu><summary>Company <CaretDown aria-hidden="true" /></summary><div className="ps-mobile-submenu">{nav.company.map((entry) => <SiteLink key={entry.href} entry={entry} onClick={closeAll} />)}</div></details>
+          <details name="public-mobile-group" data-motion-menu><summary>Services <CaretDown aria-hidden="true" /></summary><div className="ps-mobile-submenu"><SiteLink entry={nav.services.overview} onClick={closeAll} />{nav.services.groups.flatMap((group) => group.links).map((entry) => <SiteLink key={entry.href} entry={entry} onClick={closeAll} />)}{nav.services.support.map((entry) => <SiteLink key={entry.href} entry={entry} onClick={closeAll} />)}</div></details>
+          <details name="public-mobile-group" data-motion-menu><summary>Resources <CaretDown aria-hidden="true" /></summary><div className="ps-mobile-submenu"><SiteLink entry={nav.resources.overview} onClick={closeAll} />{nav.resources.groups.flatMap((group) => group.links).map((entry) => <SiteLink key={entry.href} entry={entry} onClick={closeAll} />)}</div></details>
+          <SiteLink entry={nav.coverage} onClick={closeAll} />
+          <SiteLink entry={nav.contact} onClick={closeAll} />
+          <SiteLink entry={nav.login} onClick={closeAll} />
+          <Link className="ps-button ps-button-primary" href={nav.primary.href} onClick={closeAll}>{nav.primary.label}</Link>
+        </div>
+      </details>
+    </div>
+  </header>;
+}
+
+function FooterGroup({ title, links }: { title: string; links: MenuLink[] }) {
+  return <nav className="ps-footer-group" aria-label={title}><h3>{title}</h3>{links.map((entry) => <SiteLink key={entry.href} entry={entry} />)}</nav>;
+}
 export function SiteFooter() {
-  return (
-    <footer className="site-footer">
-      <div className="footer-main shell">
-        <div className="footer-brand">
-          <Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" />
-          <p>Reliable containerised, bulk and reefer logistics across South Africa and Southern Africa.</p>
-          <span>Freight planning with care.</span>
-        </div>
-        <div>
-          <h3>Services</h3>
-          <Link href="/services#containerised">Containerised deliveries</Link>
-          <Link href="/services#bulk">Bulk load deliveries</Link>
-          <Link href="/services#reefer">Reefer containers</Link>
-          <Link href="/services#bonded">Bonded cargo</Link>
-          <Link href="/services#dangerous">Dangerous goods</Link>
-        </div>
-        <div>
-          <h3>Industries</h3>
-          <Link href="/industries">Importers</Link>
-          <Link href="/industries">Exporters</Link>
-          <Link href="/industries">Port & depot movements</Link>
-          <Link href="/industries">Customer deliveries</Link>
-          <Link href="/industries">Procurement teams</Link>
-        </div>
-        <div>
-          <h3>Company</h3>
-          <Link href="/about">About</Link>
-          <Link href="/safety-compliance">Safety & compliance</Link>
-          <Link href="/company-profile">Company profile</Link>
-          <Link href="/faqs">FAQs</Link>
-          <Link href="/careers">Careers</Link>
-          <Link href="/contact">Contact</Link>
-        </div>
-        <div>
-          <h3>Resources</h3>
-          <Link href="/faqs">FAQs</Link>
-          <Link href="/resources">Insights & news</Link>
-          <Link href="/resources">Case studies</Link>
-          <Link href="/company-profile">Company profile</Link>
-          <Link href="/legal/paia">PAIA manual</Link>
-        </div>
-        <div>
-          <h3>Contact</h3>
-          <span className="footer-line"><MapPin /> Cape Town, South Africa</span>
-          <Link href="tel:+27218739008"><Phone /> 021 873 9008</Link>
-          <Link href="mailto:info@dynamicsolvents.co.za"><EnvelopeSimple /> info@dynamicsolvents.co.za</Link>
-          <Link href="https://wa.me/27642288544"><Phone /> WhatsApp: 064 228 8544</Link>
-          <Link className="footer-quote" href="/request-a-quote">Request a quote <ArrowRight /></Link>
-          <Link className="footer-quote" href="/login">Login</Link>
-        </div>
-      </div>
-      <div className="footer-bottom shell">
-        <span>© 2026 Dynamic Solvents (Pty) Ltd. · Company Reg. No. 2021/480980/07</span>
-        <nav aria-label="Legal"><Link href="/legal/privacy">Privacy policy</Link><Link href="/legal/terms">Terms & conditions</Link><Link href="/legal/popia">POPIA / Privacy notice</Link><Link href="/legal/cookies">Cookie policy</Link><Link href="/legal/accessibility">Accessibility</Link></nav>
-      </div>
-    </footer>
-  );
+  return <footer className="ps-footer">
+    <div className="ps-footer-main ps-shell">
+      <div className="ps-footer-brand"><Link href="/" aria-label="Dynamic Solvents home"><Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" /></Link><p>{footer.summary}</p><strong>{facts.company}</strong></div>
+      <FooterGroup title="Company" links={footer.company} />
+      <FooterGroup title="Explore" links={footer.explore} />
+      <FooterGroup title="Resources" links={footer.resources} />
+      <div className="ps-footer-group ps-footer-contact"><h3>Contact</h3><span><MapPin aria-hidden="true" />{facts.location}</span><a href={facts.telephoneHref}><Phone aria-hidden="true" />{facts.telephone}</a><a href={facts.emailHref}><EnvelopeSimple aria-hidden="true" />{facts.email}</a><a href={facts.whatsappHref} target="_blank" rel="noreferrer"><Phone aria-hidden="true" />WhatsApp: {facts.whatsapp}</a><span><CalendarBlank aria-hidden="true" />{facts.hours}</span></div>
+    </div>
+    <div className="ps-footer-bottom ps-shell"><span>{footer.copyright}</span><nav aria-label="Legal information">{footer.legal.map((entry) => <SiteLink key={entry.href} entry={entry} />)}</nav></div>
+  </footer>;
 }
 
 export function PageHero({ eyebrow, title, body, action = true }: { eyebrow: string; title: string; body: string; action?: boolean }) {
-  return (
-    <section className="page-hero">
-      <div className="shell page-hero-inner">
-        <div>
-          <p className="eyebrow">{eyebrow}</p>
-          <h1>{title}</h1>
-          <p className="page-hero-copy">{body}</p>
-        </div>
-        {action && <Link className="button button-primary" href="/request-a-quote">Start an enquiry</Link>}
-      </div>
-    </section>
-  );
+  return <section className="ps-hero ps-hero--ivory"><div className="ps-shell ps-hero-content"><p className="ps-eyebrow">{eyebrow}</p><h1>{title}</h1><p className="ps-hero-intro">{body}</p>{action && <Link className="ps-button ps-button-primary" href="/request-a-quote">Request a quote <ArrowRight aria-hidden="true" /></Link>}</div></section>;
 }
 
-export const capabilities = [
-  { icon: GlobeHemisphereEast, title: "Southern Africa", text: "Regional coverage" },
-  { icon: ShieldCheck, title: "Bonded cargo", text: "Controlled handling" },
-  { icon: Warning, title: "Dangerous goods", text: "Requirements assessed" },
-  { icon: Snowflake, title: "Reefer containers", text: "Temperature-sensitive loads" },
-  { icon: Buildings, title: "Ports & depots", text: "Import and export support" },
-  { icon: ClipboardText, title: "Accountable delivery", text: "On time. In full." },
-];
-
-export const services = [
-  { id: "containerised", icon: Package, title: "Containerised deliveries", body: "Container movements between ports, customers and depots across South and Southern Africa." },
-  { id: "bulk", icon: Truck, title: "Bulk load deliveries", body: "Planned transport for bulk commodities and high-volume cargo, matched to route and handling requirements." },
-  { id: "reefer", icon: Snowflake, title: "Reefer container deliveries", body: "Time-sensitive, temperature-controlled container transport for perishable and sensitive cargo." },
-  { id: "bonded", icon: ShieldCheck, title: "Bonded & non-bonded cargo", body: "Controlled cargo movement supported by route, customs and documentation requirements." },
-  { id: "import-export", icon: Buildings, title: "Import & export containers", body: "Coordinated port, depot and customer deliveries for inbound and outbound containers." },
-  { id: "dangerous", icon: Warning, title: "Dangerous goods", body: "Cargo requirements reviewed before acceptance, routing and handling are confirmed by the operations team." },
-];
+export function ContactForm() {
+  return <EnquiryForm className="ps-enquiry-form ps-contact-form" kind="contact">
+    <div className="ps-form-field"><label htmlFor="contact-name">Full name <span>*</span></label><input id="contact-name" name="name" autoComplete="name" required /></div>
+    <div className="ps-form-field"><label htmlFor="contact-email">Email address <span>*</span></label><input id="contact-email" name="email" type="email" autoComplete="email" required /></div>
+    <div className="ps-form-field"><label htmlFor="contact-company">Company <small>(optional)</small></label><input id="contact-company" name="company" autoComplete="organization" /></div>
+    <div className="ps-form-field"><label htmlFor="contact-enquiry-type">Enquiry type <small>(optional)</small></label><select id="contact-enquiry-type" name="enquiryType" defaultValue="General enquiry">{["General enquiry", "Compliance documents", "Careers", "Partnership"].map((value) => <option key={value}>{value}</option>)}</select></div>
+    <div className="ps-form-field"><label htmlFor="contact-message">Message <span>*</span></label><textarea id="contact-message" name="message" minLength={10} maxLength={4000} rows={6} required /></div>
+    <label className="ps-consent"><input type="checkbox" name="consent" required /><span>I agree that these details may be used to respond to my enquiry. <b>*</b></span></label>
+    <p className="ps-form-context">Read our <Link href="/legal/privacy">Privacy policy</Link>. This is an enquiry, not a confirmed booking.</p>
+  </EnquiryForm>;
+}
 
 export function QuoteForm() {
-  return (
-    <EnquiryForm className="quote-form" kind="quote">
-          <fieldset>
-            <legend>Contact details</legend>
-            <div className="field-grid">
-              <label>Full name<input required name="name" autoComplete="name" /></label>
-              <label>Company name<input required name="company" autoComplete="organization" /></label>
-              <label>Email address<input required type="email" name="email" autoComplete="email" /></label>
-              <label>Phone number<input required type="tel" name="phone" autoComplete="tel" /></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Cargo and route</legend>
-            <div className="field-grid">
-              <label>Service type<select required name="serviceType" defaultValue=""><option value="" disabled>Select a service</option><option>Containerised delivery</option><option>Bulk load delivery</option><option>Reefer container</option><option>Bonded cargo</option><option>Dangerous goods</option><option>Import / export container</option></select><CaretDown /></label>
-              <label>Cargo description<input required name="cargo" placeholder="Type, volume or container details" /></label>
-              <label>Collection address<input required name="collection" /></label>
-              <label>Delivery address<input required name="delivery" /></label>
-              <label>Preferred collection date<input required type="date" name="date" /><CalendarBlank /></label>
-              <label>Delivery deadline<input type="date" name="deadline" /><CalendarBlank /></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Handling requirements</legend>
-            <div className="check-grid">
-              {[['Bonded cargo','bonded'],['Reefer / temperature control','reefer'],['Dangerous goods','dangerousGoods'],['Import / export movement','importExport']].map(([label,name]) => <label key={name}><input type="checkbox" name={name} /> <span>{label}</span></label>)}
-            </div>
-            <label>Additional information<textarea name="notes" rows={4} placeholder="Tell us about access, timing, documentation or special handling needs." /></label>
-          </fieldset>
-          <label className="consent"><input required type="checkbox" name="consent" /> <span>I agree that these details may be used to respond to my enquiry.</span></label>
-          <p className="form-note"><ShieldCheck /> Your details are used only to assess and respond to this enquiry.</p>
-    </EnquiryForm>
-  );
+  const services = [
+    ["Containerised delivery", "Containerised delivery"], ["Break-bulk & consolidation", "Bulk load delivery"],
+    ["Reefer container", "Reefer container"], ["Bonded cargo", "Bonded cargo"],
+    ["Dangerous goods", "Dangerous goods"], ["Import / export container", "Import / export container"],
+  ];
+  return <EnquiryForm className="ps-enquiry-form ps-quote-form" kind="quote">
+    <fieldset><legend><span aria-hidden="true">01</span>Contact details</legend><div className="ps-field-grid">
+      <div className="ps-form-field"><label htmlFor="quote-name">Full name <b>*</b></label><input id="quote-name" name="name" autoComplete="name" required /></div>
+      <div className="ps-form-field"><label htmlFor="quote-company">Company name <b>*</b></label><input id="quote-company" name="company" autoComplete="organization" required /></div>
+      <div className="ps-form-field"><label htmlFor="quote-email">Email address <b>*</b></label><input id="quote-email" type="email" name="email" autoComplete="email" required /></div>
+      <div className="ps-form-field"><label htmlFor="quote-phone">Phone number <b>*</b></label><input id="quote-phone" type="tel" name="phone" autoComplete="tel" required /></div>
+    </div></fieldset>
+    <fieldset><legend><span aria-hidden="true">02</span>Cargo and route</legend><div className="ps-field-grid">
+      <div className="ps-form-field"><label htmlFor="quote-service">Service type <b>*</b></label><select id="quote-service" name="serviceType" defaultValue="" required><option value="" disabled>Select a service type</option>{services.map(([label, value]) => <option key={value} value={value}>{label}</option>)}</select></div>
+      <div className="ps-form-field"><label htmlFor="quote-cargo">Cargo description <b>*</b></label><input id="quote-cargo" name="cargo" required aria-describedby="quote-cargo-help" /><small id="quote-cargo-help">Include quantity, packaging, dimensions and weight.</small></div>
+      <div className="ps-form-field"><label htmlFor="quote-collection">Collection address <b>*</b></label><input id="quote-collection" name="collection" required aria-describedby="quote-collection-help" /><small id="quote-collection-help">Include the country and exact collection location.</small></div>
+      <div className="ps-form-field"><label htmlFor="quote-delivery">Delivery address <b>*</b></label><input id="quote-delivery" name="delivery" required aria-describedby="quote-delivery-help" /><small id="quote-delivery-help">Include the country and exact delivery location.</small></div>
+      <div className="ps-form-field"><label htmlFor="quote-date">Preferred collection date <b>*</b></label><input id="quote-date" type="date" name="date" required /></div>
+      <div className="ps-form-field"><label htmlFor="quote-deadline">Delivery deadline <small>(optional)</small></label><input id="quote-deadline" type="date" name="deadline" /></div>
+    </div></fieldset>
+    <fieldset><legend><span aria-hidden="true">03</span>Handling requirements</legend>
+      <div className="ps-check-grid">{[["Bonded cargo", "bonded"], ["Reefer / temperature control", "reefer"], ["Dangerous goods", "dangerousGoods"], ["Import / export movement", "importExport"]].map(([label, name]) => <label key={name}><input type="checkbox" name={name} /><span>{label}</span></label>)}</div>
+      <div className="ps-form-field"><label htmlFor="quote-notes">Additional information <small>(optional)</small></label><textarea id="quote-notes" name="notes" rows={4} aria-describedby="quote-notes-help" /><small id="quote-notes-help">Tell us about access, timing, documentation or special handling needs.</small></div>
+    </fieldset>
+    <label className="ps-consent"><input type="checkbox" name="consent" required /><span>I agree that these details may be used to respond to my enquiry. <b>*</b></span></label>
+    <p className="ps-form-context">Read our <Link href="/legal/privacy">Privacy policy</Link>. This is an enquiry, not a confirmed booking.</p>
+  </EnquiryForm>;
 }
 
 export function FinalCta() {
-  return (
-    <section className="final-cta">
-      <div className="shell final-cta-inner">
-        <div><p className="eyebrow">Prepare your quote</p><h2>Send us your requirements. We’ll take it from there.</h2></div>
-        <div className="cta-checks"><span><Check /> Cargo type and description</span><span><Check /> Collection and delivery</span><span><Check /> Timing and handling</span></div>
-        <Link className="button button-primary" href="/request-a-quote">Request a quote <ArrowRight weight="bold" /></Link>
-      </div>
-    </section>
-  );
+  return <section className="ps-cta-band ps-cta-light"><div className="ps-shell ps-cta-inner"><div><p className="ps-eyebrow">Prepare your quote</p><h2>Share your cargo requirements.</h2></div><Link className="ps-button ps-button-primary" href="/request-a-quote">Request a quote <ArrowRight aria-hidden="true" /></Link></div></section>;
 }
 
-export { ArrowRight, Check, DownloadSimple, FileText, MapPin, Phone, EnvelopeSimple, ShieldCheck, Truck, Package, Snowflake, Warning, Buildings };
+export { ArrowRight, Buildings, Check, ClipboardText, DownloadSimple, EnvelopeSimple, FileText, GlobeHemisphereEast, MapPin, Package, Phone, ShieldCheck, Snowflake, Truck, Warning, CalendarBlank, CaretDown, UserCircle, List, X };

@@ -1,5 +1,5 @@
-.page{background:#f3f7fa}
-.layout{min-height:calc(100svh - 74px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1680px;margin-inline:auto;background:#fff}
+.page{background:#f3f7fa;min-height:100svh;min-height:100dvh;padding-top:var(--ps-header-size,74px)}
+.layout{min-height:calc(100svh - var(--ps-header-size,74px));min-height:calc(100dvh - var(--ps-header-size,74px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1680px;margin-inline:auto;background:#fff}
 .formPanel{display:flex;align-items:center;justify-content:center;padding:64px clamp(28px,6vw,110px)}
 .formContent{width:min(100%,460px)}
 .eyebrow{margin:0 0 24px;color:#155078;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
@@ -51,9 +51,9 @@
 .brandCopy{position:relative;z-index:1;max-width:570px;padding:55px clamp(32px,6vw,90px) 76px}
 .brandLine{display:block;width:54px;height:4px;margin-bottom:23px;background:#56aeff}
 .brandKicker{margin:0 0 13px;color:#b8ddfb;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.brandCopy h2{font-size:clamp(2.1rem,3.5vw,3.6rem);line-height:1.08;margin:0 0 18px}
+.brandCopy h2{color:#fff;font-size:clamp(2.1rem,3.5vw,3.6rem);line-height:1.08;margin:0 0 18px}
 .brandCopy>p:last-child{max-width:43ch;margin:0;color:#e3ebf2;font-size:1rem;line-height:1.55}
 .imageNote{position:absolute;right:20px;bottom:17px;z-index:1;color:#d7e1e8;font-size:.7rem}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.formPanel{padding:65px 28px 72px}.brandPanel{min-height:250px}.brandCopy{padding:34px 28px 47px}.brandCopy h2{font-size:1.8rem}.brandCopy>p:last-child{display:none}.imageNote{bottom:10px}}
-@media(max-width:560px){.layout{min-height:auto}.formPanel{padding:43px 22px 56px}.formContent h1{font-size:2.75rem}.intro{margin-bottom:30px}.brandPanel{display:none}.passwordHeading{align-items:baseline}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.formPanel{padding:65px 28px 72px}.brandPanel{min-height:250px}.brandCopy{padding:34px 28px 47px}.brandCopy h2{color:#fff;font-size:1.8rem}.brandCopy>p:last-child{display:none}.imageNote{bottom:10px}}
+@media(max-width:560px){.layout{min-height:calc(100svh - var(--ps-header-size,74px));min-height:calc(100dvh - var(--ps-header-size,74px))}.formPanel{padding:43px 22px 56px}.formContent h1{font-size:2.75rem}.intro{margin-bottom:30px}.brandPanel{display:none}.passwordHeading{align-items:baseline}}
 @media(prefers-reduced-motion:reduce){.field input,.passwordField input,.submitButton{transition:none}.submitButton:hover{transform:none}}

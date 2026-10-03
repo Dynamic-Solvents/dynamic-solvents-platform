@@ -14,6 +14,18 @@ export function CareerApplicationForm({ vacancyId }: { vacancyId: string }) {
     } catch (error) { setStatus(error instanceof Error ? error.message : "Please try again."); }
     setBusy(false);
   }
-  if (sent) return <p role="status">{status}</p>;
-  return <form className="career-form" onSubmit={submit}><h2>Apply for this role</h2><p>Your application and CV are kept private and used to review your suitability for this vacancy.</p><label>Full name<input name="name" required minLength={2} maxLength={120} autoComplete="name"/></label><label>Email<input name="email" type="email" required maxLength={254} autoComplete="email"/></label><label>Phone<input name="phone" type="tel" required maxLength={40} autoComplete="tel"/></label><label>Cover note (optional)<textarea name="coverNote" maxLength={4000} rows={5}/></label><label>CV (PDF, maximum 5 MB)<input name="cv" type="file" required accept="application/pdf,.pdf"/></label><label className="consent"><input name="consent" type="checkbox" required/> <span>I agree to Dynamic Solvents using my details and CV to assess this application and contact me about it.</span></label><button className="button button-primary" disabled={busy}>{busy ? "Submitting…" : "Submit application"}</button>{status && <p role="alert">{status}</p>}</form>;
+  if (sent) return <p className="ps-application-status" role="status" data-no-motion="">{status}</p>;
+  return <form className="ps-career-form" onSubmit={submit} data-no-motion="" aria-busy={busy}>
+    <p>Your application and CV are kept private and used to review your suitability for this vacancy.</p>
+    <div className="ps-career-fields">
+      <label htmlFor="application-name">Full name <span>*</span><input id="application-name" name="name" required minLength={2} maxLength={120} autoComplete="name"/></label>
+      <label htmlFor="application-email">Email <span>*</span><input id="application-email" name="email" type="email" required maxLength={254} autoComplete="email"/></label>
+      <label htmlFor="application-phone">Phone <span>*</span><input id="application-phone" name="phone" type="tel" required maxLength={40} autoComplete="tel"/></label>
+      <label className="ps-career-wide" htmlFor="application-cover-note">Cover note <small>(optional)</small><textarea id="application-cover-note" name="coverNote" maxLength={4000} rows={5}/></label>
+      <label className="ps-career-wide" htmlFor="application-cv">CV (PDF, maximum 5 MB) <span>*</span><input id="application-cv" name="cv" type="file" required accept="application/pdf,.pdf"/><small>PDF only. Maximum file size 5 MB.</small></label>
+    </div>
+    <label className="ps-consent"><input name="consent" type="checkbox" required/> <span>I agree to Dynamic Solvents using my details and CV to assess this application and contact me about it. <b>*</b></span></label>
+    <button className="ps-button ps-button-primary" disabled={busy}>{busy ? "Submitting…" : "Submit application"}</button>
+    {status && <p className="ps-application-error" role="alert">{status}</p>}
+  </form>;
 }

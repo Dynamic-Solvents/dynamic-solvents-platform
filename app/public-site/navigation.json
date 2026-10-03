@@ -1,0 +1,243 @@
+{
+  "nav": {
+    "company": [
+      {
+        "label": "About Dynamic Solvents",
+        "href": "/about"
+      },
+      {
+        "label": "Meet the team",
+        "href": "/meet-the-team"
+      },
+      {
+        "label": "Careers",
+        "href": "/careers"
+      },
+      {
+        "label": "Company profile",
+        "href": "/company-profile"
+      }
+    ],
+    "services": {
+      "overview": {
+        "label": "Services overview",
+        "href": "/services"
+      },
+      "groups": [
+        {
+          "label": "Cargo services",
+          "links": [
+            {
+              "label": "Containerised deliveries",
+              "href": "/services/containerised",
+              "description": "Port, depot and customer movements."
+            },
+            {
+              "label": "Break-bulk & consolidation",
+              "href": "/services/break-bulk",
+              "description": "Plan around dimensions, handling and the load."
+            },
+            {
+              "label": "Reefer containers",
+              "href": "/services/reefer",
+              "description": "Review temperature-sensitive cargo requirements."
+            }
+          ]
+        },
+        {
+          "label": "Cargo status & handovers",
+          "links": [
+            {
+              "label": "Bonded & non-bonded cargo",
+              "href": "/services/bonded",
+              "description": "Assess the route, status and documentation."
+            },
+            {
+              "label": "Import & export coordination",
+              "href": "/services/import-export",
+              "description": "Prepare for the next port handover."
+            },
+            {
+              "label": "Dangerous goods",
+              "href": "/services/dangerous-goods",
+              "description": "Cargo assessed before acceptance."
+            }
+          ]
+        }
+      ],
+      "support": [
+        {
+          "label": "Who we help",
+          "href": "/industries"
+        },
+        {
+          "label": "Safety & compliance",
+          "href": "/safety-compliance"
+        }
+      ]
+    },
+    "resources": {
+      "overview": {
+        "label": "Resources overview",
+        "href": "/resources"
+      },
+      "groups": [
+        {
+          "label": "Plan a movement",
+          "links": [
+            {
+              "label": "Cargo planning guide",
+              "href": "/resources/cargo-planning-guide",
+              "description": "Understand the cargo and route brief."
+            },
+            {
+              "label": "Quote checklist",
+              "href": "/resources/quote-checklist",
+              "description": "Collect the details for an enquiry."
+            },
+            {
+              "label": "Frequently asked questions",
+              "href": "/faqs",
+              "description": "Find useful answers and next steps."
+            }
+          ]
+        },
+        {
+          "label": "Company information",
+          "links": [
+            {
+              "label": "Company profile",
+              "href": "/company-profile",
+              "description": "Confirmed company facts and profile."
+            },
+            {
+              "label": "PAIA access guidance",
+              "href": "/legal/paia",
+              "description": "Interim guidance for record requests."
+            }
+          ]
+        }
+      ]
+    },
+    "coverage": {
+      "label": "Coverage",
+      "href": "/coverage"
+    },
+    "contact": {
+      "label": "Contact",
+      "href": "/contact"
+    },
+    "login": {
+      "label": "Login",
+      "href": "/login"
+    },
+    "primary": {
+      "label": "Request a quote",
+      "href": "/request-a-quote"
+    }
+  },
+  "footer": {
+    "summary": "Freight services for containerised, break-bulk, reefer and regulated cargo across South Africa and sub-Saharan Africa.",
+    "company": [
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Meet the team",
+        "href": "/meet-the-team"
+      },
+      {
+        "label": "Careers",
+        "href": "/careers"
+      }
+    ],
+    "explore": [
+      {
+        "label": "Services",
+        "href": "/services"
+      },
+      {
+        "label": "Who we help",
+        "href": "/industries"
+      },
+      {
+        "label": "Coverage",
+        "href": "/coverage"
+      },
+      {
+        "label": "Safety",
+        "href": "/safety-compliance"
+      }
+    ],
+    "resources": [
+      {
+        "label": "Cargo planning guide",
+        "href": "/resources/cargo-planning-guide"
+      },
+      {
+        "label": "Quote checklist",
+        "href": "/resources/quote-checklist"
+      },
+      {
+        "label": "FAQs",
+        "href": "/faqs"
+      },
+      {
+        "label": "Company profile",
+        "href": "/company-profile"
+      },
+      {
+        "label": "PAIA",
+        "href": "/legal/paia"
+      }
+    ],
+    "legal": [
+      {
+        "label": "Privacy",
+        "href": "/legal/privacy"
+      },
+      {
+        "label": "Terms",
+        "href": "/legal/terms"
+      },
+      {
+        "label": "POPIA",
+        "href": "/legal/popia"
+      },
+      {
+        "label": "Cookies",
+        "href": "/legal/cookies"
+      },
+      {
+        "label": "Accessibility",
+        "href": "/legal/accessibility"
+      }
+    ],
+    "copyright": "© 2026 Dynamic Solvents (Pty) Ltd. · 2021/480980/07"
+  },
+  "facts": {
+    "company": "Dynamic Solvents (Pty) Ltd",
+    "established": 2021,
+    "registration": "2021/480980/07",
+    "location": "Cape Town, South Africa",
+    "region": "South Africa and sub-Saharan Africa",
+    "availability": "Subject to cargo, route and operational review.",
+    "telephone": "021 873 9008",
+    "telephoneHref": "tel:+27218739008",
+    "email": "info@dynamicsolvents.co.za",
+    "emailHref": "mailto:info@dynamicsolvents.co.za",
+    "whatsapp": "064 228 8544",
+    "whatsappHref": "https://wa.me/27642288544",
+    "hours": "Monday to Saturday, 08:00–17:00 SAST"
+  },
+  "controls": {
+    "inputBorder": "#7C8C99",
+    "inputBorderContrastOnWhite": 3.46,
+    "inputBorderContrastOnIvory": 3.17,
+    "compactQuoteLabel": "Request a quote",
+    "narrowQuoteLabel": "Quote",
+    "narrowQuoteBreakpoint": 360,
+    "homeReplay": "Replay graphic"
+  }
+}

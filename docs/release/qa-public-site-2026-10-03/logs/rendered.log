@@ -1,0 +1,178 @@
+
+> site-creator-vinext-starter@0.1.0 test:rendered
+> npm run build && node --test tests/rendered-html.test.mjs
+
+
+> site-creator-vinext-starter@0.1.0 build
+> vinext build
+
+
+  vinext build  (Vite 8.2.2)
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - JSON import "./.openai/hosting.json" without import attributes (vite.config.ts:3:27). Add `with { type: 'json' }`
+  - import "./build/sites-vite-plugin" without a file extension (vite.config.ts:4:23). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+[1/5] analyze client references...
+transforming...
+✓ 3412 modules transformed.
+rendering chunks...
+✓ built in 4.10s
+[33m[PLUGIN_TIMINGS] [0mPlugin hooks ran for 3.8s of this 4.1s build (92%).
+6 hooks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - rsc:virtual-client-package resolveId (8757 calls)
+  - rsc:rsc-css-export-transform transform (3412 calls)
+  - rsc:use-client transform (3412 calls)
+  … and 3 more
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[2/5] analyze server references...
+transforming...
+✓ 4757 modules transformed.
+rendering chunks...
+✓ built in 4.04s
+[33m[PLUGIN_TIMINGS] [0mPlugin hooks ran for 3.1s of this 4.0s build (76%).
+1 hook is listed without a time. Its calls overlapped, so the time inside one call includes work from other calls. To find its cost, profile the build with `node --cpu-prof`:
+  - rsc:use-server transform (4757 calls)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[3/5] build rsc environment...
+transforming...
+✓ 3422 modules transformed.
+rendering chunks...
+computing gzip size...
+✓ built in 3.61s
+[33m[PLUGIN_TIMINGS] [0mPlugin hooks ran for 3.0s of this 3.6s build (84%).
+6 hooks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - rsc:virtual-client-package resolveId (8792 calls)
+  - rsc:use-client transform (3422 calls)
+  - rsc:rsc-css-export-transform transform (3422 calls)
+  … and 3 more
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[4/5] build client environment...
+transforming...
+✓ 4764 modules transformed.
+rendering chunks...
+computing gzip size...
+✓ built in 4.43s
+[33m[PLUGIN_TIMINGS] [0mPlugin hooks ran for 2.9s of this 4.4s build (66%).
+1 hook is listed without a time. Its calls overlapped, so the time inside one call includes work from other calls. To find its cost, profile the build with `node --cpu-prof`:
+  - rsc:use-server transform (4764 calls)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[5/5] build ssr environment...
+transforming...
+✓ 4763 modules transformed.
+rendering chunks...
+computing gzip size...
+✓ built in 6.17s
+[0m
+  Route (app)
+  ┌ ? /                                     
+  ├ ? /about                                
+  ├ ? /account-security                     
+  ├ λ /api/auth/config                      
+  ├ λ /api/auth/logout                      
+  ├ λ /api/auth/session                     
+  ├ λ /api/careers/admin                    
+  ├ λ /api/careers/admin/cv/:id             
+  ├ λ /api/careers/applications             
+  ├ λ /api/careers/vacancies                
+  ├ λ /api/client                           
+  ├ λ /api/client/documents/:id             
+  ├ λ /api/client/jobs/:id                  
+  ├ λ /api/driver/evidence/:id              
+  ├ λ /api/driver/reports                   
+  ├ λ /api/driver/session                   
+  ├ λ /api/driver/task                      
+  ├ λ /api/enquiries                        
+  ├ λ /api/operations/charges               
+  ├ λ /api/operations/client                
+  ├ λ /api/operations/client/invitations    
+  ├ λ /api/operations/client/organizations  
+  ├ λ /api/operations/director              
+  ├ λ /api/operations/documents             
+  ├ λ /api/operations/documents/:id         
+  ├ λ /api/operations/enquiries             
+  ├ λ /api/operations/enquiries/triage      
+  ├ λ /api/operations/evidence/:id          
+  ├ λ /api/operations/execution             
+  ├ λ /api/operations/external-access       
+  ├ λ /api/operations/external-access/select
+  ├ λ /api/operations/fleet                 
+  ├ λ /api/operations/jobs                  
+  ├ λ /api/operations/jobs/:jobId           
+  ├ λ /api/operations/movements             
+  ├ λ /api/operations/notifications         
+  ├ λ /api/operations/sources               
+  ├ λ /api/operations/sources/:id           
+  ├ λ /api/staff/access                     
+  ├ λ /api/staff/invitations                
+  ├ ? /assignments                          
+  ├ ? /assignments/manage                   
+  ├ λ /auth/callback                        
+  ├ λ /auth/confirm                         
+  ├ ƒ /careers                              
+  ├ ƒ /careers/:id                          
+  ├ ƒ /client                               
+  ├ ƒ /client/jobs/:id                      
+  ├ ? /company-profile                      
+  ├ ? /contact                              
+  ├ ? /coverage                             
+  ├ ? /faqs                                 
+  ├ ? /industries                           
+  ├ ƒ /legal/:document                      
+  ├ ? /login                                
+  ├ ? /login/continue                       
+  ├ ? /login/reset                          
+  ├ ? /login/setup                          
+  ├ ? /meet-the-team                        
+  ├ ? /operations                           
+  ├ ? /operations/careers                   
+  ├ ƒ /operations/director                  
+  ├ ? /operations/enquiries                 
+  ├ ? /operations/enquiries/triage          
+  ├ ? /operations/fleet                     
+  ├ ƒ /operations/jobs/:jobId               
+  ├ ? /operations/notifications             
+  ├ ? /operations/sources                   
+  ├ ƒ /operations/tools                     
+  ├ ? /request-a-quote                      
+  ├ ? /resources                            
+  ├ ƒ /resources/:guide                     
+  ├ ? /safety-compliance                    
+  ├ ? /services                             
+  ├ ƒ /services/:service                    
+  ├ ƒ /settings                             
+  ├ ? /staff-login                          
+  └ ? /staff-login/reset                    
+
+  λ API  ƒ Dynamic  ? Unknown
+
+  ? Some routes could not be classified. vinext currently uses static analysis
+    and cannot detect dynamic API usage (headers(), cookies(), etc.) at build time.
+    Automatic classification will be improved in a future release.
+
+  Build complete. Run `vinext start` to start the production server.
+
+✔ server-renders the complete Home design, transparent navigation and route menu destinations (279.31586ms)
+✔ server-renders all approved public routes from complete page data (952.396491ms)
+✔ footer contains the complete public groups and all six legal documents (45.672837ms)
+✔ renders the branded not-found page with a clear route home (9.794929ms)
+✔ does not expose the local synthetic review workspace in production (6.036791ms)
+✔ stale image-optimizer requests fail safely without a hosting asset binding (1.023898ms)
+✔ deferred Team is not published or advertised (48.647609ms)
+✔ expanded legal text and real source links are present in server HTML (173.517313ms)
+✔ sitemap uses the publishing origin and excludes private and unfinished routes (1.985951ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1625.023639

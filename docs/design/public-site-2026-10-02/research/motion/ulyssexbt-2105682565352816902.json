@@ -1,0 +1,47 @@
+{
+  "retrievedAt": "2026-10-02",
+  "requestURL": "https://x.com/ulyssexbt/status/2105682565352816902?s=20",
+  "tool": "mcp__codex_apps__firecrawl_firecrawl_scrape",
+  "params": {
+    "formats": [
+      "markdown",
+      "links",
+      "screenshot"
+    ],
+    "onlyMainContent": false,
+    "maxAge": 0,
+    "waitFor": 2500,
+    "timeout": 45000,
+    "screenshotOptions": {
+      "fullPage": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    }
+  },
+  "result": {
+    "markdown": "# Post by @ulyssexbt\n\nAuthor: ulysse @ulyssexbt\nPosted: 2026\\-10\\-01T15:33:39\\.000Z\nURL: [https://x\\.com/ulyssexbt/status/2105682565352816902](https://x.com/ulyssexbt/status/2105682565352816902)\nLikes: 11 | Retweets: 2\n\n## Post\n\nClaude just dropped one prompt that turns Opus 5.5 into a motion studio:\n\nStoryboard → Build → Self-review → Fix → Render\n\nstep 1 → storyboard first - timing, framing and sound per scene, max 6 words on screen\n\nstep 2 → one protagonist, one accent color - the hook lands in the first 2 seconds\n\nstep 3 → every scene built from the last one - nothing fades for free\n\nstep 4 → the film is a pure function of time - score on the same BPM grid, cuts hit the beat\n\nstep 5 → it grades itself - every beat scored 1–10, weakest 3 fixed until all hit 8+\n\nthe result: a finished 60-sec film, 1080p, 60fps, straight out of Claude Code\n\nMost people spend weeks building this by hand\n\nYou don't have to\n\nBookmark it and run it today\n\nFull motion design guide below ↓\n\n## Thread\n\n### 1. Thread Post\nAuthor: @ulyssexbt\nPosted: 2026\\-09\\-30T13:59:46\\.000Z\nURL: [https://x\\.com/ulyssexbt/status/2105296547197989315](https://x.com/ulyssexbt/status/2105296547197989315)\n\n> https://x.com/i/article/2105003200877146112\n\nLikes: 20 | Retweets: 5\n\n### 2. Thread Post\nAuthor: @ulyssexbt\nPosted: 2026\\-10\\-01T15:33:39\\.000Z\nURL: [https://x\\.com/ulyssexbt/status/2105682565352816902](https://x.com/ulyssexbt/status/2105682565352816902)\n\n> Claude just dropped one prompt that turns Opus 5.5 into a motion studio:\n>\n> Storyboard → Build → Self-review → Fix → Render\n>\n> step 1 → storyboard first - timing, framing and sound per scene, max 6 words on screen\n>\n> step 2 → one protagonist, one accent color - the hook lands in the first 2 seconds\n>\n> step 3 → every scene built from the last one - nothing fades for free\n>\n> step 4 → the film is a pure function of time - score on the same BPM grid, cuts hit the beat\n>\n> step 5 → it grades itself - every beat scored 1–10, weakest 3 fixed until all hit 8+\n>\n>\n> the result: a finished 60-sec film, 1080p, 60fps, straight out of Claude Code\n>\n> Most people spend weeks building this by hand\n>\n> You don't have to\n>\n> Bookmark it and run it today\n>\n> Full motion design guide below ↓\n\nLikes: 11 | Retweets: 2\n\n## Top Comments\n\n### 1. @0xKaspie\nAuthor: Kaspie\nPosted: 2026\\-10\\-01T15:36:10\\.000Z\nURL: [https://x\\.com/0xKaspie/status/2105683196201554100](https://x.com/0xKaspie/status/2105683196201554100)\n\n> Nice prompts buddy\n\nLikes: 1\n\n### 2. @catmanyau\nAuthor: catman\nPosted: 2026\\-10\\-01T20:38:44\\.000Z\nURL: [https://x\\.com/catmanyau/status/2105759338321133641](https://x.com/catmanyau/status/2105759338321133641)\n\n> The strongest mechanism is the self-review loop: score each beat, then revise the weakest three until they clear the stated bar.\n\nLikes: 0\n",
+    "links": [
+      "https://x.com/ulyssexbt/status/2105682565352816902",
+      "https://x.com/ulyssexbt/status/2105296547197989315",
+      "https://x.com/i/article/2105003200877146112",
+      "https://x.com/0xKaspie/status/2105683196201554100",
+      "https://x.com/catmanyau/status/2105759338321133641"
+    ],
+    "metadata": {
+      "scrapeId": "01a0fcc8-bc94-70de-a156-21559622c445",
+      "sourceURL": "https://x.com/ulyssexbt/status/2105682565352816902?s=20",
+      "url": "https://x.com/ulyssexbt/status/2105682565352816902",
+      "statusCode": 200,
+      "contentType": "text/html; charset=utf-8",
+      "proxyUsed": "basic",
+      "postprocessorsUsed": [
+        "x-twitter"
+      ],
+      "creditsUsed": 30,
+      "concurrencyLimited": false
+    },
+    "warning": "The engine used does not support the following features: screenshot, waitFor -- your scrape may be partial."
+  }
+}

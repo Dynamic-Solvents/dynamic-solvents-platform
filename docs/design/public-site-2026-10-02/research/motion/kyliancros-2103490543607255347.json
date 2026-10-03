@@ -1,0 +1,43 @@
+{
+  "retrievedAt": "2026-10-02",
+  "requestURL": "https://x.com/kylianCros/status/2103490543607255347?s=20",
+  "tool": "mcp__codex_apps__firecrawl_firecrawl_scrape",
+  "params": {
+    "formats": [
+      "markdown",
+      "links",
+      "screenshot"
+    ],
+    "onlyMainContent": false,
+    "maxAge": 0,
+    "waitFor": 2500,
+    "timeout": 45000,
+    "screenshotOptions": {
+      "fullPage": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    }
+  },
+  "result": {
+    "markdown": "# Post by @kylianCros\n\nAuthor: Kylian @kylianCros\nPosted: 2026\\-09\\-25T14:23:21\\.000Z\nURL: [https://x\\.com/kylianCros/status/2103490543607255347](https://x.com/kylianCros/status/2103490543607255347)\nLikes: 0 | Retweets: 1\n\n## Post\n\nClaude Opus 5.5 is insane at motion design.\n\nOne prompt → this motion for the molted .cloud landing page.\n\nStill needs a few tweaks, but that's easily ~$200 of freelance work.\n\nBasic kinetic typo just became a commodity.\n\n## Top Comments\n\nNo top comments were returned.\n",
+    "links": [
+      "https://x.com/kylianCros/status/2103490543607255347"
+    ],
+    "metadata": {
+      "scrapeId": "01a0fcc8-db76-73f5-98f9-0db3a453e067",
+      "sourceURL": "https://x.com/kylianCros/status/2103490543607255347?s=20",
+      "url": "https://x.com/kylianCros/status/2103490543607255347",
+      "statusCode": 200,
+      "contentType": "text/html; charset=utf-8",
+      "proxyUsed": "basic",
+      "postprocessorsUsed": [
+        "x-twitter"
+      ],
+      "creditsUsed": 30,
+      "concurrencyLimited": false
+    },
+    "warning": "The engine used does not support the following features: screenshot, waitFor -- your scrape may be partial."
+  }
+}

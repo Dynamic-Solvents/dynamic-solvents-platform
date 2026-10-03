@@ -1,57 +1,76 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+const routes = [
+  "/", "/about", "/services", "/industries", "/coverage", "/safety-compliance",
+  "/resources", "/faqs", "/company-profile", "/careers", "/contact", "/request-a-quote",
+  ...["containerised", "break-bulk", "reefer", "bonded", "import-export", "dangerous-goods"].map((key) => `/services/${key}`),
+  "/resources/cargo-planning-guide", "/resources/quote-checklist",
+  ...["privacy", "terms", "popia", "cookies", "accessibility", "paia"].map((key) => `/legal/${key}`),
+  "/login",
+];
+
 async function render(path = "/", env = {
   ASSETS: {
     fetch: async () => new Response("Not found", { status: 404 }),
   },
 }) {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
-  const { default: worker } = await import(workerUrl.href);
-
+  const { default: worker } = await import("../dist/server/index.js");
   return worker.fetch(
-    new Request(`http://localhost${path}`, {
-      headers: { accept: "text/html" },
-    }),
+    new Request(`http://localhost${path}`, { headers: { accept: "text/html" } }),
     env,
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
+    { waitUntil() {}, passThroughOnException() {} },
   );
 }
 
-test("server-renders the Dynamic Solvents homepage and primary navigation", async () => {
+test("server-renders the complete Home design, transparent navigation and route menu destinations", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Dynamic Solvents \| Southern Africa Logistics<\/title>/i);
-  assert.match(html, /Freight.*that.*moves.*industry/i);
-  assert.match(html, /Containerised, bulk and reefer logistics/i);
+  assert.match(html, /<title>Built for trade across sub-Saharan Africa\. \| Dynamic Solvents<\/title>/i);
+  assert.match(html, /Built for trade across sub-Saharan Africa/);
+  assert.match(html, /Containerised, break-bulk, reefer and regulated cargo/i);
   assert.match(html, /aria-label="Primary navigation"/);
+  assert.match(html, /class="ps-header ps-header--light"/);
+  assert.match(html, /ps-plan-figure--home/);
+  assert.match(html, /data-graphic-path="home-a"/);
+  assert.match(html, /alt="Illustrative branded freight truck on an inland sub-Saharan road at dawn\."/);
 
-  for (const href of ["/about", "/services", "/industries", "/safety-compliance", "/resources", "/contact"])
-    assert.match(html, new RegExp(`href="${href}"`));
+  for (const href of ["/about", "/services", "/services/containerised", "/industries", "/coverage", "/safety-compliance", "/resources", "/resources/cargo-planning-guide", "/contact", "/request-a-quote", "/login"])
+    assert.match(html, new RegExp(`href="${href.replaceAll("/", "\\/")}"`));
 
-  assert.match(html, /Request a quote/);
-  assert.match(html, /src="\/dynamic-solvents-logo\.png"/);
+  assert.match(html, /href="(?:https:\/\/[^"\s]+)?\/dynamic-solvents-logo\.png"/);
+  assert.match(html, /Built around sub-Saharan trade|South Africa and sub-Saharan Africa/i);
   assert.doesNotMatch(html, /\/_vinext\/image/);
   assert.doesNotMatch(html, /Your site is taking shape|Codex is working|react-loading-skeleton/i);
 });
 
-test("server-renders the global footer and legal navigation", async () => {
+test("server-renders all approved public routes from complete page data", async () => {
+  for (const path of routes) {
+    const response = await render(path);
+    assert.equal(response.status, 200, `${path} renders successfully`);
+    const html = await response.text();
+    assert.match(html, /<h1(?:\s|>)/, `${path} has one visible page heading`);
+    assert.match(html, /class="ps-footer"/, `${path} includes the shared footer`);
+    assert.match(html, /href="(?:https:\/\/[^"\s]+)?\/dynamic-solvents-logo\.png"/, `${path} uses the genuine logo`);
+    assert.doesNotMatch(html, /data-page="coming-soon"|Your site is taking shape|react-loading-skeleton/i);
+  }
+});
+
+test("footer contains the complete public groups and all six legal documents", async () => {
   const response = await render();
   const html = await response.text();
-
   assert.match(html, /© 2026 Dynamic Solvents \(Pty\) Ltd\./);
-  assert.match(html, /Reliable containerised, bulk and reefer logistics/i);
-  assert.match(html, /aria-label="Legal"/);
+  assert.match(html, /Freight services for containerised, break-bulk, reefer and regulated cargo across South Africa and sub-Saharan Africa/i);
+  assert.match(html, /aria-label="Company"/);
+  assert.match(html, /aria-label="Explore"/);
+  assert.match(html, /aria-label="Resources"/);
+  assert.match(html, /aria-label="Legal information"/);
 
-  for (const href of ["/legal/privacy", "/legal/terms", "/legal/popia", "/legal/cookies", "/legal/accessibility"])
-    assert.match(html, new RegExp(`href="${href}"`));
+  for (const href of ["/legal/privacy", "/legal/terms", "/legal/popia", "/legal/cookies", "/legal/accessibility", "/legal/paia"])
+    assert.match(html, new RegExp(`href="${href.replaceAll("/", "\\/")}"`));
 });
 
 test("renders the branded not-found page with a clear route home", async () => {
@@ -77,3 +96,30 @@ test("stale image-optimizer requests fail safely without a hosting asset binding
   assert.equal(response.status, 404);
   assert.equal(response.headers.get("cache-control"), "no-store");
 });
+
+ test("deferred Team is not published or advertised", async () => {
+   const home = await (await render()).text();
+   assert.doesNotMatch(home, /href="\/meet-the-team"/);
+   assert.equal((await render("/meet-the-team")).status, 404);
+ });
+ test("expanded legal text and real source links are present in server HTML", async () => {
+   for (const [document, sections] of Object.entries({privacy:11,popia:5,terms:10,cookies:6,accessibility:4,paia:9})) {
+     const response = await render(`/legal/${document}`);
+     const html = await response.text();
+     assert.equal(response.status, 200);
+     assert.match(html, new RegExp(`data-legal-document="${document}"`));
+     assert.equal((html.match(/<section id="[^\"]+"><h2>/g) ?? []).length, sections);
+     assert.doesNotMatch(html, /\[approved|\[confirmed|Publish an accessible table|\*\*Cookie/);
+     assert.match(html, /Revised(?:<!--.*?-->|\s)*3 October 2026/);
+   }
+   const html = await (await render("/legal/paia")).text();
+   assert.match(html, /href="https:\/\/inforegulator\.org\.za/);
+   assert.match(html, /not presented as an approved manual/);
+ });
+ test("sitemap uses the publishing origin and excludes private and unfinished routes", async () => {
+   const response = await render("/sitemap.xml");
+   assert.equal(response.status, 200);
+   const xml = await response.text();
+   assert.match(xml, /https:\/\/dynamic-solvents-logistics\.gerrardlewu\.chatgpt\.site\/legal\/privacy/);
+   assert.doesNotMatch(xml, /meet-the-team|\/login|\/workspace|\/operations|\[document\]/);
+ });

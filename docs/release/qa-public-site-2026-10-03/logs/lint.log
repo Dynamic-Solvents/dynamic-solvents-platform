@@ -1,0 +1,30 @@
+
+> site-creator-vinext-starter@0.1.0 lint
+> eslint . --ignore-pattern dist --ignore-pattern .next
+
+
+/workspace/dynamic-solvents-sites-release/app/account-security/SecurityForms.tsx
+  55:9  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/dynamic-solvents-sites-release/docs/design/public-site-2026-10-01/references/mobile-layout-source/render-mobile.mjs
+   3:8   warning  'path' is defined but never used  @typescript-eslint/no-unused-vars
+  26:20  warning  'page' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/dynamic-solvents-sites-release/docs/design/public-site-2026-10-02/prototype/capture_design.mjs
+  6:7  warning  'coverage' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/dynamic-solvents-sites-release/docs/design/public-site-2026-10-02/prototype/check_design.mjs
+  41:67  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+
+/workspace/dynamic-solvents-sites-release/docs/design/public-site-2026-10-02/prototype/design.js
+   15:3    warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  100:57   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  102:66   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  109:90   warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+  110:120  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+
+/workspace/dynamic-solvents-sites-release/docs/design/public-site-2026-10-02/prototype/studies.js
+  6:63  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+
+✖ 11 problems (0 errors, 11 warnings)
+

@@ -1,0 +1,159 @@
+{
+  "base": "http://127.0.0.1:4186",
+  "checkedAtUTC": "2026-10-03T15:35:02.708Z",
+  "scope": "Real rendered vinext public Link/consent lifecycle; no business submissions or private data.",
+  "result": "passed",
+  "checks": [
+    {
+      "name": "real delayed navigation, threshold, one-shot hold and commit release",
+      "result": "passed",
+      "request": {
+        "url": "http://127.0.0.1:4186/contact.rsc?_rsc=h3TpfQ0FYh4cR_A6",
+        "headers": {
+          "referer": "http://127.0.0.1:4186/contact",
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+          "accept": "text/x-component",
+          "rsc": "1",
+          "sec-ch-ua": "\"HeadlessChrome\";v=\"153\", \"Not_A Brand\";v=\"8\", \"Chromium\";v=\"153\"",
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": "\"Linux\"",
+          "x-vinext-interception-context": "/contact"
+        }
+      },
+      "focused": "/contact",
+      "settledPosition": [
+        280,
+        276
+      ]
+    },
+    {
+      "name": "fast public navigation skips presentation",
+      "result": "passed",
+      "heldForMs": 80
+    },
+    {
+      "name": "full artwork requires unavailable-main fixture and bounds to compact while real pending remains",
+      "result": "passed",
+      "fixture": "only old main hidden in isolated browser; actual public RSC gated",
+      "largePresentationLimitMs": 8000
+    },
+    {
+      "name": "readiness interrupts the sequence",
+      "result": "passed"
+    },
+    {
+      "name": "rapid cross-link cancellation preserves latest token",
+      "result": "passed",
+      "firstToken": "1",
+      "secondToken": "2"
+    },
+    {
+      "name": "same-route cancellation releases ownership and stale work stays cancelled",
+      "result": "passed"
+    },
+    {
+      "name": "overlapping same-Link requests preserve native navigation without ambiguous decoration",
+      "result": "passed",
+      "rendererLimitation": "vinext0.0.50 per-Link pending Boolean is cleared by an older same-Link request; repeat click opts out until route commit",
+      "requests": 3
+    },
+    {
+      "name": "reduced motion keeps genuine pending with static artwork",
+      "result": "passed"
+    },
+    {
+      "name": "save-data keeps genuine pending with static artwork",
+      "result": "passed"
+    },
+    {
+      "name": "essential choices, preferences, Escape, footer reopen and persisted return at 1440px",
+      "result": "passed",
+      "sizes": [
+        {
+          "width": 209,
+          "height": 48.390625
+        },
+        {
+          "width": 209,
+          "height": 48.390625
+        }
+      ],
+      "savedChoice": "acknowledged",
+      "fields": [
+        "schemaVersion",
+        "noticeVersion",
+        "choice",
+        "expiresAt"
+      ]
+    },
+    {
+      "name": "essential choices, preferences, Escape, footer reopen and persisted return at 390px",
+      "result": "passed",
+      "sizes": [
+        {
+          "width": 156,
+          "height": 48.390625
+        },
+        {
+          "width": 156,
+          "height": 48.390625
+        }
+      ],
+      "savedChoice": "optional-declined",
+      "fields": [
+        "schemaVersion",
+        "noticeVersion",
+        "choice",
+        "expiresAt"
+      ]
+    },
+    {
+      "name": "compact navigation immediately tucks and then restores unchosen notice",
+      "result": "passed"
+    },
+    {
+      "name": "disabled storage falls back to memory across public navigation",
+      "result": "passed",
+      "retainedDocument": true
+    },
+    {
+      "name": "invalid or expired choice is not accepted",
+      "result": "passed",
+      "invalid": {
+        "schemaVersion": 1,
+        "noticeVersion": "2026-10-02-essential-only",
+        "choice": "acknowledged",
+        "expiresAt": 1791041688767
+      }
+    },
+    {
+      "name": "invalid or expired choice is not accepted",
+      "result": "passed",
+      "invalid": {
+        "schemaVersion": 1,
+        "noticeVersion": "old-notice",
+        "choice": "acknowledged",
+        "expiresAt": 1806593647801
+      }
+    },
+    {
+      "name": "invalid or expired choice is not accepted",
+      "result": "passed",
+      "invalid": {
+        "schemaVersion": 500,
+        "choice": "invented"
+      }
+    },
+    {
+      "name": "public form feedback takes priority over unchosen cookie notice without submission",
+      "result": "passed",
+      "requests": 0
+    },
+    {
+      "name": "no JavaScript preserves server content and Cookie settings policy fallback",
+      "result": "passed"
+    }
+  ],
+  "pageErrors": [],
+  "screenshots": "/workspace/dynamic-solvents-sites-release/docs/release/qa-public-site-2026-10-03/consent-loading-captures"
+}

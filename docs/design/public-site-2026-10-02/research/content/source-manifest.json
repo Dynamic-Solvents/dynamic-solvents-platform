@@ -1,0 +1,818 @@
+{
+  "date": "2026-10-02",
+  "researchScope": "Public-site non-legal cargo/service/customer-planning content",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "SARS — Remover of Goods",
+      "url": "https://www.sars.gov.za/customs-and-excise/registration-licensing-and-accreditation/remover-of-goods/",
+      "accessed": "2026-10-02",
+      "method": "Firecrawl scrape",
+      "scope": "Road bonded-carrier licence; designated borders; responsibility",
+      "kind": "Official customs guidance",
+      "limitation": "Use page's high-level requirements; cargo/procedure-specific exceptions and latest policy still apply.",
+      "metadata": {
+        "twitter:label1": "Time to read",
+        "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+        "ogUrl": "https://www.sars.gov.za/customs-and-excise/registration-licensing-and-accreditation/remover-of-goods/",
+        "twitter:creator": "@sarstax",
+        "description": "All carriers (foreign or local) who convey or transport bonded cargo to, from or through South Africa by road must be licensed with SARS Customs as a licensed",
+        "og:locale": "en_US",
+        "og:type": "article",
+        "og:site_name": "South African Revenue Service",
+        "og:updated_time": "2026-08-19T11:54:10+02:00",
+        "generator": [
+          "WordPress 7.1.2",
+          "Elementor 4.2.4; settings: css_print_method-external, google_font-enabled, font_display-auto"
+        ],
+        "og:url": "https://www.sars.gov.za/customs-and-excise/registration-licensing-and-accreditation/remover-of-goods/",
+        "article:published_time": "2021-02-02T12:35:41+02:00",
+        "title": "Remover of Goods | South African Revenue Service",
+        "article:publisher": "http://www.facebook.com/sarstax",
+        "twitter:site": "@sarstax",
+        "ogDescription": "All carriers (foreign or local) who convey or transport bonded cargo to, from or through South Africa by road must be licensed with SARS Customs as a licensed",
+        "og:title": "Remover of Goods | South African Revenue Service",
+        "viewport": "width=device-width, initial-scale=1",
+        "twitter:description": "All carriers (foreign or local) who convey or transport bonded cargo to, from or through South Africa by road must be licensed with SARS Customs as a licensed",
+        "language": "en-ZA",
+        "twitter:card": "summary_large_image",
+        "twitter:data1": "1 minute",
+        "ogTitle": "Remover of Goods | South African Revenue Service",
+        "article:modified_time": "2026-08-19T11:54:10+02:00",
+        "twitter:title": "Remover of Goods | South African Revenue Service",
+        "ogLocale": "en_US",
+        "modifiedTime": "2026-08-19T11:54:10+02:00",
+        "ogSiteName": "South African Revenue Service",
+        "msapplication-TileImage": "/wp-content/uploads/images/cropped-sars-favicon3-300x300.png",
+        "publishedTime": "2021-02-02T12:35:41+02:00",
+        "og:description": "All carriers (foreign or local) who convey or transport bonded cargo to, from or through South Africa by road must be licensed with SARS Customs as a licensed",
+        "favicon": "https://www.sars.gov.za/wp-content/uploads/images/cropped-sars-favicon3-150x150.png",
+        "scrapeId": "01a0fcc9-389b-7232-a161-bf78975ff11e",
+        "sourceURL": "https://www.sars.gov.za/customs-and-excise/registration-licensing-and-accreditation/remover-of-goods/",
+        "url": "https://www.sars.gov.za/customs-and-excise/registration-licensing-and-accreditation/remover-of-goods/",
+        "statusCode": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "timezone": "America/New_York",
+        "proxyUsed": "basic",
+        "indexId": "0837264c-2a52-442e-8fab-2a598aef4dfe",
+        "creditsUsed": 1,
+        "concurrencyLimited": false
+      },
+      "returnedMarkdownCharacters": 14182,
+      "excerpts": [
+        {
+          "start": "# Remover of Goods",
+          "end": "## Where are the forms available?",
+          "found": true
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "SARS — Transit",
+      "url": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/transit/",
+      "accessed": "2026-10-02",
+      "method": "Firecrawl scrape",
+      "scope": "National/international transit; licensed remover; manifest/declaration; records",
+      "kind": "Official customs guidance",
+      "limitation": "Example destination in source is explanatory and must not become a DS route claim.",
+      "metadata": {
+        "twitter:data1": "1 minute",
+        "og:updated_time": "2026-08-19T12:14:58+02:00",
+        "msapplication-TileImage": "/wp-content/uploads/images/cropped-sars-favicon3-300x300.png",
+        "ogTitle": "Transit | South African Revenue Service",
+        "twitter:description": "Transit can be divided into two categories, i.e. national and international transits. National transit is the movement of goods in bond within South Africa",
+        "twitter:label1": "Time to read",
+        "ogDescription": "Transit can be divided into two categories, i.e. national and international transits. National transit is the movement of goods in bond within South Africa",
+        "article:publisher": "http://www.facebook.com/sarstax",
+        "twitter:card": "summary_large_image",
+        "twitter:creator": "@sarstax",
+        "generator": [
+          "WordPress 7.1.2",
+          "Elementor 4.2.4; settings: css_print_method-external, google_font-enabled, font_display-auto"
+        ],
+        "modifiedTime": "2026-08-19T12:14:58+02:00",
+        "description": "Transit can be divided into two categories, i.e. national and international transits. National transit is the movement of goods in bond within South Africa",
+        "og:description": "Transit can be divided into two categories, i.e. national and international transits. National transit is the movement of goods in bond within South Africa",
+        "og:type": "article",
+        "og:title": "Transit | South African Revenue Service",
+        "language": "en-ZA",
+        "ogLocale": "en_US",
+        "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+        "og:url": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/transit/",
+        "og:locale": "en_US",
+        "twitter:title": "Transit | South African Revenue Service",
+        "ogSiteName": "South African Revenue Service",
+        "twitter:site": "@sarstax",
+        "og:site_name": "South African Revenue Service",
+        "article:published_time": "2021-02-03T10:10:16+02:00",
+        "article:modified_time": "2026-08-19T12:14:58+02:00",
+        "publishedTime": "2021-02-03T10:10:16+02:00",
+        "title": "Transit | South African Revenue Service",
+        "viewport": "width=device-width, initial-scale=1",
+        "ogUrl": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/transit/",
+        "favicon": "https://www.sars.gov.za/wp-content/uploads/images/cropped-sars-favicon3-150x150.png",
+        "scrapeId": "01a0fcc9-8a79-75fd-8b20-568a41e13944",
+        "sourceURL": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/transit/",
+        "url": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/transit/",
+        "statusCode": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "timezone": "America/New_York",
+        "proxyUsed": "basic",
+        "indexId": "1d00950c-9a0d-443a-9f4e-3e4c6d10892c",
+        "creditsUsed": 1,
+        "concurrencyLimited": false
+      },
+      "returnedMarkdownCharacters": 6027,
+      "excerpts": [
+        {
+          "start": "# Transit",
+          "end": "## What are the penalties",
+          "found": true
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "SARS — Goods Declaration",
+      "url": "https://www.sars.gov.za/customs-and-excise/goods-declaration/",
+      "accessed": "2026-10-02",
+      "method": "Firecrawl scrape",
+      "scope": "Importer/exporter/declarant roles, customs release, proof of export",
+      "kind": "Official customs guidance",
+      "limitation": "Registration and declaration exemptions exist; do not imply everyone requires the same registration.",
+      "metadata": {
+        "ogDescription": "Importers and exporters and their clearing or registered agents must be registered or licensed as prescribed in SC-CF-19 - Registration Licensing and",
+        "publishedTime": "2021-02-02T12:38:46+02:00",
+        "article:modified_time": "2026-08-19T10:36:27+02:00",
+        "twitter:title": "Goods Declaration | South African Revenue Service",
+        "modifiedTime": "2026-08-19T10:36:27+02:00",
+        "twitter:label1": "Time to read",
+        "ogUrl": "https://www.sars.gov.za/customs-and-excise/goods-declaration/",
+        "og:url": "https://www.sars.gov.za/customs-and-excise/goods-declaration/",
+        "twitter:creator": "@sarstax",
+        "twitter:site": "@sarstax",
+        "ogLocale": "en_US",
+        "ogTitle": "Goods Declaration | South African Revenue Service",
+        "article:publisher": "http://www.facebook.com/sarstax",
+        "viewport": "width=device-width, initial-scale=1",
+        "article:published_time": "2021-02-02T12:38:46+02:00",
+        "og:title": "Goods Declaration | South African Revenue Service",
+        "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+        "twitter:description": "Importers and exporters and their clearing or registered agents must be registered or licensed as prescribed in SC-CF-19 - Registration Licensing and",
+        "og:locale": "en_US",
+        "description": "Importers and exporters and their clearing or registered agents must be registered or licensed as prescribed in SC-CF-19 - Registration Licensing and",
+        "og:site_name": "South African Revenue Service",
+        "title": "Goods Declaration | South African Revenue Service",
+        "msapplication-TileImage": "/wp-content/uploads/images/cropped-sars-favicon3-300x300.png",
+        "twitter:card": "summary_large_image",
+        "language": "en-ZA",
+        "og:updated_time": "2026-08-19T10:36:27+02:00",
+        "og:type": "article",
+        "generator": [
+          "WordPress 7.1.2",
+          "Elementor 4.2.4; settings: css_print_method-external, google_font-enabled, font_display-auto"
+        ],
+        "og:description": "Importers and exporters and their clearing or registered agents must be registered or licensed as prescribed in SC-CF-19 - Registration Licensing and",
+        "twitter:data1": "3 minutes",
+        "ogSiteName": "South African Revenue Service",
+        "favicon": "https://www.sars.gov.za/wp-content/uploads/images/cropped-sars-favicon3-150x150.png",
+        "scrapeId": "01a0fcc9-93b0-7309-be8b-61af13c11f4e",
+        "sourceURL": "https://www.sars.gov.za/customs-and-excise/goods-declaration/",
+        "url": "https://www.sars.gov.za/customs-and-excise/goods-declaration/",
+        "statusCode": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "timezone": "America/New_York",
+        "proxyUsed": "basic",
+        "indexId": "32261862-0c1f-43db-b7c2-bb9b85418211",
+        "creditsUsed": 1,
+        "concurrencyLimited": false
+      },
+      "returnedMarkdownCharacters": 13448,
+      "excerpts": [
+        {
+          "start": "## What is Goods Declaration?",
+          "end": "Electronic Data Interchange",
+          "found": true
+        },
+        {
+          "start": "Customs can release",
+          "end": "Any goods that are being recovered",
+          "found": true
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "SARS — Imports",
+      "url": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/imports/",
+      "accessed": "2026-10-02",
+      "method": "Firecrawl scrape",
+      "scope": "Importer declaration, clearance documents, other-agency checks",
+      "kind": "Official customs guidance",
+      "limitation": "Do not turn statutory due-entry periods into transport service times.",
+      "metadata": {
+        "article:modified_time": "2026-08-19T12:14:00+02:00",
+        "msapplication-TileImage": "/wp-content/uploads/images/cropped-sars-favicon3-300x300.png",
+        "twitter:description": "Goods arrive in the Republic by one of the following modes of transport: Air, Sea, Road, Rail, Post including transmission commodities like crude oil, natural",
+        "twitter:card": "summary_large_image",
+        "twitter:site": "@sarstax",
+        "og:locale": "en_US",
+        "ogSiteName": "South African Revenue Service",
+        "article:publisher": "http://www.facebook.com/sarstax",
+        "og:title": "Imports | South African Revenue Service",
+        "og:url": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/imports/",
+        "modifiedTime": "2026-08-19T12:14:00+02:00",
+        "publishedTime": "2021-02-03T10:09:47+02:00",
+        "ogLocale": "en_US",
+        "og:site_name": "South African Revenue Service",
+        "language": "en-ZA",
+        "twitter:creator": "@sarstax",
+        "og:description": "Goods arrive in the Republic by one of the following modes of transport: Air, Sea, Road, Rail, Post including transmission commodities like crude oil, natural",
+        "generator": [
+          "WordPress 7.1.2",
+          "Elementor 4.2.4; settings: css_print_method-external, google_font-enabled, font_display-auto"
+        ],
+        "og:updated_time": "2026-08-19T12:14:00+02:00",
+        "twitter:label1": "Time to read",
+        "ogUrl": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/imports/",
+        "title": "Imports | South African Revenue Service",
+        "viewport": "width=device-width, initial-scale=1",
+        "description": "Goods arrive in the Republic by one of the following modes of transport: Air, Sea, Road, Rail, Post including transmission commodities like crude oil, natural",
+        "ogDescription": "Goods arrive in the Republic by one of the following modes of transport: Air, Sea, Road, Rail, Post including transmission commodities like crude oil, natural",
+        "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+        "ogTitle": "Imports | South African Revenue Service",
+        "twitter:title": "Imports | South African Revenue Service",
+        "twitter:data1": "2 minutes",
+        "article:published_time": "2021-02-03T10:09:47+02:00",
+        "og:type": "article",
+        "favicon": "https://www.sars.gov.za/wp-content/uploads/images/cropped-sars-favicon3-150x150.png",
+        "scrapeId": "01a0fcca-cd21-772c-9bc9-5c26365450c9",
+        "sourceURL": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/imports/",
+        "url": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/imports/",
+        "statusCode": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "timezone": "America/New_York",
+        "proxyUsed": "basic",
+        "indexId": "2c0c1da3-fbdc-4713-84d9-225723817ffc",
+        "creditsUsed": 1,
+        "concurrencyLimited": false
+      },
+      "returnedMarkdownCharacters": 22348,
+      "excerpts": [
+        {
+          "start": "## What are Imports?",
+          "end": "## Processes",
+          "found": true
+        },
+        {
+          "start": "## What is the clearance process?",
+          "end": "For more information on other customs processes",
+          "found": true
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "SARS — Exports",
+      "url": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/exports/",
+      "accessed": "2026-10-02",
+      "method": "Firecrawl scrape",
+      "scope": "Export documents, controls and proof of export",
+      "kind": "Official customs guidance",
+      "limitation": "Do not give a fixed clearance checklist for every commodity.",
+      "metadata": {
+        "og:description": "The control of goods leaving the Republic is considered one of the core functions of Customs. Key economic decisions are based on trade statistics and it is",
+        "viewport": "width=device-width, initial-scale=1",
+        "og:updated_time": "2026-08-19T12:12:52+02:00",
+        "og:locale": "en_US",
+        "ogSiteName": "South African Revenue Service",
+        "twitter:site": "@sarstax",
+        "og:site_name": "South African Revenue Service",
+        "ogTitle": "Exports | South African Revenue Service",
+        "publishedTime": "2021-02-03T10:09:12+02:00",
+        "ogDescription": "The control of goods leaving the Republic is considered one of the core functions of Customs. Key economic decisions are based on trade statistics and it is",
+        "article:modified_time": "2026-08-19T12:12:52+02:00",
+        "twitter:card": "summary_large_image",
+        "title": "Exports | South African Revenue Service",
+        "twitter:creator": "@sarstax",
+        "twitter:data1": "1 minute",
+        "generator": [
+          "WordPress 7.1.2",
+          "Elementor 4.2.4; settings: css_print_method-external, google_font-enabled, font_display-auto"
+        ],
+        "ogLocale": "en_US",
+        "modifiedTime": "2026-08-19T12:12:52+02:00",
+        "article:publisher": "http://www.facebook.com/sarstax",
+        "msapplication-TileImage": "/wp-content/uploads/images/cropped-sars-favicon3-300x300.png",
+        "ogUrl": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/exports/",
+        "twitter:label1": "Time to read",
+        "language": "en-ZA",
+        "description": "The control of goods leaving the Republic is considered one of the core functions of Customs. Key economic decisions are based on trade statistics and it is",
+        "twitter:title": "Exports | South African Revenue Service",
+        "og:type": "article",
+        "og:url": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/exports/",
+        "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+        "article:published_time": "2021-02-03T10:09:12+02:00",
+        "twitter:description": "The control of goods leaving the Republic is considered one of the core functions of Customs. Key economic decisions are based on trade statistics and it is",
+        "og:title": "Exports | South African Revenue Service",
+        "favicon": "https://www.sars.gov.za/wp-content/uploads/images/cropped-sars-favicon3-150x150.png",
+        "scrapeId": "01a0fcca-d7b5-7783-b508-ae3da31d95db",
+        "sourceURL": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/exports/",
+        "url": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/exports/",
+        "statusCode": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "timezone": "America/New_York",
+        "proxyUsed": "basic",
+        "indexId": "2ee4db15-2bc4-47d1-a90f-18482c128c7a",
+        "creditsUsed": 1,
+        "concurrencyLimited": false
+      },
+      "returnedMarkdownCharacters": 20329,
+      "excerpts": [
+        {
+          "start": "## Processes to",
+          "end": "## Availability",
+          "found": true
+        },
+        {
+          "start": "## What is the clearance process?",
+          "end": "For more information on other customs processes",
+          "found": true
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "IMO — Verification of the gross mass of a packed container",
+      "url": "https://www.imo.org/en/OurWork/Safety/Pages/Verification-of-the-gross-mass.aspx",
+      "accessed": "2026-10-02",
+      "method": "Firecrawl scrape",
+      "scope": "SOLAS VGM shipper responsibility and sea-loading condition",
+      "kind": "Official international maritime guidance",
+      "limitation": "Apply to packed containers on ships to which SOLAS applies; not an entitlement to load or a promise of sailing.",
+      "metadata": {
+        "language": "EN",
+        "og:type": "website",
+        "viewport": "width=device-width, initial-scale=1, shrink-to-fit=no",
+        "title": "\n        Verification of the gross mass of a packed container\n    ",
+        "application-name": " ",
+        "msapplication-TileColor": "#FFFFFF",
+        "msapplication-TileImage": "/Content/images/img/mstile-144x144.png",
+        "ogTitle": "Verification of the gross mass of a packed container",
+        "og:title": "Verification of the gross mass of a packed container",
+        "favicon": "https://www.imo.org/Content/images/img/Emblem_Colour_RGB.png",
+        "scrapeId": "01a0fcca-eef9-7198-abba-ab0c67e15f90",
+        "sourceURL": "https://www.imo.org/en/OurWork/Safety/Pages/Verification-of-the-gross-mass.aspx",
+        "url": "https://www.imo.org/en/ourwork/safety/pages/verification-of-the-gross-mass.aspx",
+        "statusCode": 200,
+        "contentType": "text/html; charset=utf-8",
+        "timezone": "America/New_York",
+        "proxyUsed": "basic",
+        "indexId": "a152a719-25db-4a86-857b-136665b69bac",
+        "creditsUsed": 1,
+        "concurrencyLimited": false
+      },
+      "returnedMarkdownCharacters": 6863,
+      "excerpts": [
+        {
+          "start": "**SOLAS amendments",
+          "end": "**Contingencies",
+          "found": true
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "IMO/ILO/UNECE — CTU Code (2014 final)",
+      "url": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf",
+      "accessed": "2026-10-02",
+      "method": "Firecrawl scrape",
+      "scope": "Party roles, unit suitability, cargo securing, DG information, temperature conditions",
+      "kind": "International non-mandatory code of practice",
+      "limitation": "Code is technical guidance and explicitly does not replace national/international regulations. Do not use subsequent working papers as final requirements.",
+      "metadata": {
+        "scrapeId": "01a0fcc9-3fc1-7399-8bef-8e3791f99020",
+        "sourceURL": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf",
+        "url": "https://unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf",
+        "statusCode": 200,
+        "numPages": 127,
+        "totalPages": 127,
+        "title": "IMO/ILO/UNECE CTU Code",
+        "contentType": "application/pdf",
+        "proxyUsed": "basic",
+        "indexId": "a6cb89bc-a79f-4548-8655-5c403eb3931e",
+        "creditsUsed": 127,
+        "concurrencyLimited": false
+      },
+      "returnedMarkdownCharacters": 324260,
+      "excerpts": [
+        {
+          "start": "1.1.1",
+          "end": "## 1.2",
+          "found": true
+        },
+        {
+          "start": "4.2.2",
+          "end": "## 4.2.6",
+          "found": true
+        },
+        {
+          "start": "4.2.8",
+          "end": "4.2.10",
+          "found": true
+        },
+        {
+          "start": "6.2.12",
+          "end": "6.2.13",
+          "found": true
+        },
+        {
+          "start": "7.2.3",
+          "end": "7.2.8",
+          "found": true
+        },
+        {
+          "start": "## 3.3",
+          "end": "## 3.7",
+          "found": true
+        },
+        {
+          "start": "10.1.2",
+          "end": "10.2.5",
+          "found": true
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "C-BRTA — Permits",
+      "url": "https://www.cbrta.co.za/permits",
+      "accessed": "2026-10-02",
+      "method": "Firecrawl scrape",
+      "scope": "Cross-border permit role and goods permit category",
+      "kind": "Official cross-border road regulator guidance",
+      "limitation": "South Africa/neighbouring-country framework only; does not establish rules for every sub-Saharan country or DS authority.",
+      "metadata": {
+        "referrer": "origin-when-cross-origin",
+        "og:description": "The permits issued by regulatory services in accordance with the Cross-Border Road Transport Act allow cross-border operators to conduct road transport business in South Africa and its neighbouring countries.",
+        "keywords": "CBRTA, Cross-Border Road Transport Agency, South Africa, cross-border transport, SADC transport, passenger transport, freight transport, regional trade, transport regulation, road transport permits, transport compliance, border management, transport agency South Africa",
+        "og:url": "https://www.cbrta.co.za/permits",
+        "twitter:card": "summary_large_image",
+        "twitter:site": "@cbrta",
+        "language": "en",
+        "article-title": "Permits",
+        "ogUrl": "https://www.cbrta.co.za/permits",
+        "og:title": "Permits  –  C-BRTA",
+        "description": "The Cross-Border Road Transport Agency (CBRTA) is South Africa's leading regulator for cross-border passenger and freight transport, facilitating seamless regional trade , The permits issued by regulatory services in accordance with the Cross-Border Road Transport Act allow cross-border operators to conduct road transport business in South Africa and its neighbouring countries.",
+        "og:image:width": "768",
+        "ogImage": "/uploads/imager/files/1251/CBRTA-corporate-video_W768_P50-50.jpg",
+        "og:image:height": "512",
+        "twitter:image": "/uploads/imager/files/1251/CBRTA-corporate-video_W768_P50-50.jpg",
+        "ogDescription": "The permits issued by regulatory services in accordance with the Cross-Border Road Transport Act allow cross-border operators to conduct road transport business in South Africa and its neighbouring countries.",
+        "title": "Permits  –  C-BRTA",
+        "ogTitle": "Permits  –  C-BRTA",
+        "image": "/uploads/imager/files/1251/CBRTA-corporate-video_W768_P50-50.jpg",
+        "twitter:creator": "@cbrta",
+        "msapplication-navbutton-color": "#92d04e",
+        "apple-mobile-web-app-status-bar-style": "default",
+        "viewport": "width=device-width,minimum-scale=1",
+        "og:image": "/uploads/imager/files/1251/CBRTA-corporate-video_W768_P50-50.jpg",
+        "theme-color": "#92d04e",
+        "favicon": "https://www.cbrta.co.za/dist/favicons/favicon-16x16.png",
+        "scrapeId": "01a0fcca-f8f8-71fb-8357-ce8f6544305b",
+        "sourceURL": "https://www.cbrta.co.za/permits",
+        "url": "https://www.cbrta.co.za/permits",
+        "statusCode": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "timezone": "America/New_York",
+        "proxyUsed": "basic",
+        "indexId": "928b7413-87f0-4129-b36e-5babc05de8d7",
+        "creditsUsed": 1,
+        "concurrencyLimited": false
+      },
+      "returnedMarkdownCharacters": 4314,
+      "excerpts": [
+        {
+          "start": "### Overview",
+          "end": "Applications can be submitted",
+          "found": true
+        }
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "C-BRTA — Permit requirements",
+      "url": "https://www.cbrta.co.za/permits/permit-requirements",
+      "accessed": "2026-10-02",
+      "method": "Firecrawl scrape",
+      "scope": "Goods application supporting-document framework",
+      "kind": "Official cross-border road regulator guidance",
+      "limitation": "Some linked forms date from 2020; do not reproduce old fees, forms or fixed application timings.",
+      "metadata": {
+        "ogUrl": "https://www.cbrta.co.za/permits/permit-requirements",
+        "keywords": "CBRTA, Cross-Border Road Transport Agency, South Africa, cross-border transport, SADC transport, passenger transport, freight transport, regional trade, transport regulation, road transport permits, transport compliance, border management, transport agency South Africa",
+        "og:description": "The Cross-Border Road Transport Agency (CBRTA) is South Africa's leading regulator for cross-border passenger and freight transport, facilitating seamless regional trade and mobility within the Southern African Development Community (SADC).",
+        "ogDescription": "The Cross-Border Road Transport Agency (CBRTA) is South Africa's leading regulator for cross-border passenger and freight transport, facilitating seamless regional trade and mobility within the Southern African Development Community (SADC).",
+        "og:image:width": "768",
+        "title": "Permit requirements  –  C-BRTA",
+        "og:title": "Permit requirements  –  C-BRTA",
+        "language": "en",
+        "og:image:height": "512",
+        "referrer": "origin-when-cross-origin",
+        "twitter:image": "/uploads/imager/files/1251/CBRTA-corporate-video_W768_P50-50.jpg",
+        "og:url": "https://www.cbrta.co.za/permits/permit-requirements",
+        "twitter:site": "@cbrta",
+        "twitter:creator": "@cbrta",
+        "apple-mobile-web-app-status-bar-style": "default",
+        "msapplication-navbutton-color": "#92d04e",
+        "description": "The Cross-Border Road Transport Agency (CBRTA) is South Africa's leading regulator for cross-border passenger and freight transport, facilitating seamless regional trade , The Cross-Border Road Transport Agency (CBRTA) is South Africa's leading regulator for cross-border passenger and freight transport, facilitating seamless regional trade and mobility within the Southern African Development Community (SADC).",
+        "ogImage": "/uploads/imager/files/1251/CBRTA-corporate-video_W768_P50-50.jpg",
+        "ogTitle": "Permit requirements  –  C-BRTA",
+        "viewport": "width=device-width,minimum-scale=1",
+        "og:image": "/uploads/imager/files/1251/CBRTA-corporate-video_W768_P50-50.jpg",
+        "article-title": "Permit requirements",
+        "image": "/uploads/imager/files/1251/CBRTA-corporate-video_W768_P50-50.jpg",
+        "twitter:card": "summary_large_image",
+        "theme-color": "#92d04e",
+        "favicon": "https://www.cbrta.co.za/dist/favicons/favicon-16x16.png",
+        "scrapeId": "01a0fccd-2f49-7451-b9e4-6d1f56353f9a",
+        "sourceURL": "https://www.cbrta.co.za/permits/permit-requirements",
+        "url": "https://www.cbrta.co.za/permits/permit-requirements",
+        "statusCode": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "timezone": "America/New_York",
+        "proxyUsed": "basic",
+        "indexId": "69085273-0229-41a2-a5d3-bc1cc0c2912c",
+        "creditsUsed": 1,
+        "concurrencyLimited": false
+      },
+      "returnedMarkdownCharacters": 7680,
+      "excerpts": [
+        {
+          "start": "### Goods applications",
+          "end": "### Taxi applications",
+          "found": true
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Western Cape Government — Permits for abnormal loads and vehicles",
+      "url": "https://www.westerncape.gov.za/mobility/service/permits-abnormal-loads-and-vehicles",
+      "accessed": "2026-10-02",
+      "method": "Firecrawl scrape",
+      "scope": "Abnormal-load permits depend on size/nature; route-authority review",
+      "kind": "Official provincial transport guidance",
+      "limitation": "Western Cape context only; no national numeric limits or proof DS offers abnormal-load services.",
+      "metadata": {
+        "ogSiteName": "WCG",
+        "ogDescription": "A permit is needed to transport abnormal loads and vehicles. The requirements for a permit depend on the size and nature of the load or vehicle. The Western ...",
+        "language": "en",
+        "og:image": "https://www.westerncape.gov.za/sites/default/files/logo.png",
+        "Generator": "Drupal 10 (https://www.drupal.org)",
+        "og:description": "A permit is needed to transport abnormal loads and vehicles. The requirements for a permit depend on the size and nature of the load or vehicle. The Western ...",
+        "ogImage": "https://www.westerncape.gov.za/sites/default/files/logo.png",
+        "twitter:card": "summary_large_image",
+        "og:title": "Permits for abnormal loads and vehicles",
+        "twitter:site": "@WesternCapeGov",
+        "twitter:image": "https://www.westerncape.gov.za/sites/default/files/logo.png",
+        "MobileOptimized": "width",
+        "ogTitle": "Permits for abnormal loads and vehicles",
+        "og:type": "Service",
+        "title": "Permits for abnormal loads and vehicles | Western Cape Government",
+        "twitter:url": "https://www.westerncape.gov.za/mobility/service/permits-abnormal-loads-and-vehicles",
+        "HandheldFriendly": "true",
+        "twitter:description": "A permit is needed to transport abnormal loads and vehicles. The requirements for a permit depend on the size and nature of the load or vehicle. The Western ...",
+        "og:url": "https://www.westerncape.gov.za/mobility/service/permits-abnormal-loads-and-vehicles",
+        "og:image:url": "https://www.westerncape.gov.za/sites/default/files/logo.png",
+        "viewport": "width=device-width, initial-scale=1.0",
+        "seodity-site-verification": "seodity-site-verification-14b99990a8394bf3bab0e219d80fa4ab",
+        "robots": "noindex",
+        "ogUrl": "https://www.westerncape.gov.za/mobility/service/permits-abnormal-loads-and-vehicles",
+        "description": "A permit is needed to transport abnormal loads and vehicles. The requirements for a permit depend on the size and nature of the load or vehicle. The Western ...",
+        "twitter:title": "Permits for abnormal loads and vehicles",
+        "og:site_name": "WCG",
+        "favicon": "https://www.westerncape.gov.za/themes/custom/wcg2023/favicon.ico",
+        "scrapeId": "01a0fccb-3195-70ef-bcfa-9a39b3e94b2c",
+        "sourceURL": "https://www.westerncape.gov.za/mobility/service/permits-abnormal-loads-and-vehicles",
+        "url": "https://www.westerncape.gov.za/mobility/service/permits-abnormal-loads-and-vehicles",
+        "statusCode": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "timezone": "America/New_York",
+        "proxyUsed": "basic",
+        "indexId": "0d5e6098-5eaf-4256-9917-e09113a88fa1",
+        "creditsUsed": 1,
+        "concurrencyLimited": false
+      },
+      "returnedMarkdownCharacters": 5716,
+      "excerpts": [
+        {
+          "start": "A permit is needed",
+          "end": "The Western Cape Mobility",
+          "found": true
+        },
+        {
+          "start": "Other conditions applying",
+          "end": "Should you have any technical issues",
+          "found": true
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Department of Transport — 2nd National Dangerous Goods Awareness Day (10 October 2025)",
+      "url": "https://www.transport.gov.za/wp-content/uploads/2023/02/DOT-DG-REGULATION.pdf",
+      "accessed": "2026-10-02",
+      "method": "Firecrawl scrape",
+      "scope": "Dangerous cargo classification, modal/SANS framework, training and marking",
+      "kind": "Official-hosted explanatory presentation",
+      "limitation": "URL folder says 2023 but slide title dates event 2025. Explanatory slides, not a current consolidated regulation or evidence of DS compliance.",
+      "metadata": {
+        "scrapeId": "01a0fccb-0716-7635-aa47-9ea0b3ac17c2",
+        "sourceURL": "https://www.transport.gov.za/wp-content/uploads/2023/02/DOT-DG-REGULATION.pdf",
+        "url": "https://www.transport.gov.za/wp-content/uploads/2023/02/DOT-DG-REGULATION.pdf",
+        "statusCode": 200,
+        "numPages": 13,
+        "totalPages": 13,
+        "contentType": "application/pdf",
+        "proxyUsed": "basic",
+        "indexId": "2d6717db-ff2a-4857-b810-e17f1028bdc7",
+        "creditsUsed": 13,
+        "concurrencyLimited": false
+      },
+      "returnedMarkdownCharacters": 11378,
+      "excerpts": [
+        {
+          "start": "##### South Africa – Regulation",
+          "end": "## United Nations Committee",
+          "found": true
+        },
+        {
+          "start": "## Dangerous Goods Training",
+          "end": "#### The Boksburg",
+          "found": true
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Labour-hosted Department of Transport — Dangerous goods driver and vehicle requirements (2024 conference)",
+      "url": "https://www.labour.gov.za/DocumentCenter/Publications/Occupational%20Health%20and%20Safety/MHI%20Conference%202024%20-%20Presentations/Transport%20of%20dangerous%20goods%20by%20road_%20National%20Raods%20Traffic%20Act%20Regulations%20and%20SANS%20Codes%20Driver%20and%20vehicle%20requirements.pdf",
+      "accessed": "2026-10-02",
+      "method": "Firecrawl scrape",
+      "scope": "NRTA Chapter VIII/273A, standards, driver training, emergency documentation",
+      "kind": "Official-hosted explanatory presentation",
+      "limitation": "Use corroborated framework only. Do not publish age, certificate validity, placard dimensions or fire-extinguisher counts from slides as a universal checklist.",
+      "metadata": {
+        "scrapeId": "01a0fccf-361f-77f5-b3d1-78d110b6af9c",
+        "sourceURL": "https://www.labour.gov.za/DocumentCenter/Publications/Occupational%20Health%20and%20Safety/MHI%20Conference%202024%20-%20Presentations/Transport%20of%20dangerous%20goods%20by%20road_%20National%20Raods%20Traffic%20Act%20Regulations%20and%20SANS%20Codes%20Driver%20and%20vehicle%20requirements.pdf",
+        "url": "https://www.labour.gov.za/DocumentCenter/Publications/Occupational%20Health%20and%20Safety/MHI%20Conference%202024%20-%20Presentations/Transport%20of%20dangerous%20goods%20by%20road_%20National%20Raods%20Traffic%20Act%20Regulations%20and%20SANS%20Codes%20Driver%20and%20vehicle%20requirements.pdf",
+        "statusCode": 200,
+        "numPages": 30,
+        "totalPages": 30,
+        "title": "PowerPoint Presentation",
+        "contentType": "application/pdf",
+        "proxyUsed": "basic",
+        "cacheState": "miss",
+        "indexId": "691dd356-2605-4f94-bd87-397e9de8de1f",
+        "creditsUsed": 30,
+        "concurrencyLimited": false
+      },
+      "returnedMarkdownCharacters": 16363,
+      "excerpts": [
+        {
+          "start": "## STRUCTURE OF THE LEGISLATION",
+          "end": "DRIVER FITNESS",
+          "found": true
+        },
+        {
+          "start": "TRANSPORT EMERGENCY CARD (TREC",
+          "end": "## Annex A",
+          "found": true
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "NDMC — National Fire Service Indaba 2026 dangerous goods presentation",
+      "url": "https://www.ndmc.gov.za/uploads/photos/Fire%20Indaba%202026/4ca7f6d0-5bee-4ec5-8c2e-bb64061c345d.pdf",
+      "accessed": "2026-10-02",
+      "method": "Firecrawl scrape",
+      "scope": "Corroborates NRTA/SANS framework and training",
+      "kind": "Official-hosted explanatory presentation",
+      "limitation": "Deck reproduces Notice 379 of 2014 explicitly 'published for public comment'. Do not infer final municipal permit law, duration or enforcement from it. Use only independently corroborated framework.",
+      "metadata": {
+        "scrapeId": "01a0fccd-e65b-7576-bb06-5ef37037353c",
+        "sourceURL": "https://www.ndmc.gov.za/uploads/photos/Fire%20Indaba%202026/4ca7f6d0-5bee-4ec5-8c2e-bb64061c345d.pdf",
+        "url": "https://www.ndmc.gov.za/uploads/photos/Fire%20Indaba%202026/4ca7f6d0-5bee-4ec5-8c2e-bb64061c345d.pdf",
+        "statusCode": 200,
+        "numPages": 27,
+        "totalPages": 27,
+        "title": "12 - Transportation of Dangerous Goods - F Klaassen",
+        "contentType": "application/pdf",
+        "proxyUsed": "basic",
+        "cacheState": "miss",
+        "indexId": "4c1712b8-cdd4-4336-a21e-21efc5bc93d4",
+        "creditsUsed": 27,
+        "concurrencyLimited": false
+      },
+      "returnedMarkdownCharacters": 11338,
+      "excerpts": [
+        {
+          "start": "## Legislative Framework",
+          "end": "## Driver Requirements (cont.)",
+          "found": true
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "Maersk — Keeping it cool: An overview of reefer containers (6 March 2025)",
+      "url": "https://www.maersk.com/logistics-explained/transportation-and-freight/2025/03/06/reefer-containers",
+      "accessed": "2026-10-02",
+      "method": "Firecrawl scrape",
+      "scope": "Reefer temperature/air conditions, airflow and door-opening considerations",
+      "kind": "Primary carrier technical/educational guidance",
+      "limitation": "Carrier claims describe its technology and services. Do not copy guarantees, remote visibility, equipment dimensions/ranges or imply a DS relationship.",
+      "metadata": {
+        "title": "Reefer Containers 101: Types, Challenges and Best Practices | Maersk",
+        "language": "en",
+        "twitter:card": "summary_large_image",
+        "og:description": "Learn everything you should know about reefer containers – from types and dimensions to the cooling mechanisms and best practices to transport temperature-sensitive cargo. ",
+        "pageGroup": "Logistics Explained",
+        "ogTitle": "Keeping it cool: An overview of reefer containers",
+        "robots": "max-image-preview:large",
+        "og:title": "Keeping it cool: An overview of reefer containers",
+        "itemId": "{C066BC45-495E-4085-89D0-DAC2E673B763}",
+        "description": "Learn everything you should know about reefer containers – from types and dimensions to the cooling mechanisms and best practices to transport temperature-sensitive cargo. ",
+        "pageType": "Insight Article",
+        "ogImage": "https://www.maersk.com/~/media_sc9/maersk/logistics-explained/transportation-and-freight/03/reefer-containers-image-final.jpg?h=576&w=1024&hash=0D6CB1D4D671984D77C18E25DFC4BED6",
+        "ogDescription": "Learn everything you should know about reefer containers – from types and dimensions to the cooling mechanisms and best practices to transport temperature-sensitive cargo. ",
+        "og:image": "https://www.maersk.com/~/media_sc9/maersk/logistics-explained/transportation-and-freight/03/reefer-containers-image-final.jpg?h=576&w=1024&hash=0D6CB1D4D671984D77C18E25DFC4BED6",
+        "viewport": "width=device-width, initial-scale=1.0",
+        "favicon": "https://www.maersk.com/Assets_sc9/Maersk/favicon.ico?v=1",
+        "scrapeId": "01a0fccc-3f65-751b-a507-577da24f52e3",
+        "sourceURL": "https://www.maersk.com/logistics-explained/transportation-and-freight/2025/03/06/reefer-containers",
+        "url": "https://www.maersk.com/logistics-explained/transportation-and-freight/2025/03/06/reefer-containers",
+        "statusCode": 200,
+        "contentType": "text/html; charset=utf-8",
+        "timezone": "America/New_York",
+        "proxyUsed": "basic",
+        "indexId": "f7034caa-67f8-46cf-94fe-768237b6009d",
+        "creditsUsed": 1,
+        "concurrencyLimited": false
+      },
+      "returnedMarkdownCharacters": 23965,
+      "excerpts": [
+        {
+          "start": "## What are reefer containers?",
+          "end": "The reefer container and specialist software",
+          "found": true
+        },
+        {
+          "start": "## How do reefer containers work?",
+          "end": "### Advanced monitoring",
+          "found": true
+        },
+        {
+          "start": "- **Efficient loading and unloading practices:**",
+          "end": "## Ready to explore",
+          "found": true
+        }
+      ]
+    }
+  ],
+  "failedOrExcluded": [
+    {
+      "id": "unece-ctu-wiki",
+      "url": "https://wiki.unece.org/spaces/TransportSustainableCTUCode/pages/23101786/Cargo+Transport+Units+CTU+Code",
+      "reason": "INVALID_ARGUMENT; not relied on."
+    },
+    {
+      "id": "gov-dg-amendment-2014",
+      "url": "https://www.gov.za/sites/default/files/gcis_document/201411/38142rg10303gon846.pdf",
+      "reason": "Firecrawl maxPages 40 from 140-page PDF returned page headers without substantive amendment text. Search excerpt located 273A but final copy does not rely on it."
+    }
+  ],
+  "companyEvidence": [
+    {
+      "id": "C1",
+      "path": "docs/release/client-information-pack.md",
+      "section": "Response reconciliation — 8 September 2026",
+      "status": "Reviewed project evidence; not independent registry verification."
+    },
+    {
+      "id": "C2",
+      "path": "docs/design/public-site-2026-10-01/BRIEF.md",
+      "section": "Source authority",
+      "status": "Approved public identity, contacts, equipment types and tracking wording."
+    },
+    {
+      "id": "C3",
+      "path": "docs/design/public-site-2026-10-01/SITE-SPEC.json",
+      "section": "facts, services, pages, forms",
+      "status": "Existing content/design source; checked against C1/C2."
+    }
+  ]
+}
