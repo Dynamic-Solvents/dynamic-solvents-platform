@@ -6,7 +6,7 @@
     "client/media/regional-road-v1.mp4": "3a096cddaccabc65d364f804412226ebb9492a1c53e88d139f4d672b72142360"
   },
   "files": 487,
-  "bytes": 40887057,
+  "bytes": 40887091,
   "findings": [],
   "records": [
     {
@@ -1747,7 +1747,7 @@
     {
       "path": "server/.vite/manifest.json",
       "bytes": 23605,
-      "sha256": "bbd78cdc666306afab14cc9067aa49835b8b722448524cd6598815fd497fc7ae"
+      "sha256": "65c4f5cbc32bf1cfd59781d511245cfccabf059294499b7dd3a7250875e6fa3b"
     },
     {
       "path": "server/__vite_rsc_assets_manifest.js",
@@ -1755,24 +1755,24 @@
       "sha256": "38935ffeecc19d6283ea2b202b0d591722e39dafb211d9693fbc5617a9c10d12"
     },
     {
-      "path": "server/assets/actions-CVSE4sUH.js",
+      "path": "server/assets/actions-CF7TmEw9.js",
       "bytes": 5174,
-      "sha256": "1227d14f788379a0ad28f7e9af91a4accf406c2f255fda88f4fe43fe73ecbd84"
+      "sha256": "04bcfcae3dc32ee9ceba467b875ecf42ae33584697108753126709f90ada313f"
     },
     {
-      "path": "server/assets/actions-CqCZsLeH.js",
-      "bytes": 1828,
-      "sha256": "b0015002f2b53ced2fe8904b6e4e53c6e48a5c50461a51b859aec2cf25cb16dc"
-    },
-    {
-      "path": "server/assets/actions-DdXmG1Yh.js",
+      "path": "server/assets/actions-Do6-2xH4.js",
       "bytes": 7427,
-      "sha256": "b88fa0232c01bd5a35eafaff1bfeb6d7a4a265f2a91615c232699007ebc9f988"
+      "sha256": "1380d36be6c46e5c7182ad2cb82cc997341a70aedf86be8798b28b770eabb1c7"
     },
     {
-      "path": "server/assets/admin-DBzpsZPk.js",
+      "path": "server/assets/actions-mEQ5Yd7x.js",
+      "bytes": 1828,
+      "sha256": "1aa644a9d8a2d5b78728394045174fc31ff9c06de2ae655fcae9f808a69f3e73"
+    },
+    {
+      "path": "server/assets/admin-Cs0zoPEV.js",
       "bytes": 416,
-      "sha256": "f692f95012441d7d50f4687dec5325c4bd225be56704024245389faf22377e51"
+      "sha256": "1ea7653186146c40550ab8d81a73ba37e4e8e608b9ed513d2d7dfbfa8272a3a9"
     },
     {
       "path": "server/assets/archivo-latin-700-normal-D9cHMWGj.woff2",
@@ -1835,9 +1835,9 @@
       "sha256": "9c7d1c33603b6ffee686a3af99815c7ec55d648a43e91cd0acfdd0e752f250b2"
     },
     {
-      "path": "server/assets/auth-c71W5-NB.js",
+      "path": "server/assets/auth-Bc1d4RKH.js",
       "bytes": 2872,
-      "sha256": "419f55b1adb4236f875195e01b1e535981d03456c25f8493868f0cbe2bec2e1b"
+      "sha256": "ba773a3d4dd2d6e7d58bec58593b4f74e48ad5d5dd29af21bbfeab0dd8f9e6cc"
     },
     {
       "path": "server/assets/auth-input-B95SbylN.js",
@@ -2130,9 +2130,9 @@
       "sha256": "03b885c8a97b713a5c9ce9f42d1190c59bf03218d5a5f23ba31bf82e5c2b4061"
     },
     {
-      "path": "server/assets/policy-BrkPKQwg.js",
+      "path": "server/assets/policy-DYR_S2bH.js",
       "bytes": 975003,
-      "sha256": "8cbe7fc2bbcef767b717fee555aa4e584319bf657300593603528e721bf6ce13"
+      "sha256": "87a94ef9798fb09dfceea0be3b49a5d3d062006934f20bb658bbc3a0eb52ec00"
     },
     {
       "path": "server/assets/rolldown-runtime-DC62tzP2.js",
@@ -2140,9 +2140,9 @@
       "sha256": "f74ce63fe4684f55be3ea69da3a4528da464f9d5f63cda903b76eb13e92d1954"
     },
     {
-      "path": "server/assets/server-B2Rw2PH_.js",
+      "path": "server/assets/server-XoEk6KTT.js",
       "bytes": 16472,
-      "sha256": "fab9efee5042436c0fc54e8d81c178e6e283c51f2747bedf35513edab5e563d6"
+      "sha256": "eb6d9d4f46e467e426c0dc1a833ab6c9c65a75bcb6b5dc8b29a8b0f49e494cc4"
     },
     {
       "path": "server/image-config.json",
@@ -2151,8 +2151,8 @@
     },
     {
       "path": "server/index.js",
-      "bytes": 1300023,
-      "sha256": "311284b8564e29e8ae7b9dac560d893c6ee7537d03fcdc1b4aaa77b0d74b0050"
+      "bytes": 1300057,
+      "sha256": "6c78a9e7d289e6b434743b202ae09081c7d5b60b561444bcc282184dc94af58e"
     },
     {
       "path": "server/ssr/__vite_rsc_assets_manifest.js",
@@ -2427,7 +2427,7 @@
     {
       "path": "server/ssr/vinext-server.json",
       "bytes": 86,
-      "sha256": "827e5d164d652a66436bac7bacc45c206d36ddc9922fd920374ef5138f97f352"
+      "sha256": "7d9bb9f9ebb39f1700561bdc3d47a5e73e50d5f44641194efad56b5622f1d629"
     },
     {
       "path": "server/vinext-externals.json",
@@ -2437,7 +2437,7 @@
     {
       "path": "server/vinext-server.json",
       "bytes": 86,
-      "sha256": "827e5d164d652a66436bac7bacc45c206d36ddc9922fd920374ef5138f97f352"
+      "sha256": "7d9bb9f9ebb39f1700561bdc3d47a5e73e50d5f44641194efad56b5622f1d629"
     },
     {
       "path": "server/wrangler.json",

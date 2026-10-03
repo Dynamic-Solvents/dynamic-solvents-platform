@@ -1,7 +1,7 @@
 {
   "date": "2026-10-03",
   "sourceBaseline": "272a78f9f1ee114257c78508a3f9788b9b5c1ba0",
-  "status": "local implementation verified; public publication pending; operational launch acceptance incomplete",
+  "status": "Final refinement locally verified; publication of legal-hero correction pending; operational acceptance incomplete",
   "typecheck": "passed",
   "lint": {
     "errors": 0,
@@ -89,5 +89,12 @@
     "accepted": true,
     "screenshotRequired": false,
     "independentCertificateInspectionClaimed": false
+  },
+  "liveConsentAndLoading": {
+    "version": 16,
+    "checks": 23,
+    "passed": true,
+    "evidence": "LIVE-CONSENT-LOADING.json",
+    "laterChanges": "Only shared legal hero eyebrow corrected; no consent/loading code changes"
   }
 }

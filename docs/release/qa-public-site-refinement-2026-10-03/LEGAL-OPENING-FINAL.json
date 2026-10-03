@@ -1,0 +1,89 @@
+{
+  "scope": "All six actual legal openings, desktop/phone, complete main text without obsolete Draft",
+  "records": [
+    {
+      "width": 1440,
+      "height": 900,
+      "document": "privacy",
+      "eyebrow": "Legal & governance",
+      "result": "passed"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "document": "popia",
+      "eyebrow": "Legal & governance",
+      "result": "passed"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "document": "terms",
+      "eyebrow": "Legal & governance",
+      "result": "passed"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "document": "cookies",
+      "eyebrow": "Legal & governance",
+      "result": "passed"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "document": "accessibility",
+      "eyebrow": "Legal & governance",
+      "result": "passed"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "document": "paia",
+      "eyebrow": "Legal & governance",
+      "result": "passed"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "document": "privacy",
+      "eyebrow": "Legal & governance",
+      "result": "passed"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "document": "popia",
+      "eyebrow": "Legal & governance",
+      "result": "passed"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "document": "terms",
+      "eyebrow": "Legal & governance",
+      "result": "passed"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "document": "cookies",
+      "eyebrow": "Legal & governance",
+      "result": "passed"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "document": "accessibility",
+      "eyebrow": "Legal & governance",
+      "result": "passed"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "document": "paia",
+      "eyebrow": "Legal & governance",
+      "result": "passed"
+    }
+  ]
+}

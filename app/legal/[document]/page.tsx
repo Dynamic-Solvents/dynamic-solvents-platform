@@ -15,7 +15,7 @@ export default async function LegalPage({ params }: { params: Promise<{ document
   const base = pageData("legal");
   const reading: ContentSection = { id: "reading", layout: "legal-reading-with-toc", motionRole: "none" };
   const other: ContentSection = { id: "other", layout: "legal-links", heading: "Related information", motionRole: "none" };
-  const page = { ...base, route: `/legal/${document}`, hero: { ...base.hero, title: legal.title, intro: legal.intro }, sections: [reading, other] };
+  const page = { ...base, route: `/legal/${document}`, hero: { ...base.hero, eyebrow: "Legal & governance", title: legal.title, intro: legal.intro }, sections: [reading, other] };
   const otherLinks = legalRoutes.filter(key => key !== document).map(key => ({ label: legalDocuments[key].title, href: `/legal/${key}` }));
   return <PublicPage page={page} overrides={{
     reading: <RecipeSection section={reading} page={page}><div id="document-status" data-no-motion="" className="ps-legal-status"><p><strong>{legal.status}</strong> · Updated {legal.updated} · Version {legal.version}</p>{legal.statusText && <p>{legal.statusText}</p>}</div><article data-no-motion="" data-legal-document={document} data-legal-version={legal.version} className="ps-legal-reading">

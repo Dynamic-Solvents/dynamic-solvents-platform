@@ -112,6 +112,7 @@ test("stale image-optimizer requests fail safely without a hosting asset binding
      assert.equal((html.match(/<section id="[^\"]+"><h2>/g) ?? []).length, sections);
      assert.doesNotMatch(html, /\[approved|\[confirmed|Publish an accessible table|\*\*Cookie/);
      assert.match(html, /Updated(?:<!--.*?-->|\s)*3 October 2026/);
+     assert.doesNotMatch(html, /Legal (?:&amp;|&) governance[^<]*draft/i);
    }
    const html = await (await render("/legal/paia")).text();
    assert.match(html, /href="https:\/\/inforegulator\.org\.za/);

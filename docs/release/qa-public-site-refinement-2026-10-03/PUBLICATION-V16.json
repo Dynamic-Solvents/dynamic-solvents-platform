@@ -1,0 +1,26 @@
+{
+  "checkedAtUTC": "2026-10-03T19:13:12.812Z",
+  "projectId": "appgprj_6a52571252248191ae1882054fb6d504",
+  "sourceCommit": "b4ee6d438404f303a242d59af73bbbd788d2ccbb",
+  "version": 16,
+  "versionId": "appgprj_6a52571252248191ae1882054fb6d504~appgver_0d8abdc589f8819184f32ffc06f6e09c",
+  "deploymentId": "appgdep_6ac1536e87e88191829a2449138d4088",
+  "status": "succeeded",
+  "url": "https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site",
+  "environmentRevision": 3,
+  "publicAudiencePreserved": true,
+  "sourcePushed": true,
+  "forcedPush": false,
+  "artifact": {
+    "archive_format": "tar",
+    "sediment_file_id": "file_000000008380820e9d82328ccd248d06",
+    "content_hash": "sha256:468a4ee02ee908ecf27d6ef67d902c207167b9c2f65e43143e471c4ae2914dbd",
+    "size_bytes": 41267200,
+    "file_count": 487
+  },
+  "localPackageEvidence": "PACKAGE.json",
+  "rollbackVersionId": "appgprj_6a52571252248191ae1882054fb6d504~appgver_8069f7e9b9b081918a9ef200387dd7b2",
+  "databaseRepairKeptOnUiRollback": "20261003184232_enquiry_cover_read",
+  "domainCutoverPerformed": false,
+  "liveVerification": "in progress"
+}
