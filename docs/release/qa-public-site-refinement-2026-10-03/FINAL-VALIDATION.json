@@ -1,0 +1,93 @@
+{
+  "date": "2026-10-03",
+  "sourceBaseline": "272a78f9f1ee114257c78508a3f9788b9b5c1ba0",
+  "status": "local implementation verified; public publication pending; operational launch acceptance incomplete",
+  "typecheck": "passed",
+  "lint": {
+    "errors": 0,
+    "existingPrototypeWarnings": 11,
+    "newQaFocusedLint": "passed"
+  },
+  "tests": {
+    "ui": 43,
+    "domain": 67,
+    "focusedCareersAndBoundedForm": 4,
+    "renderedWithBuild": 9,
+    "failures": 0
+  },
+  "browser": {
+    "engine": "Chromium",
+    "physicalSafariVerified": false,
+    "webkit": "not installed",
+    "layoutChecks": 232,
+    "layoutFindings": 0,
+    "actualChrome200PercentZoomDestinations": 28,
+    "navigationAndLegalCases": 30,
+    "consentAndLoadingChecks": 23,
+    "motionCases": 10,
+    "isolatedFormCases": 4,
+    "pageErrors": 0
+  },
+  "designQA": {
+    "result": "passed",
+    "report": "design-qa.md",
+    "combinedComparisons": [
+      "footer-desktop",
+      "footer-mobile",
+      "cookie-mobile",
+      "planning-marker",
+      "header-home",
+      "contact-error",
+      "quote-success"
+    ]
+  },
+  "liveIntake": "Contact/Quote201,duplicate201sameID,conflict409,anonymousstaff403; exact synthetic records cleaned",
+  "database": {
+    "migration": "20261003184232_enquiry_cover_read",
+    "applied": true,
+    "scope": "Narrow protected-config cover predicate; grants/roles/MFA preserved",
+    "signedInBrowserAcceptance": false,
+    "keepOnUiRollback": true
+  },
+  "dependencyAudit": {
+    "runtime": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "full": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 8,
+      "critical": 0,
+      "total": 8
+    },
+    "exception": "GHSA-vfj7-8cjw-p6xm; braces 3.0.3 latest; offered forced runtime downgrade rejected"
+  },
+  "outstanding": [
+    "Automatic configured notification delivery/schedule",
+    "Actual signed-in staff MFA acceptance",
+    "Operational mailbox owner/absence cover",
+    "Provider/operator/cross-border evidence and officer-led retention procedure",
+    "Build-tool advisory exception",
+    "Separate PAIA-manual particulars not invented"
+  ],
+  "scopePreserved": [
+    "Current public audience",
+    "Runtime environment revision3",
+    "Portals/authentication/private storage",
+    "Company-domain/coming-soon deployment",
+    "DeferredTeam/newvacancies"
+  ],
+  "evidence": "Fresh files in this directory; historical release evidence preserved",
+  "regulatoryParticulars": {
+    "source": "User confirmation in this chat",
+    "accepted": true,
+    "screenshotRequired": false,
+    "independentCertificateInspectionClaimed": false
+  }
+}

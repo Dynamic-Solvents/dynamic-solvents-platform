@@ -13,14 +13,12 @@ export default async function LegalPage({ params }: { params: Promise<{ document
   const legal = legalDocuments[document];
   if (!legal) notFound();
   const base = pageData("legal");
-  const status: ContentSection = { id: "document-status", layout: "review-notice", heading: legal.status, body: [legal.statusText], motionRole: "none" };
   const reading: ContentSection = { id: "reading", layout: "legal-reading-with-toc", motionRole: "none" };
   const other: ContentSection = { id: "other", layout: "legal-links", heading: "Related information", motionRole: "none" };
-  const page = { ...base, route: `/legal/${document}`, hero: { ...base.hero, title: legal.title, intro: legal.intro }, sections: [status, reading, other] };
+  const page = { ...base, route: `/legal/${document}`, hero: { ...base.hero, title: legal.title, intro: legal.intro }, sections: [reading, other] };
   const otherLinks = legalRoutes.filter(key => key !== document).map(key => ({ label: legalDocuments[key].title, href: `/legal/${key}` }));
   return <PublicPage page={page} overrides={{
-    "document-status": <RecipeSection section={status} page={page}><div data-no-motion="" className="ps-legal-status"><p><strong>{legal.status}</strong> · Revised {legal.updated}</p><p>{legal.statusText}</p></div></RecipeSection>,
-    reading: <RecipeSection section={reading} page={page}><article data-no-motion="" data-legal-document={document} data-legal-version={legal.version} className="ps-legal-reading">
+    reading: <RecipeSection section={reading} page={page}><div id="document-status" data-no-motion="" className="ps-legal-status"><p><strong>{legal.status}</strong> · Updated {legal.updated} · Version {legal.version}</p>{legal.statusText && <p>{legal.statusText}</p>}</div><article data-no-motion="" data-legal-document={document} data-legal-version={legal.version} className="ps-legal-reading">
       <nav aria-label="On this page"><h2>On this page</h2>{legal.sections.map(section => <a href={`#${section.id}`} key={section.id}>{section.title}</a>)}</nav>
       <div className="ps-legal-copy">{legal.sections.map((section, index) => <section id={section.id} key={section.id}><h2>{section.title}</h2><CopyNodes nodes={section.nodes} />{document === "cookies" && index === 1 && <div className="ps-storage-table-wrap"><table className="ps-storage-table"><caption>Storage for the notice and requested secure features</caption><thead><tr><th scope="col">Storage</th><th scope="col">Purpose and trigger</th><th scope="col">Duration and browser controls</th></tr></thead><tbody>{browserStorage.map(row => <tr key={row.name}><th scope="row">{row.name}</th><td><p>{row.purpose}</p><p>Created by: {row.trigger}.</p></td><td><p>{row.duration}</p><p>{row.effect}</p></td></tr>)}</tbody></table><div className="ps-storage-mobile">{browserStorage.map(row => <section key={row.name}><h3>{row.name}</h3><dl><dt>Purpose</dt><dd>{row.purpose}</dd><dt>Created by</dt><dd>{row.trigger}</dd><dt>Duration</dt><dd>{row.duration}</dd><dt>Browser controls</dt><dd>{row.effect}</dd></dl></section>)}</div></div>}</section>)}</div>
     </article></RecipeSection>,

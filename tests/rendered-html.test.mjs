@@ -65,7 +65,8 @@ test("footer contains the complete public groups and all six legal documents", a
   assert.match(html, /© 2026 Dynamic Solvents \(Pty\) Ltd\./);
   assert.match(html, /Freight services for containerised, break-bulk, reefer and regulated cargo across South Africa and sub-Saharan Africa/i);
   assert.match(html, /aria-label="Company"/);
-  assert.match(html, /aria-label="Explore"/);
+  assert.match(html, /aria-label="Services"/);
+  assert.match(html, /aria-label="Who we help"/);
   assert.match(html, /aria-label="Resources"/);
   assert.match(html, /aria-label="Legal information"/);
 
@@ -110,11 +111,11 @@ test("stale image-optimizer requests fail safely without a hosting asset binding
      assert.match(html, new RegExp(`data-legal-document="${document}"`));
      assert.equal((html.match(/<section id="[^\"]+"><h2>/g) ?? []).length, sections);
      assert.doesNotMatch(html, /\[approved|\[confirmed|Publish an accessible table|\*\*Cookie/);
-     assert.match(html, /Revised(?:<!--.*?-->|\s)*3 October 2026/);
+     assert.match(html, /Updated(?:<!--.*?-->|\s)*3 October 2026/);
    }
    const html = await (await render("/legal/paia")).text();
    assert.match(html, /href="https:\/\/inforegulator\.org\.za/);
-   assert.match(html, /not presented as an approved manual/);
+   assert.match(html, /does not certify completion of a separate section 51 manual/);
  });
  test("sitemap uses the publishing origin and excludes private and unfinished routes", async () => {
    const response = await render("/sitemap.xml");

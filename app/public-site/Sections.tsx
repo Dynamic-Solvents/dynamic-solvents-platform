@@ -100,8 +100,8 @@ function SectionCopy({ section, reveal = !stableSection(section), className = ""
     : <div className={"ps-public-copy" + (className ? " " + className : "")}>{section.body?.map((text, index) => <p key={index} data-reveal={reveal ? "group" : undefined}>{text}</p>)}</div>;
 }
 
-function RichGroups({ section, columns = 3, numbered = false, className = "" }: {
-  section: ContentSection; columns?: number; numbered?: boolean; className?: string;
+function RichGroups({ section, columns = 3, numbered = false, className = "", itemIds }: {
+  section: ContentSection; columns?: number; numbered?: boolean; className?: string; itemIds?: string[];
 }) {
   const blocks = section.copyBlocks ?? [];
   const first = blocks[0];
@@ -113,7 +113,7 @@ function RichGroups({ section, columns = 3, numbered = false, className = "" }: 
     <div className={"ps-rich-grid ps-rich-grid-" + columns}>{groups.map((node, index) => {
       if (node.type !== "paragraph") return null;
       const [title, ...body] = node.children;
-      return <article className="ps-rich-card" key={index} data-reveal={reveal ? "group" : undefined}>
+      return <article className="ps-rich-card" id={itemIds?.[index]} key={index} data-reveal={reveal ? "group" : undefined}>
         {numbered ? <span className="ps-step-number">{String(index + 1).padStart(2, "0")}</span> : <span className="ps-short-rule" aria-hidden="true" />}
         <div><h3>{title.text}</h3><p><InlineCopy nodes={body} /></p></div>
       </article>;
@@ -228,7 +228,9 @@ function renderSectionContent(section: ContentSection, page: PageData): ReactNod
     case "two-column-three":
     case "three-principles": {
       const columns = layout === "two-column-four" || layout === "two-column-six" ? 2 : 3;
-      return <>{hasCopy ? <RichGroups section={section} columns={columns} /> : <div className={"ps-item-grid ps-item-grid-" + (columns === 2 ? layout === "two-column-six" ? "2x3" : "2x2" : "3")}>{items.map((item) => <ItemCard item={item} key={item.title} icon reveal={reveal} />)}</div>}<Links links={links} /></>;
+      const itemIds = page.key === "industries" && section.id === "needs"
+        ? ["importers-exporters", "manufacturing", "retail-distribution", "construction-projects", "temperature-sensitive", "regulated-cargo"] : undefined;
+      return <>{hasCopy ? <RichGroups section={section} columns={columns} itemIds={itemIds} /> : <div className={"ps-item-grid ps-item-grid-" + (columns === 2 ? layout === "two-column-six" ? "2x3" : "2x2" : "3")}>{items.map((item) => <ItemCard item={item} key={item.title} icon reveal={reveal} />)}</div>}<Links links={links} /></>;
     }
     case "three-numbered":
       return <>{hasCopy ? <RichGroups section={section} numbered /> : <div className="ps-numbered-grid">{items.map((item, index) => <ItemCard item={item} index={index} key={item.title} reveal={reveal} />)}</div>}<Links links={links} /></>;

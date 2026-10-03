@@ -2,10 +2,10 @@
   "privacy": {
     "title": "Privacy policy",
     "intro": "How information is collected and used for enquiries, applications and authorised services.",
-    "status": "Draft notice",
+    "status": "Published",
     "updated": "3 October 2026",
-    "version": "2026-10-03",
-    "statusText": "Company contact particulars, request ownership and retention arrangements remain under confirmation.",
+    "version": "2026-10-03-r2",
+    "statusText": "",
     "sections": [
       {
         "id": "who-handles-your-information",
@@ -16,7 +16,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "Dynamic Solvents (Pty) Ltd, registration number 2021/480980/07, is responsible for personal information it determines how and why to process. We are based in Cape Town, South Africa. For general assistance with this notice, email info@dynamicsolvents.co.za or call 021 873 9008."
+                "text": "Dynamic Solvents (Pty) Ltd, registration number 2021/480980/07, is responsible for personal information whose purposes and means of processing it determines. General contact: info@dynamicsolvents.co.za or 021 873 9008. Legal and PAIA correspondence address: 7 Rossiter Street, Wellington, Western Cape, South Africa."
               }
             ]
           },
@@ -25,7 +25,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "This is a draft notice. The public legal address, Information Officer designation and registration details, dedicated request ownership and final retention arrangements remain under company confirmation."
+                "text": "Our Information Officer is Chijioke Agina, Chief Operating Officer (COO). Address privacy and records-access requests to him through info@dynamicsolvents.co.za or 021 873 9008."
               }
             ]
           }
@@ -91,7 +91,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "The lawful grounds depend on the activity and can include specific consent, necessary steps before or performance of an agreement, legal obligations and the legitimate interests recognised by POPIA. The final activity-by-activity grounds remain under company review. Where processing relies on consent, you may withdraw it; earlier lawful processing is not made unlawful and separate lawful grounds can still apply."
+                "text": "We use enquiry details for necessary steps before a requested agreement and our legitimate interest in responding to business requests. Recruitment uses information relevant to assessing the named application, the application permission and necessary steps before employment. Requested account and operational services use necessary agreement performance, access-security interests and applicable legal obligations. Where processing relies on consent, you may withdraw it; this does not make earlier lawful processing unlawful or displace another applicable lawful ground. We assess the appropriate POPIA ground for the activity and do not treat one checkbox as permission for every purpose."
               }
             ]
           },
@@ -124,7 +124,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "The enquiry/application checkbox refers to the use described beside it. A cookie-notice choice is separate and does not supply consent for a form or marketing. If you prefer not to submit a form, use the published contact channels to ask for assistance. This draft does not claim a separate durable consent-evidence record has been established."
+                "text": "The enquiry/application checkbox refers to the use described beside it. A cookie-notice choice is separate and does not supply consent for a form or marketing. If you prefer not to submit a form, use the published contact channels to ask for assistance. We retain submission and request records for the relevant purpose; a separate universal consent register is not represented by this notice."
               }
             ]
           }
@@ -139,7 +139,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "Information is available only to personnel and service providers who need it for the relevant enquiry, application or authorised service. The website is hosted through Sites on Cloudflare infrastructure, and its configured authentication, database and protected storage use Supabase. Transactional email code supports Resend when delivery is configured. These names describe the configured technology; the complete operator arrangements, other recipients and processing locations are still under company review."
+                "text": "Information is available only to personnel and service providers who need it for the relevant enquiry, application or authorised service. The website is hosted through Sites on Cloudflare infrastructure; configured authentication, database and protected storage use Supabase. Transactional email uses Resend when the relevant delivery workflow is configured. The Information Officer maintains the provider and recipient inventory and reviews the applicable operator agreements. These technology names do not constitute a claim that every contractual or subprocessor arrangement has been independently verified."
               }
             ]
           },
@@ -172,7 +172,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "Technology providers may process information outside South Africa. The configured Supabase project has its database region in Frankfurt, Germany. This does not describe every support, subprocessor, email, scanner or backup location."
+                "text": "Technology providers may process information outside South Africa. The configured Supabase database region is Frankfurt, Germany (eu-central-1); the configured Resend sending domain uses its Ireland region (eu-west-1). Sites/Cloudflare hosting is distributed. These configured regions do not identify every support, subprocessor, scanner, email or backup location."
               }
             ]
           },
@@ -181,7 +181,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "Where information is transferred to a foreign recipient, an applicable POPIA section 72 condition and appropriate protection must be established, including relevant onward transfers. The complete provider/location inventory and actual transfer arrangements remain under company confirmation; this notice does not claim that all information stays in South Africa."
+                "text": "Foreign transfers must meet an applicable POPIA section 72 condition and appropriate protection, including relevant onward transfers. The Information Officer reviews recipients, processing locations and transfer safeguards before authorising a new transfer or material change. The full provider/operator and transfer evidence remains subject to that review; this policy does not claim that all information stays in South Africa or that publication alone establishes compliant agreements."
               }
             ]
           }
@@ -205,7 +205,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "If a security compromise meets POPIA's notification requirements, the responsible party must notify the Information Regulator and affected people as required by law. This draft does not claim an independent security certification or a particular notification deadline."
+                "text": "If a security compromise meets POPIA's notification requirements, the responsible party must notify the Information Regulator and affected people as required by law, as soon as reasonably possible subject to lawful investigation and notification restrictions. This policy does not claim independent security certification."
               }
             ]
           }
@@ -220,8 +220,74 @@
             "children": [
               {
                 "type": "text",
-                "text": "Information is retained for its original purpose and other lawful needs, such as applicable legislation, an agreement or a legal dispute. Where no specific period is prescribed, application decision records must allow a reasonable opportunity to request access. Records that are no longer lawfully needed must be deleted, destroyed or de-identified, subject to lawful restrictions and holds."
+                "text": "Keep information only for the original purpose and other lawful needs. The following company-approved retention periods and criteria apply, subject to statutory duties, a continuing agreement, unresolved claims and documented legal holds. The relevant start date is assessed for each record category."
               }
+            ]
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "items": [
+              [
+                {
+                  "type": "text",
+                  "text": "Closed enquiries and quote requests that do not become transport business: 12 months from closure or the last substantive correspondence, whichever is later. A delivery retry does not restart this period."
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Completed transport records, contracts and relevant proof of delivery: seven years after the matter closes. Accounting and tax records: the current financial year plus seven completed financial years. A longer prescribed period, unresolved claim or lawful hold takes precedence."
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Unsuccessful applications and CVs: six months after the recruitment decision or vacancy closure, whichever is later. Successful applications: keep only information needed for employment during employment and the applicable statutory period; core payroll/accounting records follow the seven-year rule. Do not retain every recruitment attachment indefinitely or use it as a future-vacancy talent pool without a separate lawful basis."
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Account and membership profiles: while authorised access is active, then up to 90 days after offboarding for reconciliation. Revoke access promptly; minimal audit records follow their own lawful retention period."
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Company-controlled routine security/access logs: 90 days. Incident, privacy-request and accountability records: two years after resolution, unless a prescribed period, unresolved matter or legal hold requires longer. Provider-controlled logs follow the verified provider configuration and applicable agreement."
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Notification content and delivery diagnostics: 90 days after terminal delivery or failure. Keep only the minimal reference and idempotency ledger needed for the parent record, for no longer than that record’s lawful lifetime."
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Temporary processing copies: remove after the processing task and its necessary recovery checks. Review and dispose of rejected or orphaned uploads within seven days after resolution, unless needed for an incident or lawful hold. Cleanup windows do not replace the retention rule for the underlying record."
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Offline driver information and unsent proof: retain until successful synchronisation or authorised export, reconciliation and safe disposal. Review unsynchronised work after seven days; do not erase unsent evidence merely because that review is due. Shared-device offboarding must protect unsent work and end access."
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Backups: expire through the actual provider rotation and recovery configuration. Restrict access and do not restore expired records into ordinary use without applying the current retention/hold rules. This policy does not invent a fixed deletion date for every provider backup."
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Cookie-notice choice: valid for 180 days. The hosting security cookie expires after 30 minutes of continuous inactivity under Cloudflare’s published criteria. Other requested secure-feature storage is described in the Cookie policy."
+                }
+              ]
             ]
           },
           {
@@ -229,7 +295,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "The company is confirming durations or precise retention criteria for enquiries, applications and CVs, account/security records, notifications, scanning records, offline device information and backups. This draft does not promise automatic deletion on a fixed schedule. Temporary upload-processing cleanup and abuse-control windows do not establish how long the underlying records are kept."
+                "text": "The Information Officer oversees a quarterly retention review, documented exceptions and holds, and secure deletion, destruction or irreversible de-identification when information is no longer lawfully needed. Provider and device disposal must use verified controls. These are the company’s approved policy requirements; this page does not claim that an automatic purge job already enforces every period. Access-request decision records must still allow a reasonable opportunity to exercise legal rights."
               }
             ]
           }
@@ -253,7 +319,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "For assistance directing a request, email info@dynamicsolvents.co.za or call 021 873 9008. Please identify the information or processing concerned. Do not send identity documents unless requested through an agreed private channel. The designated Information Officer contact is awaiting confirmation."
+                "text": "Direct the request to Chijioke Agina, COO and Information Officer, at info@dynamicsolvents.co.za or 021 873 9008, or use the legal/PAIA correspondence address above. Identify the information or processing concerned. Do not send identity documents unless proportionate verification is requested through an agreed private channel."
               }
             ]
           },
@@ -275,7 +341,7 @@
               },
               {
                 "type": "link",
-                "text": "PAIA access guidance",
+                "text": "PAIA access to records",
                 "href": "/legal/paia"
               },
               {
@@ -328,7 +394,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "This draft was revised on 3 October 2026. Final versions and effective dates will be identified when the outstanding company facts are confirmed. A notice update does not turn an earlier acknowledgment into consent for a new, unrelated purpose."
+                "text": "This policy takes effect on 3 October 2026. Material changes and the current version/date are published here. A notice update does not turn an earlier acknowledgment into consent for a new, unrelated purpose."
               }
             ]
           },
@@ -359,7 +425,7 @@
               },
               {
                 "type": "link",
-                "text": "PAIA access guidance",
+                "text": "PAIA access to records",
                 "href": "/legal/paia"
               },
               {
@@ -375,10 +441,10 @@
   "popia": {
     "title": "POPIA privacy notice",
     "intro": "Your information and rights under South African data-protection law.",
-    "status": "Draft notice",
+    "status": "Published",
     "updated": "3 October 2026",
-    "version": "2026-10-03",
-    "statusText": "Company contact particulars, request ownership and retention arrangements remain under confirmation.",
+    "version": "2026-10-03-r2",
+    "statusText": "",
     "sections": [
       {
         "id": "responsible-party-and-contact",
@@ -389,7 +455,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "Dynamic Solvents (Pty) Ltd, registration 2021/480980/07, determines the processing purposes for its customer enquiries and authorised services. We are based in Cape Town, South Africa. General assistance: info@dynamicsolvents.co.za or 021 873 9008."
+                "text": "Dynamic Solvents (Pty) Ltd, registration number 2021/480980/07, is responsible for personal information whose purposes and means of processing it determines. General contact: info@dynamicsolvents.co.za or 021 873 9008. Legal and PAIA correspondence address: 7 Rossiter Street, Wellington, Western Cape, South Africa."
               }
             ]
           },
@@ -398,7 +464,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "The full legal address and designated Information Officer details/registration status remain under company confirmation. This draft is not a statement that registration has been completed."
+                "text": "Our Information Officer is Chijioke Agina, Chief Operating Officer (COO). Address privacy and records-access requests to him through info@dynamicsolvents.co.za or 021 873 9008."
               }
             ]
           }
@@ -425,6 +491,15 @@
                 "text": " explains sources, lawful grounds, recipients, foreign transfers and retention. Submitting a form does not confirm cargo acceptance or employment."
               }
             ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Retention follows the Privacy policy: non-converted enquiries normally 12 months; unsuccessful applications six months; completed transport and core commercial records seven years; routine company-controlled access logs 90 days. Start dates, successful employment records, notification/device/backup criteria, legal holds and the Information Officer’s quarterly review are set out in the full schedule."
+              }
+            ]
           }
         ]
       },
@@ -446,16 +521,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "The configured Supabase database region is Frankfurt, Germany. The complete provider, support, scanner, email, backup and foreign-processing arrangements remain under review. An applicable POPIA section 72 condition must be established for foreign transfers. Read the "
-              },
-              {
-                "type": "link",
-                "text": "privacy policy",
-                "href": "/legal/privacy"
-              },
-              {
-                "type": "text",
-                "text": " for the detailed draft disclosures."
+                "text": "The configured Supabase database region is Frankfurt, Germany, and the configured Resend sending domain uses Ireland. Distributed hosting and other support, subprocessor, scanner and backup locations require provider-specific verification. Foreign transfers must meet an applicable POPIA section 72 condition. The Information Officer maintains the operator/transfer review; publication does not certify completion of all provider agreements."
               }
             ]
           }
@@ -470,7 +536,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "You may ask whether personal information is held, request access, ask for correction/deletion on POPIA grounds, object where applicable, or withdraw consent when it is the processing basis. For assistance directing a request, email info@dynamicsolvents.co.za or call 021 873 9008 and identify the information concerned. Proportionate identity or authority verification may be needed."
+                "text": "You may ask whether personal information is held, request access, ask for correction/deletion on POPIA grounds, object where applicable, or withdraw consent when it is the processing basis. Direct the request to Chijioke Agina, COO and Information Officer, through info@dynamicsolvents.co.za or 021 873 9008, or the correspondence address above. Identify the information concerned; proportionate identity or authority verification may be needed."
               }
             ]
           },
@@ -492,7 +558,7 @@
               },
               {
                 "type": "link",
-                "text": "PAIA",
+                "text": "PAIA access to records",
                 "href": "/legal/paia"
               },
               {
@@ -532,10 +598,10 @@
   "terms": {
     "title": "Website terms and conditions",
     "intro": "Using this website and preparing an enquiry for operational review.",
-    "status": "Draft notice",
+    "status": "Published",
     "updated": "3 October 2026",
-    "version": "2026-10-03",
-    "statusText": "Company particulars and final governing-law/dispute provisions remain under confirmation.",
+    "version": "2026-10-03-r2",
+    "statusText": "",
     "sections": [
       {
         "id": "company-and-scope",
@@ -546,7 +612,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "This website is operated by Dynamic Solvents (Pty) Ltd, registration 2021/480980/07, based in Cape Town, South Africa. General contact: info@dynamicsolvents.co.za; 021 873 9008. The full legal-service address is awaiting company confirmation."
+                "text": "This website is operated by Dynamic Solvents (Pty) Ltd, registration 2021/480980/07. General contact: info@dynamicsolvents.co.za; 021 873 9008. Legal and PAIA correspondence address: 7 Rossiter Street, Wellington, Western Cape, South Africa."
               }
             ]
           },
@@ -555,7 +621,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "These draft terms cover use of the public website. A confirmed transport service is governed by its accepted quotation and applicable reviewed transport agreement."
+                "text": "These terms cover use of the public website. A confirmed transport service is governed by its accepted quotation and applicable transport agreement. These website terms do not establish a cargo-liability limit or replace shipment-specific conditions."
               }
             ]
           }
@@ -696,7 +762,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "Nothing in these draft terms removes a right or remedy that applicable law does not permit the company to exclude. They do not create a blanket exclusion of negligence, an unlimited user indemnity or a cargo-liability limit."
+                "text": "Nothing in these terms removes a right or remedy that applicable law does not permit the company to exclude. They do not create a blanket exclusion of negligence, an unlimited user indemnity or a cargo-liability limit."
               }
             ]
           },
@@ -720,7 +786,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "South African law is relevant to this South African operator and its website. Applicable mandatory rights and lawful complaint or court remedies remain available. This draft does not impose compulsory arbitration or an exclusive foreign forum."
+                "text": "These website terms are governed by South African law, subject to applicable mandatory rights. Lawful complaint and court remedies remain available. No compulsory arbitration or exclusive foreign forum is imposed by these website terms."
               }
             ]
           },
@@ -729,7 +795,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "Raise a website concern at info@dynamicsolvents.co.za. Final governing-law and dispute wording will be identified with the approved terms."
+                "text": "Raise a website concern at info@dynamicsolvents.co.za or use the correspondence address above. The parties may seek to resolve a concern directly without limiting any statutory complaint, regulator or court remedy."
               }
             ]
           }
@@ -737,14 +803,14 @@
       },
       {
         "id": "review-status-and-updates",
-        "title": "Review status and updates",
+        "title": "Version and updates",
         "nodes": [
           {
             "type": "paragraph",
             "children": [
               {
                 "type": "text",
-                "text": "These website terms were revised on 3 October 2026 and remain a draft while company details and final legal provisions are confirmed. Material changes and the effective date of the final version will be identified here. An enquiry acknowledgment does not amount to acceptance of a transport agreement."
+                "text": "These website terms take effect on 3 October 2026. Material changes and the current version/date are published here. An enquiry acknowledgment does not amount to acceptance of a transport agreement."
               }
             ]
           }
@@ -755,10 +821,10 @@
   "cookies": {
     "title": "Cookie policy",
     "intro": "Essential browser storage, your choices and secure features.",
-    "status": "Review statement",
+    "status": "Published",
     "updated": "3 October 2026",
-    "version": "2026-10-03",
-    "statusText": "Essential-only controls are active; final secure-feature storage and retention details remain under review.",
+    "version": "2026-10-03-r2",
+    "statusText": "",
     "sections": [
       {
         "id": "essential-only-operation",
@@ -802,7 +868,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "The public notice record is checked for version and expiry on reading. Clearing browser site data removes it; blocking storage leaves an in-memory fallback for the visit. The authenticated and driver inventory remains subject to final runtime verification and company retention confirmation."
+                "text": "The public notice record is checked for version and expiry on reading. Clearing browser site data removes it; blocking storage leaves an in-memory fallback for the visit. Notice choices remain valid for 180 days. Requested authentication and device storage follow their active access/session configuration and the retention criteria described below."
               }
             ]
           },
@@ -844,7 +910,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "Follow the driver logout/clear process, particularly on a shared device. Preserve unsent evidence through the available export process before clearing. Final device-retention arrangements remain under company review."
+                "text": "Follow the driver logout/clear process, particularly on a shared device. Preserve unsent evidence through the available export process before clearing. Keep offline work until successful synchronisation or authorised export, reconciliation and safe disposal. Review unsynchronised work after seven days without deleting unsent evidence automatically. Account offboarding must revoke access and protect necessary records; the Privacy policy contains the full retention schedule."
               }
             ]
           }
@@ -927,6 +993,15 @@
                 "text": "."
               }
             ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Our Information Officer is Chijioke Agina, Chief Operating Officer (COO). Address privacy and records-access requests to him through info@dynamicsolvents.co.za or 021 873 9008. Legal and PAIA correspondence address: 7 Rossiter Street, Wellington, Western Cape, South Africa."
+              }
+            ]
           }
         ]
       }
@@ -935,10 +1010,10 @@
   "accessibility": {
     "title": "Accessibility statement",
     "intro": "Accessible public information, assistance and ongoing improvement.",
-    "status": "Review statement",
+    "status": "Published",
     "updated": "3 October 2026",
-    "version": "2026-10-03",
-    "statusText": "WCAG 2.2 AA is the target; this statement does not claim independent conformance certification.",
+    "version": "2026-10-03-r2",
+    "statusText": "WCAG 2.2 AA is our target; independent conformance certification is not claimed.",
     "sections": [
       {
         "id": "our-approach",
@@ -997,7 +1072,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "These contact channels provide a way to ask for assistance with an enquiry or document. The company is confirming the responsible accessibility owner and response process; no fixed response deadline is promised here."
+                "text": "These contact channels provide assistance with an enquiry, document or public-interface barrier. Chijioke Agina, COO and Information Officer, receives accessibility/document-access concerns through the same route and coordinates the appropriate response. No fixed resolution deadline is promised."
               }
             ]
           }
@@ -1021,7 +1096,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "This statement was revised on 3 October 2026. Ownership of ongoing reviews and any additional assessment results will be updated when confirmed."
+                "text": "This statement takes effect on 3 October 2026. The Information Officer coordinates document-access concerns; the company reviews the public interface as it changes and publishes material updates and assessment scope here."
               }
             ]
           }
@@ -1030,16 +1105,16 @@
     ]
   },
   "paia": {
-    "title": "PAIA access guidance",
+    "title": "PAIA access to records",
     "intro": "Requesting company records under the Promotion of Access to Information Act.",
-    "status": "Interim guidance",
+    "status": "Published",
     "updated": "3 October 2026",
-    "version": "2026-10-03",
-    "statusText": "A company-specific PAIA manual, Information Officer particulars and inspection arrangements are awaiting confirmation.",
+    "version": "2026-10-03-r2",
+    "statusText": "Records-access information. A separate section 51 manual and inspection arrangements will be published when verified.",
     "sections": [
       {
         "id": "purpose-and-the-approved-manual",
-        "title": "Purpose and the approved manual",
+        "title": "Purpose and document availability",
         "nodes": [
           {
             "type": "paragraph",
@@ -1055,7 +1130,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "This page is interim access guidance. The company-specific section 51 manual and its required contact/inspection particulars are not yet finalised. This page is not presented as an approved manual, and no manual download is offered until the genuine document is available."
+                "text": "This page publishes the company’s records-access route and relevant statutory guidance. It does not certify completion of a separate section 51 manual. A genuine manual, its inspection arrangements and any public download will be identified here when verified; no substitute or unverified PDF is offered."
               }
             ]
           }
@@ -1063,14 +1138,14 @@
       },
       {
         "id": "head-of-the-body-and-information-officer-contact",
-        "title": "Head of the body and Information Officer contact",
+        "title": "Company and Information Officer contact",
         "nodes": [
           {
             "type": "paragraph",
             "children": [
               {
                 "type": "text",
-                "text": "Dynamic Solvents (Pty) Ltd, registration 2021/480980/07, is based in Cape Town, South Africa. For general records-access assistance, email info@dynamicsolvents.co.za or call 021 873 9008."
+                "text": "Dynamic Solvents (Pty) Ltd, registration 2021/480980/07. Legal and PAIA correspondence address: 7 Rossiter Street, Wellington, Western Cape, South Africa. This is a correspondence address; no claim is made here that public inspection is available there without arranging it first."
               }
             ]
           },
@@ -1079,7 +1154,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "The head/Information Officer designation and registration particulars, full postal/principal-business address, request ownership and any deputy details remain under company confirmation. The general contact route is not a claim that an officer has been registered."
+                "text": "Our Information Officer is Chijioke Agina, Chief Operating Officer (COO). Address privacy and records-access requests to him through info@dynamicsolvents.co.za or 021 873 9008. The company has designated Chijioke Agina as its Information Officer. COO designation does not by itself identify the statutory head of the body or establish a deputy appointment."
               }
             ]
           }
@@ -1129,14 +1204,14 @@
       },
       {
         "id": "record-subjects-and-categories-in-the-manual",
-        "title": "Record subjects and categories in the manual",
+        "title": "Record subjects and categories",
         "nodes": [
           {
             "type": "paragraph",
             "children": [
               {
                 "type": "text",
-                "text": "A company manual must describe the actual record subjects/categories it holds and relevant records available under other legislation. Subjects can include governance, finance, customer enquiries and agreements, operational records, employment/recruitment, access/security records and provider arrangements."
+                "text": "Actual company records may concern governance, finance, customer enquiries and agreements, operational movements, employment/recruitment, access/security records and provider arrangements. A request must identify the actual record sought. A section 51 manual must also identify the relevant records available under other legislation."
               }
             ]
           },
@@ -1145,7 +1220,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "The company-specific categories are still being confirmed. This list explains possible request subjects, not proof that every record exists or an automatic right to see it. Customer shipment files, CVs, private account information and banking records are not public website downloads."
+                "text": "These categories help identify a request; they are not proof that every record exists or an automatic right to inspect it. Customer shipment files, CVs, private account information and banking records are not public website downloads. Applicable records-law categories and a verified company inventory must be reflected in the separate manual."
               }
             ]
           }
@@ -1153,7 +1228,7 @@
       },
       {
         "id": "personal-information-section-in-the-manual",
-        "title": "Personal-information section in the manual",
+        "title": "Personal information, safeguards and retention",
         "nodes": [
           {
             "type": "paragraph",
@@ -1187,7 +1262,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "Enquirers, applicants and authorised operational contacts can have different information and retention needs. The final company inventory and provider/foreign-processing arrangements remain under review. Public descriptions should explain safeguards without exposing credentials or private security details."
+                "text": "The Privacy policy and POPIA notice describe enquirers, applicants and authorised operational contacts, purposes, recipients, safeguards and known foreign-processing regions. They publish the approved retention schedule and legal-hold exceptions. The Information Officer oversees quarterly review and provider/transfer evidence. These policies do not expose credentials or certify an unverified manual or automatic deletion system."
               }
             ]
           }
@@ -1220,7 +1295,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "Use our general contact details to ask for routing or assistance while the designated request particulars are being confirmed. Do not send identity documents unless proportionate verification is requested through an agreed private channel. PAIA Form 2 is different from a POPIA correction/deletion form."
+                "text": "Send the request addressed to Chijioke Agina, COO and Information Officer, through info@dynamicsolvents.co.za, or the legal/PAIA correspondence address above. Call 021 873 9008 for assistance. Do not send identity documents unless proportionate verification is requested through an agreed private channel. PAIA Form 2 is different from a POPIA correction/deletion form."
               }
             ]
           }
@@ -1310,7 +1385,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "The approved manual must explain website availability, public inspection at the actual principal place of business, copies on request and regular updates by the head of the company. The company is confirming these particulars and the document owner."
+                "text": "This records-access information is available on the website from 3 October 2026. You can contact the Information Officer for an accessible copy or help with a request. A separate verified manual must explain website availability, actual principal-place inspection, copies on request and updates by the authorised company head; these particulars are not certified by this page."
               }
             ]
           },
@@ -1319,7 +1394,7 @@
             "children": [
               {
                 "type": "text",
-                "text": "General contact hours are Monday–Saturday, 08:00–17:00. Those hours are not a claim that an inspection address has been approved. The genuine manual's version, revision date and access options will be published when finalised."
+                "text": "General contact hours are Monday–Saturday, 08:00–17:00 SAST. Contact the Information Officer before arranging inspection. The genuine manual’s version, revision date and verified access options will be published when available."
               }
             ]
           }

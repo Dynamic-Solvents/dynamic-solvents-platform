@@ -1,0 +1,101 @@
+{
+  "cases": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": [
+        "first-entry",
+        "middle",
+        "final",
+        "scroll-return",
+        "resize",
+        "client-return",
+        "refresh",
+        "offscreen-interruption"
+      ]
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "checks": [
+        "first-entry",
+        "middle",
+        "final",
+        "scroll-return",
+        "resize",
+        "client-return",
+        "refresh",
+        "offscreen-interruption"
+      ]
+    },
+    {
+      "route": "/coverage",
+      "checks": [
+        "distinct-geometry",
+        "automatic",
+        "settled"
+      ]
+    },
+    {
+      "route": "/safety-compliance",
+      "checks": [
+        "distinct-geometry",
+        "automatic",
+        "settled"
+      ]
+    },
+    {
+      "route": "/resources/cargo-planning-guide",
+      "checks": [
+        "distinct-geometry",
+        "automatic",
+        "settled"
+      ]
+    },
+    {
+      "route": "/services/reefer",
+      "checks": [
+        "distinct-geometry",
+        "automatic",
+        "settled"
+      ]
+    },
+    {
+      "mode": "reduced",
+      "checks": [
+        "complete-text",
+        "complete-graphic",
+        "no-replay"
+      ]
+    },
+    {
+      "mode": "save-data",
+      "checks": [
+        "complete-text",
+        "complete-graphic",
+        "no-replay"
+      ]
+    },
+    {
+      "mode": "no-js",
+      "checks": [
+        "complete-text",
+        "complete-graphic",
+        "no-replay"
+      ]
+    },
+    {
+      "mode": "failed-import",
+      "checks": [
+        "complete-text",
+        "complete-graphic",
+        "no-replay"
+      ]
+    }
+  ],
+  "errors": []
+}

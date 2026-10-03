@@ -1,4 +1,5 @@
 import Image from "../site-image";
+import { ArrowUpRight, Clock, EnvelopeSimple, MapPin, Phone, WhatsappLogo } from "@phosphor-icons/react/ssr";
 import { PublicLink } from "./PublicLink";
 import { publicFacts, publicFooter, type MenuLink } from "./navigation";
 
@@ -20,16 +21,23 @@ export function PublicFooter() {
         <div className="ps-footer-brand" data-public-footer-reveal>
           <PublicLink href="/" aria-label="Dynamic Solvents home"><Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" /></PublicLink>
           <p>{publicFooter.summary}</p>
+          <p className="ps-footer-tagline">Freight planning with care.</p>
         </div>
+        <FooterGroup title="Services" links={publicFooter.services} />
+        <FooterGroup title="Who we help" links={publicFooter.industries} />
         <FooterGroup title="Company" links={publicFooter.company} />
-        <FooterGroup title="Explore" links={publicFooter.explore} />
         <FooterGroup title="Resources" links={publicFooter.resources} />
         <div className="ps-footer-group ps-footer-contact">
           <h3>Contact</h3>
-          <a href={facts.telephoneHref}>{facts.telephone}</a>
-          <a href={facts.emailHref}>{facts.email}</a>
-          <a href={facts.whatsappHref} target="_blank" rel="noreferrer">WhatsApp: {facts.whatsapp}</a>
-          <p>{facts.location}<br />{facts.hours}</p>
+          <a href={facts.telephoneHref}><Phone aria-hidden="true" />{facts.telephone}</a>
+          <a href={facts.emailHref}><EnvelopeSimple aria-hidden="true" /><span>{facts.email}</span></a>
+          <a href={facts.whatsappHref} target="_blank" rel="noreferrer"><WhatsappLogo aria-hidden="true" /><span>WhatsApp: {facts.whatsapp}</span></a>
+          <p className="ps-footer-contact-detail"><Clock aria-hidden="true" /><span>{facts.hours}</span></p>
+          <p className="ps-footer-contact-detail"><MapPin aria-hidden="true" /><span><strong>Legal &amp; PAIA correspondence</strong>{facts.legalAddress}</span></p>
+          <div className="ps-footer-contact-actions">
+            <PublicLink href="/request-a-quote" className="ps-footer-quote">Request a quote <ArrowUpRight aria-hidden="true" /></PublicLink>
+            <PublicLink href="/login">Login</PublicLink>
+          </div>
         </div>
       </div>
       <div className="ps-footer-bottom ps-shell">

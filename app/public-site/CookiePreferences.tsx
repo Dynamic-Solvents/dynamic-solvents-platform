@@ -13,6 +13,8 @@ type ChoiceRecord = { schemaVersion: 1; noticeVersion: typeof NOTICE_VERSION; ch
 
 // Only a notice decision survives client navigation. No identity or private storage is read.
 let memoryChoice: ChoiceRecord | null = null;
+// Set only in a readable client frame. Internal route remounts reuse this document's deadline.
+let noticeDeadline: number | null = null;
 
 function validRecord(value: unknown): value is ChoiceRecord {
   if (!value || typeof value !== "object") return false;
@@ -62,6 +64,7 @@ export function CookiePreferences({ rootId = "public-site" }: { rootId?: string 
   const [ready, setReady] = useState(false);
   const [choice, setChoice] = useState<Choice | null>(null);
   const [noticeExiting, setNoticeExiting] = useState(false);
+  const [noticeEntered, setNoticeEntered] = useState(false);
   const [tucked, setTucked] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
@@ -88,7 +91,8 @@ export function CookiePreferences({ rootId = "public-site" }: { rootId?: string 
     if (!dialogRef.current?.open) {
       setNoticeExiting(true);
       if (exitTimerRef.current) clearTimeout(exitTimerRef.current);
-      exitTimerRef.current = setTimeout(() => { setNoticeExiting(false); exitTimerRef.current = null; }, 180);
+      const duration = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 160;
+      exitTimerRef.current = setTimeout(() => { setNoticeExiting(false); exitTimerRef.current = null; }, duration);
     }
     closeSettings();
   }
@@ -99,11 +103,13 @@ export function CookiePreferences({ rootId = "public-site" }: { rootId?: string 
     if (!root || !dialog) return;
     rootRef.current = root;
     let disposed = false;
+    let deadlineTimer: ReturnType<typeof setTimeout> | null = null;
     const readableFrame = requestAnimationFrame(() => {
       if (disposed) return;
       const stored = readChoice();
       setChoice(stored?.choice ?? null);
-      setReady(true);
+      noticeDeadline ??= performance.now() + 5000;
+      deadlineTimer = setTimeout(() => { if (!disposed) setReady(true); }, Math.max(0, noticeDeadline - performance.now()));
     });
     const updateCoordination = () => {
       const hidden = root.dataset.publicLoading === "true" || root.dataset.publicNavOpen === "true"
@@ -139,6 +145,8 @@ export function CookiePreferences({ rootId = "public-site" }: { rootId?: string 
     };
     const storageChanged = (event: StorageEvent) => {
       if (event.key !== STORAGE_KEY && event.key !== null) return;
+      // A successful cross-tab removal invalidates the memory fallback as well.
+      if (event.newValue === null) memoryChoice = null;
       const stored = readChoice();
       setChoice(stored?.choice ?? null);
     };
@@ -149,6 +157,7 @@ export function CookiePreferences({ rootId = "public-site" }: { rootId?: string 
     return () => {
       disposed = true;
       cancelAnimationFrame(readableFrame);
+      if (deadlineTimer) clearTimeout(deadlineTimer);
       observer.disconnect();
       root.removeEventListener("click", openPreferences, true);
       dialog.removeEventListener("close", afterClose);
@@ -161,6 +170,23 @@ export function CookiePreferences({ rootId = "public-site" }: { rootId?: string 
     };
   }, [rootId]);
 
+  useEffect(() => {
+    if (!ready || choice || tucked || settingsOpen) {
+      if (!noticeExiting) {
+        let disposed = false;
+        queueMicrotask(() => { if (!disposed) setNoticeEntered(false); });
+        return () => { disposed = true; };
+      }
+      return;
+    }
+    // Two frames guarantee a painted entry state without relying on @starting-style.
+    let secondFrame = 0;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => setNoticeEntered(true));
+    });
+    return () => { cancelAnimationFrame(firstFrame); cancelAnimationFrame(secondFrame); };
+  }, [ready, choice, tucked, settingsOpen, noticeExiting]);
+
   const choices = <div className="ps-cookie-actions">
     <button type="button" className="ps-cookie-choice" onClick={() => choose("acknowledged")}>Accept</button>
     <button type="button" className="ps-cookie-choice" onClick={() => choose("optional-declined")}>Decline</button>
@@ -168,12 +194,15 @@ export function CookiePreferences({ rootId = "public-site" }: { rootId?: string 
 
   return <>
     {ready && (!choice || noticeExiting) && <aside ref={noticeRef} className="ps-cookie-notice" aria-labelledby="ps-cookie-notice-title"
-      hidden={tucked || settingsOpen} data-state={noticeExiting ? "closing" : "open"} inert={noticeExiting || undefined} aria-hidden={noticeExiting || undefined}>
-      <h2 id="ps-cookie-notice-title">Your cookie choices</h2>
-      <NoticeCopy />
+      hidden={tucked || settingsOpen} data-state={noticeExiting ? "closing" : noticeEntered ? "open" : "entering"} inert={noticeExiting || undefined} aria-hidden={noticeExiting || undefined}>
+      <h2 id="ps-cookie-notice-title">Essential cookies only</h2>
+      <p>Accept acknowledges this notice. Decline refuses optional cookies. Neither choice enables tracking.</p>
       {choices}
-      <PublicLink className="ps-cookie-text-link" href="/legal/cookies#cookie-settings" data-cookie-settings>Cookie settings</PublicLink>
-      <PublicLink className="ps-cookie-text-link" href="/legal/cookies">Read our Cookie policy</PublicLink>
+      <div className="ps-cookie-notice-links">
+        <PublicLink className="ps-cookie-text-link" href="/legal/cookies#cookie-settings" data-cookie-settings>Cookie settings</PublicLink>
+        <span aria-hidden="true">·</span>
+        <PublicLink className="ps-cookie-text-link" href="/legal/cookies">Cookie policy</PublicLink>
+      </div>
     </aside>}
     <dialog ref={dialogRef} className="ps-cookie-settings" aria-labelledby="ps-cookie-settings-title"
       onCancel={(event) => { event.preventDefault(); closeSettings(); }}>

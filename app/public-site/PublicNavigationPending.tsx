@@ -1,8 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { createPortal } from "react-dom";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import type { gsap as GsapType } from "gsap";
 
 type PendingToken = { key: symbol; id: number; destination: string };
 type PendingOwner = { arm: (destination: string) => PendingToken; report: (token: PendingToken, pending: boolean) => void; cancel: () => void };
@@ -17,99 +17,62 @@ export function hasPublicFeedback(root: HTMLElement) {
     .some(element => !!element.textContent?.trim() && element.getClientRects().length > 0);
 }
 
-const LOADER_PATH = "M72 322 H154 Q174 322 174 302 V296 Q174 276 194 276 H366 Q386 276 386 296 V314 Q386 334 406 334 H488";
-const LOADER_TRAVEL = "M72 322 H154 Q174 322 174 302 V296 Q174 276 194 276 H280";
-
 type Connection = EventTarget & { saveData?: boolean };
 function connection(): Connection | undefined { return (navigator as Navigator & { connection?: Connection }).connection; }
-function motionDisabled() { return matchMedia("(prefers-reduced-motion: reduce)").matches || !!connection()?.saveData || document.hidden; }
 
-function LoadingSurface({ kind, visible, tokenId }: { kind: "compact" | "full"; visible: boolean; tokenId: number }) {
+/** Only the truck rotates. The road and genuine centre mark remain stationary. */
+function LoadingSurface({ visible, tokenId }: { visible: boolean; tokenId: number }) {
   const surfaceRef = useRef<HTMLDivElement>(null);
-  const settledRef = useRef(false);
-  const workRef = useRef<ReturnType<typeof GsapType.context> | null>(null);
-  const timelineRef = useRef<ReturnType<typeof GsapType.timeline> | null>(null);
-
   useEffect(() => {
     const surface = surfaceRef.current;
     if (!surface) return;
-    const route = surface.querySelector<SVGPathElement>("[data-loader-route]");
-    const travel = surface.querySelector<SVGPathElement>("[data-loader-travel]");
-    const parcel = surface.querySelector<SVGGElement>("[data-loader-parcel]");
-    if (!route || !travel || !parcel) return;
-    let disposed = false;
-    const settle = () => {
-      const timeline = timelineRef.current;
-      timelineRef.current = null;
-      if (timeline) { timeline.eventCallback("onComplete", null); timeline.progress(1).kill(); }
-      route.style.strokeDasharray = "none";
-      route.style.strokeDashoffset = "0";
-      parcel.setAttribute("transform", "translate(280 276)");
-      surface.dataset.stage = "settled";
-      settledRef.current = true;
-    };
     const preferences = matchMedia("(prefers-reduced-motion: reduce)");
-    const onPreference = () => { if (motionDisabled()) settle(); };
-    preferences.addEventListener("change", onPreference);
-    connection()?.addEventListener("change", onPreference);
-    document.addEventListener("visibilitychange", onPreference);
-    if (!visible || motionDisabled() || settledRef.current) {
-      settle();
-    } else {
-      void import("gsap").then(({ gsap }) => {
-        if (disposed || !surface.isConnected || surfaceRef.current !== surface || motionDisabled() || settledRef.current) return;
-        workRef.current = gsap.context(() => {
-          const length = route.getTotalLength();
-          const travelLength = travel.getTotalLength();
-          const position = { progress: 0 };
-          gsap.set(route, { strokeDasharray: length, strokeDashoffset: length });
-          parcel.setAttribute("transform", "translate(72 322)");
-          surface.dataset.stage = "playing";
-          const timeline = gsap.timeline({ onComplete: settle });
-          timelineRef.current = timeline;
-          timeline.to(route, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 0.12);
-          timeline.to(position, { progress: 1, duration: 1, ease: "power1.inOut", onUpdate: () => {
-            if (disposed) return;
-            const point = travel.getPointAtLength(travelLength * position.progress);
-            parcel.setAttribute("transform", `translate(${point.x} ${point.y})`);
-          } }, 0.3);
-          timeline.to({}, { duration: 0.5 }, 1.3);
-        }, surface);
-      }).catch(() => { if (!disposed) settle(); });
-    }
-    return () => {
-      disposed = true;
-      preferences.removeEventListener("change", onPreference);
-      connection()?.removeEventListener("change", onPreference);
-      document.removeEventListener("visibilitychange", onPreference);
-      settle();
-      workRef.current?.revert();
-      workRef.current = null;
-      parcel.setAttribute("transform", "translate(280 276)");
+    const network = connection();
+    const update = () => {
+      surface.dataset.motion = preferences.matches || network?.saveData ? "static" : "orbit";
+      surface.dataset.paused = String(document.hidden || !visible);
     };
-  }, [visible, tokenId]);
+    update();
+    preferences.addEventListener("change", update);
+    network?.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      preferences.removeEventListener("change", update);
+      network?.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, [visible]);
 
-  return <div ref={surfaceRef} className={`ps-navigation-loading ps-navigation-loading--${kind}`} hidden={!visible}
-    data-loading-token={tokenId} data-stage="settled" role="status" aria-live="polite" aria-atomic="true">
-    <svg className="ps-loader-art" viewBox="0 0 560 440" aria-hidden="true" focusable="false">
-      <image href="/dynamic-solvents-logo.png" x="168" y="72" width="224" height="158" />
-      <path data-loader-route d={LOADER_PATH} />
-      <path data-loader-travel d={LOADER_TRAVEL} visibility="hidden" />
-      <circle cx="72" cy="322" r="4.5" /><circle cx="280" cy="276" r="4.5" /><circle cx="488" cy="334" r="4.5" />
-      <g data-loader-parcel transform="translate(280 276)"><rect x="-12" y="-9" width="24" height="18" rx="1.5" /><path d="M-7 -6 V6 M-2 -6 V6 M3 -6 V6 M8 -6 V6" /></g>
+  return <div ref={surfaceRef} className="ps-navigation-loading" hidden={!visible}
+    data-loading-token={tokenId} data-motion="static" data-paused="true" role="status" aria-live="polite" aria-atomic="true">
+    <svg className="ps-loader-art" viewBox="0 0 360 360" aria-hidden="true" focusable="false">
+      <circle className="ps-loader-road" cx="180" cy="180" r="142" />
+      <circle className="ps-loader-road-line" cx="180" cy="180" r="142" />
+      <image className="ps-loader-logo" href="/dynamic-solvents-logo.png" x="101" y="124" width="158" height="112" />
+      <g className="ps-loader-orbit" data-loader-truck-orbit>
+        <g className="ps-loader-truck" transform="translate(180 38)">
+          <path className="ps-loader-wheels" d="M-17 -11 H-9 V-8 H-17 Z M-17 8 H-9 V11 H-17 Z M10 -11 H17 V-8 H10 Z M10 8 H17 V11 H10 Z" />
+          <rect className="ps-loader-trailer" x="-22" y="-8" width="31" height="16" rx="1.5" />
+          <path className="ps-loader-trailer-rule" d="M-18 -6 V6 M5 -6 V6" />
+          <image href="/dynamic-solvents-logo.png" x="-14" y="-5.5" width="16" height="11" />
+          <path className="ps-loader-cabin" d="M11 -8 H17 Q22 -8 22 -3 V3 Q22 8 17 8 H11 Z" />
+          <path className="ps-loader-windshield" d="M17 -5 H19 V5 H17 Z" />
+          <path className="ps-loader-lights" d="M22 -5 V-3 M22 3 V5" />
+        </g>
+      </g>
     </svg>
     <p>Loading page</p>
   </div>;
 }
 
-/** A public-only owner. An intent never creates a loader without Link's real pending=true. */
+/** An intent never creates a loader without Link's real pending=true. */
 export function PublicNavigationPending({ children, rootId = "public-site" }: { children: ReactNode; rootId?: string }) {
   const pathname = usePathname();
   const mountedRef = useRef(true);
   const latestRef = useRef<PendingToken | null>(null);
   const activeRef = useRef<PendingToken | null>(null);
   const [active, setActive] = useState<PendingToken | null>(null);
-  const [presentation, setPresentation] = useState<{ token: PendingToken; kind: "compact" | "full" } | null>(null);
+  const [presentation, setPresentation] = useState<PendingToken | null>(null);
   const [obstructed, setObstructed] = useState(false);
 
   const cancel = useCallback(() => {
@@ -137,9 +100,14 @@ export function PublicNavigationPending({ children, rootId = "public-site" }: { 
 
   useEffect(() => {
     mountedRef.current = true;
-    // A committed route releases old work even when its Link survives reconciliation.
     cancel();
-    return () => { mountedRef.current = false; latestRef.current = null; activeRef.current = null; };
+    window.addEventListener("popstate", cancel);
+    return () => {
+      window.removeEventListener("popstate", cancel);
+      mountedRef.current = false;
+      latestRef.current = null;
+      activeRef.current = null;
+    };
   }, [pathname, cancel]);
 
   useEffect(() => {
@@ -158,22 +126,11 @@ export function PublicNavigationPending({ children, rootId = "public-site" }: { 
     if (!active || !root) return;
     root.dataset.publicPending = "true";
     root.dataset.publicPendingToken = String(active.id);
-    let largeLimit: ReturnType<typeof setTimeout> | null = null;
     const reveal = setTimeout(() => {
-      if (!mountedRef.current || activeRef.current?.key !== active.key) return;
-      const main = root.querySelector<HTMLElement>("#public-main");
-      const mainStyle = main ? getComputedStyle(main) : null;
-      const useful = !!main?.textContent?.trim() && !main.hidden && main.getAttribute("aria-hidden") !== "true"
-        && mainStyle?.display !== "none" && mainStyle?.visibility !== "hidden";
-      setPresentation({ token: active, kind: useful ? "compact" : "full" });
-      if (!useful) largeLimit = setTimeout(() => {
-        if (!mountedRef.current || activeRef.current?.key !== active.key) return;
-        setPresentation((current) => current?.token.key === active.key ? { ...current, kind: "compact" } : current);
-      }, 8000);
+      if (mountedRef.current && activeRef.current?.key === active.key) setPresentation(active);
     }, 300);
     return () => {
       clearTimeout(reveal);
-      if (largeLimit) clearTimeout(largeLimit);
       if (root.dataset.publicPendingToken === String(active.id)) {
         delete root.dataset.publicPending;
         delete root.dataset.publicPendingToken;
@@ -181,17 +138,34 @@ export function PublicNavigationPending({ children, rootId = "public-site" }: { 
     };
   }, [active, rootId]);
 
-  const shown = !!presentation && active?.key === presentation.token.key && !obstructed;
+  const shown = !!presentation && active?.key === presentation.key && !obstructed;
   useEffect(() => {
     const root = document.getElementById(rootId);
-    if (!root) return;
-    if (shown) root.dataset.publicLoading = "true";
-    else delete root.dataset.publicLoading;
-    return () => { delete root.dataset.publicLoading; };
-  }, [shown, rootId]);
+    if (!root || !shown) return;
+    const previousInert = root.inert;
+    const previousBusy = root.getAttribute("aria-busy");
+    const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousPathname = pathname;
+    root.dataset.publicLoading = "true";
+    root.inert = true;
+    root.setAttribute("aria-busy", "true");
+    document.body.style.overflow = "hidden";
+    return () => {
+      delete root.dataset.publicLoading;
+      root.inert = previousInert;
+      if (previousBusy === null) root.removeAttribute("aria-busy");
+      else root.setAttribute("aria-busy", previousBusy);
+      document.body.style.overflow = previousOverflow;
+      // Cancellation restores a connected trigger; committed routes keep native focus.
+      if (location.pathname === previousPathname && previousFocus?.isConnected
+        && document.activeElement === document.body) previousFocus.focus({ preventScroll: true });
+    };
+  }, [shown, rootId, pathname]);
 
   return <PendingContext.Provider value={owner}>
     {children}
-    {presentation && active?.key === presentation.token.key && <LoadingSurface key={presentation.token.id} tokenId={presentation.token.id} kind={presentation.kind} visible={shown} />}
+    {presentation && active?.key === presentation.key && typeof document !== "undefined"
+      && createPortal(<LoadingSurface key={presentation.id} tokenId={presentation.id} visible={shown} />, document.body)}
   </PendingContext.Provider>;
 }

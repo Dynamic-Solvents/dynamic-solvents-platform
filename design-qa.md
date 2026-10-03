@@ -1,27 +1,24 @@
-# Public website release design QA — 3 October 2026
+# Dynamic Solvents public-site refinement QA — 3 October 2026
 
 final result: passed
 
-This result covers the rendered public presentation and the preserved sign-in layout. It does not certify legal compliance, full live intake/access acceptance or the separate operations pilot.
+This pass covers the implemented public presentation, interaction and preserved sign-in layout. It does not certify regulator registration, statutory compliance, a signed-in staff acceptance session or automatic production email delivery.
 
-The approved Regional Chapters references and the revised written opening-only viewport, spacing and motion specifications govern this release. Genuine branding, route-owned photographs and the later sign-in/access behavior are retained. The intentional legal expansion and withheld Team navigation supersede older copy/screens.
+Product Design image-to-code/design-QA guidance was applied. The approved Regional Chapters composition and latest refinement specifications govern this result. The six-column navy footer, full-screen circular truck loader, five-second compact cookie notice and confirmed legal particulars supersede earlier sparse footer, corner loader and Draft badges. Genuine logo, route-owned photographs and truck decals are retained.
 
-Evidence is in `docs/release/qa-public-site-2026-10-03/`. Production Worker pages were inspected in Playwright Chromium at matching viewport/state. Source and rendered captures were combined and opened together, including full opening and focused header, form, footer and legal-reading comparisons.
+Fresh evidence is in `docs/release/qa-public-site-refinement-2026-10-03/`. Four baseline/revised footer, cookie and marker composites were opened together as reference/render inputs. Matching header, Contact and Quote component composites were also inspected. Full-screen loader frames and legal metadata/retention captures were inspected against their revised written specifications. Footer-only and legal-reading normalization hides the unrelated fixed header; the old mobile footer reference retains its historical header artifact. No application layout was changed for those captures.
 
-| Fidelity surface | Evidence and result |
+| Surface | Verified result |
 | --- | --- |
-| Typography | Home and Reefer desktop/mobile opening comparisons retain Archivo/Inter Tight, weights, line breaks and hierarchy. Legal reading is at least 16px with 1.5 line height. Sign-in retains the newer access copy/layout and its stable form. |
-| Spacing | 232 responsive checks across 29 destinations found no overflow or inherited body-section minimum heights. Openings fill the viewport with safe content growth. Following sections remain sized to content. 28 destinations pass actual Chrome 200% zoom. |
-| Colours | Matched opening, transparent navigation, ivory service/legal surfaces and navy footer inspected together. Legible dark/light hero labels and action treatments retained. Focus and error states remain distinct. |
-| Image fidelity | Home/Reefer comparisons retain the approved crops, truck DS decals and image proportions. Media tests verify all 20 master hashes, route ownership, native-size limits and AVIF/WebP delivery budgets. |
-| Content | Full server text, six policies/45 sections, official forms and contents anchors verified. Contact/Quote contracts and legacy values pass. Team is withheld; no placeholder vacancy/portrait is published. Restricted profile access uses a working request action. |
+| Typography | Archivo/Inter Tight hierarchy, weights and natural wrapping retained. Footer links are 14px/22px with compact uppercase headings. Legal body remains at least 16px with readable paragraphs/lists; compact metadata replaces the old Draft section. |
+| Spacing | Six desktop columns, three tablet groups, two phone columns, full-width phone brand/contact. 232 checks across 29 destinations/eight viewports have no findings or page errors. Only openings retain viewport minimums. Actual Chrome 200% zoom passes 28 destinations; 320px and landscape reflow pass. |
+| Colours | Navy/ivory/sky remain consistent. Three Home nodes share the same visible sky fill, including 01. Transparent navigation and readable hero labels are preserved. |
+| Imagery | Approved photographs, crops, responsive assets and genuine logo unchanged. Media tests retain ownership, original hashes, size and format checks. The inline truck and central logo follow the explicitly approved loader specification. |
+| Content | Complete footer groups, six industry anchors, legal links, labelled correspondence address and genuine contact actions. Six Published legal documents retain 45 substantive sections and official links; PAIA distinguishes access information from an unverified separate manual. Team remains withheld; Careers has no invented roles. |
+| Motion and consent | 23 consent/loading checks, 30 navigation/legal cases, ten content/graphic motion cases and four isolated form cases pass. Loader is tied to genuine pending navigation, orbits only the truck, releases immediately and cleans up inert/focus/scroll state. Cookie entry waits five seconds, animates smoothly and retains essential-only preferences/cross-tab behavior. |
 
-P2 corrections: sign-in's shared header/footer was outside the public CSS scope and its opening did not consistently fill the viewport; it now uses the scoped frame and viewport sizing while preserving access behavior. The restricted profile's broken primary action was replaced with an email request. The mobile cookie inventory uses readable stacked descriptions instead of dense small table cells. A lingering Home Team link was removed consistently with the deferral.
+The index-0 fill conflict, sparse footer, corner loader and oversized early cookie notice were corrected and recaptured. No P0/P1/P2 presentation discrepancy remains open. Forms, errors, legal reading and live vacancy information remain stable.
 
-After these corrections, the application was rebuilt and recaptured. The responsive matrix has zero findings/page errors; genuine 200% zoom passes; keyboard/menu reversal, contents links and legal reading pass 30 cases. Forms pass four isolated scenarios, motion passes ten cases and consent/loading passes eighteen checks. No P0/P1/P2 presentation discrepancy remains open.
+Coverage is Playwright Chromium and actual Chrome tab zoom. WebKit is not installed; no physical Safari/iPhone result is claimed. Reduced motion, save-data, hidden-tab pause, no JavaScript and optional animation failure are covered by browser fixtures and retained contracts.
 
-The old prototype reserves screen height for body sections; that spacing is superseded by PLAN-REVISION.md. Native form controls, the specified shorter field/section spacing, richer legal text and deferred Team links are deliberate differences. Full and focused comparisons in `qa/` retain those contexts.
-
-Remaining factual, operational and dependency exceptions are recorded separately in `docs/release/public-site-incorporation-result-2026-10-03.md` and `FINAL-VALIDATION.json`; this visual pass does not turn them into production-acceptance results.
-
-Final hosted-cookie disclosure follow-up: the observed essential Cloudflare security cookie is documented. Typecheck and all nine rendered tests (including a fresh build) pass again; focused 320/390/1440px cookie layouts pass with zero overflow/page errors and their screenshots were inspected. No P0/P1/P2 presentation discrepancy remains.
+Typecheck passes; lint has zero errors and eleven existing prototype warnings. UI: 43/43; domain: 67/67 including the isolated enquiry-read regression; focused careers/bounded-form: 4/4; rendered tests with a fresh build: 9/9. Functional/dependency limitations are separate in the execution result and FINAL-VALIDATION.json. A visual pass does not close operational gates.

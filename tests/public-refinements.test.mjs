@@ -42,7 +42,7 @@ test("navigation and footer cover every approved public destination", async () =
     navigation.nav.resources.overview,
     ...navigation.nav.resources.groups.flatMap((group) => group.links),
     navigation.nav.coverage, navigation.nav.contact, navigation.nav.login, navigation.nav.primary,
-    ...navigation.footer.company, ...navigation.footer.explore, ...navigation.footer.resources, ...navigation.footer.legal,
+    ...navigation.footer.services, ...navigation.footer.industries, ...navigation.footer.company, ...navigation.footer.resources, ...navigation.footer.legal,
   ].map((entry) => entry.href);
 
   assert.match(navigationText, /"company"/);
@@ -58,7 +58,7 @@ test("navigation and footer cover every approved public destination", async () =
     const pattern = route.split("/").map((part) => part.startsWith("[") && part.endsWith("]")
       ? "[^/]+"
       : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("/");
-    return new RegExp("^" + pattern + "$").test(href);
+    return new RegExp("^" + pattern + "$").test(href.split("#")[0]);
   });
   for (const href of hrefs) assert.ok(known(href), `Navigation destination has no public template: ${href}`);
 });
@@ -192,11 +192,12 @@ test("expanded legal documents keep truthful status and stable structured readin
   assert.deepEqual(Object.keys(copy).sort(), ["accessibility", "cookies", "paia", "popia", "privacy", "terms"]);
   for (const [key, count] of Object.entries({privacy:11,popia:5,terms:10,cookies:6,accessibility:4,paia:9})) {
     assert.equal(copy[key].sections.length, count);
-    assert.ok(copy[key].statusText);
+    assert.equal(copy[key].status, "Published");
     assert.equal(new Set(copy[key].sections.map(section => section.id)).size, count);
     for (const section of copy[key].sections) for (const node of section.nodes) {
-      assert.equal(node.type, "paragraph");
-      for (const child of node.children) {
+      assert.ok(["paragraph", "list"].includes(node.type));
+      const children = node.type === "list" ? node.items.flat() : node.children;
+      for (const child of children) {
         assert.doesNotMatch(child.text, /\[[^\]]+\]|publish an accessible table|insert approved|legal reviewer to approve/i);
         if (child.type === "link") assert.match(child.href, /^(https:\/\/|\/legal\/)/);
       }
@@ -206,5 +207,9 @@ test("expanded legal documents keep truthful status and stable structured readin
   assert.match(legal, /data-no-motion/);
   assert.match(legal, /scope="col"/);
   assert.match(legal, /legalRoutes\.map/);
-  assert.match(JSON.stringify(copy.paia), /not presented as an approved manual/);
+  assert.match(JSON.stringify(copy.paia), /does not certify completion of a separate section 51 manual/);
+  assert.match(JSON.stringify(copy.privacy), /Chijioke Agina/);
+  assert.match(JSON.stringify(copy.privacy), /7 Rossiter Street/);
+  assert.match(JSON.stringify(copy.privacy), /12 months/);
+  assert.doesNotMatch(JSON.stringify(copy), /Draft notice|Interim guidance|This is a draft notice|Information Officer contact is awaiting confirmation/);
 });

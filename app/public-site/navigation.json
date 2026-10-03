@@ -111,9 +111,9 @@
               "description": "Confirmed company facts and profile."
             },
             {
-              "label": "PAIA access guidance",
+              "label": "PAIA access to records",
               "href": "/legal/paia",
-              "description": "Interim guidance for record requests."
+              "description": "Record requests, company contact details and official forms."
             }
           ]
         }
@@ -148,26 +148,20 @@
         "href": "/meet-the-team"
       },
       {
-        "label": "Careers",
-        "href": "/careers"
-      }
-    ],
-    "explore": [
-      {
-        "label": "Services",
-        "href": "/services"
-      },
-      {
-        "label": "Who we help",
-        "href": "/industries"
-      },
-      {
         "label": "Coverage",
         "href": "/coverage"
       },
       {
-        "label": "Safety",
+        "label": "Safety & compliance",
         "href": "/safety-compliance"
+      },
+      {
+        "label": "Careers",
+        "href": "/careers"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
       }
     ],
     "resources": [
@@ -188,25 +182,25 @@
         "href": "/company-profile"
       },
       {
-        "label": "PAIA",
+        "label": "PAIA access to records",
         "href": "/legal/paia"
       }
     ],
     "legal": [
       {
-        "label": "Privacy",
+        "label": "Privacy policy",
         "href": "/legal/privacy"
       },
       {
-        "label": "Terms",
+        "label": "Terms & conditions",
         "href": "/legal/terms"
       },
       {
-        "label": "POPIA",
+        "label": "POPIA privacy notice",
         "href": "/legal/popia"
       },
       {
-        "label": "Cookies",
+        "label": "Cookie policy",
         "href": "/legal/cookies"
       },
       {
@@ -214,7 +208,59 @@
         "href": "/legal/accessibility"
       }
     ],
-    "copyright": "© 2026 Dynamic Solvents (Pty) Ltd. · 2021/480980/07"
+    "copyright": "© 2026 Dynamic Solvents (Pty) Ltd. · Company Reg. No. 2021/480980/07",
+    "services": [
+      {
+        "label": "Containerised deliveries",
+        "href": "/services/containerised"
+      },
+      {
+        "label": "Break-bulk & consolidation",
+        "href": "/services/break-bulk"
+      },
+      {
+        "label": "Reefer containers",
+        "href": "/services/reefer"
+      },
+      {
+        "label": "Bonded & non-bonded cargo",
+        "href": "/services/bonded"
+      },
+      {
+        "label": "Import & export coordination",
+        "href": "/services/import-export"
+      },
+      {
+        "label": "Dangerous goods",
+        "href": "/services/dangerous-goods"
+      }
+    ],
+    "industries": [
+      {
+        "label": "Importers & exporters",
+        "href": "/industries#importers-exporters"
+      },
+      {
+        "label": "Manufacturing & industrial supply",
+        "href": "/industries#manufacturing"
+      },
+      {
+        "label": "Retail & distribution",
+        "href": "/industries#retail-distribution"
+      },
+      {
+        "label": "Construction & project teams",
+        "href": "/industries#construction-projects"
+      },
+      {
+        "label": "Temperature-sensitive supply",
+        "href": "/industries#temperature-sensitive"
+      },
+      {
+        "label": "Regulated cargo enquiries",
+        "href": "/industries#regulated-cargo"
+      }
+    ]
   },
   "facts": {
     "company": "Dynamic Solvents (Pty) Ltd",
@@ -229,7 +275,10 @@
     "emailHref": "mailto:info@dynamicsolvents.co.za",
     "whatsapp": "064 228 8544",
     "whatsappHref": "https://wa.me/27642288544",
-    "hours": "Monday to Saturday, 08:00–17:00 SAST"
+    "hours": "Monday to Saturday, 08:00–17:00 SAST",
+    "legalAddress": "7 Rossiter Street, Wellington, Western Cape, South Africa",
+    "informationOfficer": "Chijioke Agina",
+    "informationOfficerRole": "Chief Operating Officer (COO)"
   },
   "controls": {
     "inputBorder": "#7C8C99",
