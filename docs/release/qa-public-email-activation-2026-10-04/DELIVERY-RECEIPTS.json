@@ -1,0 +1,50 @@
+{
+  "backendRequestId": 7,
+  "worker": "process-public-enquiry-notifications",
+  "receipts": [
+    {
+      "id": "01a10477-38c7-7e70-8f47-a39e6c7f4bd1",
+      "enquiry": "1e61e187-915c-4866-bc2c-afffac48da73",
+      "to": "gerrardlewu@gmail.com",
+      "type": "contact-customer",
+      "delivered": true,
+      "senderCorrect": true,
+      "replyToCorrect": true,
+      "recipientCorrect": true,
+      "referenceCorrect": true
+    },
+    {
+      "id": "01a10477-3b12-76d2-915f-47c9e75d6ffb",
+      "enquiry": "ef6275b8-81a3-49ce-a35c-fcfbb5a41db1",
+      "to": "gerrardlewu@gmail.com",
+      "type": "quote-customer",
+      "delivered": true,
+      "senderCorrect": true,
+      "replyToCorrect": true,
+      "recipientCorrect": true,
+      "referenceCorrect": true
+    },
+    {
+      "id": "01a10477-3d68-7a2a-b6ef-51e154a3a813",
+      "enquiry": "1e61e187-915c-4866-bc2c-afffac48da73",
+      "to": "info@dynamicsolvents.co.za",
+      "type": "contact-staff",
+      "delivered": true,
+      "senderCorrect": true,
+      "replyToCorrect": true,
+      "recipientCorrect": true,
+      "referenceCorrect": true
+    },
+    {
+      "id": "01a10477-3fc2-7ad8-a63e-9adcca36b9f7",
+      "enquiry": "ef6275b8-81a3-49ce-a35c-fcfbb5a41db1",
+      "to": "info@dynamicsolvents.co.za",
+      "type": "quote-staff",
+      "delivered": true,
+      "senderCorrect": true,
+      "replyToCorrect": true,
+      "recipientCorrect": true,
+      "referenceCorrect": true
+    }
+  ]
+}
