@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { processCustomerConfirmations, validateConfig, type WorkerClient } from "../supabase/functions/_shared/notification-worker.ts";
+import { processCustomerConfirmations, validateConfig, type WorkerClient } from "../supabase/functions/_shared/notification-worker";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
