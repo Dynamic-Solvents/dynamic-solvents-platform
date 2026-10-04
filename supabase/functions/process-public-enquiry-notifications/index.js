@@ -16,7 +16,14 @@ Deno.serve(async request => {
   } catch { return Response.json({ error: "public email configuration unavailable" }, { status: 503 }); }
   const client = createClient(Deno.env.get("SUPABASE_URL"), Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false, autoRefreshToken: false } });
   try {
-    const queues = await processPublicEnquiryNotifications(client, fetch, config);
+    let lastSend = 0;
+    const pacedFetch = async (...args) => {
+      const wait = Math.max(0, 600 - (Date.now() - lastSend));
+      if (wait) await new Promise(resolve => setTimeout(resolve, wait));
+      lastSend = Date.now();
+      return fetch(...args);
+    };
+    const queues = await processPublicEnquiryNotifications(client, pacedFetch, config);
     const failed = Object.values(queues).some(q => q.claimFailed || q.failed > 0 || q.finishFailed > 0);
     return Response.json({ queues }, { status: failed ? 503 : 200 });
   } catch { return Response.json({ error: "public email worker failed" }, { status: 503 }); }
