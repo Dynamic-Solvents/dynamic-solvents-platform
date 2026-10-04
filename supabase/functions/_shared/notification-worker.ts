@@ -166,3 +166,20 @@ export async function processNotifications(client: WorkerClient, fetcher: typeof
 export async function processCustomerConfirmations(client: WorkerClient, fetcher: typeof fetch, config: Config): Promise<Stats> {
   return processQueue("customer", client, fetcher, config);
 }
+
+// Dedicated scheduler processes only public intake emails.
+export async function processPublicEnquiryNotifications(client: WorkerClient, fetcher: typeof fetch, config: Config): Promise<{ customer: Stats; enquiry: Stats }> {
+  const customer = await processQueue("customer", client, fetcher, config);
+  const enquiry = await processQueue("enquiry", client, fetcher, config);
+  return { customer, enquiry };
+}
+
+export async function authorizedByDigest(request: Request, expected: string): Promise<boolean> {
+  const supplied = request.headers.get("x-enquiry-worker-token");
+  if (!/^[0-9a-f]{64}$/.test(expected) || !supplied || supplied.length < 32 || supplied.length > 128) return false;
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(supplied)));
+  const expectedBytes = expected.match(/../g)!.map(byte => Number.parseInt(byte, 16));
+  let mismatch = 0;
+  for (let i = 0; i < digest.length; i++) mismatch |= digest[i] ^ expectedBytes[i];
+  return mismatch === 0;
+}

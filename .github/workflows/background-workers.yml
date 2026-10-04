@@ -43,6 +43,3 @@ jobs:
           /usr/bin/python3 -m pip install --break-system-packages 'pdfplumber>=0.11,<0.12'
       - name: Process and monitor bounded queues
         run: npm run worker:cycle
-      - name: Send customer enquiry confirmations
-        if: ${{ !cancelled() }}
-        run: node --import tsx scripts/send-customer-enquiry-confirmations.ts

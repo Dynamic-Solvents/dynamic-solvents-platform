@@ -2,7 +2,6 @@
 import { spawnSync } from "node:child_process";
 
 const jobs = [
-  "send:enquiry-notifications",
   "send:career-acknowledgements",
   "send:operations-notifications",
   "escalate:operations-alerts",
