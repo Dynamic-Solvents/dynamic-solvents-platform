@@ -44,5 +44,5 @@ jobs:
       - name: Process and monitor bounded queues
         run: npm run worker:cycle
       - name: Send customer enquiry confirmations
-        if: success()
+        if: ${{ !cancelled() }}
         run: node --import tsx scripts/send-customer-enquiry-confirmations.ts
