@@ -23,7 +23,7 @@ jobs:
       NEXT_PUBLIC_PORTAL_URL: ${{ vars.NEXT_PUBLIC_PORTAL_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       EMAIL_PROVIDER_API_KEY: ${{ secrets.EMAIL_PROVIDER_API_KEY }}
-      EMAIL_FROM: info@dynamicsolvents.co.za
+      EMAIL_FROM: no-reply@dynamicsolvents.co.za
       CLAMSCAN_PATH: /usr/bin/clamscan
       PDF_PYTHON_PATH: /usr/bin/python3
     steps:
