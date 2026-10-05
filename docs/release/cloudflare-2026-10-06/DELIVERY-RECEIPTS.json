@@ -1,0 +1,38 @@
+[
+  {
+    "id": "01a10e70-457e-7e21-9214-3624826c75e1",
+    "from": "no-reply@dynamicsolvents.co.za",
+    "to": "info@dynamicsolvents.co.za",
+    "replyTo": "info@dynamicsolvents.co.za",
+    "status": "delivered",
+    "created": "2026-10-05 23:40:01.443000+00",
+    "reference": "0e33465d-0b3e-406a-8958-ccaaf398ac32"
+  },
+  {
+    "id": "01a10e70-4332-7925-9218-2aeb91ba0745",
+    "from": "no-reply@dynamicsolvents.co.za",
+    "to": "gerrardlewu@gmail.com",
+    "replyTo": "info@dynamicsolvents.co.za",
+    "status": "delivered",
+    "created": "2026-10-05 23:40:00.854000+00",
+    "reference": "0e33465d-0b3e-406a-8958-ccaaf398ac32"
+  },
+  {
+    "id": "01a10e72-1a03-7322-8882-136388965ed2",
+    "from": "no-reply@dynamicsolvents.co.za",
+    "to": "info@dynamicsolvents.co.za",
+    "replyTo": "info@dynamicsolvents.co.za",
+    "status": "delivered",
+    "created": "2026-10-05 23:42:01.389000+00",
+    "reference": "1b210d22-d72d-4d77-ac56-ef4619721f10"
+  },
+  {
+    "id": "01a10e72-17b7-7651-8f13-491fd749f97f",
+    "from": "no-reply@dynamicsolvents.co.za",
+    "to": "gerrardlewu@gmail.com",
+    "replyTo": "info@dynamicsolvents.co.za",
+    "status": "delivered",
+    "created": "2026-10-05 23:42:00.840000+00",
+    "reference": "1b210d22-d72d-4d77-ac56-ef4619721f10"
+  }
+]

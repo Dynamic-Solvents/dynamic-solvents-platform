@@ -1,5 +1,5 @@
 {
-  "timestampUTC": "2026-10-05T23:28:13.469391+00:00",
+  "timestampUTC": "2026-10-05T23:49:34.353768+00:00",
   "accountId": "96cd418b32bd2e7f95b59c2bab8d7512",
   "zoneId": "992082021e2c77cd8d17e111f2e162c1",
   "zoneStatus": "pending",
@@ -10,7 +10,6 @@
   "worker": "dynamic-solvents-public",
   "url": "https://dynamic-solvents-public.dynamic-solvents.workers.dev/",
   "applicationCommit": "5f9d9b00613823eae5c5d9614f241d8af3e898a7",
-  "deploymentId": "fc4f3193d2d343e484081d12e49b07bc",
   "modules": 57,
   "assetManifestPaths": 343,
   "publicRuntimeKeys": [
@@ -19,9 +18,7 @@
     "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
     "NEXT_PUBLIC_SUPABASE_URL"
   ],
-  "missingPrivateBindings": [
-    "SUPABASE_SERVICE_ROLE_KEY"
-  ],
+  "missingPrivateBindings": [],
   "dnsChanged": false,
   "registrarChanged": false,
   "sitesChanged": false,
@@ -29,7 +26,8 @@
   "readyForProductionCutover": false,
   "initialDeploymentId": "d2e16b1476e84448bad3c7fce2eef55c",
   "installedPrivateBindings": [
-    "ENQUIRY_HASH_SECRET"
+    "ENQUIRY_HASH_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY"
   ],
   "backendKeyFormat": "modern individual sb_secret API key, under existing SUPABASE_SERVICE_ROLE_KEY binding name",
   "hashSetup": "separate-origin first use; existing Sites secret and stored fingerprints unchanged",
@@ -42,6 +40,33 @@
     "cloudflareBuild": "passed",
     "renderedTests": 10,
     "assetsUnchanged": true,
-    "liveBackendCredentialVerified": false
-  }
+    "liveBackendCredentialVerified": true
+  },
+  "codeUploadVersionId": "fc4f3193d2d343e484081d12e49b07bc",
+  "deploymentId": "586f040a-0ff3-4686-ae4e-2e3a1813119e",
+  "activeVersionId": "6d95bf2b-78ec-4ccc-b425-f40a3838e834",
+  "hostedVerification": {
+    "contact": "passed",
+    "quote": "passed",
+    "sameIdRetries": "passed",
+    "conflictingRetryStatus": 409,
+    "uniqueCustomerAndStaffNotices": true,
+    "scheduledDeliveredEmails": 4,
+    "sender": "no-reply@dynamicsolvents.co.za",
+    "replyTo": "info@dynamicsolvents.co.za",
+    "staffRecipient": "info@dynamicsolvents.co.za",
+    "authorisedSyntheticCustomer": "gerrardlewu@gmail.com",
+    "boundaryChecksPassed": 8,
+    "careersAndEnquiryFixtureTestsPassed": 4,
+    "syntheticCleanup": "passed",
+    "scheduleStillActive": true,
+    "anonymousAuthConfig": "public-values-only",
+    "authenticatedStaffSession": "pending"
+  },
+  "remainingDependencies": [
+    "Supabase Auth callbacks and legitimate staff/MFA/private-file session",
+    "Workers billing/runtime tier confirmation",
+    "Registrar nameserver activation and company-domain cutover",
+    "Final canonical origin, HTTPS, www redirect and email portal/logo origin checks"
+  ]
 }

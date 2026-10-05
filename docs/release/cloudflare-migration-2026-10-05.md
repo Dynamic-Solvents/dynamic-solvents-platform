@@ -11,8 +11,10 @@ https://dynamic-solvents-public.dynamic-solvents.workers.dev/.
 
 The preview has its existing public runtime configuration and static assets.
 Its enquiry hash secret is securely configured for first use on the new origin.
-Its modern Supabase backend API key still needs secure configuration. The preview is
-**not ready for production cutover** until its business checks pass. The live
+Its amended Supabase backend API key is active. Real Contact/Quote saving,
+idempotent retries and all four scheduled customer/staff deliveries passed.
+The preview is **not ready for production cutover** until the remaining
+authenticated-session, Auth callback, billing and domain checks pass. The live
 Sites deployment remains public version 19 at
 https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site/.
 
@@ -36,6 +38,9 @@ connected Cloudflare API can deploy the application without it.
 - Latest code deployment ID: `fc4f3193d2d343e484081d12e49b07bc`.
   Initial deployment: `d2e16b1476e84448bad3c7fce2eef55c`. Adding the encrypted
   hash binding afterwards did not change the application source or static assets.
+- Current active configuration deployment:
+  `586f040a-0ff3-4686-ae4e-2e3a1813119e`; version
+  `6d95bf2b-78ec-4ccc-b425-f40a3838e834`, 100% traffic.
 - Code: 57 ES modules, including the original entrypoint and SSR modules.
 - Static assets: 343 manifest paths, 339 unique hashes, 35,022,200 bytes.
   Hashing and exclusions match the installed Wrangler implementation. A scoped
@@ -52,9 +57,8 @@ connected Cloudflare API can deploy the application without it.
   returned 404; anonymous Operations/Client requests redirected to Login.
   Mobile/desktop Home loaded its genuine logo and photographs without browser
   exceptions, failed requests or horizontal overflow.
-- Careers currently renders its existing unavailable state because the private
-  Supabase service key is absent. This is a known configuration dependency, not
-  a completed vacancy-query verification.
+- Careers now renders its genuine empty state. Its public API returns 200 and
+  matches the database's zero published vacancies. The live server key is accepted.
 - Evidence is in `/workspace/outputs/cloudflare-preview-2026-10-06/`.
 - Matching Home screenshots from Cloudflare and Sites were pixel-identical at
   390×844 and 1440×1000 with settled/reduced motion. Browser checks at 320, 360,
@@ -64,14 +68,12 @@ connected Cloudflare API can deploy the application without it.
 
 ## Remaining dependencies and safe continuation
 
-1. Securely add a modern Supabase **Secret API key** beginning `sb_secret_` as
-   the value of `SUPABASE_SERVICE_ROLE_KEY` in this Worker's Variables and
-   Secrets. The binding name is retained for compatibility; it does not require
-   a deprecated JWT key. Copy the actual individual key from the project's
-   **Publishable and secret API keys → Secret keys** section, not a documentation
-   variable label or a JSON dictionary. The public publishable key is already
-   configured. Keep legacy keys enabled for the existing Sites application and
-   Supabase functions during migration.
+1. **Complete:** both private bindings are securely configured. The user corrected
+   an initial public-key copy to the backend Secret API key; the actual hosted
+   connection now passes. The binding name `SUPABASE_SERVICE_ROLE_KEY` is retained
+   for compatibility and does not require a deprecated JWT key. The public key is
+   configured separately. Keep legacy keys enabled for the existing Sites
+   application and Supabase functions during migration.
    The user confirmed the original `ENQUIRY_HASH_SECRET` is unavailable. A new
    random 256-bit secret has therefore been installed only on the previously
    unconfigured Cloudflare origin, with the existing Sites secret preserved.
@@ -79,10 +81,15 @@ connected Cloudflare API can deploy the application without it.
    boundary and retry behaviour are documented in
    [HASH-SECRET-TRANSITION.md](cloudflare-2026-10-06/HASH-SECRET-TRANSITION.md).
    Keep this binding stable; do not overwrite or regenerate it on redeployment.
-2. Once both bindings exist, test Contact and Quote saving, idempotency/retries,
-   staff access and both customer/staff email deliveries using the authorised
-   test recipient `gerrardlewu@gmail.com`. Verify published vacancies and private
-   PDF handling with isolated fixtures. Preserve the live notification scheduler.
+2. **Public intake/delivery complete:** real mobile Contact and desktop Quote
+   returned 201; exact retries returned the same IDs and a conflicting retry
+   returned 409. Every request created one customer and one staff notice. All
+   four provider receipts are delivered, with the expected sender, Reply-To,
+   recipient and reference. Guarded cleanup removed only the synthetic rows.
+   Anonymous access checks and careers/private-PDF fixtures pass. A legitimate
+   signed-in staff/MFA/private-file session remains to verify.
+   See [ENQUIRY-CONFIGURATION-CHECK.md](cloudflare-2026-10-06/ENQUIRY-CONFIGURATION-CHECK.md)
+   and [LIVE-VALIDATION.json](cloudflare-2026-10-06/LIVE-VALIDATION.json).
 3. Preserve the existing Sites auth settings while adding the required Cloudflare
    preview and eventual company-domain callback/reset URLs to Supabase's allowed
    redirect configuration. Auth management settings are not exposed by the
@@ -96,8 +103,8 @@ connected Cloudflare API can deploy the application without it.
    changes require registrar access and are not performed by the Cloudflare
    connector. Opening the preview does not activate the company domain.
 
-The user has been asked to add the modern backend key securely. Continue
-independent checks while awaiting that configuration; keep domain cutover pending.
+Private backend configuration is complete. Continue the remaining Auth/session,
+billing and registrar gates; keep domain cutover pending until those pass.
 
 ## Source and compatibility
 
@@ -112,7 +119,9 @@ independent checks while awaiting that configuration; keep domain cutover pendin
   stays with the existing Supabase scheduler; no second email runner is enabled.
 - The shared notification helper and its customer/retry/access tests are the
   approved working versions from the Sites checkout.
-- No live Supabase migrations, functions, queues or settings were changed.
+- No live Supabase migrations, functions, queue contracts or settings were
+  changed. Labelled synthetic enquiries/notices were created and removed under
+  exact guards for hosted delivery verification.
 - The installed Supabase SDK supports modern secret API keys. The website's
   direct enquiry RPC now sends modern keys through `apikey` without treating
   them as JWTs; legacy keys retain their existing `apikey` and Bearer headers.
@@ -167,7 +176,7 @@ Also set `NEXT_PUBLIC_*` values in the build environment where browser values
 are embedded. Configure these server-only secrets through secure provider
 settings, never source or chat:
 
-- `SUPABASE_SERVICE_ROLE_KEY`: a modern individual `sb_secret_…` API key; pending
+- `SUPABASE_SERVICE_ROLE_KEY`: securely configured and accepted by the hosted backend
 - `ENQUIRY_HASH_SECRET`: already installed for first use on Cloudflare
 
 Sites reports its old server key and enquiry hash as masked secrets. Neither is
@@ -175,9 +184,9 @@ present in a local environment file. The server key can use the modern Supabase
 replacement above. Since the user has no original hash record, the documented
 first-use Cloudflare configuration is complete: Sites and historical fingerprints
 remain unchanged, and existing strict database checks are retained. A historical
-request UUID must not be replayed across origins. Missing backend-key configuration
-still intentionally fails closed. Hosted persistence/delivery checks remain required
-before moving traffic.
+request UUID must not be replayed across origins. Missing or invalid backend-key
+configuration intentionally fails closed; the initial public-key error demonstrated
+that behaviour. Hosted persistence/delivery checks now pass as recorded above.
 
 The email provider key and scheduler token stay in Supabase. Do not copy them
 into the website Worker. Keep the verified sender `no-reply@dynamicsolvents.co.za`
@@ -205,9 +214,10 @@ switch and redeploy the function only after the new website is reachable.
   deployment, so all 343 existing asset paths were preserved. Post-deployment
   Home, Contact, Request a Quote and Careers each returned 200 with headings and
   footers; the four public runtime bindings and ASSETS remained configured.
-- The encrypted `ENQUIRY_HASH_SECRET` binding is confirmed by name/type only.
-  `SUPABASE_SERVICE_ROLE_KEY` is still absent at this checkpoint; no genuine
-  Cloudflare submission or delivery success is claimed.
+- Both encrypted binding names/types are confirmed and hosted backend access is
+  accepted. Real Contact/Quote browser tests, unique notices, retries, all four
+  delivered receipts and guarded cleanup passed. Eight anonymous/origin checks
+  and four focused careers/PDF/enquiry fixtures passed. No private values were read.
 - Rendered suite against the standalone build: 10 passed, including all 27
   public destinations, legal pages, withheld Team and the asset-only optimiser
   regression.
@@ -221,9 +231,9 @@ and reproduced its missing Images-binding failure. It passes with the guard.
 
 Logs are in `/workspace/outputs/cloudflare-release-*-2026-10-05.log`.
 Hosted public browser checks, anonymous protected-route redirects and DNS import
-verification are now complete as recorded above. Hosted form persistence/delivery,
-authenticated staff access, certificates and production-origin checks remain
-pending.
+verification and hosted form persistence/delivery are now complete as recorded
+above. Authenticated staff access, callback settings, billing, certificates and
+production-origin checks remain pending.
 
 ## Remaining ordered actions
 
@@ -233,12 +243,12 @@ pending.
    no DNS edits were required. Preserve current MX/SPF/DKIM/DMARC and registrar
    delegation.
 3. **Partial:** release deployed to the real `workers.dev` hostname and public
-   runtime values and first-use hash set. Add the modern backend API key securely
-   and exact preview Auth callbacks while preserving existing entries. Keep company-domain
-   attachment pending.
+   runtime values and both encrypted secrets accepted. Configure exact preview
+   Auth callbacks while preserving existing entries. Keep company-domain attachment
+   pending.
 4. **Partial:** public browser/media and anonymous protected-route checks pass.
-   Complete synthetic Contact/Quote persistence, idempotent retries, customer/staff
-   delivery and authenticated/private-upload checks once secrets are available.
+   Synthetic Contact/Quote persistence, idempotent retries and customer/staff
+   delivery are complete. Finish legitimate authenticated/private-file checks.
 5. After preview acceptance, check DNSSEC and replace registrar nameservers with
    the exact Cloudflare-assigned pair. Registrar access is separate from the
    Cloudflare connection; follow the registrar's instructions if unavailable.
