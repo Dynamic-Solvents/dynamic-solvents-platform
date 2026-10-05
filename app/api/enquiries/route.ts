@@ -34,9 +34,12 @@ export async function POST(request: Request) {
     const ipHash = await hmacSha256Hex(hashSecret, forwarded);
     const payloadFingerprint = await fingerprintEnquiry(parsed.value, hashSecret);
     const notification = createEnquiryNotification(parsed.value.idempotencyKey);
+    const headers: Record<string, string> = { apikey: serviceKey, "content-type": "application/json" };
+    // Modern secret API keys are not JWTs; use apikey while retaining legacy authentication.
+    if (!serviceKey.startsWith("sb_secret_")) headers.authorization = `Bearer ${serviceKey}`;
     const response = await fetch(`${url}/rest/v1/rpc/submit_public_enquiry`, {
       method: "POST",
-      headers: { apikey: serviceKey, authorization: `Bearer ${serviceKey}`, "content-type": "application/json" },
+      headers,
       body: JSON.stringify({
         p_enquiry: parsed.value,
         p_ip_hash: ipHash,

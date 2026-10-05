@@ -10,7 +10,8 @@ was deployed through the documented Workers API on 5 October 2026 UTC
 https://dynamic-solvents-public.dynamic-solvents.workers.dev/.
 
 The preview has its existing public runtime configuration and static assets.
-Its two private backend secrets still need secure transfer. The preview is
+Its private backend API key and existing enquiry hash secret still need secure
+configuration. The preview is
 **not ready for production cutover** until its business checks pass. The live
 Sites deployment remains public version 19 at
 https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site/.
@@ -61,12 +62,19 @@ connected Cloudflare API can deploy the application without it.
 
 ## Remaining dependencies and safe continuation
 
-1. Securely add the **existing** `ENQUIRY_HASH_SECRET` and
-   `SUPABASE_SERVICE_ROLE_KEY` to this Worker's Variables and Secrets. Sites
-   returns both as masked/null; no original value is present in the managed
+1. Securely add a modern Supabase **Secret API key** beginning `sb_secret_` as
+   the value of `SUPABASE_SERVICE_ROLE_KEY` in this Worker's Variables and
+   Secrets. The binding name is retained for compatibility; it does not require
+   a deprecated JWT key. Copy the actual individual key from the project's
+   **Publishable and secret API keys → Secret keys** section, not a documentation
+   variable label or a JSON dictionary. The public publishable key is already
+   configured. Keep legacy keys enabled for the existing Sites application and
+   Supabase functions during migration.
+   Separately transfer the **existing exact** `ENQUIRY_HASH_SECRET`. Sites
+   returns its value as masked/null; no original value is present in the managed
    workspace. Supabase Vault contains only the separate email scheduler token,
-   which is not a replacement for either website secret. Never rotate the
-   enquiry HMAC or copy the scheduler token to bypass this dependency.
+   which is not a replacement. Never rotate the enquiry HMAC or copy the
+   scheduler token to bypass this dependency.
 2. Once both bindings exist, test Contact and Quote saving, idempotency/retries,
    staff access and both customer/staff email deliveries using the authorised
    test recipient `gerrardlewu@gmail.com`. Verify published vacancies and private
@@ -101,6 +109,12 @@ independent checks while awaiting that configuration; keep domain cutover pendin
 - The shared notification helper and its customer/retry/access tests are the
   approved working versions from the Sites checkout.
 - No live Supabase migrations, functions, queues or settings were changed.
+- The installed Supabase SDK supports modern secret API keys. The website's
+  direct enquiry RPC now sends modern keys through `apikey` without treating
+  them as JWTs; legacy keys retain their existing `apikey` and Bearer headers.
+  The endpoint, payload, idempotency fingerprint and strict success/error
+  contracts are unchanged. The new regression reproduced the old header failure
+  before this change and now covers both key types and rejected credentials.
 - All application page/layout files, route-owned photographs, hidden Team
   behaviour, legal copy, forms and motion are unchanged from Sites version 19.
 
@@ -149,11 +163,12 @@ Also set `NEXT_PUBLIC_*` values in the build environment where browser values
 are embedded. Configure these server-only secrets through secure provider
 settings, never source or chat:
 
-- `SUPABASE_SERVICE_ROLE_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`: a modern individual `sb_secret_…` API key
 - The **existing exact** `ENQUIRY_HASH_SECRET`
 
-Sites reports those two settings as masked secrets. Neither is present in a
-local environment file. The enquiry hash secret must be transferred from its
+Sites reports its old server key and enquiry hash as masked secrets. Neither is
+present in a local environment file. The server key can use the modern Supabase
+replacement above; the enquiry hash secret must be transferred from its
 existing secure record; do not silently generate a replacement because existing
 idempotency fingerprints depend on it. Resolve this before accepting preview
 submissions or moving traffic. Missing bindings intentionally fail closed.
@@ -175,6 +190,10 @@ switch and redeploy the function only after the new website is reachable.
 - UI suite: 44 passed.
 - Domain suite: 68 passed.
 - Focused enquiry/customer-email/document-scheduler suite: 29 passed.
+- Modern-key compatibility verification: 16 focused enquiry/worker/access tests
+  and 9 enquiry/auth contract tests passed. Fresh typecheck and lint passed;
+  lint retains the same nine pre-existing warnings. These use synthetic keys
+  and do not establish acceptance of a real hosted credential.
 - Rendered suite against the standalone build: 10 passed, including all 27
   public destinations, legal pages, withheld Team and the asset-only optimiser
   regression.
@@ -200,7 +219,8 @@ pending.
    no DNS edits were required. Preserve current MX/SPF/DKIM/DMARC and registrar
    delegation.
 3. **Partial:** release deployed to the real `workers.dev` hostname and public
-   runtime values set. Add the two existing private secrets securely and exact
+   runtime values set. Add the modern backend API key and existing enquiry hash
+   secret securely and exact
    preview Auth callbacks while preserving existing entries. Keep company-domain
    attachment pending.
 4. **Partial:** public browser/media and anonymous protected-route checks pass.
