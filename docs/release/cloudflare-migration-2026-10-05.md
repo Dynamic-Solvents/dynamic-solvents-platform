@@ -2,16 +2,90 @@
 
 ## Current status
 
-The release is prepared locally on `cloudflare-production` in
-`/workspace/dynamic-solvents-cloudflare-release`. Cloudflare deployment and DNS
-changes have **not** occurred. The live Sites deployment remains public version
-19, at https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site/.
+The release is prepared on `cloudflare-production` in
+`/workspace/dynamic-solvents-cloudflare-release`. The Cloudflare connector now
+works. The tested application release `a16fa6414b8711503a44995a9e746187333a2b49`
+was deployed through the documented Workers API on 5 October 2026 UTC
+(6 October SAST). The preview is:
+https://dynamic-solvents-public.dynamic-solvents.workers.dev/.
 
-The user authorised the Cloudflare migration and confirmed connecting Cloudflare
-to Dynamic Solvents. The running session still exposes no Cloudflare tools;
-plugin discovery returned no matching plugin. No Cloudflare CLI authentication
-is configured in the workspace. This is an access limitation, not a request for
-another migration approval.
+The preview has its existing public runtime configuration and static assets.
+Its two private backend secrets still need secure transfer. The preview is
+**not ready for production cutover** until its business checks pass. The live
+Sites deployment remains public version 19 at
+https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site/.
+
+The user authorised the migration; no additional migration approval is needed.
+No production DNS, registrar delegation, mail configuration or live Supabase
+settings were changed. Wrangler CLI authentication is not configured, but the
+connected Cloudflare API can deploy the application without it.
+
+## Connected account and deployed preview checkpoint
+
+- Account: `96cd418b32bd2e7f95b59c2bab8d7512`,
+  `Gerrardlewu@gmail.com's Account`; this is the verified account containing the
+  company's domain.
+- Zone: `992082021e2c77cd8d17e111f2e162c1`, `dynamicsolvents.co.za`, full/pending.
+- Assigned nameservers: `cass.ns.cloudflare.com`, `charles.ns.cloudflare.com`.
+  Public DNS still delegates to `ns55.domaincontrol.com` and
+  `ns56.domaincontrol.com`. No apex DS record was found.
+- Worker: `dynamic-solvents-public`; account preview subdomain:
+  `dynamic-solvents.workers.dev`. Worker subdomain enabled; version-specific
+  preview URLs disabled.
+- Deployment ID: `d2e16b1476e84448bad3c7fce2eef55c`.
+- Code: 57 ES modules, including the original entrypoint and SSR modules.
+- Static assets: 343 manifest paths, 339 unique hashes, 35,022,200 bytes.
+  Hashing and exclusions match the installed Wrangler implementation. A scoped
+  upload-session JWT was used only in memory; credentials were not committed.
+- DNS import already had the correct 12 records and DNS-only mail/sender
+  records. The old apex nameserver rows were already absent. No correction was
+  necessary. Exact rollback inventory:
+  [DNS-BEFORE.json](cloudflare-2026-10-06/DNS-BEFORE.json).
+- Cloudflare billing/token-management reads are unavailable to this connector.
+  No subscription purchase or API token creation was attempted. The Free zone
+  plan alone does not establish the Workers billing tier.
+- Independent checks: all 27 public destinations returned 200 with a heading
+  and footer; Team returned 404 and had no public links; the stale optimizer
+  returned 404; anonymous Operations/Client requests redirected to Login.
+  Mobile/desktop Home loaded its genuine logo and photographs without browser
+  exceptions, failed requests or horizontal overflow.
+- Careers currently renders its existing unavailable state because the private
+  Supabase service key is absent. This is a known configuration dependency, not
+  a completed vacancy-query verification.
+- Evidence is in `/workspace/outputs/cloudflare-preview-2026-10-06/`.
+- Matching Home screenshots from Cloudflare and Sites were pixel-identical at
+  390×844 and 1440×1000 with settled/reduced motion. Browser checks at 320, 360,
+  390, 768, 1024 and 1440 widths plus 844×390 landscape found no overflow;
+  opening heroes filled the viewport and collapsed navigation hid the header
+  Quote button. Rapid menu reversal and two-level Escape/focus return passed.
+
+## Remaining dependencies and safe continuation
+
+1. Securely add the **existing** `ENQUIRY_HASH_SECRET` and
+   `SUPABASE_SERVICE_ROLE_KEY` to this Worker's Variables and Secrets. Sites
+   returns both as masked/null; no original value is present in the managed
+   workspace. Supabase Vault contains only the separate email scheduler token,
+   which is not a replacement for either website secret. Never rotate the
+   enquiry HMAC or copy the scheduler token to bypass this dependency.
+2. Once both bindings exist, test Contact and Quote saving, idempotency/retries,
+   staff access and both customer/staff email deliveries using the authorised
+   test recipient `gerrardlewu@gmail.com`. Verify published vacancies and private
+   PDF handling with isolated fixtures. Preserve the live notification scheduler.
+3. Preserve the existing Sites auth settings while adding the required Cloudflare
+   preview and eventual company-domain callback/reset URLs to Supabase's allowed
+   redirect configuration. Auth management settings are not exposed by the
+   currently connected Supabase tools; use the dashboard or a secure authorised
+   management credential if needed. Do not use SQL to circumvent this.
+4. Verify the Workers production billing tier and runtime limits in the account
+   dashboard. Do not buy the unrelated zone Pro plan or silently upgrade billing.
+5. After hosted functional checks pass, attach the company custom domains, set
+   canonical/portal origins, and execute the documented registrar/DNS cutover.
+   Keep all existing mail records and Resend selectors. Registrar nameserver
+   changes require registrar access and are not performed by the Cloudflare
+   connector. Opening the preview does not activate the company domain.
+
+The user has been asked to add the two private secrets securely. Continue
+independent checks while awaiting that configuration; keep domain cutover pending.
 
 ## Source and compatibility
 
@@ -105,29 +179,33 @@ switch and redeploy the function only after the new website is reachable.
   public destinations, legal pages, withheld Team and the asset-only optimiser
   regression.
 - Bundle check: passed; 485 files inspected; no production domains attached.
-- Wrangler deployment dry run: passed; 351 static asset files;
+- Wrangler deployment dry run: passed; 351 directory entries, with 343 asset
+  manifest paths subsequently verified and uploaded;
   approximately 929 KiB gzip Worker upload. A dry run does not deploy.
 
 The new image-binding regression was first run against the unmodified Worker
 and reproduced its missing Images-binding failure. It passes with the guard.
 
 Logs are in `/workspace/outputs/cloudflare-release-*-2026-10-05.log`.
-Hosted browser checks, form persistence/delivery, staff access, DNS import
-verification, certificates and production-origin checks remain unverified.
+Hosted public browser checks, anonymous protected-route redirects and DNS import
+verification are now complete as recorded above. Hosted form persistence/delivery,
+authenticated staff access, certificates and production-origin checks remain
+pending.
 
 ## Remaining ordered actions
 
-1. Refresh access to the connected Cloudflare account; read the real account,
-   zone, assigned nameservers, Workers plan and complete DNS records.
-2. Save the DNS inventory. Correct only the imported records identified during
-   review: mail/verification CNAMEs DNS-only, old web records DNS-only during
-   preparation, and remove imported old apex NS rows from the Cloudflare zone.
-   Preserve the existing MX/SPF/DKIM/DMARC and the registrar's current nameservers.
-3. Deploy this release to its actual `workers.dev` hostname with the required
-   runtime/build values and secrets. Keep company-domain attachment out of this
-   preview. Add exact preview Auth callbacks while preserving existing entries.
-4. Verify the real browser preview, media, protected routes, synthetic Contact
-   and Quote persistence, idempotent retries and customer/staff delivery.
+1. **Complete:** account/zone/nameserver/DNS access verified. Workers billing
+   remains a dashboard verification; connector billing reads are denied.
+2. **Complete:** exact DNS inventory saved. Imported records already correct;
+   no DNS edits were required. Preserve current MX/SPF/DKIM/DMARC and registrar
+   delegation.
+3. **Partial:** release deployed to the real `workers.dev` hostname and public
+   runtime values set. Add the two existing private secrets securely and exact
+   preview Auth callbacks while preserving existing entries. Keep company-domain
+   attachment pending.
+4. **Partial:** public browser/media and anonymous protected-route checks pass.
+   Complete synthetic Contact/Quote persistence, idempotent retries, customer/staff
+   delivery and authenticated/private-upload checks once secrets are available.
 5. After preview acceptance, check DNSSEC and replace registrar nameservers with
    the exact Cloudflare-assigned pair. Registrar access is separate from the
    Cloudflare connection; follow the registrar's instructions if unavailable.

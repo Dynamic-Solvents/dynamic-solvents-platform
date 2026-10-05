@@ -1,0 +1,210 @@
+{
+  "recorded_at": "2026-10-06",
+  "account_id": "96cd418b32bd2e7f95b59c2bab8d7512",
+  "zone_id": "992082021e2c77cd8d17e111f2e162c1",
+  "domain": "dynamicsolvents.co.za",
+  "status": "pending",
+  "name_servers": [
+    "cass.ns.cloudflare.com",
+    "charles.ns.cloudflare.com"
+  ],
+  "original_name_servers": [
+    "ns55.domaincontrol.com",
+    "ns56.domaincontrol.com"
+  ],
+  "records": [
+    {
+      "id": "e01d7b26755f35acc73b09eb1035ac88",
+      "name": "dynamicsolvents.co.za",
+      "type": "A",
+      "content": "66.96.147.106",
+      "proxiable": true,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-10-05T21:33:20.868791Z",
+      "modified_on": "2026-10-05T21:33:35.415854Z"
+    },
+    {
+      "id": "2420a5f61067595f31dd93aeecf8ef12",
+      "name": "_domainconnect.dynamicsolvents.co.za",
+      "type": "CNAME",
+      "content": "_domainconnect.gd.domaincontrol.com",
+      "proxiable": true,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {
+        "flatten_cname": false
+      },
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-10-05T21:19:15.97493Z",
+      "modified_on": "2026-10-05T21:31:54.703929Z"
+    },
+    {
+      "id": "77fa6ae47dd1b55a2aa35902ef7f3e07",
+      "name": "rsend.dynamicsolvents.co.za",
+      "type": "CNAME",
+      "content": "rsend-euw1.forge.rmta.net",
+      "proxiable": true,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {
+        "flatten_cname": false
+      },
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-10-05T21:24:25.74573Z",
+      "modified_on": "2026-10-05T21:31:29.560508Z"
+    },
+    {
+      "id": "a7119bbb951f6b0370a577bcba212f86",
+      "name": "rsend.notify.dynamicsolvents.co.za",
+      "type": "CNAME",
+      "content": "rsend.forge.rmta.net",
+      "proxiable": true,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {
+        "flatten_cname": false
+      },
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-10-05T21:24:25.74744Z",
+      "modified_on": "2026-10-05T21:31:30.858286Z"
+    },
+    {
+      "id": "0466d5588be096bde9764e57c48754f3",
+      "name": "send.dynamicsolvents.co.za",
+      "type": "CNAME",
+      "content": "send.forge.rmta.net",
+      "proxiable": true,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {
+        "flatten_cname": false
+      },
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-10-05T21:24:25.745304Z",
+      "modified_on": "2026-10-05T21:31:33.556366Z"
+    },
+    {
+      "id": "0a835a838381756dd8054b3dfee4beb0",
+      "name": "send.notify.dynamicsolvents.co.za",
+      "type": "CNAME",
+      "content": "send.forge.rmta.net",
+      "proxiable": true,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {
+        "flatten_cname": false
+      },
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-10-05T21:24:25.747167Z",
+      "modified_on": "2026-10-05T21:31:38.144735Z"
+    },
+    {
+      "id": "a9b6511c271af9e25f52e54c7f5c0618",
+      "name": "www.dynamicsolvents.co.za",
+      "type": "CNAME",
+      "content": "dynamicsolvents.co.za",
+      "proxiable": true,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {
+        "flatten_cname": false
+      },
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-10-05T21:33:20.871652Z",
+      "modified_on": "2026-10-05T21:33:35.818922Z"
+    },
+    {
+      "id": "ed133cb646190f74098f9fcc7a78a763",
+      "name": "dynamicsolvents.co.za",
+      "type": "MX",
+      "content": "mx.ipage.com",
+      "priority": 30,
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-10-05T21:19:15.948713Z",
+      "modified_on": "2026-10-05T21:19:15.948713Z"
+    },
+    {
+      "id": "da8afcf6aa3e58598735d450df1d4279",
+      "name": "_dmarc.dynamicsolvents.co.za",
+      "type": "TXT",
+      "content": "\"v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;\"",
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-10-05T21:19:15.937551Z",
+      "modified_on": "2026-10-05T21:19:15.937551Z"
+    },
+    {
+      "id": "ee78639758c1e00d5986ff84c3b6d8fc",
+      "name": "dynamicsolvents.co.za",
+      "type": "TXT",
+      "content": "\"v=spf1 include:eig.spf.a.cloudfilter.net ~all\"",
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-10-05T21:19:15.967998Z",
+      "modified_on": "2026-10-05T21:19:15.967998Z"
+    },
+    {
+      "id": "142f12121f86372bb5c04b6922f08f74",
+      "name": "resend._domainkey.dynamicsolvents.co.za",
+      "type": "TXT",
+      "content": "\"p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDUkWrTmRh2DdhsN7ZP64akq/z1dJod8wnU5G4/gyAkzR/ZNcWQL8N8BglcSZkVaQbsJZVmTUzibHf5e5lUKWVIgk/Slaf7w7A7sJgOq3LbX70mbFfpy07BDUoocImUAFJg2DTP6ttpfcWLJTDdz3yHYwt4hD7jImJNhalOAuP2gwIDAQAB\"",
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-10-05T21:19:15.995465Z",
+      "modified_on": "2026-10-05T21:19:15.995465Z"
+    },
+    {
+      "id": "ca1f0d85e25fc2ef75749d2b8d2927ca",
+      "name": "resend._domainkey.notify.dynamicsolvents.co.za",
+      "type": "TXT",
+      "content": "\"p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCeHOt7q5Ms5sbHRKiRIjbNk1gDDA3yruzENr8GmBcqz6irgzHKL719uGYMOWRakvyE+vSyjoyRFLVZL40pA7ae+CNhtRzx+h6MiNZuhd5EIwqZber4xRWhgz5H9egMDkKqYzCHs/OCJUwZyAF5osNrEq9z+3srEun5xos0dXFMaQIDAQAB\"",
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 3600,
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-10-05T21:24:25.747034Z",
+      "modified_on": "2026-10-05T21:24:25.747034Z"
+    }
+  ]
+}
