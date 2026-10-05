@@ -4,14 +4,14 @@
 
 The release is prepared on `cloudflare-production` in
 `/workspace/dynamic-solvents-cloudflare-release`. The Cloudflare connector now
-works. The tested application release `a16fa6414b8711503a44995a9e746187333a2b49`
+works. The tested application release `5f9d9b00613823eae5c5d9614f241d8af3e898a7`
 was deployed through the documented Workers API on 5 October 2026 UTC
 (6 October SAST). The preview is:
 https://dynamic-solvents-public.dynamic-solvents.workers.dev/.
 
 The preview has its existing public runtime configuration and static assets.
-Its private backend API key and existing enquiry hash secret still need secure
-configuration. The preview is
+Its enquiry hash secret is securely configured for first use on the new origin.
+Its modern Supabase backend API key still needs secure configuration. The preview is
 **not ready for production cutover** until its business checks pass. The live
 Sites deployment remains public version 19 at
 https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site/.
@@ -33,7 +33,9 @@ connected Cloudflare API can deploy the application without it.
 - Worker: `dynamic-solvents-public`; account preview subdomain:
   `dynamic-solvents.workers.dev`. Worker subdomain enabled; version-specific
   preview URLs disabled.
-- Deployment ID: `d2e16b1476e84448bad3c7fce2eef55c`.
+- Latest code deployment ID: `fc4f3193d2d343e484081d12e49b07bc`.
+  Initial deployment: `d2e16b1476e84448bad3c7fce2eef55c`. Adding the encrypted
+  hash binding afterwards did not change the application source or static assets.
 - Code: 57 ES modules, including the original entrypoint and SSR modules.
 - Static assets: 343 manifest paths, 339 unique hashes, 35,022,200 bytes.
   Hashing and exclusions match the installed Wrangler implementation. A scoped
@@ -70,11 +72,13 @@ connected Cloudflare API can deploy the application without it.
    variable label or a JSON dictionary. The public publishable key is already
    configured. Keep legacy keys enabled for the existing Sites application and
    Supabase functions during migration.
-   Separately transfer the **existing exact** `ENQUIRY_HASH_SECRET`. Sites
-   returns its value as masked/null; no original value is present in the managed
-   workspace. Supabase Vault contains only the separate email scheduler token,
-   which is not a replacement. Never rotate the enquiry HMAC or copy the
-   scheduler token to bypass this dependency.
+   The user confirmed the original `ENQUIRY_HASH_SECRET` is unavailable. A new
+   random 256-bit secret has therefore been installed only on the previously
+   unconfigured Cloudflare origin, with the existing Sites secret preserved.
+   This supersedes the earlier transfer-only dependency. The reviewed first-use
+   boundary and retry behaviour are documented in
+   [HASH-SECRET-TRANSITION.md](cloudflare-2026-10-06/HASH-SECRET-TRANSITION.md).
+   Keep this binding stable; do not overwrite or regenerate it on redeployment.
 2. Once both bindings exist, test Contact and Quote saving, idempotency/retries,
    staff access and both customer/staff email deliveries using the authorised
    test recipient `gerrardlewu@gmail.com`. Verify published vacancies and private
@@ -92,7 +96,7 @@ connected Cloudflare API can deploy the application without it.
    changes require registrar access and are not performed by the Cloudflare
    connector. Opening the preview does not activate the company domain.
 
-The user has been asked to add the two private secrets securely. Continue
+The user has been asked to add the modern backend key securely. Continue
 independent checks while awaiting that configuration; keep domain cutover pending.
 
 ## Source and compatibility
@@ -163,15 +167,17 @@ Also set `NEXT_PUBLIC_*` values in the build environment where browser values
 are embedded. Configure these server-only secrets through secure provider
 settings, never source or chat:
 
-- `SUPABASE_SERVICE_ROLE_KEY`: a modern individual `sb_secret_…` API key
-- The **existing exact** `ENQUIRY_HASH_SECRET`
+- `SUPABASE_SERVICE_ROLE_KEY`: a modern individual `sb_secret_…` API key; pending
+- `ENQUIRY_HASH_SECRET`: already installed for first use on Cloudflare
 
 Sites reports its old server key and enquiry hash as masked secrets. Neither is
 present in a local environment file. The server key can use the modern Supabase
-replacement above; the enquiry hash secret must be transferred from its
-existing secure record; do not silently generate a replacement because existing
-idempotency fingerprints depend on it. Resolve this before accepting preview
-submissions or moving traffic. Missing bindings intentionally fail closed.
+replacement above. Since the user has no original hash record, the documented
+first-use Cloudflare configuration is complete: Sites and historical fingerprints
+remain unchanged, and existing strict database checks are retained. A historical
+request UUID must not be replayed across origins. Missing backend-key configuration
+still intentionally fails closed. Hosted persistence/delivery checks remain required
+before moving traffic.
 
 The email provider key and scheduler token stay in Supabase. Do not copy them
 into the website Worker. Keep the verified sender `no-reply@dynamicsolvents.co.za`
@@ -194,6 +200,14 @@ switch and redeploy the function only after the new website is reachable.
   and 9 enquiry/auth contract tests passed. Fresh typecheck and lint passed;
   lint retains the same nine pre-existing warnings. These use synthetic keys
   and do not establish acceptance of a real hosted credential.
+- The modern-key release's fresh Cloudflare build, bundle check (485 files) and
+  all 10 rendered tests passed. Its asset manifest is identical to the initial
+  deployment, so all 343 existing asset paths were preserved. Post-deployment
+  Home, Contact, Request a Quote and Careers each returned 200 with headings and
+  footers; the four public runtime bindings and ASSETS remained configured.
+- The encrypted `ENQUIRY_HASH_SECRET` binding is confirmed by name/type only.
+  `SUPABASE_SERVICE_ROLE_KEY` is still absent at this checkpoint; no genuine
+  Cloudflare submission or delivery success is claimed.
 - Rendered suite against the standalone build: 10 passed, including all 27
   public destinations, legal pages, withheld Team and the asset-only optimiser
   regression.
@@ -219,9 +233,8 @@ pending.
    no DNS edits were required. Preserve current MX/SPF/DKIM/DMARC and registrar
    delegation.
 3. **Partial:** release deployed to the real `workers.dev` hostname and public
-   runtime values set. Add the modern backend API key and existing enquiry hash
-   secret securely and exact
-   preview Auth callbacks while preserving existing entries. Keep company-domain
+   runtime values and first-use hash set. Add the modern backend API key securely
+   and exact preview Auth callbacks while preserving existing entries. Keep company-domain
    attachment pending.
 4. **Partial:** public browser/media and anonymous protected-route checks pass.
    Complete synthetic Contact/Quote persistence, idempotent retries, customer/staff
