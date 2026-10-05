@@ -47,3 +47,35 @@ test("enquiry outbox claims once, recovers expired leases, retries, and dead let
     await assert.rejects(db.query("select * from claim_enquiry_notifications(20)"), /permission denied/);
   } finally { await db.close(); }
 });
+
+test("customer confirmation is atomic, unique, new-only and privately leased with retries", async () => {
+  const db = new PGlite();
+  try {
+    await db.exec(`create role anon; create role authenticated; create role service_role bypassrls;
+      create table enquiries(id uuid primary key, kind text, subject text, email text);
+      insert into enquiries values(gen_random_uuid(),'contact','Historical','old@example.test');`);
+    await db.exec(await readFile(new URL("../supabase/migrations/20261004010000_customer_enquiry_confirmations.sql", import.meta.url), "utf8"));
+    assert.equal((await db.query("select * from enquiry_customer_outbox")).rows.length, 0);
+    const enquiry = crypto.randomUUID();
+    await db.query("insert into enquiries values($1,'quote','Private','customer@example.test') on conflict do nothing", [enquiry]);
+    await db.query("insert into enquiries values($1,'quote','Private','customer@example.test') on conflict do nothing", [enquiry]);
+    assert.equal((await db.query("select * from enquiry_customer_outbox")).rows.length, 1);
+    const claim = (await db.query<{id:string;lease_token:string;recipient:string}>("select * from claim_customer_enquiry_confirmations(4)")).rows[0];
+    assert.equal(claim.recipient, "customer@example.test");
+    assert.equal((await db.query("select * from claim_customer_enquiry_confirmations(4)")).rows.length, 0);
+    await assert.rejects(db.query("select finish_customer_enquiry_confirmation($1,$2,true)", [claim.id, crypto.randomUUID()]), /lease expired/);
+    await db.query("select finish_customer_enquiry_confirmation($1,$2,false)", [claim.id, claim.lease_token]);
+    assert.equal((await db.query<{status:string}>("select status from enquiry_customer_outbox")).rows[0].status, "failed");
+    await db.exec("update enquiry_customer_outbox set available_at=now()-interval '1 second'");
+    const retry = (await db.query<{id:string;lease_token:string}>("select * from claim_customer_enquiry_confirmations(4)")).rows[0];
+    await db.query("select finish_customer_enquiry_confirmation($1,$2,true)", [retry.id,retry.lease_token]);
+    assert.equal((await db.query("select * from claim_customer_enquiry_confirmations(4)")).rows.length, 0);
+    await db.exec("begin");
+    await db.query("insert into enquiries values($1,'contact','Rollback','rollback@example.test')", [crypto.randomUUID()]);
+    await db.exec("rollback");
+    assert.equal((await db.query("select * from enquiry_customer_outbox")).rows.length, 1);
+    await db.exec("set role anon");
+    await assert.rejects(db.query("select * from enquiry_customer_outbox"), /permission denied/);
+    await assert.rejects(db.query("select * from claim_customer_enquiry_confirmations(4)"), /permission denied/);
+  } finally { await db.close(); }
+});

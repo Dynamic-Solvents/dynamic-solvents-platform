@@ -99,6 +99,21 @@ test("stale image-optimizer requests fail safely without a hosting asset binding
   assert.equal(response.headers.get("cache-control"), "no-store");
 });
 
+test("asset-only hosting does not attempt image transformations without an Images binding", async () => {
+  let fetched = false;
+  const response = await render("/_vinext/image?url=%2Fhero-port-truck.png&w=640&q=75", {
+    ASSETS: {
+      fetch: async () => {
+        fetched = true;
+        return new Response("image bytes", { headers: { "content-type": "image/png" } });
+      },
+    },
+  });
+  assert.equal(response.status, 404);
+  assert.equal(response.headers.get("cache-control"), "no-store");
+  assert.equal(fetched, false);
+});
+
  test("deferred Team is not published or advertised", async () => {
    for (const [path, retained] of [["/", ["services", "coverage", "process", "resources", "cta"]], ["/about", ["approach", "facts", "principles", "region", "cta"]]]) {
      const html = await (await render(path)).text();

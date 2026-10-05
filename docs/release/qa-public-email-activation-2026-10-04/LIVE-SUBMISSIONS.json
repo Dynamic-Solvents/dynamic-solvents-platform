@@ -1,0 +1,29 @@
+[
+  {
+    "kind": "contact",
+    "status": 201,
+    "enquiryId": "1e61e187-915c-4866-bc2c-afffac48da73",
+    "idempotencyKey": "9d071f4d-3b19-416a-89d2-7e1bf41cac22",
+    "retry": {
+      "status": 201,
+      "result": {
+        "ok": true,
+        "enquiryId": "1e61e187-915c-4866-bc2c-afffac48da73",
+        "status": "queued"
+      }
+    },
+    "conflict": {
+      "status": 409,
+      "result": {
+        "ok": false,
+        "code": "IDEMPOTENCY_CONFLICT"
+      }
+    }
+  },
+  {
+    "kind": "quote",
+    "status": 201,
+    "enquiryId": "ef6275b8-81a3-49ce-a35c-fcfbb5a41db1",
+    "idempotencyKey": "11d472ca-5199-4827-bd33-6749c7c61d92"
+  }
+]

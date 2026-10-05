@@ -17,16 +17,16 @@ export type WorkerClient = {
 };
 
 type Config = { providerKey: string; from: string; portal: string };
-type Queue = "career" | "operations" | "enquiry" | "reminder" | "invitation";
+type Queue = "customer" | "career" | "operations" | "enquiry" | "reminder" | "invitation";
 type Item = Record<string, unknown> & { id: string; lease_token: string };
 type Stats = { claimed: number; accepted: number; failed: number; finishFailed: number; claimFailed: boolean };
-export type WorkerSummary = { career: Stats; operations: Stats; enquiry: Stats; reminder: Stats; invitation: Stats; escalations: { processed: number; failed: boolean } };
+export type WorkerSummary = { customer: Stats; career: Stats; operations: Stats; enquiry: Stats; reminder: Stats; invitation: Stats; escalations: { processed: number; failed: boolean } };
 
 export function validateConfig(env: Record<string, string | undefined>): Config {
   const providerKey = env.EMAIL_PROVIDER_API_KEY?.trim();
   const from = env.EMAIL_FROM?.trim();
   const portal = env.NEXT_PUBLIC_PORTAL_URL?.trim();
-  if (!providerKey || !from || !portal || !/^[^<>\r\n@]+@notify\.dynamicsolvents\.co\.za$/i.test(from)) {
+  if (!providerKey || !from || !portal || !/^(?:no-reply@dynamicsolvents\.co\.za|[^<>\s@]+@notify\.dynamicsolvents\.co\.za)$/i.test(from)) {
     throw new Error("worker configuration missing or invalid");
   }
   let url: URL;
@@ -56,6 +56,18 @@ function validId(value: unknown): value is string {
 }
 
 function messageFor(queue: Queue, item: Item, portal: string, recipient?: string) {
+  if (queue === "customer") {
+    if (!validId(item.enquiry_id) || typeof item.recipient !== "string" || item.recipient.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.recipient) || !["contact", "quote"].includes(String(item.kind))) throw new Error("invalid claim");
+    const heading = item.kind === "quote" ? "We’ve received your quote request" : "We’ve received your enquiry";
+    const detail = item.kind === "quote"
+      ? "Our team will review your requirements and contact you. This acknowledgement does not confirm pricing, availability or a booking."
+      : "Our team will review your message and contact you.";
+    const reference = String(item.enquiry_id);
+    const logoUrl = new URL("/dynamic-solvents-logo.png", portal).href;
+    const text = `${heading}.\n\nReference: ${reference}\n\n${detail}\n\nFor assistance, reply to this email or contact info@dynamicsolvents.co.za.\n\nDynamic Solvents (Pty) Ltd.`;
+    const html = `<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>${heading}</title></head><body style="margin:0;background:#f6f5f0;color:#143650;font-family:Arial,sans-serif"><table role="presentation" width="100%"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="100%" style="max-width:560px;background:white"><tr><td style="padding:28px"><img src="${logoUrl}" width="100" alt="Dynamic Solvents"><h1 style="font-size:24px;line-height:1.3">${heading}</h1><p style="line-height:1.6">${detail}</p><p style="line-height:1.6;overflow-wrap:anywhere">Reference: ${reference}</p><p style="line-height:1.6">For assistance, reply to this email or contact <a href="mailto:info@dynamicsolvents.co.za" style="color:#143650">info@dynamicsolvents.co.za</a>.</p><p>Dynamic Solvents (Pty) Ltd.</p></td></tr></table></td></tr></table></body></html>`;
+    return { to: [item.recipient], subject: heading, text, html, key: `customer-enquiry-${reference}` };
+  }
   if (queue === "invitation") {
     if (!validId(item.request_id) || typeof item.canonical_email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.canonical_email) || item.canonical_email.length > 254) throw new Error("invalid claim");
     if (item.account_confirmed === true) return { to: [item.canonical_email], subject: "Your Dynamic Solvents workspace access", text: `Your workspace access is ready. Sign in: ${portal}/login`, key: `staff-invitation-${item.request_id}` };
@@ -97,7 +109,7 @@ async function send(fetcher: typeof fetch, config: Config, message: ReturnType<t
   const response = await fetcher(PROVIDER_URL, {
     method: "POST",
     headers: { authorization: `Bearer ${config.providerKey}`, "content-type": "application/json", "Idempotency-Key": message.key },
-    body: JSON.stringify({ from: config.from, to: message.to, subject: message.subject, text: message.text }),
+    body: JSON.stringify({ from: config.from, reply_to: "info@dynamicsolvents.co.za", to: message.to, subject: message.subject, text: message.text, ...("html" in message ? { html: message.html } : {}) }),
     signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
   });
   if (!response.ok) throw new Error("provider rejected");
@@ -110,8 +122,8 @@ async function send(fetcher: typeof fetch, config: Config, message: ReturnType<t
 
 async function processQueue(queue: Queue, client: WorkerClient, fetcher: typeof fetch, config: Config): Promise<Stats> {
   const stats: Stats = { claimed: 0, accepted: 0, failed: 0, finishFailed: 0, claimFailed: false };
-  const claimName = { career: "claim_career_acknowledgements", operations: "claim_operations_notifications", enquiry: "claim_enquiry_notifications", reminder: "claim_enquiry_reminders", invitation: "claim_staff_invitation_delivery" }[queue];
-  const finishName = { career: "finish_career_acknowledgement", operations: "finish_operations_notification", enquiry: "finish_enquiry_notification", reminder: "finish_enquiry_reminder", invitation: "finish_staff_invitation_delivery" }[queue];
+  const claimName = { customer: "claim_customer_enquiry_confirmations", career: "claim_career_acknowledgements", operations: "claim_operations_notifications", enquiry: "claim_enquiry_notifications", reminder: "claim_enquiry_reminders", invitation: "claim_staff_invitation_delivery" }[queue];
+  const finishName = { customer: "finish_customer_enquiry_confirmation", career: "finish_career_acknowledgement", operations: "finish_operations_notification", enquiry: "finish_enquiry_notification", reminder: "finish_enquiry_reminder", invitation: "finish_staff_invitation_delivery" }[queue];
   let claimed: RpcResult<unknown>;
   try { claimed = await client.rpc(claimName, { p_limit: BATCH_LIMIT }); }
   catch { stats.claimFailed = true; return stats; }
@@ -140,7 +152,7 @@ async function processQueue(queue: Queue, client: WorkerClient, fetcher: typeof 
 
 export async function processNotifications(client: WorkerClient, fetcher: typeof fetch, config: Config): Promise<WorkerSummary> {
   const result: Record<string, Stats | { processed: number; failed: boolean }> = {};
-  for (const queue of ["career", "operations", "enquiry", "reminder", "invitation"] as const) {
+  for (const queue of ["customer", "career", "operations", "enquiry", "reminder", "invitation"] as const) {
     result[queue] = await processQueue(queue, client, fetcher, config);
   }
   try {
@@ -149,4 +161,26 @@ export async function processNotifications(client: WorkerClient, fetcher: typeof
       ? { processed: 0, failed: true } : { processed: escalation.data, failed: false };
   } catch { result.escalations = { processed: 0, failed: true }; }
   return result as WorkerSummary;
+}
+
+// Existing scheduled runner can process only customer confirmations without touching other queues.
+export async function processCustomerConfirmations(client: WorkerClient, fetcher: typeof fetch, config: Config): Promise<Stats> {
+  return processQueue("customer", client, fetcher, config);
+}
+
+// Dedicated scheduler processes only public intake emails.
+export async function processPublicEnquiryNotifications(client: WorkerClient, fetcher: typeof fetch, config: Config): Promise<{ customer: Stats; enquiry: Stats }> {
+  const customer = await processQueue("customer", client, fetcher, config);
+  const enquiry = await processQueue("enquiry", client, fetcher, config);
+  return { customer, enquiry };
+}
+
+export async function authorizedByDigest(request: Request, expected: string): Promise<boolean> {
+  const supplied = request.headers.get("x-enquiry-worker-token");
+  if (!/^[0-9a-f]{64}$/.test(expected) || !supplied || supplied.length < 32 || supplied.length > 128) return false;
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(supplied)));
+  const expectedBytes = expected.match(/../g)!.map(byte => Number.parseInt(byte, 16));
+  let mismatch = 0;
+  for (let i = 0; i < digest.length; i++) mismatch |= digest[i] ^ expectedBytes[i];
+  return mismatch === 0;
 }

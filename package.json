@@ -8,6 +8,10 @@
   "scripts": {
     "dev": "vinext dev",
     "build": "vinext build",
+    "build:cloudflare": "DS_HOSTING_TARGET=cloudflare vinext build",
+    "check:cloudflare-bundle": "node scripts/check-cloudflare-bundle.mjs",
+    "test:cloudflare": "npm run build:cloudflare && npm run check:cloudflare-bundle && node --test tests/rendered-html.test.mjs",
+    "deploy:cloudflare": "npm run check:cloudflare-bundle && wrangler deploy --config dist/server/wrangler.json --name dynamic-solvents-public --keep-vars",
     "start": "wrangler dev --local --config dist/server/wrangler.json",
     "test": "npm run test:domain && npm run test:driver && npm run test:ui && npm run test:rendered",
     "test:driver": "node --import tsx --test tests/driver-input.test.ts tests/driver-outbox.test.mjs tests/driver-database.test.ts",

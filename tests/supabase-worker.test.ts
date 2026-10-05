@@ -6,7 +6,7 @@ const id = "11111111-1111-4111-8111-111111111111";
 const token = "22222222-2222-4222-8222-222222222222";
 const config = validateConfig({
   EMAIL_PROVIDER_API_KEY: "provider-test-key",
-  EMAIL_FROM: "notifications@notify.dynamicsolvents.co.za",
+  EMAIL_FROM: "no-reply@dynamicsolvents.co.za",
   NEXT_PUBLIC_PORTAL_URL: "https://portal.example.test",
 });
 
@@ -22,6 +22,16 @@ test("configuration fails closed before any claim", () => {
   assert.throws(() => validateConfig({ ...config, EMAIL_PROVIDER_API_KEY: "" }), /configuration/);
   assert.throws(() => validateConfig({ EMAIL_PROVIDER_API_KEY: "key", EMAIL_FROM: "alerts@example.com", NEXT_PUBLIC_PORTAL_URL: "https://portal.example.test" }), /configuration/);
   assert.throws(() => validateConfig({ EMAIL_PROVIDER_API_KEY: "key", EMAIL_FROM: "alerts@notify.dynamicsolvents.co.za", NEXT_PUBLIC_PORTAL_URL: "http://portal.example.test" }), /configuration/);
+});
+
+test("sender rollout accepts the approved address and legacy domain but rejects other senders", () => {
+  const env = { EMAIL_PROVIDER_API_KEY: "key", NEXT_PUBLIC_PORTAL_URL: "https://portal.example.test" };
+  for (const from of ["no-reply@dynamicsolvents.co.za", "notifications@notify.dynamicsolvents.co.za"]) {
+    assert.equal(validateConfig({ ...env, EMAIL_FROM: from }).from, from);
+  }
+  for (const from of ["admin@dynamicsolvents.co.za", "no-reply@dynamicsolvents.co.za.evil.test", "bad sender@notify.dynamicsolvents.co.za", "no-reply@dynamicsolvents.co.za\r\nBcc: attacker@example.test"]) {
+    assert.throws(() => validateConfig({ ...env, EMAIL_FROM: from }), /configuration/);
+  }
 });
 
 function fakeClient(claims: Record<string, unknown[] | Error>) {
@@ -66,6 +76,8 @@ test("accepted provider response finishes the leased row and does not claim deli
   const { client, calls } = fakeClient({ claim_operations_notifications: [ops] });
   const fetcher = async (_url: RequestInfo | URL, options?: RequestInit) => {
     const body = JSON.parse(String(options?.body));
+    assert.equal(body.from, "no-reply@dynamicsolvents.co.za");
+    assert.equal(body.reply_to, "info@dynamicsolvents.co.za");
     assert.deepEqual(body.to, ["staff@example.test"]);
     assert.equal(new Headers(options?.headers).get("Idempotency-Key"), ops.idempotency_key);
     return Response.json({ id: "resend-message-id" });
@@ -141,4 +153,74 @@ test("enquiry reminder resolves its current owner before sending", async () => {
   const rejected = await processNotifications(client, (async () => { sends++; return Response.json({}); }) as typeof fetch, config);
   assert.equal(rejected.reminder.failed, 1);
   assert.equal(sends, 0);
+});
+
+test("customer contact and quote confirmations are minimal, branded and independent from staff failure", async () => {
+  for (const kind of ["contact", "quote"]) {
+    const { client, calls } = fakeClient({
+      claim_customer_enquiry_confirmations: [{ id, lease_token: token, enquiry_id: id, recipient: "customer@example.test", kind, subject: "Private cargo details <script>" }],
+      claim_enquiry_notifications: new Error("staff claim unavailable"),
+    });
+    const keys: string[] = [];
+    const result = await processNotifications(client, (async (_url, options) => {
+      const body = JSON.parse(String(options?.body));
+      assert.deepEqual(body.to, ["customer@example.test"]);
+      assert.equal(body.from, "no-reply@dynamicsolvents.co.za");
+      assert.equal(body.reply_to, "info@dynamicsolvents.co.za");
+      assert.ok(body.text.includes(id));
+      assert.ok(body.html.includes('alt="Dynamic Solvents"'));
+      assert.ok(body.html.includes('src="https://portal.example.test/dynamic-solvents-logo.png"'));
+      assert.ok(!body.html.includes("Private cargo"));
+      if (kind === "quote") assert.ok(body.text.includes("does not confirm pricing"));
+      keys.push(new Headers(options?.headers).get("Idempotency-Key")!);
+      return Response.json({ id: "test-customer-receipt" });
+    }) as typeof fetch, config);
+    assert.equal(result.customer.accepted, 1);
+    assert.equal(result.enquiry.claimFailed, true);
+    assert.deepEqual(keys, [`customer-enquiry-${id}`]);
+    assert.equal(calls.find(c => c.name === "finish_customer_enquiry_confirmation")?.args.p_sent, true);
+  }
+});
+
+test("customer provider failure retries with the same key while staff delivery succeeds", async () => {
+  const customer = { id, lease_token: token, enquiry_id: id, recipient: "customer@example.test", kind: "quote" };
+  const staff = { id, lease_token: token, enquiry_id: id, recipient: "info@dynamicsolvents.co.za", kind: "quote" };
+  const { client, calls } = fakeClient({ claim_customer_enquiry_confirmations: [customer], claim_enquiry_notifications: [staff] });
+  const keys: string[] = [];
+  let fail = true;
+  const fetcher = (async (_url, options) => {
+    const body = JSON.parse(String(options?.body));
+    if (body.to[0] === "customer@example.test") {
+      keys.push(new Headers(options?.headers).get("Idempotency-Key")!);
+      if (fail) throw new Error("Temporary outage");
+    }
+    return Response.json({ id: "accepted" });
+  }) as typeof fetch;
+  const first = await processNotifications(client, fetcher, config);
+  assert.equal(first.customer.failed, 1);
+  assert.equal(first.enquiry.accepted, 1);
+  assert.equal(calls.find(c => c.name === "finish_customer_enquiry_confirmation")?.args.p_sent, false);
+  fail = false;
+  const retry = await processNotifications(client, fetcher, config);
+  assert.equal(retry.customer.accepted, 1);
+  assert.deepEqual(keys, [`customer-enquiry-${id}`, `customer-enquiry-${id}`]);
+});
+
+test("dedicated public worker does not claim other queues or run escalations", async () => {
+  const { processPublicEnquiryNotifications } = await import("../supabase/functions/_shared/notification-worker");
+  const { client, calls } = fakeClient({});
+  await processPublicEnquiryNotifications(client, fetch, config);
+  assert.deepEqual(calls.map(c => c.name), ["claim_customer_enquiry_confirmations", "claim_enquiry_notifications"]);
+});
+
+test("scheduler digest authentication rejects missing, malformed and incorrect tokens", async () => {
+  const { authorizedByDigest } = await import("../supabase/functions/_shared/notification-worker");
+  const secret = "scheduler-test-token-".repeat(3);
+  const digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret))), b => b.toString(16).padStart(2,"0")).join("");
+  const request = (token?: string) => new Request("https://example.test", { headers: token ? {"x-enquiry-worker-token":token} : {} });
+  assert.equal(await authorizedByDigest(request(),digest),false);
+  assert.equal(await authorizedByDigest(request("bad"),digest),false);
+  assert.equal(await authorizedByDigest(request("wrong".repeat(10)),digest),false);
+  assert.equal(await authorizedByDigest(request(secret),"invalid"),false);
+  assert.equal(await authorizedByDigest(request(secret),digest),true);
 });
