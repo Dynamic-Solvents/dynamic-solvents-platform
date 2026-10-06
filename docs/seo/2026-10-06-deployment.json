@@ -1,0 +1,274 @@
+{
+  "date": "2026-10-06",
+  "site": "https://dynamicsolvents.co.za",
+  "pullRequest": "https://github.com/Dynamic-Solvents/dynamic-solvents-platform/pull/20",
+  "cloudflare": {
+    "sourceCommit": "5c111ae915df8cf3fa5ad5b91a7568009c276bdb",
+    "versionId": "efbe3aba-8c14-4f52-8d23-2dda9e27b2fa",
+    "versionNumber": 8,
+    "deploymentId": "7fea30dc-ee1e-4235-a30e-24fc648f2de7",
+    "trafficPercentage": 100,
+    "previousVersionId": "58e290c9-d07a-4592-a03a-66832e603a53",
+    "compatibilityDate": "2026-10-01",
+    "compatibilityFlags": [
+      "nodejs_compat"
+    ],
+    "bindingNamesAndTypes": [
+      {
+        "name": "ASSETS",
+        "type": "assets"
+      },
+      {
+        "name": "ENQUIRY_HASH_SECRET",
+        "type": "secret_text"
+      },
+      {
+        "name": "ENQUIRY_ORGANIZATION_ID",
+        "type": "plain_text"
+      },
+      {
+        "name": "NEXT_PUBLIC_SITE_URL",
+        "type": "plain_text"
+      },
+      {
+        "name": "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+        "type": "plain_text"
+      },
+      {
+        "name": "NEXT_PUBLIC_SUPABASE_URL",
+        "type": "plain_text"
+      },
+      {
+        "name": "SUPABASE_SERVICE_ROLE_KEY",
+        "type": "secret_text"
+      }
+    ]
+  },
+  "retainedSites": {
+    "sourceCommit": "4fbfce1b62588d8357484e2d614ed164a25b5109",
+    "versionNumber": 20,
+    "versionId": "appgprj_6a52571252248191ae1882054fb6d504~appgver_57d04c2e03188191a289e5714bc1a1b0",
+    "deploymentId": "appgdep_6ac514f2dd4881918f33f8c51084d40e",
+    "status": "succeeded",
+    "url": "https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site",
+    "environmentRevision": 3,
+    "archiveSHA256": "sha256:1e1e6a49db5e469251f148990f4b3bd8e55e9bdde56d95640319ab94f478bebc"
+  },
+  "google": {
+    "property": "sc-domain:dynamicsolvents.co.za",
+    "sitemap": {
+      "siteUrl": "sc-domain:dynamicsolvents.co.za",
+      "attempted": 1,
+      "submitted": 1,
+      "failed": 0,
+      "results": [
+        {
+          "sitemapUrl": "https://dynamicsolvents.co.za/sitemap.xml",
+          "accepted": true,
+          "confirmed": true,
+          "lastSubmitted": "2026-10-06T15:47:36.273Z",
+          "isPending": true,
+          "isSitemapsIndex": false,
+          "warnings": "0",
+          "errors": "0"
+        }
+      ],
+      "message": "Submitted 1 of 1 sitemap(s) to Search Console for sc-domain:dynamicsolvents.co.za. Submitting queues a download; it does not index the URLs.",
+      "actions": [
+        "Re-check list_sitemaps in a few hours: warnings, errors and indexed counts appear only after Google has downloaded the sitemap."
+      ]
+    },
+    "initialIndexingSummary": {
+      "Submitted and indexed": 1,
+      "URL is unknown to Google": 25
+    },
+    "pages": [
+      {
+        "url": "https://dynamicsolvents.co.za/",
+        "coverageState": "Submitted and indexed",
+        "verdict": "PASS",
+        "lastCrawlTime": "2026-09-15T07:17:32+00:00"
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/about",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/services",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/industries",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/coverage",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/safety-compliance",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/resources",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/faqs",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/company-profile",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/careers",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/contact",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/request-a-quote",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/services/containerised",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/services/break-bulk",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/services/reefer",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/services/bonded",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/services/import-export",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/services/dangerous-goods",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/resources/cargo-planning-guide",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/resources/quote-checklist",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/legal/privacy",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/legal/popia",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/legal/terms",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/legal/cookies",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/legal/accessibility",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/legal/paia",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "lastCrawlTime": null
+      }
+    ],
+    "bulkInspectionNote": "The 25-URL bulk response timed out at the connector. Its stored inspection history was retrieved and all 25 URLs verified; the remaining URL was inspected individually. These are indexed-state observations, not live-crawl requests."
+  },
+  "indexnow": {
+    "batchId": "a616c7b6-94de-4a61-ac8e-b5807586eb95",
+    "attempted": 26,
+    "submitted": 26,
+    "failed": 0,
+    "pendingKeyValidation": true,
+    "outcome": "pending_key_validation",
+    "keyFileVerified": true,
+    "responseCodes": [
+      202
+    ],
+    "note": "202 acceptance is pending engine validation, not proof of crawling or indexing. The published key file returned HTTP 200 with matching contents."
+  },
+  "indexingTracker": {},
+  "liveVerification": {
+    "publicPages": 26,
+    "previewPages": 4,
+    "failures": 0,
+    "canonicalOrigin": "https://dynamicsolvents.co.za",
+    "httpRedirect": "301 to HTTPS apex (curl HEAD)",
+    "robotsAndPrivateLogin": "Public sitemap advertised; login noindex; private/API exclusions retained",
+    "unknownServiceStatus": 404
+  },
+  "nextChecks": [
+    "Recheck sitemap processing after Google downloads it; do not repeatedly resubmit unchanged URLs.",
+    "Watch indexing of the six service pages and Google canonical selection as it recrawls.",
+    "Review branded/category performance when Search Console has real data.",
+    "Complete the mobile speed pass and verified Business Profile/citation work described in the release notes."
+  ]
+}
