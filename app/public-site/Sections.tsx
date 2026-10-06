@@ -210,8 +210,10 @@ function renderSectionContent(section: ContentSection, page: PageData): ReactNod
   const reveal = !stableSection(section);
   const layout = section.layout;
   switch (layout) {
-    case "three-inline":
-      return <div className="ps-facts-row">{items.map((item) => <article key={item.title}><ItemIcon item={item} fallback="GlobeHemisphereEast" /><div><h3>{item.title}</h3>{item.body && <p>{item.body}</p>}</div></article>)}</div>;
+    case "three-inline": {
+      const Heading = section.heading ? "h3" : "h2";
+      return <div className="ps-facts-row">{items.map((item) => <article key={item.title}><ItemIcon item={item} fallback="GlobeHemisphereEast" /><div><Heading>{item.title}</Heading>{item.body && <p>{item.body}</p>}</div></article>)}</div>;
+    }
     case "four-facts":
       return hasCopy ? <SectionCopy section={section} className="ps-company-facts" /> : <div className="ps-facts-grid">{items.map((item, index) => <article key={item.title}><ItemIcon item={item} fallback={["CalendarBlank", "MapPin", "GlobeHemisphereEast", "FileText"][index]} /><h3>{item.title}</h3><p>{item.body}</p></article>)}</div>;
     case "split-photo-right": {

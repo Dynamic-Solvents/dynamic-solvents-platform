@@ -243,9 +243,9 @@ export function MotionEffects({ rootId = "public-site" }: { rootId?: string }) {
         const gsap = gsapModule.gsap ?? gsapModule.default;
         const ScrollTrigger = scrollModule.ScrollTrigger;
         if (!registeredScrollTrigger) { gsap.registerPlugin(ScrollTrigger); registeredScrollTrigger = true; }
-        const firstPaint = performance.getEntriesByName("first-contentful-paint")[0];
-        const arrivalAllowed = !interacted && !document.hidden && performance.now() - mountedAt <= 200
-          && (!firstDocumentEntry || !firstPaint || performance.now() - firstPaint.startTime <= 200);
+        // Keep the first document's visible content painted while motion loads.
+        // Initial hero fades delayed the measured Largest Contentful Paint.
+        const arrivalAllowed = !firstDocumentEntry && !interacted && !document.hidden && performance.now() - mountedAt <= 200;
         context = gsap.context(() => {
           const reading = readingMotion(root, gsap, ScrollTrigger, arrivalAllowed);
           cleanups.push(reading.dispose); finishes.push(reading.finish);

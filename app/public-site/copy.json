@@ -2,6 +2,28 @@
   "version": "2026-10-02",
   "pages": [
     {
+      "key": "home",
+      "route": "/",
+      "hero": {
+        "eyebrow": "South Africa + sub-Saharan Africa",
+        "title": "Built for trade across sub-Saharan Africa.",
+        "intro": "Dynamic Solvents is a Cape Town freight company focused on South Africa and sub-Saharan Africa. We plan containerised, break-bulk, reefer and regulated cargo around your route and delivery requirements.",
+        "variant": "photo-light",
+        "asset": "home-road-hero",
+        "actions": [
+          {
+            "label": "Request a quote",
+            "href": "/request-a-quote"
+          },
+          {
+            "label": "Explore services",
+            "href": "/services"
+          }
+        ]
+      },
+      "sections": []
+    },
+    {
       "key": "about",
       "route": "/about",
       "hero": {
@@ -643,7 +665,7 @@
       "hero": {
         "eyebrow": "Our coverage",
         "title": "A regional focus. A route-specific review.",
-        "intro": "Based in Cape Town, Dynamic Solvents assesses cargo enquiries across South Africa and sub-Saharan Africa. Share the actual collection and delivery points so the proposed route can be reviewed.",
+        "intro": "Dynamic Solvents reviews domestic and cross-border freight enquiries from its Cape Town base across South Africa and sub-Saharan Africa. Share the actual collection and delivery points; service availability is subject to cargo, route and operational review.",
         "variant": "photo-light",
         "asset": "coverage-inland-road",
         "actions": [
@@ -765,7 +787,7 @@
                   "children": [
                     {
                       "type": "text",
-                      "text": "Identify origin, destination and any proposed transit countries. The route review needs to clarify the applicable operator permissions, customs procedure, cargo controls and documentation before arrangements are confirmed."
+                      "text": "For a cross-border road freight enquiry, identify the origin, destination and any proposed transit countries. The route review needs to clarify the applicable operator permissions, customs procedure, cargo controls and documentation before arrangements are confirmed."
                     }
                   ]
                 },
@@ -2388,7 +2410,7 @@
       "hero": {
         "eyebrow": "Containerised deliveries",
         "title": "A clear plan for every container handover.",
-        "intro": "Enquire about container movements between port, depot and customer handovers. Share the container, cargo and readiness details so collection and delivery requirements can be reviewed.",
+        "intro": "Dynamic Solvents reviews container transport enquiries across South Africa from its Cape Town base. Share container, cargo and readiness details for port, depot and customer handovers so collection and delivery requirements can be assessed.",
         "variant": "split-ivory",
         "asset": "services-container",
         "actions": [
@@ -2588,7 +2610,7 @@
       "hero": {
         "eyebrow": "Break-bulk & consolidation",
         "title": "Plan around the load and how it will be handled.",
-        "intro": "General break-bulk and consolidation enquiries start with each item's dimensions, weight, packaging and handling requirements. Tell us how the cargo is prepared and what is needed at collection and delivery.",
+        "intro": "Enquire about break-bulk freight and cargo consolidation with Dynamic Solvents in Cape Town, South Africa. Share each item's dimensions, weight, packaging and handling requirements, including what is needed at collection and delivery.",
         "variant": "split-ivory",
         "asset": "services-breakbulk",
         "actions": [
@@ -2797,7 +2819,7 @@
       "hero": {
         "eyebrow": "Reefer containers",
         "title": "Temperature-sensitive cargo needs precise instructions.",
-        "intro": "Share the cargo conditions, reefer details, readiness and handover requirements so the proposed movement can be reviewed. The operating conditions and responsibilities need to be clear across the journey.",
+        "intro": "Enquire about reefer container transport with Dynamic Solvents in Cape Town, South Africa. Share the cargo conditions, equipment details, readiness and handover requirements so the proposed movement and operating responsibilities can be reviewed.",
         "variant": "split-ivory",
         "asset": "services-reefer",
         "actions": [
@@ -3000,7 +3022,7 @@
       "hero": {
         "eyebrow": "Bonded & non-bonded cargo",
         "title": "Clarify the customs status before the movement.",
-        "intro": "Tell us the cargo's current customs status, proposed procedure and available release information. Documentation, carriage responsibilities and handovers are reviewed before arrangements are confirmed.",
+        "intro": "Enquire about bonded and non-bonded cargo with Dynamic Solvents in Cape Town, South Africa. Share the customs status, proposed procedure and release information so documentation, carriage responsibilities and handovers can be reviewed before arrangements are confirmed.",
         "variant": "split-ivory",
         "asset": "services-bonded",
         "actions": [
@@ -3227,7 +3249,7 @@
       "hero": {
         "eyebrow": "Import & export coordination",
         "title": "Bring the next port handover into focus.",
-        "intro": "Import and export enquiries connect cargo readiness, container details, documents and several responsible parties. Tell us which movement is required and what still needs to be confirmed at the next handover.",
+        "intro": "Enquire about import and export freight coordination with Dynamic Solvents in Cape Town, South Africa. Share cargo readiness, container details, documents and responsible contacts so the required road movement and next port handover can be reviewed.",
         "variant": "split-ivory",
         "asset": "services-import-export",
         "actions": [
@@ -3469,7 +3491,7 @@
       "hero": {
         "eyebrow": "Dangerous goods",
         "title": "Cargo information first. Acceptance after review.",
-        "intro": "Disclose dangerous-goods classification, packaging, quantity and safety information before a movement is considered. The cargo, equipment, route and applicable requirements are assessed for the proposed movement.",
+        "intro": "Dynamic Solvents reviews dangerous-goods transport enquiries from its Cape Town base in South Africa. Disclose classification, packaging, quantity and safety information before a movement is considered. Acceptance depends on review of the cargo, equipment, route and applicable requirements.",
         "variant": "split-ivory",
         "asset": "services-dangerous",
         "actions": [

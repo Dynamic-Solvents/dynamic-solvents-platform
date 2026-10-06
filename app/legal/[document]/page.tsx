@@ -5,7 +5,8 @@ import { ArrowRight } from "@phosphor-icons/react/ssr";
 import { PublicPage } from "../../public-site/PublicPage";
 import { RecipeSection } from "../../public-site/Sections";
 import { CopyNodes } from "../../public-site/PublicCopy";
-import { pageData, publicMetadata, type ContentSection } from "../../public-site/content";
+import { pageData, type ContentSection } from "../../public-site/content";
+import { publicPageMetadata } from "../../public-site/seo";
 import { legalDocuments, legalRoutes, browserStorage } from "../../public-site/legal-content";
 
 export default async function LegalPage({ params }: { params: Promise<{ document: string }> }) {
@@ -40,6 +41,6 @@ export async function generateMetadata({ params }: { params: Promise<{ document:
   const { document } = await params;
   const legal = legalDocuments[document];
   if (!legal) return {};
-  const common = publicMetadata("legal");
-  return { ...common, title: legal.title, description: legal.intro, alternates: { canonical: `/legal/${document}` }, openGraph: { ...common.openGraph, title: legal.title, description: legal.intro, url: `/legal/${document}` } };
+  const page = { ...pageData("legal"), route: `/legal/${document}`, hero: { ...pageData("legal").hero, title: legal.title, intro: legal.intro } };
+  return publicPageMetadata(page);
 }
