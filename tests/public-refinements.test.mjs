@@ -152,7 +152,7 @@ test("public metadata describes South Africa and sub-Saharan Africa without narr
 test("form layouts keep the existing enquiry payload and protected application flow", async () => {
   const [form, careers, vacancy, application, enquiryApi, shared, applicationApi, validation] = await Promise.all([
     readApp("enquiry-form.tsx"), readApp("careers/page.tsx"), readApp("careers/[id]/page.tsx"),
-    readApp("careers/[id]/CareerApplicationForm.tsx"), readApp("api/enquiries/route.ts"), readApp("site-components.tsx"),
+    readApp("careers/[id]/CareerApplicationForm.tsx"), readApp("api/enquiries/route.ts"), readApp("public-site/PublicEnquiryForms.tsx"),
     readApp("api/careers/applications/route.ts"),
     readFile(new URL("../lib/careers/validation.ts", import.meta.url), "utf8"),
   ]);

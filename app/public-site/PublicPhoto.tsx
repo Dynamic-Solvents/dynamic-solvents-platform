@@ -15,7 +15,7 @@ export function PublicPhoto({ asset, ownerRoute, className = "", sizes, priority
   const record = publicAssets[asset as AssetKey];
   if (!record) throw new Error("Unknown approved public-site asset: " + asset);
   if (record.ownerRoute !== ownerRoute) throw new Error("Asset " + asset + " belongs to " + record.ownerRoute + ", not " + ownerRoute);
-  const defaultSizes = sizes ?? (className.includes("hero") ? "100vw" : "(min-width:1440px) 640px, (min-width:900px) 50vw, 100vw");
+  const defaultSizes = sizes ?? (className.includes("hero") ? "100vw" : "(min-width:1440px) 640px, (min-width:900px) 50vw, calc(100vw - 40px)");
   const avifSet = record.variants.map((item) => item.avif + " " + item.width + "w").join(", ");
   const webpSet = record.variants.map((item) => item.webp + " " + item.width + "w").join(", ");
   const fallback = record.variants.at(-1)!;
