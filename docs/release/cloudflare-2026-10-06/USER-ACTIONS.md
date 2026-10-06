@@ -6,6 +6,17 @@ Contact and Quote saving, retry behaviour and the four scheduled customer/staff
 test deliveries passed. Both private Worker bindings are configured; no more
 API keys or hash secrets need to be copied.
 
+Latest progress: the user confirmed completion of the redirect setup, and the
+GoDaddy screenshot identifies Cloudflare as the DNS provider. The registrar
+change is therefore reported as saved. Cloudflare still reports **Pending**, and
+both Google and Cloudflare public resolvers still return the former GoDaddy
+nameserver pair. A fresh Cloudflare activation check was requested successfully
+(HTTP 200). All 12 imported DNS records still match the saved inventory. Do not
+add apex NS records or repeat the registrar change while it propagates. The
+redirect setup is user-confirmed; the connector still cannot independently read
+Auth URL configuration. Staff-session and Workers billing verification remain
+unconfirmed.
+
 This checklist supplements
 [the migration checkpoint](../cloudflare-migration-2026-10-05.md). Existing
 migration and deployment authorisation remains in effect. Do not repeat design,

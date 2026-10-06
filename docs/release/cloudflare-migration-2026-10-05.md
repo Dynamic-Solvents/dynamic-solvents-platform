@@ -68,6 +68,15 @@ connected Cloudflare API can deploy the application without it.
 
 ## Remaining dependencies and safe continuation
 
+The user subsequently confirmed the Supabase redirect setup and supplied a
+GoDaddy screen showing Cloudflare as the DNS provider. Preserve those completed
+account actions. The fresh Cloudflare check still reports pending; both public
+resolvers return the old GoDaddy pair. A Cloudflare activation check was requested
+successfully (HTTP 200). The DNS inventory remains exactly unchanged, with no
+apex NS records added. Registrar/provider confirmation is not yet proof of
+completed public delegation. Auth redirects are user-confirmed rather than
+independently read through the unavailable management API.
+
 Exact account-holder instructions are saved in
 [USER-ACTIONS.md](cloudflare-2026-10-06/USER-ACTIONS.md). A fresh read-only check
 on 6 October 2026 SAST confirms the zone remains pending and public delegation
