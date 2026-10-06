@@ -68,6 +68,18 @@ connected Cloudflare API can deploy the application without it.
 
 ## Remaining dependencies and safe continuation
 
+Exact account-holder instructions are saved in
+[USER-ACTIONS.md](cloudflare-2026-10-06/USER-ACTIONS.md). A fresh read-only check
+on 6 October 2026 SAST confirms the zone remains pending and public delegation
+still uses GoDaddy's assigned pair. The 12 imported DNS records match the saved
+inventory; apex/www and mail records are already DNS-only, so no DNS edits were
+needed. The approved Gmail staff account exists with an active administrator
+membership and a verified MFA factor; an actual authenticated browser session
+is still required. Workers account settings report the `standard` usage model,
+which is not sufficient evidence of a paid subscription. Billing reads remain
+unavailable. No live settings, secrets, DNS or application code changed in this
+handoff check.
+
 1. **Complete:** both private bindings are securely configured. The user corrected
    an initial public-key copy to the backend Secret API key; the actual hosted
    connection now passes. The binding name `SUPABASE_SERVICE_ROLE_KEY` is retained
