@@ -8,6 +8,8 @@ import { CookiePreferences } from "./CookiePreferences";
 import { PublicNavigationPending } from "./PublicNavigationPending";
 import { MotionEffects } from "../motion-effects";
 import { publicAssets } from "./asset-map.generated";
+import { PublicStructuredData } from "./PublicStructuredData";
+import { PublicBreadcrumbs } from "./PublicBreadcrumbs";
 
 export function PublicFrame({ children, theme = "light", page, overrides, includeMotion = true }: {
   children: ReactNode; theme?: "light" | "dark"; page?: PageData; overrides?: Record<string, ReactNode>; includeMotion?: boolean;
@@ -16,11 +18,13 @@ export function PublicFrame({ children, theme = "light", page, overrides, includ
   return (
     <div id="public-site" className={"public-site" + (page?.key === "home" ? " ps-home" : "")} data-page={page?.key ?? "login"}>
       <a className="ps-skip-link" href="#public-main">Skip to content</a>
+      {page && <PublicStructuredData page={page} />}
       <PublicNavigationPending rootId="public-site">
       <PublicHeader theme={page ? heroPresentation(page).dark ? "dark" : "light" : theme} />
       <div className="ps-page-content">
         <main className="ps-main" id="public-main">
           {page && <PublicHero page={page} />}
+          {page && <PublicBreadcrumbs page={page} />}
           {sections.map((section: ContentSection) => Object.hasOwn(overrides ?? {}, section.id)
             ? <Fragment key={section.id}>{overrides?.[section.id]}</Fragment>
             : <RecipeSection key={section.id} section={section} page={page!} />)}
@@ -39,6 +43,7 @@ export function PublicPage({ page, overrides = {}, heroAsset, heroCopy, after = 
   page: PageData; overrides?: Record<string, ReactNode>; heroAsset?: string | null; heroCopy?: { title: string; intro: string }; after?: ReactNode;
 }) {
   const asset = heroAsset === undefined ? page.hero.asset : heroAsset;
+  const displayPage = heroCopy ? { ...page, hero: { ...page.hero, ...heroCopy } } : page;
   if (asset) {
     const image = publicAssets[asset as keyof typeof publicAssets];
     if (!image || image.ownerRoute !== page.route) throw new Error("Page " + page.route + " cannot use image " + asset);
@@ -46,10 +51,12 @@ export function PublicPage({ page, overrides = {}, heroAsset, heroCopy, after = 
   return (
     <div id="public-site" className={"public-site" + (page.key === "home" ? " ps-home" : "")} data-page={page.key}>
       <a className="ps-skip-link" href="#public-main">Skip to content</a>
+      <PublicStructuredData page={displayPage} />
       <PublicNavigationPending rootId="public-site">
       <PublicHeader theme={heroPresentation(page, asset).dark ? "dark" : "light"} mobileTheme={page.key === "home" ? "home" : "light"} overlayForHomeHero={page.key === "home"} />
       <main className="ps-main" id="public-main">
         <PublicHero page={page} assetOverride={asset} copyOverride={heroCopy} />
+        <PublicBreadcrumbs page={displayPage} />
         {page.sections.map((section: ContentSection) => Object.hasOwn(overrides, section.id)
           ? <Fragment key={section.id}>{overrides[section.id]}</Fragment>
           : <RecipeSection key={section.id} section={section} page={page} />)}
