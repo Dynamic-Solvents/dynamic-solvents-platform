@@ -1,6 +1,6 @@
 # Workspace release, 6 October 2026
 
-The implementation follows the selected Action desk direction and the recorded workspace journey, role navigation, typography and motion research. The deployed v20 source is merged with the local public-email delivery history before applying this redesign; neither source is silently replaced.
+The implementation follows the selected Action desk direction and the recorded workspace journey, role navigation, typography and motion research. The deployed v20 source is merged with the local public-email delivery history before applying this redesign; neither source is silently replaced. The subsequent v21 public mobile-performance release is also merged, retaining its responsive assets and invitation handoff.
 
 ## Design and behavior
 
@@ -26,3 +26,7 @@ Sharp is updated to 0.35.5 throughout the dependency tree and source-map-js to 1
 Domain and database tests exercise scoped authorization, receipts, rollback, source evidence and monetary precision. An isolated PostgreSQL 17 test uses two actual connections for commit/rollback contention. Chromium component tests exercise MFA, sidebar behavior and injected network failures. Production HTML and browser smoke tests check routes, assets and hydration.
 
 The browser workspace screenshots use explicitly synthetic jobs, not customer data. Actual production MFA requires an account's authenticator device and is not represented by the local fixture. Local Safari execution requires operating-system libraries absent from this environment; CI installs browser dependencies and retains Safari and Edge device checks. Third-party ingestion controls remain subject to the project's existing provider permissions and trusted-scanning requirements.
+
+## Invitation delivery
+
+Dedicated staff/client invitation delivery is deployed and scheduled every two minutes, independently of operational notifications. Its credential stays inside database Vault; unauthenticated invocation returns 401. Both historical invitation queues were empty before activation. Pending client account setup cannot expose workspace projections. Queue health includes client invitation dead letters and stale leases.

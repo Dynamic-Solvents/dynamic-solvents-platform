@@ -1,6 +1,6 @@
+/* eslint-disable @next/next/no-img-element -- Pre-exported, dimensioned logo; hosting has no image transformation binding. */
 import { ArrowRight, ArrowUpRight, CaretDown, List, Plus, X } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
-import Image from "../site-image";
 import { PublicLink } from "./PublicLink";
 import { PublicNavigationBehavior } from "./PublicNavigationBehavior";
 import { publicControls, publicNavigation, type MenuLink } from "./navigation";
@@ -73,7 +73,7 @@ export function PublicHeader({ theme = "light", mobileTheme, overlayForHomeHero 
     <header id="public-header" className={"ps-header ps-header--" + theme} data-public-navigation data-hero-theme={theme} data-mobile-theme={compactTheme}>
       <div className="ps-header-inner ps-shell">
         <PublicLink href="/" className="ps-brand" aria-label="Dynamic Solvents home">
-          <Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" priority />
+          <img src="/dynamic-solvents-logo.webp" width={424} height={299} alt="Dynamic Solvents" fetchPriority="high" />
         </PublicLink>
         <nav className="ps-desktop-nav" aria-label="Primary navigation">
           <DesktopGroup label="Company" id="ps-company-menu">{nav.company.map((entry) => <MenuEntry entry={entry} key={entry.href} />)}</DesktopGroup>

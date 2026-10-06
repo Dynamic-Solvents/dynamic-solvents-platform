@@ -108,7 +108,7 @@
 .public-site .ps-numbered-grid>.ps-item-card{align-items:flex-start;min-height:158px;padding:22px 24px;border-right:1px solid var(--ps-rule)}
 .public-site .ps-numbered-grid>.ps-item-card:first-child{padding-left:0}
 .public-site .ps-numbered-grid>.ps-item-card:last-child{border:0}
-.public-site .ps-step-number{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#dbeefd;color:var(--ps-action);font-size:14px;font-weight:700;flex:none}
+.public-site .ps-step-number{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#dbeefd;color:var(--ps-navy);font-size:14px;font-weight:700;flex:none}
 .public-site .ps-numbered-grid .ps-item-copy{padding-top:4px}
 .public-site .ps-resource-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .public-site .ps-resource-grid>article,.public-site .ps-quote-aside>article{display:flex;align-items:flex-start;gap:15px;padding:18px;background:#fff;border:1px solid var(--ps-rule);border-radius:6px}

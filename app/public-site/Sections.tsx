@@ -4,7 +4,7 @@ import {
   ClipboardText, Compass, EnvelopeSimple, FileText, GlobeHemisphereEast, Handshake, MapPin,
   Package, Phone, Plus, Ruler, ShieldCheck, Snowflake, Truck, UserCircle, Warning,
 } from "@phosphor-icons/react/ssr";
-import { ContactForm, QuoteForm } from "../site-components";
+import { ContactForm, QuoteForm } from "./PublicEnquiryForms";
 import { PlanningGraphic } from "./PlanningGraphic";
 import { CopyNodes, InlineCopy, PublicCopy } from "./PublicCopy";
 import { PublicHeading } from "./PublicHeading";
