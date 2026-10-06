@@ -19,8 +19,9 @@ Sites deployment remains public version 19 at
 https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site/.
 
 The user authorised the migration; no additional migration approval is needed.
-No production DNS, registrar delegation, mail configuration or live Supabase
-settings were changed. Wrangler CLI authentication is not configured, but the
+Codex has not changed production DNS, registrar delegation, mail configuration
+or live Supabase Auth settings. The user's subsequent registrar/Auth changes
+are recorded below. Wrangler CLI authentication is not configured, but the
 connected Cloudflare API can deploy the application without it.
 
 ## Connected account and deployed preview checkpoint
@@ -67,6 +68,19 @@ connected Cloudflare API can deploy the application without it.
   Quote button. Rapid menu reversal and two-level Escape/focus return passed.
 
 ## Remaining dependencies and safe continuation
+
+The user's latest Supabase screenshot confirms the six exact preview/company
+redirect URLs and shows Site URL already set to `https://dynamicsolvents.co.za`.
+Do not request that configuration again. The subsequent hosting check still
+returns "Dynamic Solvents | New Website Coming Soon" at the company domain,
+whereas the Worker preview returns the approved main Home. Cloudflare remains
+pending, the apex A record is still `66.96.147.106`, and both the Worker custom
+domain list and zone route list are empty. The Worker's runtime site origin is
+still its preview URL. Supabase Site URL is an Auth redirect setting, not a DNS
+or website deployment setting. Nameserver delegation preserves the imported
+old-origin records until Codex attaches the new Worker and completes origin/HTTPS
+configuration. Finish those steps after activation and the remaining session/
+runtime checks; do not represent propagation alone as the website cutover.
 
 The user subsequently confirmed the Supabase redirect setup and supplied a
 GoDaddy screen showing Cloudflare as the DNS provider. Preserve those completed

@@ -6,16 +6,23 @@ Contact and Quote saving, retry behaviour and the four scheduled customer/staff
 test deliveries passed. Both private Worker bindings are configured; no more
 API keys or hash secrets need to be copied.
 
-Latest progress: the user confirmed completion of the redirect setup, and the
-GoDaddy screenshot identifies Cloudflare as the DNS provider. The registrar
-change is therefore reported as saved. Cloudflare still reports **Pending**, and
+Latest progress: the user's Supabase screenshot confirms all six exact preview
+and company-domain redirect entries below. It also shows **Site URL** already
+set to `https://dynamicsolvents.co.za`. Do not ask the user to repeat that setup.
+The GoDaddy screenshot identifies Cloudflare as the DNS provider; the registrar
+change is reported as saved. Cloudflare still reports **Pending**, and
 both Google and Cloudflare public resolvers still return the former GoDaddy
 nameserver pair. A fresh Cloudflare activation check was requested successfully
 (HTTP 200). All 12 imported DNS records still match the saved inventory. Do not
 add apex NS records or repeat the registrar change while it propagates. The
-redirect setup is user-confirmed; the connector still cannot independently read
-Auth URL configuration. Staff-session and Workers billing verification remain
-unconfirmed.
+redirect setup is confirmed from the supplied screenshot; the connector still
+cannot independently read Auth URL configuration. Staff-session and Workers
+billing verification remain unconfirmed. A fresh HTTP check returns the old
+"New website coming soon" page at the company domain and the approved Home at
+the Workers preview. The apex A record still points to `66.96.147.106`; no Worker
+custom domains or zone routes are attached. Changing Supabase Site URL configures
+authentication redirects; changing nameservers delegates DNS management. Neither
+operation automatically replaces the existing website origin.
 
 This checklist supplements
 [the migration checkpoint](../cloudflare-migration-2026-10-05.md). Existing
@@ -38,6 +45,9 @@ requirements.
 
 ## 1. Add Supabase redirect URLs
 
+**Complete from the user's screenshot.** The instructions below are retained
+for reference, not another action request.
+
 1. Sign into the Dynamic Solvents project and open
    https://supabase.com/dashboard/project/qotohycjxlygzckpuhxv/auth/url-configuration.
 2. Under **Redirect URLs**, choose **Add URL** and add each missing URL below.
@@ -52,8 +62,9 @@ https://dynamicsolvents.co.za/auth/callback
 https://dynamicsolvents.co.za/auth/confirm
 ```
 
-3. Leave **Site URL** at its current value during the preview and DNS transition.
-   Set its final value only at step 5, once the company domain works.
+3. The user has already set **Site URL** to `https://dynamicsolvents.co.za`.
+   This is the intended final Auth origin. Finish the separate Cloudflare domain
+   connection before treating company-domain authentication journeys as verified.
 
 The password-reset and client-invitation code requests `/login`. The code
 exchange and scanner-safe invitation confirmation routes are `/auth/callback`
@@ -134,15 +145,16 @@ References:
 https://www.godaddy.com/help/change-my-domain-nameservers-664 and
 https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/.
 
-## 5. Set the final Auth origin after Codex confirms the company domain works
+## 5. Verify the final Auth origin after Codex confirms the company domain works
 
 Codex first attaches both custom domains, sets the application's canonical
 origin, completes HTTPS/redirect and runtime checks, and updates public enquiry
 email links. Then:
 
 1. Reopen the Supabase URL Configuration page from step 1.
-2. Set **Site URL** to `https://dynamicsolvents.co.za` and save. Retain the exact
-   company-domain redirects and the existing Sites entries during transition.
+2. Verify that the already configured **Site URL** remains
+   `https://dynamicsolvents.co.za`. Retain the exact company-domain redirects and
+   the existing Sites entries during transition. No repeat configuration is needed.
 3. Sign in at https://dynamicsolvents.co.za/login, complete MFA and open the
    protected enquiry inbox again. Report any failure.
 
