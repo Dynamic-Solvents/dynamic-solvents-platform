@@ -1,0 +1,372 @@
+{
+  "checkedAt": "2026-10-06T15:51:42.211Z",
+  "pages": [
+    {
+      "url": "https://dynamicsolvents.co.za/",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/",
+      "title": "Dynamic Solvents | Freight &amp; Logistics in South Africa",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/about",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/about",
+      "title": "About Our Cape Town Freight Company | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/services",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/services",
+      "title": "Freight &amp; Cargo Services in South Africa | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/industries",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/industries",
+      "title": "Freight Planning for Importers &amp; Businesses | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/coverage",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/coverage",
+      "title": "South Africa &amp; Cross-border Freight Enquiries | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/safety-compliance",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/safety-compliance",
+      "title": "Cargo Safety &amp; Compliance Planning | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/resources",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/resources",
+      "title": "Freight Planning Guides &amp; Resources | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/faqs",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/faqs",
+      "title": "Freight &amp; Cargo Enquiry FAQs | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/company-profile",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/company-profile",
+      "title": "Company Profile &amp; Contact Details | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/careers",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/careers",
+      "title": "Freight &amp; Logistics Careers | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/contact",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/contact",
+      "title": "Contact Our Cape Town Freight Team | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/request-a-quote",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/request-a-quote",
+      "title": "Request a Freight &amp; Cargo Quote | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/services/containerised",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/services/containerised",
+      "title": "Container Transport in Cape Town | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/services/break-bulk",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/services/break-bulk",
+      "title": "Break-bulk Transport &amp; Consolidation | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/services/reefer",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/services/reefer",
+      "title": "Reefer Container Transport | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/services/bonded",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/services/bonded",
+      "title": "Bonded &amp; Non-bonded Cargo Movements | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/services/import-export",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/services/import-export",
+      "title": "Import &amp; Export Container Coordination | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/services/dangerous-goods",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/services/dangerous-goods",
+      "title": "Dangerous Goods Freight Enquiries | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/resources/cargo-planning-guide",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/resources/cargo-planning-guide",
+      "title": "Cargo &amp; Freight Planning Guide | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/resources/quote-checklist",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/resources/quote-checklist",
+      "title": "Freight Quote Checklist | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/legal/privacy",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/legal/privacy",
+      "title": "Privacy policy | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/legal/popia",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/legal/popia",
+      "title": "POPIA privacy notice | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/legal/terms",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/legal/terms",
+      "title": "Website terms and conditions | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/legal/cookies",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/legal/cookies",
+      "title": "Cookie policy | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/legal/accessibility",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/legal/accessibility",
+      "title": "Accessibility statement | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/legal/paia",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/legal/paia",
+      "title": "PAIA access to records | Dynamic Solvents",
+      "types": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ]
+    }
+  ],
+  "previews": [
+    {
+      "url": "https://dynamic-solvents-public.dynamic-solvents.workers.dev/",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/"
+    },
+    {
+      "url": "https://dynamic-solvents-public.dynamic-solvents.workers.dev/services/containerised",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/services/containerised"
+    },
+    {
+      "url": "https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site/",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/"
+    },
+    {
+      "url": "https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site/services/containerised",
+      "status": 200,
+      "canonical": "https://dynamicsolvents.co.za/services/containerised"
+    }
+  ],
+  "tracking": {
+    "canonical": "https://dynamicsolvents.co.za/"
+  },
+  "login": {
+    "status": 200,
+    "robots": "noindex, nofollow"
+  },
+  "redirects": [
+    {
+      "url": "https://www.dynamicsolvents.co.za/",
+      "status": 301,
+      "location": "https://dynamicsolvents.co.za/"
+    },
+    {
+      "url": "https://dynamicsolvents.co.za/services/containerised/",
+      "status": 308,
+      "location": "/services/containerised"
+    },
+    {
+      "url": "http://dynamicsolvents.co.za/",
+      "status": 301,
+      "location": "https://dynamicsolvents.co.za/",
+      "method": "curl HEAD"
+    }
+  ],
+  "keyFileStatus": 200,
+  "failures": [],
+  "unavailable": []
+}

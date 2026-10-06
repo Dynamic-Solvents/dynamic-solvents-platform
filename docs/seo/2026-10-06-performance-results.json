@@ -1,0 +1,123 @@
+{
+  "measurement": "Local production Worker, Lighthouse simulated mobile; isolated audits, no concurrent build/browser QA",
+  "results": [
+    {
+      "test": "before",
+      "fetchTime": "2026-10-06T16:20:58.600Z",
+      "lighthouseVersion": "13.5.0",
+      "scores": {
+        "performance": 69,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 3859.4635500000004,
+        "largest-contentful-paint": 5017.46355,
+        "total-blocking-time": 118,
+        "cumulative-layout-shift": 0
+      },
+      "warnings": []
+    },
+    {
+      "test": "release-home",
+      "fetchTime": "2026-10-06T20:47:45.014Z",
+      "lighthouseVersion": "13.5.0",
+      "scores": {
+        "performance": 88,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 2102.576,
+        "largest-contentful-paint": 3444.59125,
+        "total-blocking-time": 120.5,
+        "cumulative-layout-shift": 0
+      },
+      "warnings": []
+    },
+    {
+      "test": "release-containerised",
+      "fetchTime": "2026-10-06T20:48:00.797Z",
+      "lighthouseVersion": "13.5.0",
+      "scores": {
+        "performance": 89
+      },
+      "metrics": {
+        "first-contentful-paint": 2083.5263999999997,
+        "largest-contentful-paint": 3081.0527999999995,
+        "total-blocking-time": 190.00000000000023,
+        "cumulative-layout-shift": 0
+      },
+      "warnings": []
+    },
+    {
+      "test": "release-contact",
+      "fetchTime": "2026-10-06T20:48:14.489Z",
+      "lighthouseVersion": "13.5.0",
+      "scores": {
+        "performance": 87
+      },
+      "metrics": {
+        "first-contentful-paint": 2299.4989,
+        "largest-contentful-paint": 3221.2545249999994,
+        "total-blocking-time": 206,
+        "cumulative-layout-shift": 0
+      },
+      "warnings": []
+    }
+  ],
+  "browserChecks": [
+    {
+      "test": "public page and motion",
+      "viewport": 390,
+      "passed": true
+    },
+    {
+      "test": "public page and motion",
+      "viewport": 1440,
+      "passed": true
+    },
+    {
+      "test": "reduced motion",
+      "passed": true
+    },
+    {
+      "test": "save-data and ordinary anchor",
+      "passed": true
+    },
+    {
+      "test": "mocked contact validation and submission",
+      "passed": true
+    },
+    {
+      "test": "mocked quote validation and submission",
+      "passed": true
+    },
+    {
+      "test": "authentication invite",
+      "passed": true
+    },
+    {
+      "test": "authentication recovery",
+      "passed": true
+    },
+    {
+      "test": "authentication expired",
+      "passed": true
+    },
+    {
+      "test": "authentication retry",
+      "passed": true
+    },
+    {
+      "test": "authentication storage",
+      "passed": true
+    },
+    {
+      "test": "authentication chunk-error",
+      "passed": true
+    }
+  ]
+}

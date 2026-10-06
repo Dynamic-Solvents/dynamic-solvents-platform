@@ -237,15 +237,21 @@ export function MotionEffects({ rootId = "public-site" }: { rootId?: string }) {
     preference.addEventListener("change", onPreference);
     dataPreference?.addEventListener("change", onPreference);
     document.addEventListener("visibilitychange", onVisibility);
-    if (!preference.matches && !dataPreference?.saveData) {
+    let loading = false;
+    const startMotion = () => {
+      if (loading || !active || preference.matches || dataPreference?.saveData) return;
+      loading = true;
+      window.removeEventListener("scroll", startMotion);
+      window.removeEventListener("wheel", startMotion);
+      window.removeEventListener("touchmove", startMotion);
       void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([gsapModule, scrollModule]) => {
         if (!active || !root.isConnected || document.getElementById(rootId) !== root || preference.matches || dataPreference?.saveData) return;
         const gsap = gsapModule.gsap ?? gsapModule.default;
         const ScrollTrigger = scrollModule.ScrollTrigger;
         if (!registeredScrollTrigger) { gsap.registerPlugin(ScrollTrigger); registeredScrollTrigger = true; }
-        const firstPaint = performance.getEntriesByName("first-contentful-paint")[0];
-        const arrivalAllowed = !interacted && !document.hidden && performance.now() - mountedAt <= 200
-          && (!firstDocumentEntry || !firstPaint || performance.now() - firstPaint.startTime <= 200);
+        // Keep the first document's visible content painted while motion loads.
+        // Initial hero fades delayed the measured Largest Contentful Paint.
+        const arrivalAllowed = !firstDocumentEntry && !interacted && !document.hidden && performance.now() - mountedAt <= 200;
         context = gsap.context(() => {
           const reading = readingMotion(root, gsap, ScrollTrigger, arrivalAllowed);
           cleanups.push(reading.dispose); finishes.push(reading.finish);
@@ -255,9 +261,20 @@ export function MotionEffects({ rootId = "public-site" }: { rootId?: string }) {
           }
         }, root);
       }).catch(() => { stop(); });
+    };
+    // Scrolling is when below-the-fold motion becomes useful. Until then, the
+    // server-rendered page and graphics are complete and remain visible.
+    if (!firstDocumentEntry || window.scrollY > 0 || location.hash) startMotion();
+    else {
+      window.addEventListener("scroll", startMotion, { passive: true });
+      window.addEventListener("wheel", startMotion, { passive: true });
+      window.addEventListener("touchmove", startMotion, { passive: true });
     }
     return () => {
       active = false; stop();
+      window.removeEventListener("scroll", startMotion);
+      window.removeEventListener("wheel", startMotion);
+      window.removeEventListener("touchmove", startMotion);
       window.removeEventListener("pointerdown", interaction);
       window.removeEventListener("keydown", interaction);
       window.removeEventListener("wheel", interaction);

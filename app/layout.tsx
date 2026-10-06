@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
+import bodyFont from "@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url";
+import headingFont from "@fontsource/archivo/files/archivo-latin-700-normal.woff2?url";
 import { InviteSessionBridge } from "./InviteSessionBridge";
 import "@fontsource/archivo/700.css";
 import "@fontsource/archivo/800.css";
-import "@fontsource/inter-tight/400.css";
-import "@fontsource/inter-tight/500.css";
-import "@fontsource/inter-tight/600.css";
-import "@fontsource/inter-tight/700.css";
+import "./body-font.css";
 import "./globals.css";
 import "./workspace/workspace-typography.css";
 import "./public-site.css";
@@ -22,5 +21,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><InviteSessionBridge />{children}</body></html>;
+  return <html lang="en"><head><link rel="preload" href={bodyFont} as="font" type="font/woff2" crossOrigin="anonymous" /><link rel="preload" href={headingFont} as="font" type="font/woff2" crossOrigin="anonymous" /></head><body><InviteSessionBridge />{children}</body></html>;
 }

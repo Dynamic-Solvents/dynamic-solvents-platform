@@ -1,6 +1,7 @@
 import source from "../../docs/design/public-site-2026-10-01/SITE-SPEC.json";
 import approvedCopy from "./copy.json";
 import { teamIsPublished } from "./team-content";
+import { publicPageMetadata } from "./seo";
 
 export type ContentLink = { label: string; href: string; description?: string };
 export type ContentItem = { title?: string; body?: string; role?: string; portrait?: string; icon?: string; href?: string; value?: string; [key: string]: unknown };
@@ -110,11 +111,5 @@ export function pageData(key: string): PageData {
 }
 
 export function publicMetadata(key: string) {
-  const page = pageData(key);
-  return {
-    title: page.hero.title,
-    description: page.hero.intro,
-    ...(!page.route.includes("[") ? { alternates: { canonical: page.route } } : {}),
-    openGraph: { title: page.hero.title, description: page.hero.intro, type: "website" as const, ...(!page.route.includes("[") ? { url: page.route } : {}) },
-  };
+  return publicPageMetadata(pageData(key));
 }

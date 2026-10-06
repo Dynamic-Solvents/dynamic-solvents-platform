@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-img-element -- Dimensioned static logo; no image transformation binding is configured. */
 import Link from "next/link";
-import Image from "./site-image";
 import styles from "./not-found.module.css";
 
 export default function NotFound() {
@@ -17,7 +17,7 @@ export default function NotFound() {
 
       <footer className={styles.footer}>
         <Link className={styles.brand} href="/" aria-label="Dynamic Solvents home">
-          <Image
+          <img
             src="/dynamic-solvents-logo.png"
             width={424}
             height={299}

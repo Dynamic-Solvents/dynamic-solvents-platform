@@ -37,6 +37,7 @@
     "worker:cycle": "node scripts/run-worker-cycle.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter-tight": "5.3.0",
     "@fontsource/archivo": "^5.2.6",
     "@fontsource/inter-tight": "^5.2.6",
     "@phosphor-icons/react": "^2.1.10",
