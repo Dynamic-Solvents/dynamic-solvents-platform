@@ -1,4 +1,4 @@
-import Image from "../site-image";
+/* eslint-disable @next/next/no-img-element -- Pre-exported, dimensioned logo; hosting has no image transformation binding. */
 import { ArrowUpRight, Clock, EnvelopeSimple, MapPin, Phone, WhatsappLogo } from "@phosphor-icons/react/ssr";
 import { PublicLink } from "./PublicLink";
 import { publicFacts, publicFooter, type MenuLink } from "./navigation";
@@ -19,7 +19,7 @@ export function PublicFooter() {
     <footer className="ps-footer" data-public-footer>
       <div className="ps-footer-main ps-shell">
         <div className="ps-footer-brand" data-public-footer-reveal>
-          <PublicLink href="/" aria-label="Dynamic Solvents home"><Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" /></PublicLink>
+          <PublicLink href="/" aria-label="Dynamic Solvents home"><img src="/dynamic-solvents-logo.webp" width={424} height={299} alt="Dynamic Solvents" loading="lazy" decoding="async" /></PublicLink>
           <p>{publicFooter.summary}</p>
           <p className="ps-footer-tagline">Freight planning with care.</p>
         </div>

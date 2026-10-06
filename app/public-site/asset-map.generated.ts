@@ -20,6 +20,12 @@ export const publicAssets = {
         "webp": "/media/public-2026/about-operations-640.webp"
       },
       {
+        "width": 720,
+        "height": 480,
+        "avif": "/media/public-2026/about-operations-720.avif",
+        "webp": "/media/public-2026/about-operations-720.webp"
+      },
+      {
         "width": 960,
         "height": 640,
         "avif": "/media/public-2026/about-operations-960.avif",
@@ -51,6 +57,12 @@ export const publicAssets = {
         "height": 360,
         "avif": "/media/public-2026/careers-shift-640.avif",
         "webp": "/media/public-2026/careers-shift-640.webp"
+      },
+      {
+        "width": 720,
+        "height": 405,
+        "avif": "/media/public-2026/careers-shift-720.avif",
+        "webp": "/media/public-2026/careers-shift-720.webp"
       },
       {
         "width": 960,
@@ -86,6 +98,12 @@ export const publicAssets = {
         "webp": "/media/public-2026/contact-cape-town-640.webp"
       },
       {
+        "width": 720,
+        "height": 405,
+        "avif": "/media/public-2026/contact-cape-town-720.avif",
+        "webp": "/media/public-2026/contact-cape-town-720.webp"
+      },
+      {
         "width": 960,
         "height": 540,
         "avif": "/media/public-2026/contact-cape-town-960.avif",
@@ -117,6 +135,12 @@ export const publicAssets = {
         "height": 360,
         "avif": "/media/public-2026/coverage-inland-road-640.avif",
         "webp": "/media/public-2026/coverage-inland-road-640.webp"
+      },
+      {
+        "width": 720,
+        "height": 405,
+        "avif": "/media/public-2026/coverage-inland-road-720.avif",
+        "webp": "/media/public-2026/coverage-inland-road-720.webp"
       },
       {
         "width": 960,
@@ -152,6 +176,12 @@ export const publicAssets = {
         "webp": "/media/public-2026/home-road-hero-mobile-640.webp"
       },
       {
+        "width": 768,
+        "height": 1365,
+        "avif": "/media/public-2026/home-road-hero-mobile-768.avif",
+        "webp": "/media/public-2026/home-road-hero-mobile-768.webp"
+      },
+      {
         "width": 941,
         "height": 1672,
         "avif": "/media/public-2026/home-road-hero-mobile-941.avif",
@@ -177,6 +207,12 @@ export const publicAssets = {
         "height": 360,
         "avif": "/media/public-2026/home-road-hero-640.avif",
         "webp": "/media/public-2026/home-road-hero-640.webp"
+      },
+      {
+        "width": 720,
+        "height": 405,
+        "avif": "/media/public-2026/home-road-hero-720.avif",
+        "webp": "/media/public-2026/home-road-hero-720.webp"
       },
       {
         "width": 960,
@@ -212,6 +248,12 @@ export const publicAssets = {
         "webp": "/media/public-2026/home-terminal-story-640.webp"
       },
       {
+        "width": 720,
+        "height": 480,
+        "avif": "/media/public-2026/home-terminal-story-720.avif",
+        "webp": "/media/public-2026/home-terminal-story-720.webp"
+      },
+      {
         "width": 960,
         "height": 640,
         "avif": "/media/public-2026/home-terminal-story-960.avif",
@@ -243,6 +285,12 @@ export const publicAssets = {
         "height": 360,
         "avif": "/media/public-2026/industries-warehouse-640.avif",
         "webp": "/media/public-2026/industries-warehouse-640.webp"
+      },
+      {
+        "width": 720,
+        "height": 405,
+        "avif": "/media/public-2026/industries-warehouse-720.avif",
+        "webp": "/media/public-2026/industries-warehouse-720.webp"
       },
       {
         "width": 960,
@@ -278,6 +326,12 @@ export const publicAssets = {
         "webp": "/media/public-2026/profile-fleet-640.webp"
       },
       {
+        "width": 720,
+        "height": 405,
+        "avif": "/media/public-2026/profile-fleet-720.avif",
+        "webp": "/media/public-2026/profile-fleet-720.webp"
+      },
+      {
         "width": 960,
         "height": 540,
         "avif": "/media/public-2026/profile-fleet-960.avif",
@@ -309,6 +363,12 @@ export const publicAssets = {
         "height": 800,
         "avif": "/media/public-2026/quote-container-detail-640.avif",
         "webp": "/media/public-2026/quote-container-detail-640.webp"
+      },
+      {
+        "width": 720,
+        "height": 900,
+        "avif": "/media/public-2026/quote-container-detail-720.avif",
+        "webp": "/media/public-2026/quote-container-detail-720.webp"
       },
       {
         "width": 960,
@@ -344,6 +404,12 @@ export const publicAssets = {
         "webp": "/media/public-2026/resources-planning-desk-640.webp"
       },
       {
+        "width": 720,
+        "height": 480,
+        "avif": "/media/public-2026/resources-planning-desk-720.avif",
+        "webp": "/media/public-2026/resources-planning-desk-720.webp"
+      },
+      {
         "width": 960,
         "height": 640,
         "avif": "/media/public-2026/resources-planning-desk-960.avif",
@@ -375,6 +441,12 @@ export const publicAssets = {
         "height": 427,
         "avif": "/media/public-2026/safety-inspection-640.avif",
         "webp": "/media/public-2026/safety-inspection-640.webp"
+      },
+      {
+        "width": 720,
+        "height": 480,
+        "avif": "/media/public-2026/safety-inspection-720.avif",
+        "webp": "/media/public-2026/safety-inspection-720.webp"
       },
       {
         "width": 960,
@@ -410,6 +482,12 @@ export const publicAssets = {
         "webp": "/media/public-2026/services-bonded-640.webp"
       },
       {
+        "width": 720,
+        "height": 540,
+        "avif": "/media/public-2026/services-bonded-720.avif",
+        "webp": "/media/public-2026/services-bonded-720.webp"
+      },
+      {
         "width": 960,
         "height": 720,
         "avif": "/media/public-2026/services-bonded-960.avif",
@@ -441,6 +519,12 @@ export const publicAssets = {
         "height": 480,
         "avif": "/media/public-2026/services-breakbulk-640.avif",
         "webp": "/media/public-2026/services-breakbulk-640.webp"
+      },
+      {
+        "width": 720,
+        "height": 540,
+        "avif": "/media/public-2026/services-breakbulk-720.avif",
+        "webp": "/media/public-2026/services-breakbulk-720.webp"
       },
       {
         "width": 960,
@@ -476,6 +560,12 @@ export const publicAssets = {
         "webp": "/media/public-2026/services-container-640.webp"
       },
       {
+        "width": 720,
+        "height": 540,
+        "avif": "/media/public-2026/services-container-720.avif",
+        "webp": "/media/public-2026/services-container-720.webp"
+      },
+      {
         "width": 960,
         "height": 720,
         "avif": "/media/public-2026/services-container-960.avif",
@@ -507,6 +597,12 @@ export const publicAssets = {
         "height": 480,
         "avif": "/media/public-2026/services-dangerous-640.avif",
         "webp": "/media/public-2026/services-dangerous-640.webp"
+      },
+      {
+        "width": 720,
+        "height": 540,
+        "avif": "/media/public-2026/services-dangerous-720.avif",
+        "webp": "/media/public-2026/services-dangerous-720.webp"
       },
       {
         "width": 960,
@@ -542,6 +638,12 @@ export const publicAssets = {
         "webp": "/media/public-2026/services-import-export-640.webp"
       },
       {
+        "width": 720,
+        "height": 540,
+        "avif": "/media/public-2026/services-import-export-720.avif",
+        "webp": "/media/public-2026/services-import-export-720.webp"
+      },
+      {
         "width": 960,
         "height": 720,
         "avif": "/media/public-2026/services-import-export-960.avif",
@@ -573,6 +675,12 @@ export const publicAssets = {
         "height": 360,
         "avif": "/media/public-2026/services-overview-port-640.avif",
         "webp": "/media/public-2026/services-overview-port-640.webp"
+      },
+      {
+        "width": 720,
+        "height": 405,
+        "avif": "/media/public-2026/services-overview-port-720.avif",
+        "webp": "/media/public-2026/services-overview-port-720.webp"
       },
       {
         "width": 960,
@@ -608,6 +716,12 @@ export const publicAssets = {
         "webp": "/media/public-2026/services-reefer-640.webp"
       },
       {
+        "width": 720,
+        "height": 540,
+        "avif": "/media/public-2026/services-reefer-720.avif",
+        "webp": "/media/public-2026/services-reefer-720.webp"
+      },
+      {
         "width": 960,
         "height": 720,
         "avif": "/media/public-2026/services-reefer-960.avif",
@@ -639,6 +753,12 @@ export const publicAssets = {
         "height": 360,
         "avif": "/media/public-2026/vacancy-yard-640.avif",
         "webp": "/media/public-2026/vacancy-yard-640.webp"
+      },
+      {
+        "width": 720,
+        "height": 405,
+        "avif": "/media/public-2026/vacancy-yard-720.avif",
+        "webp": "/media/public-2026/vacancy-yard-720.webp"
       },
       {
         "width": 960,
