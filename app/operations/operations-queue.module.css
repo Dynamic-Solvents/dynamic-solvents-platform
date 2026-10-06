@@ -178,3 +178,19 @@
 @media (prefers-reduced-motion: reduce) {
   .queue *, .toolsContent * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* Work queues share the light action-desk system without card-per-record padding. */
+.content, .toolsContent { max-width: 1480px; padding: 28px clamp(20px, 3vw, 44px) 48px; margin-inline: auto; }
+.queue { border-color: #e0e7ee; border-radius: 12px; box-shadow: none; padding: 20px 24px; }
+.table td { padding-block: 12px; border-color: #e8edf2; }
+.table th { color: #526275; background: #f8fafc; }
+.table tbody tr:hover { background: #f5f9fd; }
+.jobLink strong { color: #075ea8; font-weight: 600; }
+.primaryButton, .filterButton { background: #075ea8; color: #fff; border-radius: 8px; }
+.views a[aria-current="page"] { color: #075ea8; }
+@media (min-width: 1081px) {
+  .table { border-collapse: collapse; border-spacing: 0; }
+  .table tbody tr { box-shadow: none; border-bottom: 1px solid #e8edf2; }
+  .table td { border-left: 0; }
+}
+@media (max-width: 760px) { .content, .toolsContent { padding: 16px; } .queue { padding: 16px; } }

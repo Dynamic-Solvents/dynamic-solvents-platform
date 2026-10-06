@@ -5,6 +5,8 @@ import { countRows, documentQueues } from "./check-document-queues.mjs";
 
 const emailQueues = [
   { name: "enquiry_email", table: "enquiry_notification_outbox", time: "created_at" },
+  { name: "customer_confirmation_email", table: "enquiry_customer_outbox", time: "created_at" },
+  { name: "enquiry_reminder_email", table: "enquiry_reminder_outbox", time: "available_at" },
   { name: "career_email", table: "career_email_outbox", time: "created_at" },
   { name: "operations_email", table: "notification_outbox", time: "created_at" },
 ];
@@ -23,6 +25,12 @@ export async function monitorQueues(baseUrl, key, now = Date.now(), fetcher = fe
     const deadLetters = await countRows(baseUrl, key, queue.table, { status: "eq.dead_letter" }, fetcher);
     rows.push({ queue: queue.name, stale, deadLetters });
   }
+  const invitationStale = await countRows(baseUrl, key, "staff_invitation_delivery", { delivery_status: "in.(queued,failed,processing)", available_at: `lt.${cutoff}` }, fetcher);
+  const invitationDeadLetters = await countRows(baseUrl, key, "staff_invitation_delivery", { delivery_status: "eq.dead_letter" }, fetcher);
+  rows.push({ queue: "staff_invitation_email", stale: invitationStale, deadLetters: invitationDeadLetters });
+  const clientInvitationStale = await countRows(baseUrl, key, "client_invitation_delivery", { delivery_status: "in.(queued,failed,processing)", available_at: `lt.${cutoff}` }, fetcher);
+  const clientInvitationDeadLetters = await countRows(baseUrl, key, "client_invitation_delivery", { delivery_status: "eq.dead_letter" }, fetcher);
+  rows.push({ queue: "client_invitation_email", stale: clientInvitationStale, deadLetters: clientInvitationDeadLetters });
   return { rows, unhealthy: rows.some((row) => row.stale > 0 || row.deadLetters > 0) };
 }
 

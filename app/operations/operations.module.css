@@ -41,3 +41,17 @@
 .jobStatus,.tagList span{font-size:var(--workspace-meta-size);line-height:var(--workspace-table-head-line);font-weight:500;letter-spacing:0;text-transform:capitalize}
 .metricStrip strong{font-size:var(--workspace-kpi-size);line-height:var(--workspace-kpi-line);font-weight:600;font-variant-numeric:lining-nums tabular-nums}
 .jobForm fieldset label{font-size:var(--workspace-label-size);line-height:var(--workspace-label-line);font-weight:500}
+
+.executionPanel { --ink:#122233; --line:#dfe6ed; --muted:#526275; border-radius:10px; }
+.executionPanel > h3 { margin:28px 0 8px; }
+.executionPanel > p { margin:8px 0 16px; }
+.executionPanel > section { margin-top:16px; padding:16px; border:1px solid #dfe6ed; border-radius:8px; }
+.executionPanel > section h4 { margin:0 0 12px; font-size:15px; line-height:21px; }
+.executionPanel > section ol { display:grid; gap:16px; padding-left:22px; }
+.executionPanel > section li { padding-left:4px; }
+.executionPanel form:not(.jobForm) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:end; margin-top:12px; }
+.executionPanel form:not(.jobForm) label { display:grid; gap:6px; min-width:0; }
+.executionPanel form:not(.jobForm) :is(input,select) { width:100%; min-width:0; min-height:44px; padding:9px 11px; border:1px solid #bdccd8; background:#fff; }
+.executionPanel form:not(.jobForm) button { justify-self:start; min-height:44px; padding:9px 14px; border:1px solid #075ea8; background:#075ea8; color:#fff; }
+.executionPanel button:disabled { opacity:.55; cursor:not-allowed; }
+@media(max-width:760px) { .executionPanel form:not(.jobForm) { grid-template-columns:minmax(0,1fr); } }

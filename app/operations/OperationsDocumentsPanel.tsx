@@ -6,7 +6,7 @@ import styles from "./operations.module.css";
 type Document = { id: string; original_filename: string; status: string; scan_status: string; created_at: string };
 type JobChoice = { id: string; job_number: string };
 
-export function OperationsDocumentsPanel({ jobs, jobId, jobNumber }: { jobs?: JobChoice[]; jobId?: string; jobNumber?: string }) {
+export function OperationsDocumentsPanel({ jobs, jobId, jobNumber, onChanged }: { jobs?: JobChoice[]; jobId?: string; jobNumber?: string; onChanged?: () => Promise<void> }) {
   const [documents, setDocuments] = useState<Document[]>([]);
   const [message, setMessage] = useState("");
   const [loadError, setLoadError] = useState("");
@@ -23,7 +23,6 @@ export function OperationsDocumentsPanel({ jobs, jobId, jobNumber }: { jobs?: Jo
       const data = await response.json().catch(() => ({})) as { documents?: Document[]; error?: string };
       if (!response.ok) throw new Error(data.error ?? "Documents unavailable. Retry shortly.");
       setDocuments(data.documents ?? []);
-      setMessage("");
     } catch (error) {
       setLoadError(error instanceof Error ? error.message : "Documents unavailable. Retry shortly.");
     } finally { setLoading(false); }
@@ -57,6 +56,7 @@ export function OperationsDocumentsPanel({ jobs, jobId, jobNumber }: { jobs?: Jo
       formElement.reset();
       setMessage("Document quarantined. A trusted scanner must clear it before staff verification.");
       await load();
+      await onChanged?.();
     } catch (error) {
       setMessage(error instanceof TypeError ? "The connection failed. Your selected file is still here; retry when ready."
         : error instanceof Error ? error.message : "Upload failed. Your file is still selected; retry when the connection is available.");
@@ -72,6 +72,7 @@ export function OperationsDocumentsPanel({ jobs, jobId, jobNumber }: { jobs?: Jo
       if (!response.ok) throw new Error(result.error ?? "Verification failed. Retry when the connection is available.");
       setMessage("Document verified for staff use.");
       await load();
+      await onChanged?.();
     } catch (error) {
       setMessage(error instanceof TypeError ? "The connection failed. You can retry verification when ready."
         : error instanceof Error ? error.message : "Verification failed. Retry when the connection is available.");

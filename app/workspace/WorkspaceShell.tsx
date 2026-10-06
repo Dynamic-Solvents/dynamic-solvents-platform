@@ -18,12 +18,14 @@ import {
   SignOut,
   UsersThree,
   Wrench,
+  Truck,
   X,
 } from "@phosphor-icons/react";
 import Image from "../site-image";
 import { profileInitials, profileRoleLabel } from "../../lib/profile/validation";
 import type { WorkspaceIdentity } from "../../lib/profile/server";
 import styles from "./workspace.module.css";
+import { SubmissionNavigationGuard } from "./SubmissionNavigationGuard";
 
 const SIDEBAR_KEY = "dynamic-solvents-sidebar-hidden";
 const SIDEBAR_EVENT = "dynamic-solvents-sidebar-change";
@@ -33,7 +35,7 @@ const ICONS = {
   tools: Wrench,
   enquiries: ChatCircleDots,
   sources: Database,
-  fleet: ChartLineUp,
+  fleet: Truck,
   notifications: Bell,
   external: UsersThree,
   director: ChartLineUp,
@@ -87,6 +89,9 @@ export function WorkspaceShell({ identity, children }: { identity: WorkspaceIden
     () => false,
   );
   const collapsed = storedHidden ?? fallbackHidden;
+  const [hovered, setHovered] = useState(false);
+  const [keyboardFocused, setKeyboardFocused] = useState(false);
+  const preview = collapsed && (hovered || keyboardFocused);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerMounted, setDrawerMounted] = useState(false);
   const closeTimer = useRef<number | null>(null);
@@ -110,6 +115,8 @@ export function WorkspaceShell({ identity, children }: { identity: WorkspaceIden
     try { window.localStorage.setItem(sidebarKey, String(!collapsed)); }
     catch { setFallbackHidden(!collapsed); }
     window.dispatchEvent(new Event(SIDEBAR_EVENT));
+    setHovered(false);
+    setKeyboardFocused(false);
   }
 
   function openDrawer() {
@@ -130,7 +137,7 @@ export function WorkspaceShell({ identity, children }: { identity: WorkspaceIden
     closeTimer.current = window.setTimeout(() => {
       setDrawerMounted(false);
       window.requestAnimationFrame(() => menuRef.current?.focus());
-    }, 140);
+    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 140);
   }
 
   function handleDrawerKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
@@ -158,12 +165,12 @@ export function WorkspaceShell({ identity, children }: { identity: WorkspaceIden
   const nav = identity.kind === "staff"
     ? [
         { group: "Workspace", links: [
-          { href: "/operations", text: "Overview" },
-          { href: "/operations/tools", text: "Operational tools" },
+          { href: "/operations", text: "Work" },
+          { href: "/operations/tools", text: "Tools & access" },
           { href: "/operations/enquiries", text: "Enquiries" },
-          { href: "/operations/sources", text: "Sources" },
-          { href: "/operations/fleet", text: "Fleet visibility" },
-          { href: "/operations/notifications", text: "Notifications" },
+          { href: "/operations/sources", text: "Sources & evidence" },
+          { href: "/operations/fleet", text: "Fleet" },
+          { href: "/operations/notifications", text: "Alerts" },
           ...(identity.capabilities.canViewExternalAccounts ? [{ href: "/assignments/manage", text: "External accounts" }] : []),
           ...(identity.capabilities.canViewDirectorOverview ? [{ href: "/operations/director", text: "Director overview" }] : []),
           ...(identity.capabilities.canManageCareers ? [{ href: "/operations/careers", text: "Careers" }] : []),
@@ -188,7 +195,7 @@ export function WorkspaceShell({ identity, children }: { identity: WorkspaceIden
       <div className={styles.sidebarHeader}>
         {mobile
           ? <button ref={closeRef} className={styles.sidebarToggle} type="button" onClick={closeDrawer} aria-label="Close navigation"><X weight="bold" aria-hidden="true" /></button>
-          : <button className={styles.sidebarToggle} type="button" onClick={toggleSidebar} aria-label={collapsed ? "Expand navigation" : "Collapse navigation"} aria-pressed={collapsed} title={collapsed ? "Expand navigation" : "Collapse navigation"}><SidebarSimple aria-hidden="true" /></button>}
+          : <button className={styles.sidebarToggle} type="button" onClick={toggleSidebar} aria-label={collapsed ? "Reveal navigation permanently" : "Hide navigation"} aria-expanded={!collapsed || preview} aria-pressed={!collapsed} title={collapsed ? "Reveal navigation permanently" : "Hide navigation"}><SidebarSimple aria-hidden="true" /></button>}
         <Link href={homeHref} className={styles.brand} aria-label="Dynamic Solvents workspace home" onClick={() => {
           if (mobile) closeDrawer();
         }}>
@@ -218,14 +225,21 @@ export function WorkspaceShell({ identity, children }: { identity: WorkspaceIden
     </>;
   }
 
-  return <div data-workspace className={`${styles.shell} ${collapsed ? styles.collapsed : ""}`}>
-    <aside className={styles.sidebar} inert={drawerMounted}>{renderNavigation()}</aside>
+  return <div data-workspace className={`${styles.shell} ${collapsed ? styles.collapsed : ""} ${preview ? styles.preview : ""}`}>
+    <aside className={styles.sidebar} inert={drawerMounted}
+      onPointerEnter={event => { if (event.pointerType !== "touch") setHovered(true); }}
+      onPointerLeave={() => setHovered(false)}
+      onFocusCapture={event => setKeyboardFocused(event.target.matches(":focus-visible"))}
+      onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocused(false); }}>
+      {renderNavigation()}
+    </aside>
     <div className={styles.main} inert={drawerMounted}>
       <div className={styles.mobileBar}>
         <button ref={menuRef} type="button" onClick={openDrawer} aria-label="Open navigation" aria-expanded={drawerOpen}><List aria-hidden="true" /></button>
       </div>
       {children}
     </div>
+    <SubmissionNavigationGuard />
     {drawerMounted && <div className={styles.backdrop} data-open={drawerOpen} onMouseDown={event => { if (event.target === event.currentTarget) closeDrawer(); }}>
       <div className={styles.drawer} data-open={drawerOpen} role="dialog" aria-modal="true" aria-label="Navigation" onKeyDown={handleDrawerKeyDown}>
         {renderNavigation(true)}

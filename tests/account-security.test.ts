@@ -42,3 +42,12 @@ test("return target rejects external and nested redirects", () => {
   assert.equal(safeWorkspaceReturnPath("/operations/jobs/not-a-uuid"), "/operations");
   assert.equal(safeWorkspaceReturnPath("/\\evil.example"), "/operations");
 });
+
+test("security preserves scoped client jobs and settings origins without allowing redirect chains", () => {
+  const job = "/client/jobs/a84bc821-79c9-4e31-8922-3fcb7b1c2e71";
+  assert.equal(safeWorkspaceReturnPath(job), job);
+  const settings = `/settings?section=security&next=${encodeURIComponent(job)}`;
+  assert.equal(safeSecurityReturnPath(settings), settings);
+  for (const value of ["/settings?next=//evil.example", "/settings?section=security&next=/settings?next=/client", "/settings?section=security&section=profile", "/settings?unknown=value", "/client/jobs/not-a-uuid"])
+    assert.equal(safeWorkspaceReturnPath(value), "/operations");
+});

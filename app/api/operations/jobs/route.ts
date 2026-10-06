@@ -5,6 +5,7 @@ import { createSupabaseAdminClient } from "../../../../lib/supabase/admin";
 import { getStaffMembership } from "../../../../lib/supabase/auth";
 import { readLimitedJson } from "../../../../lib/enquiries/read-limited-json";
 import { OPERATIONS_JOB_SELECT, OPEN_JOB_STATUSES, JobListQueryError, parseJobListQuery } from "../../../../lib/operations/job-list-query";
+import { handleSubmission } from "../../../../lib/operations/submissions";
 
 const SAFE_ERROR = "The job could not be saved. Check the information and try again.";
 
@@ -47,18 +48,12 @@ export async function POST(request: Request) {
   if (unsafeRequest(request)) return NextResponse.json({ error: SAFE_ERROR }, { status: 403 });
   const identity = await actor();
   if (!identity) return NextResponse.json({ error: "Staff access is required." }, { status: 403 });
-  const body = await readLimitedJson(request, 32_768);
-  if (!body.ok) return NextResponse.json({ error: SAFE_ERROR }, { status: body.reason === "too_large" ? 413 : 400 });
-  try {
-    const input = parseCreateJobInput(body.value);
-    const admin = createSupabaseAdminClient();
-    const { data, error } = await admin.rpc("create_operations_job", { actor_membership_id: identity.membership.id, job_input: input });
-    if (error) throw error;
-    return NextResponse.json({ job: data }, { status: 201 });
-  } catch (error) {
-    const status = error instanceof DomainError ? 400 : 409;
-    return NextResponse.json({ error: error instanceof DomainError ? error.message : SAFE_ERROR }, { status });
-  }
+  return handleSubmission(request, {
+    maxBytes: 32_768, parse: parseCreateJobInput, resultKey: "job", failureMessage: SAFE_ERROR,
+    execute: (input, key) => createSupabaseAdminClient().rpc("submit_operations_job", {
+      p_actor: identity.membership.id, p_submission_id: key, p_input: input,
+    }),
+  });
 }
 
 export async function PATCH(request: Request) {

@@ -1,18 +1,18 @@
 :root {
-  --workspace-font-family: "Inter Tight", Arial, "Helvetica Neue", sans-serif;
+  --workspace-font-family: "Inter", Arial, "Helvetica Neue", sans-serif;
   --workspace-title-size: 26px;
   --workspace-title-line: 32px;
   --workspace-section-size: 18px;
   --workspace-section-line: 24px;
   --workspace-record-size: 15px;
   --workspace-record-line: 21px;
-  --workspace-body-size: 14px;
-  --workspace-body-line: 21px;
-  --workspace-mobile-body-size: 15px;
-  --workspace-mobile-body-line: 22px;
+  --workspace-body-size: 16px;
+  --workspace-body-line: 24px;
+  --workspace-mobile-body-size: 16px;
+  --workspace-mobile-body-line: 24px;
   --workspace-dense-size: 14px;
   --workspace-dense-line: 20px;
-  --workspace-label-size: 13px;
+  --workspace-label-size: 14px;
   --workspace-label-line: 18px;
   --workspace-button-size: 14px;
   --workspace-button-line: 20px;
@@ -202,3 +202,11 @@
     line-height: 24px;
   }
 }
+
+[data-workspace] main td { font-size: var(--workspace-dense-size); line-height: var(--workspace-dense-line); }
+[data-workspace] :is(button, a, input, select, textarea, summary):focus-visible { outline: 2px solid #075ea8; outline-offset: 3px; }
+[data-workspace] main :is(button, input, select, textarea) { border-radius: 8px; }
+[data-workspace] main button:not(:disabled) { cursor: pointer; }
+[data-workspace] main button:disabled { cursor: not-allowed; }
+[data-workspace] main details { scroll-margin-top: 24px; }
+[data-workspace] input[type="file"] { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }

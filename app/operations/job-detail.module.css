@@ -69,3 +69,21 @@
 
 .heading .kicker{font-size:var(--workspace-meta-size);line-height:var(--workspace-table-head-line);font-weight:600;letter-spacing:.04em;text-transform:none}
 .titleLine .status{font-size:var(--workspace-meta-size);line-height:var(--workspace-table-head-line);font-weight:500;letter-spacing:0;text-transform:capitalize}
+
+.content { max-width: 1440px; margin-inline: auto; padding: 28px clamp(20px, 3vw, 44px) 48px; }
+.section, .reviewPanel { border-color: #e0e7ee; border-radius: 10px; box-shadow: none; }
+.movement { background: #fff; border: 0; padding: 0; }
+.movementSelector { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 16px; }
+.movementSelector button { text-align: left; min-height: 60px; padding: 12px 16px; border: 1px solid #dbe4ed; background: #fff; color: #405366; flex: 1 1 220px; }
+.movementSelector button[aria-pressed="true"] { background: #eaf4ff; border-color: #075ea8; color: #075ea8; }
+.movementSelector button strong, .movementSelector button span { display: block; }
+.nextStep { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; background: #e8f2fb; border-radius: 10px; margin-bottom: 20px; }
+.nextStep h2 { margin: 0 0 8px; }
+.nextStep p { margin: 0; color: #405366; }
+.checklist { list-style: none; padding: 0; margin: 16px 0; }
+.checklist li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e6ecf2; }
+.checklist li span { color: #526275; }
+.checklist li[data-missing="true"] span { color: #865000; }
+.supportGrid { margin-top: 20px; }
+.primaryButton { background: #075ea8; border-color: #075ea8; border-radius: 8px; }
+@media (max-width: 760px) { .content { padding: 16px; } .nextStep { padding: 16px; } .supportGrid { grid-template-columns: 1fr; } .stops { grid-template-columns: 1fr; } }

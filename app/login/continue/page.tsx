@@ -17,20 +17,20 @@ export default async function ContinuePage({ searchParams }: { searchParams: Pro
   if (!user) redirect("/login");
   const params = await searchParams;
   const next = safeWorkspaceReturnPath(params.next);
-  const preferClient = next === "/client";
-  if (preferClient && await getClientScope()) redirect("/client");
+  const preferClient = next.startsWith("/client");
+  if (preferClient && await getClientScope()) redirect(next);
   const staff = await getPreMfaStaffMembership();
   if (staff) {
     if (requiresStaffMfa(staff.membership.role)) {
       const { data, error } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
-      if (error || data?.currentLevel !== "aal2") redirect(`/account-security?next=${encodeURIComponent(next)}`);
+      if (error || data?.currentLevel !== "aal2") redirect(`/account-security?next=${encodeURIComponent(next)}&intent=signin`);
     }
-    redirect(next.startsWith("/operations") ? next : "/operations");
+    redirect(next.startsWith("/operations") || next.startsWith("/settings") ? next : "/operations");
   }
-  if (await getClientScope()) redirect("/client");
+  if (await getClientScope()) redirect(next.startsWith("/client") || next.startsWith("/settings") ? next : "/client");
   const external = await createSupabaseAdminClient().from("organization_memberships").select("id")
     .eq("user_id", user.id).eq("is_active", true).in("role", ["driver", "subcontractor"]).limit(1);
-  if (!external.error && external.data?.length) redirect("/assignments");
+  if (!external.error && external.data?.length) redirect(next.startsWith("/assignments") || next === "/driver" || next.startsWith("/settings") ? next : "/assignments");
 
   return <AuthPageShell title="Access is being checked." intro="Your account is ready, but there is no active workspace assignment for this email yet.">
     <div className={styles.accountEmail}><span>Signed in as</span><strong>{user.email}</strong></div>

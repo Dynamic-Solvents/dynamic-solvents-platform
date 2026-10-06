@@ -9,6 +9,8 @@ import { WorkspaceShell } from "../workspace/WorkspaceShell";
 import { SecurityForms } from "./SecurityForms";
 import styles from "./security.module.css";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = { title: "Account security", robots: { index: false, follow: false } };
 
 export default async function AccountSecurityPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -20,7 +22,9 @@ export default async function AccountSecurityPage({ searchParams }: { searchPara
   ]);
   const privileged = Boolean(staff && requiresStaffMfa(staff.membership.role));
   const returnPath = safeSecurityReturnPath(params.next);
-  const signInMode = returnPath.startsWith("/operations");
+  const signInMode = params.intent === "signin" || returnPath.startsWith("/operations") || returnPath.startsWith("/client") || returnPath.startsWith("/assignments") || returnPath === "/driver";
+  if (signInMode && !assuranceError && assurance?.currentLevel === "aal2")
+    redirect(`/login/continue?next=${encodeURIComponent(returnPath)}`);
   const content = factorError || assuranceError || !factors || !assurance ? <p className={styles.alert} role="alert">Account security is unavailable right now. Please reload or try again later.</p> :
     <SecurityForms email={user.email ?? ""} factors={factors.totp.map((factor, index) => ({ id: factor.id, name: factor.friendly_name || `Authenticator ${index + 1}` }))}
       level={assurance.currentLevel} privileged={privileged} returnPath={returnPath} signInMode={signInMode} />;

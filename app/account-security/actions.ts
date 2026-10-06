@@ -2,6 +2,7 @@
 
 import { createSupabaseServerClient } from "../../lib/supabase/server";
 import { getPreMfaStaffMembership } from "../../lib/supabase/auth";
+import { confirmTotp } from "../../lib/account-security/verify";
 import { parseNewEmail, parseTotpCode, requiresStaffMfa } from "../../lib/account-security/policy";
 
 export type SecurityActionState = { message?: string; success?: boolean; enrollment?: { id: string; qr: string; secret: string } };
@@ -10,7 +11,7 @@ function factorId(value: FormDataEntryValue | null): string | null {
   return typeof value === "string" && /^[a-f0-9-]{36}$/i.test(value) ? value : null;
 }
 
-export async function beginTotpEnrollment(): Promise<SecurityActionState> {
+export async function beginTotpEnrollment(replacePendingId?: string): Promise<SecurityActionState> {
   const client = await createSupabaseServerClient();
   const { data: { user } } = await client.auth.getUser();
   if (!user) return { message: "Sign in again to manage account security." };
@@ -20,40 +21,37 @@ export async function beginTotpEnrollment(): Promise<SecurityActionState> {
     const { data, error } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
     if (error || data?.currentLevel !== "aal2") return { message: "Confirm your existing authenticator before adding another." };
   }
+  if (replacePendingId) {
+    if (!factorId(replacePendingId) || !factors.all.some(factor => factor.id === replacePendingId && factor.factor_type === "totp" && factor.status === "unverified"))
+      return { message: "This setup cannot be restarted. Reload account security and try again." };
+    const { error } = await client.auth.mfa.unenroll({ factorId: replacePendingId });
+    if (error) return { message: "Could not restart setup. Please try again." };
+  }
   const { data, error } = await client.auth.mfa.enroll({ factorType: "totp" });
   if (error || !data || data.type !== "totp") return { message: "Could not start authenticator setup. Please try again." };
   return { enrollment: { id: data.id, qr: data.totp.qr_code, secret: data.totp.secret } };
 }
 
-export async function verifyTotpEnrollment(_state: SecurityActionState, formData: FormData): Promise<SecurityActionState> {
+async function verifyCode(formData: FormData, enrollment: boolean): Promise<SecurityActionState> {
   const id = factorId(formData.get("factorId"));
   const code = parseTotpCode(formData.get("code"));
   if (!id || !code) return { message: "Enter the six digit code from your authenticator." };
-  const client = await createSupabaseServerClient();
-  const { data: { user } } = await client.auth.getUser();
-  if (!user) return { message: "Sign in again to manage account security." };
-  const { data: factors, error: listError } = await client.auth.mfa.listFactors();
-  if (listError || !factors?.all.some(factor => factor.id === id && factor.factor_type === "totp" && factor.status === "unverified"))
-    return { message: "This setup has expired. Start again." };
-  const { data: challenge, error: challengeError } = await client.auth.mfa.challenge({ factorId: id });
-  if (challengeError || !challenge) return { message: "Could not check the code. Please try again." };
-  const { error } = await client.auth.mfa.verify({ factorId: id, challengeId: challenge.id, code });
-  return error ? { message: "That code was not accepted. Check your authenticator clock and try again." } : { success: true, message: "Authenticator enabled." };
+  try {
+    const client = await createSupabaseServerClient({ requireCookieWrites: true });
+    const { data: { user } } = await client.auth.getUser();
+    if (!user) return { message: "Sign in again to continue." };
+    return await confirmTotp(client.auth.mfa, id, code, enrollment);
+  } catch {
+    return { message: "Could not confirm your secure session. Please try again." };
+  }
+}
+
+export async function verifyTotpEnrollment(_state: SecurityActionState, formData: FormData): Promise<SecurityActionState> {
+  return verifyCode(formData, true);
 }
 
 export async function verifyTotpChallenge(_state: SecurityActionState, formData: FormData): Promise<SecurityActionState> {
-  const id = factorId(formData.get("factorId"));
-  const code = parseTotpCode(formData.get("code"));
-  if (!id || !code) return { message: "Enter the six digit code from your authenticator." };
-  const client = await createSupabaseServerClient();
-  const { data: { user } } = await client.auth.getUser();
-  if (!user) return { message: "Sign in again to continue." };
-  const { data: factors, error: listError } = await client.auth.mfa.listFactors();
-  if (listError || !factors?.totp.some(factor => factor.id === id)) return { message: "Authenticator unavailable. Please try again." };
-  const { data: challenge, error: challengeError } = await client.auth.mfa.challenge({ factorId: id });
-  if (challengeError || !challenge) return { message: "Could not start verification. Please try again." };
-  const { error } = await client.auth.mfa.verify({ factorId: id, challengeId: challenge.id, code });
-  return error ? { message: "That code was not accepted. Try the latest code." } : { success: true, message: "Authenticator confirmed." };
+  return verifyCode(formData, false);
 }
 
 export async function removeTotpFactor(_state: SecurityActionState, formData: FormData): Promise<SecurityActionState> {

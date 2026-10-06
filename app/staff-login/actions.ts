@@ -68,21 +68,29 @@ export async function setupAccount(_state: AuthActionState, formData: FormData):
   if (!name) return { message: "Enter your full name (2–160 characters)." };
   if (!password) return { message: "Use a matching password of at least 12 characters." };
 
-  const client = await createSupabaseServerClient();
-  const { data: { user } } = await client.auth.getUser();
-  if (!user?.email || !user.email_confirmed_at)
-    return { message: "This email session is invalid or expired. Request a new email link." };
+  let passwordSaved = false;
+  try {
+    const client = await createSupabaseServerClient({ requireCookieWrites: true });
+    const { data: { user } } = await client.auth.getUser();
+    if (!user?.email || !user.email_confirmed_at)
+      return { message: "This email session is invalid or expired. Request a new email link." };
 
-  const { error } = await client.auth.updateUser({ password, data: { full_name: name } });
-  if (error) return { message: "We could not save your password. Please try again or request a new invitation." };
+    const { error } = await client.auth.updateUser({ password, data: { full_name: name } });
+    if (error) return { message: "We could not save your password. Please try again or request a new invitation." };
 
-  const admin = createSupabaseAdminClient();
-  const { error: externalError } = await admin.rpc("accept_external_invitation", { p_user: user.id, p_email: user.email });
-  if (externalError) return { message: "Your password was saved, but assignment access could not be activated. Please try again or contact an administrator." };
-  const { error: invitationError } = await admin.rpc("accept_staff_invitation", { p_user: user.id, p_email: user.email });
-  if (invitationError) return { message: "Your password was saved, but workspace access could not be activated. Please try again or contact an administrator." };
-  const { error: nameError } = await admin.from("organization_memberships")
-    .update({ display_name: name }).eq("user_id", user.id).eq("is_active", true);
-  if (nameError) return { message: "Workspace access was activated, but your name could not be saved. Please try again." };
+    passwordSaved = true;
+    const admin = createSupabaseAdminClient();
+    const { error: externalError } = await admin.rpc("accept_external_invitation", { p_user: user.id, p_email: user.email });
+    if (externalError) return { message: "Your password was saved, but assignment access could not be activated. Please try again or contact an administrator." };
+    const { error: invitationError } = await admin.rpc("accept_staff_invitation", { p_user: user.id, p_email: user.email });
+    if (invitationError) return { message: "Your password was saved, but workspace access could not be activated. Please try again or contact an administrator." };
+    const { error: clientInvitationError } = await client.rpc("accept_client_invitation");
+    if (clientInvitationError) return { message: "Your password was saved, but client access could not be confirmed. Try again or contact an administrator." };
+    const { error: nameError } = await admin.from("organization_memberships")
+      .update({ display_name: name }).eq("user_id", user.id).eq("is_active", true);
+    if (nameError) return { message: "Workspace access was activated, but your name could not be saved. Please try again." };
+  } catch {
+    return { message: passwordSaved ? "Your password was saved. We could not confirm workspace access; try again or contact an administrator." : "The connection failed. Your entries are still here; try again." };
+  }
   redirect("/login/continue");
 }

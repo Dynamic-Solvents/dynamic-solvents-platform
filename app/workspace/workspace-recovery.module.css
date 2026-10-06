@@ -1,0 +1,10 @@
+.page { min-height: 70vh; display: grid; place-items: center; padding: 32px 20px; background: #f7f9fc; color: #142c42; font-family: var(--workspace-font-family, sans-serif); }
+.card { width: min(100%, 520px); border: 1px solid #dbe3ec; border-radius: 18px; padding: clamp(24px, 5vw, 40px); background: white; box-shadow: 0 10px 32px #19345108; }
+.card > svg { color: #a16519; }
+.card h1 { margin: 18px 0 12px; font-size: 25px; line-height: 1.25; letter-spacing: -.025em; }
+.card p { color: #56677b; line-height: 1.65; }
+.actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 24px 0; }
+.actions button { min-height: 44px; padding: 10px 18px; border: 0; border-radius: 8px; background: #185f9e; color: white; font: inherit; font-weight: 600; cursor: pointer; }
+.actions a { padding: 10px 0; color: #185f9e; font-weight: 600; }
+.actions :is(button,a):focus-visible { outline: 3px solid #217ab5; outline-offset: 4px; }
+.card .note { margin-bottom: 0; font-size: 13px; }

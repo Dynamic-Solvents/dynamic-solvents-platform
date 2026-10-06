@@ -22,24 +22,27 @@
     "escalate:operations-alerts": "node scripts/escalate-operations-alerts.mjs",
     "test:production-smoke": "playwright test --config playwright.config.mjs",
     "test:operator-devices": "playwright test --config playwright.operator.config.mjs",
-    "test:domain": "node --import tsx --test tests/operations-domain.test.ts tests/operations-job.test.ts tests/job-list-query.test.ts tests/external-events.test.ts tests/outbox.test.ts tests/auth-validation.test.ts tests/auth-confirm.test.ts tests/enquiries.test.ts tests/staff-access.test.ts tests/client-projection.test.ts tests/workspace-capabilities.test.ts tests/enquiry-worker.test.ts tests/enquiry-read-policy.test.ts",
-    "test:ui": "node --test tests/operations-ui.test.mjs tests/operations-phase-one-contract.test.mjs tests/public-refinements.test.mjs tests/portal-access-contract.test.mjs tests/transnet-automation-contract.test.mjs tests/auth-contract.test.mjs tests/enquiry-contract.test.mjs tests/media-assets.test.mjs",
+    "test:domain": "node --import tsx --test tests/access-invitation-scheduler.test.ts tests/account-security-database.test.ts tests/account-security.test.ts tests/auth-confirm.test.ts tests/auth-invite-fragment.test.ts tests/auth-runtime-config.test.ts tests/auth-validation.test.ts tests/bounded-form.test.ts tests/careers.test.ts tests/client-invitation-database.test.ts tests/client-projection.test.ts tests/client-workflow.test.ts tests/driver-database.test.ts tests/driver-input.test.ts tests/enquiries.test.ts tests/enquiry-access.test.ts tests/enquiry-lifecycle-database.test.ts tests/enquiry-read-policy.test.ts tests/enquiry-worker.test.ts tests/external-access-input.test.ts tests/external-account-database.test.ts tests/external-events.test.ts tests/external-invitation-database.test.ts tests/job-list-query.test.ts tests/money.test.ts tests/operations-boundaries.test.ts tests/operations-domain.test.ts tests/operations-job.test.ts tests/outbox.test.ts tests/phase4-database.test.ts tests/phase4-fleet.test.ts tests/phase4-report.test.ts tests/phase6-client-boundaries.test.ts tests/phase6-operations.test.ts tests/profile-database.test.ts tests/profile-validation.test.ts tests/source-review-database.test.ts tests/staff-access-database.test.ts tests/staff-access.test.ts tests/submission-api.test.ts tests/submission-database.test.ts tests/submission-postgres.test.ts tests/supabase-worker.test.ts tests/totp-verification.test.ts tests/workspace-capabilities.test.ts tests/workspace-navigation.test.ts",
+    "test:ui": "node --test tests/auth-contract.test.mjs tests/document-worker-orchestration.test.mjs tests/driver-outbox.test.mjs tests/enquiry-contract.test.mjs tests/enquiry-email.test.mjs tests/home-footer-visibility.test.mjs tests/media-assets.test.mjs tests/operations-phase-one-contract.test.mjs tests/operations-ui.test.mjs tests/portal-access-contract.test.mjs tests/public-refinements.test.mjs tests/transnet-automation-contract.test.mjs",
     "test:rendered": "npm run build && node --test tests/rendered-html.test.mjs",
-    "test:coverage": "c8 --all --extension .ts --include=lib/operations/**/*.ts --check-coverage --lines 80 --functions 80 --branches 80 --statements 80 --reporter=text node --import tsx --test tests/operations-domain.test.ts tests/operations-job.test.ts tests/job-list-query.test.ts tests/external-events.test.ts tests/outbox.test.ts tests/auth-validation.test.ts tests/auth-confirm.test.ts tests/enquiries.test.ts tests/staff-access.test.ts tests/client-projection.test.ts tests/workspace-capabilities.test.ts tests/enquiry-worker.test.ts tests/bounded-form.test.ts tests/driver-input.test.ts tests/operations-boundaries.test.ts",
+    "test:coverage": "c8 --all --extension .ts --include=lib/operations/**/*.ts --check-coverage --lines 80 --functions 80 --branches 80 --statements 80 --reporter=text node --import tsx --test tests/operations-domain.test.ts tests/operations-job.test.ts tests/job-list-query.test.ts tests/external-events.test.ts tests/outbox.test.ts tests/auth-validation.test.ts tests/auth-confirm.test.ts tests/enquiries.test.ts tests/staff-access.test.ts tests/client-projection.test.ts tests/workspace-capabilities.test.ts tests/enquiry-worker.test.ts tests/bounded-form.test.ts tests/driver-input.test.ts tests/operations-boundaries.test.ts tests/submission-api.test.ts tests/workspace-navigation.test.ts tests/money.test.ts tests/client-workflow.test.ts",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "monitor:worker-queues": "node scripts/monitor-worker-queues.mjs",
-    "worker:cycle": "node scripts/run-worker-cycle.mjs"
+    "worker:cycle": "node scripts/run-worker-cycle.mjs",
+    "test:workspace-browser": "node --import tsx --test tests/client-workflow-browser.test.ts tests/totp-input-browser.test.ts tests/workspace-job-browser.test.ts tests/workspace-navigation-browser.test.ts tests/workspace-recovery-browser.test.ts"
   },
   "dependencies": {
     "@fontsource/archivo": "^5.2.6",
+    "@fontsource/inter": "5.3.0",
     "@fontsource/inter-tight": "^5.2.6",
     "@phosphor-icons/react": "^2.1.10",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.116.0",
     "drizzle-orm": "0.45.2",
     "gsap": "^3.13.0",
+    "input-otp": "1.5.0",
     "next": "16.3.8",
     "react": "19.2.8",
     "react-dom": "19.2.8"
@@ -60,7 +63,7 @@
     "eslint": "9.39.4",
     "eslint-config-next": "16.3.8",
     "react-server-dom-webpack": "19.2.8",
-    "sharp": "0.35.4",
+    "sharp": "0.35.5",
     "tailwindcss": "4.2.1",
     "tsx": "4.23.13",
     "typescript": "5.9.3",
@@ -74,7 +77,9 @@
     },
     "@esbuild-kit/core-utils": {
       "esbuild": "0.25.12"
-    }
+    },
+    "sharp": "$sharp",
+    "source-map-js": "1.2.2"
   },
   "type": "module"
 }

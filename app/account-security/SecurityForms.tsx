@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { beginTotpEnrollment, removeTotpFactor, requestEmailChange, verifyTotpChallenge, verifyTotpEnrollment, type SecurityActionState } from "./actions";
+import { CodeVerificationForm } from "./CodeVerificationForm";
 import styles from "./security.module.css";
 
 type Factor = { id: string; name: string };
@@ -11,18 +12,26 @@ export function SecurityForms({ factors, level, email, privileged, returnPath, s
   const router = useRouter();
   const [enrollment, setEnrollment] = useState<SecurityActionState>({});
   const [enrolling, setEnrolling] = useState(false);
-  const [verifyState, verifyAction, verifying] = useActionState(verifyTotpEnrollment, {} as SecurityActionState);
-  const [challengeState, challengeAction, challenging] = useActionState(verifyTotpChallenge, {} as SecurityActionState);
   const [removeState, removeAction, removing] = useActionState(removeTotpFactor, {} as SecurityActionState);
   const [emailState, emailAction, emailing] = useActionState(requestEmailChange, {} as SecurityActionState);
 
   useEffect(() => {
-    if (verifyState.success || challengeState.success || removeState.success) router.refresh();
-  }, [verifyState.success, challengeState.success, removeState.success, router]);
+    if (removeState.success) router.refresh();
+  }, [removeState.success, router]);
 
-  async function startEnrollment() {
+  const onVerified = useCallback(() => {
+    if (signInMode) {
+      // A fresh request reads verified cookies and rechecks current membership centrally.
+      window.location.replace(`/login/continue?next=${encodeURIComponent(returnPath)}`);
+    } else {
+      setEnrollment({});
+      router.refresh();
+    }
+  }, [router, returnPath, signInMode]);
+
+  async function startEnrollment(restart = false) {
     setEnrolling(true);
-    try { setEnrollment(await beginTotpEnrollment()); }
+    try { setEnrollment(await beginTotpEnrollment(restart ? enrollment.enrollment?.id : undefined)); }
     catch { setEnrollment({ message: "Could not start authenticator setup. Please try again." }); }
     finally { setEnrolling(false); }
   }
@@ -33,15 +42,8 @@ export function SecurityForms({ factors, level, email, privileged, returnPath, s
   return <div className={styles.stack}>
     {needsChallenge && <section className={styles.card} aria-labelledby="security-challenge-title">
       <h2 id="security-challenge-title">Confirm your authenticator</h2>
-      <p>Enter the current six digit code to finish signing in and access your workspace.</p>
-      <form action={challengeAction} className={styles.form}>
-        <label htmlFor="challenge-factor">Authenticator</label>
-        <select id="challenge-factor" name="factorId" required>{factors.map(factor => <option value={factor.id} key={factor.id}>{factor.name}</option>)}</select>
-        <label htmlFor="challenge-code">Six digit code</label>
-        <input id="challenge-code" name="code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} autoComplete="one-time-code" required />
-        {challengeState.message && <p role={challengeState.success ? "status" : "alert"}>{challengeState.message}</p>}
-        <button type="submit" disabled={challenging}>{challenging ? "Checking…" : "Confirm code"}</button>
-      </form>
+      <p>{signInMode ? "Enter the current six digit code to finish signing in and access your workspace." : "Confirm your current authenticator to manage account security."}</p>
+      <CodeVerificationForm id="challenge" action={verifyTotpChallenge} onVerified={onVerified} factors={factors} />
       <p className={styles.note}>Lost your authenticator? Contact an administrator for an identity checked recovery process. Email or password recovery does not reset MFA.</p>
     </section>}
 
@@ -55,13 +57,9 @@ export function SecurityForms({ factors, level, email, privileged, returnPath, s
         <img src={enrollment.enrollment.qr} alt="Authenticator setup QR code" width={200} height={200} />
         <p>If you cannot scan it, enter this key manually:</p>
         <code className={styles.secret}>{enrollment.enrollment.secret}</code>
-        <form action={verifyAction} className={styles.form}>
-          <input type="hidden" name="factorId" value={enrollment.enrollment.id} />
-          <label htmlFor="enroll-code">Six digit code</label>
-          <input id="enroll-code" name="code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} autoComplete="one-time-code" required />
-          {verifyState.message && <p role={verifyState.success ? "status" : "alert"}>{verifyState.message}</p>}
-          <button type="submit" disabled={verifying}>{verifying ? "Checking…" : "Enable authenticator"}</button>
-        </form>
+        <CodeVerificationForm id="enroll" action={verifyTotpEnrollment} onVerified={onVerified}
+          factors={[{ id: enrollment.enrollment.id, name: "New authenticator" }]} enrollment
+          onRestart={() => void startEnrollment(true)} restarting={enrolling} />
       </div>}
       {!signInMode && level === "aal2" && factors.length > 0 && <form action={removeAction} className={styles.form}>
         <label htmlFor="remove-factor">Remove an authenticator</label>
@@ -83,6 +81,6 @@ export function SecurityForms({ factors, level, email, privileged, returnPath, s
         <button type="submit" disabled={emailing || needsChallenge || (privileged && level !== "aal2")}>{emailing ? "Requesting…" : "Request email change"}</button>
       </form>
     </section>}
-    {level === "aal2" && <a className={styles.returnLink} href={returnPath}>Continue to workspace →</a>}
+    {!signInMode && level === "aal2" && <a className={styles.returnLink} href={returnPath}>Continue to workspace →</a>}
   </div>;
 }

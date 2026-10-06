@@ -19,6 +19,11 @@ export function StaffAccessPanel() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [needsMfa, setNeedsMfa] = useState(false);
+  const [loadError, setLoadError] = useState("");
+  const [loaded, setLoaded] = useState(false);
+  const [needsReload, setNeedsReload] = useState(false);
+  const confirmedRequest = useRef(false);
+  const mutationLock = useRef(false);
   const pendingRequest = useRef<{ key: string; id: string } | null>(null);
   const load = useCallback(async () => {
     try {
@@ -26,8 +31,10 @@ export function StaffAccessPanel() {
       const body = await response.json() as { members?: Staff[]; error?: string };
       if (response.status === 403) { setNeedsMfa(true); return; }
       if (!response.ok) throw new Error(body.error ?? "Staff access could not be loaded.");
-      setMembers(body.members ?? []); setNeedsMfa(false); setError("");
-    } catch (cause) { setError(cause instanceof Error ? cause.message : "Staff access could not be loaded."); }
+      if (!Array.isArray(body.members)) throw new Error("Staff access could not be loaded.");
+      setMembers(body.members); setNeedsMfa(false); setLoadError(""); setLoaded(true); setNeedsReload(false);
+      if (confirmedRequest.current) { pendingRequest.current = null; confirmedRequest.current = false; }
+    } catch (cause) { setLoadError(cause instanceof Error ? cause.message : "Staff access could not be loaded."); }
   }, []);
   useEffect(() => {
     let active = true;
@@ -36,40 +43,47 @@ export function StaffAccessPanel() {
       .then(({ response, body }) => {
         if (!active) return;
         if (response.status === 403) { setNeedsMfa(true); return; }
-        if (!response.ok) { setError(body.error ?? "Staff access could not be loaded."); return; }
-        setMembers(body.members ?? []); setNeedsMfa(false);
+        if (!response.ok || !Array.isArray(body.members)) { setLoadError(body.error ?? "Staff access could not be loaded."); return; }
+        setMembers(body.members); setNeedsMfa(false); setLoaded(true);
       })
-      .catch(() => { if (active) setError("Staff access could not be loaded."); });
+      .catch(() => { if (active) setLoadError("Staff access could not be loaded."); });
     return () => { active = false; };
   }, []);
 
   async function grant(email: string, role: string) {
-    setBusy(true); setMessage(""); setError("");
+    if (mutationLock.current || needsReload || !loaded || loadError) return;
+    mutationLock.current = true; setBusy(true); setMessage(""); setError("");
     try {
       const key = `${email.trim().toLowerCase()}|${role}`;
-      if (pendingRequest.current?.key !== key) pendingRequest.current = { key, id: crypto.randomUUID() };
+      if (pendingRequest.current && pendingRequest.current.key !== key) throw new Error("The previous invitation may have been saved. Retry its original email and role before starting another invitation.");
+      pendingRequest.current ??= { key, id: crypto.randomUUID() };
       const response = await fetch("/api/staff/invitations", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, role, requestId: pendingRequest.current.id }) });
       const body = await response.json() as { error?: string; status?: string; deliveryStatus?: string };
-      if (!response.ok) throw new Error(body.error ?? "Access could not be granted.");
-      pendingRequest.current = null;
+      if (!response.ok) {
+        if ([400, 403, 413].includes(response.status)) pendingRequest.current = null;
+        throw new Error(body.error ?? "Access could not be granted.");
+      }
+      confirmedRequest.current = true; setNeedsReload(true);
       setMessage(body.status === "active" ? "Access granted. Notification queued." : "Invitation queued. Access begins after password setup.");
       await load();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Access could not be granted."); }
-    finally { setBusy(false); }
+    finally { mutationLock.current = false; setBusy(false); }
   }
 
   async function change(member: Staff, action: "role" | "revoke", role?: string) {
     if (action === "revoke" && !window.confirm(`Revoke DS workspace access for ${member.email || member.displayName}?`)) return;
-    setBusy(true); setMessage(""); setError("");
+    if (mutationLock.current || needsReload || !loaded || loadError) return;
+    mutationLock.current = true; setBusy(true); setMessage(""); setError("");
     try {
       const response = await fetch("/api/staff/access", { method: "PATCH", headers: { "content-type": "application/json" },
         body: JSON.stringify({ action, membershipId: member.id, ...(role ? { role } : {}) }) });
       const body = await response.json() as { error?: string };
       if (!response.ok) throw new Error(body.error ?? "Access could not be changed.");
+      setNeedsReload(true);
       setMessage(action === "revoke" ? "DS workspace access revoked." : "Role updated.");
       await load();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Access could not be changed."); }
-    finally { setBusy(false); }
+    finally { mutationLock.current = false; setBusy(false); }
   }
 
   return <section id="staff-access" className={styles.sectionBlock}>
@@ -79,10 +93,10 @@ export function StaffAccessPanel() {
       <form className={styles.staffGrant} onSubmit={(event) => { event.preventDefault(); const form = new FormData(event.currentTarget); void grant(String(form.get("email")), String(form.get("role"))); }}>
         <label>Email <input name="email" type="email" required maxLength={254} /></label>
         <label>Role <select name="role" defaultValue="operations_controller">{roleOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
-        <button type="submit" disabled={busy}>Grant access</button>
+        <button type="submit" disabled={busy || needsReload || !loaded || Boolean(loadError)}>Grant access</button>
       </form>
       <div className={styles.staffList}>
-        {members.length === 0 && <p>No staff access records yet.</p>}
+        {loaded && !loadError && members.length === 0 && <p>No staff access records yet.</p>}
         {members.map((member) => <article key={member.id}>
           <div><strong>{member.email || member.displayName}</strong><small>{member.status === "active" || (member.active && member.status === "accepted") ? "Active" : member.status}</small></div>
           {member.active ? <div className={styles.staffActions}>
@@ -90,9 +104,9 @@ export function StaffAccessPanel() {
               <label>Role <select name="role" defaultValue={member.role === "staff" || member.role === "portal_admin" ? "" : member.role} key={`${member.id}-${member.role}`} required>
                 {(member.role === "staff" || member.role === "portal_admin") && <option value="">Select modern role to migrate legacy access</option>}
                 {roleOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
-              <button type="submit" disabled={busy}>Save role</button>
+              <button type="submit" disabled={busy || needsReload || !loaded || Boolean(loadError)}>Save role</button>
             </form>
-            <button type="button" disabled={busy} onClick={() => void change(member, "revoke")}>Revoke</button>
+            <button type="button" disabled={busy || needsReload || !loaded || Boolean(loadError)} onClick={() => void change(member, "revoke")}>Revoke</button>
           </div> : <form className={styles.staffActions} onSubmit={(event) => {
             event.preventDefault(); const form = new FormData(event.currentTarget);
             void grant(member.email, String(form.get("role")));
@@ -100,12 +114,14 @@ export function StaffAccessPanel() {
             <label>Role <select name="role" defaultValue={member.role === "staff" || member.role === "portal_admin" ? "" : member.role} required>
               {(member.role === "staff" || member.role === "portal_admin") && <option value="">Select modern role</option>}
               {roleOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
-            <button type="submit" disabled={busy || !member.email}>
+            <button type="submit" disabled={busy || needsReload || !loaded || Boolean(loadError) || !member.email}>
               {member.status === "pending" || member.status === "expired" ? "Resend invitation" : "Grant again"}</button>
           </form>}
         </article>)}
       </div>
     </>}
+    {!loaded && !loadError && !needsMfa && <p role="status">Loading staff access…</p>}
+    {loadError && <p role="alert">{loadError} Retry Refresh to check current access before another change.</p>}
     {message && <p role="status">{message}</p>}{error && <p role="alert">{error}</p>}
   </section>;
 }

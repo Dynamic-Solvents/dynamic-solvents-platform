@@ -1,0 +1,8 @@
+.dialog{width:min(480px,calc(100vw - 32px));border:1px solid #dce5ed;border-radius:12px;padding:24px;background:#fff;color:#122233;box-shadow:0 24px 80px rgb(18 34 51 / 18%);font-family:var(--workspace-font-family)}
+.dialog::backdrop{background:rgb(18 34 51 / 42%)}
+.dialog h2{margin:0 0 12px;font-size:18px;line-height:24px;font-weight:600}
+.dialog p{margin:0;color:#526275;font-size:16px;line-height:24px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.actions button{min-height:44px;border:1px solid #cad6e1;border-radius:8px;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;background:#fff;color:#122233;cursor:pointer}
+.actions button:first-child{background:#075ea8;border-color:#075ea8;color:#fff}
+.actions button:focus-visible{outline:2px solid #075ea8;outline-offset:3px}

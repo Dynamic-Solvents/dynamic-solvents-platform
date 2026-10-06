@@ -17,10 +17,10 @@ export type WorkerClient = {
 };
 
 type Config = { providerKey: string; from: string; portal: string };
-type Queue = "customer" | "career" | "operations" | "enquiry" | "reminder" | "invitation";
+type Queue = "customer" | "career" | "operations" | "enquiry" | "reminder" | "invitation" | "clientInvitation";
 type Item = Record<string, unknown> & { id: string; lease_token: string };
 type Stats = { claimed: number; accepted: number; failed: number; finishFailed: number; claimFailed: boolean };
-export type WorkerSummary = { customer: Stats; career: Stats; operations: Stats; enquiry: Stats; reminder: Stats; invitation: Stats; escalations: { processed: number; failed: boolean } };
+export type WorkerSummary = { customer: Stats; career: Stats; operations: Stats; enquiry: Stats; reminder: Stats; invitation: Stats; clientInvitation: Stats; escalations: { processed: number; failed: boolean } };
 
 export function validateConfig(env: Record<string, string | undefined>): Config {
   const providerKey = env.EMAIL_PROVIDER_API_KEY?.trim();
@@ -67,12 +67,15 @@ function messageFor(queue: Queue, item: Item, portal: string, recipient?: string
     const html = `<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>${heading}</title></head><body style="margin:0;background:#f6f5f0;color:#143650;font-family:Arial,sans-serif"><table role="presentation" width="100%"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="100%" style="max-width:560px;background:white"><tr><td style="padding:28px"><img src="https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site/dynamic-solvents-logo.png" width="100" alt="Dynamic Solvents"><h1 style="font-size:24px;line-height:1.3">${heading}</h1><p style="line-height:1.6">${detail}</p><p style="line-height:1.6;overflow-wrap:anywhere">Reference: ${reference}</p><p style="line-height:1.6">For assistance, reply to this email or contact <a href="mailto:info@dynamicsolvents.co.za" style="color:#143650">info@dynamicsolvents.co.za</a>.</p><p>Dynamic Solvents (Pty) Ltd.</p></td></tr></table></td></tr></table></body></html>`;
     return { to: [item.recipient], subject: heading, text, html, key: `customer-enquiry-${reference}` };
   }
-  if (queue === "invitation") {
-    if (!validId(item.request_id) || typeof item.canonical_email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.canonical_email) || item.canonical_email.length > 254) throw new Error("invalid claim");
-    if (item.account_confirmed === true) return { to: [item.canonical_email], subject: "Your Dynamic Solvents workspace access", text: `Your workspace access is ready. Sign in: ${portal}/login`, key: `staff-invitation-${item.request_id}` };
+  if (queue === "invitation" || queue === "clientInvitation") {
+    const requestId = queue === "clientInvitation" ? item.submission_id : item.request_id;
+    const key = `${queue === "clientInvitation" ? "client" : "staff"}-invitation-${requestId}`;
+    const audience = queue === "clientInvitation" ? "client workspace" : "workspace";
+    if (!validId(requestId) || typeof item.canonical_email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.canonical_email) || item.canonical_email.length > 254) throw new Error("invalid claim");
+    if (item.account_confirmed === true) return { to: [item.canonical_email], subject: `Your Dynamic Solvents ${audience} access`, text: `Your ${audience} access is ready. Sign in: ${portal}/login`, key };
     if (typeof item.token_hash !== "string" || !item.token_hash || item.token_hash.length > 2048 || !["invite", "recovery"].includes(String(item.link_type))) throw new Error("invalid claim");
     const link = `${portal}/auth/confirm?token_hash=${encodeURIComponent(item.token_hash)}&type=${item.link_type}&intent=setup`;
-    return { to: [item.canonical_email], subject: "Your Dynamic Solvents workspace invitation", text: `You have been invited to the Dynamic Solvents workspace. Accept your invitation: ${link}\nThis link expires soon. Contact your administrator if you need a new one.`, key: `staff-invitation-${item.request_id}` };
+    return { to: [item.canonical_email], subject: `Your Dynamic Solvents ${audience} invitation`, text: `You have been invited to the Dynamic Solvents ${audience}. Accept your invitation: ${link}\nThis link expires soon. Contact your administrator if you need a new one.`, key };
   }
   if (queue === "career") {
     if (!validId(item.application_id) || typeof item.email !== "string" || !item.email.includes("@")) throw new Error("invalid claim");
@@ -121,8 +124,8 @@ async function send(fetcher: typeof fetch, config: Config, message: ReturnType<t
 
 async function processQueue(queue: Queue, client: WorkerClient, fetcher: typeof fetch, config: Config): Promise<Stats> {
   const stats: Stats = { claimed: 0, accepted: 0, failed: 0, finishFailed: 0, claimFailed: false };
-  const claimName = { customer: "claim_customer_enquiry_confirmations", career: "claim_career_acknowledgements", operations: "claim_operations_notifications", enquiry: "claim_enquiry_notifications", reminder: "claim_enquiry_reminders", invitation: "claim_staff_invitation_delivery" }[queue];
-  const finishName = { customer: "finish_customer_enquiry_confirmation", career: "finish_career_acknowledgement", operations: "finish_operations_notification", enquiry: "finish_enquiry_notification", reminder: "finish_enquiry_reminder", invitation: "finish_staff_invitation_delivery" }[queue];
+  const claimName = { customer: "claim_customer_enquiry_confirmations", career: "claim_career_acknowledgements", operations: "claim_operations_notifications", enquiry: "claim_enquiry_notifications", reminder: "claim_enquiry_reminders", invitation: "claim_staff_invitation_delivery", clientInvitation: "claim_client_invitation_delivery" }[queue];
+  const finishName = { customer: "finish_customer_enquiry_confirmation", career: "finish_career_acknowledgement", operations: "finish_operations_notification", enquiry: "finish_enquiry_notification", reminder: "finish_enquiry_reminder", invitation: "finish_staff_invitation_delivery", clientInvitation: "finish_client_invitation_delivery" }[queue];
   let claimed: RpcResult<unknown>;
   try { claimed = await client.rpc(claimName, { p_limit: BATCH_LIMIT }); }
   catch { stats.claimFailed = true; return stats; }
@@ -132,6 +135,10 @@ async function processQueue(queue: Queue, client: WorkerClient, fetcher: typeof 
     let accepted = false, providerId: string | null = null;
     try {
       if (!validId(item.id) || !validId(item.lease_token)) throw new Error("invalid claim");
+      if (queue === "clientInvitation") {
+        const current = await client.rpc("validate_client_invitation_delivery", { p_id: item.id, p_token: item.lease_token });
+        if (current.error || current.data !== true) throw new Error("Invitation access changed");
+      }
       const recipient = queue === "operations" || queue === "reminder" ? await currentMemberEmail(client, item) : undefined;
       providerId = await send(fetcher, config, messageFor(queue, item, config.portal, recipient));
       accepted = true;
@@ -139,10 +146,10 @@ async function processQueue(queue: Queue, client: WorkerClient, fetcher: typeof 
     try {
       const result = await client.rpc(finishName, {
         p_id: item.id, p_token: item.lease_token,
-        ...(queue === "invitation" ? { p_accepted: accepted } : { p_sent: accepted }),
-        ...(queue === "operations" || queue === "invitation" ? { p_provider_id: providerId } : {}),
+        ...((queue === "invitation" || queue === "clientInvitation") ? { p_accepted: accepted } : { p_sent: accepted }),
+        ...(queue === "operations" || queue === "invitation" || queue === "clientInvitation" ? { p_provider_id: providerId } : {}),
       });
-      if (result.error) throw new Error("finish failed");
+      if (result.error || result.data === false) throw new Error("finish failed");
       if (accepted) stats.accepted++; else stats.failed++;
     } catch { stats.finishFailed++; }
   }
@@ -151,7 +158,7 @@ async function processQueue(queue: Queue, client: WorkerClient, fetcher: typeof 
 
 export async function processNotifications(client: WorkerClient, fetcher: typeof fetch, config: Config): Promise<WorkerSummary> {
   const result: Record<string, Stats | { processed: number; failed: boolean }> = {};
-  for (const queue of ["customer", "career", "operations", "enquiry", "reminder", "invitation"] as const) {
+  for (const queue of ["customer", "career", "operations", "enquiry", "reminder", "invitation", "clientInvitation"] as const) {
     result[queue] = await processQueue(queue, client, fetcher, config);
   }
   try {
@@ -167,6 +174,14 @@ export async function processCustomerConfirmations(client: WorkerClient, fetcher
   return processQueue("customer", client, fetcher, config);
 }
 
+/** Only invitations explicitly requested through access-management actions. */
+export async function processAccessInvitations(client: WorkerClient, fetcher: typeof fetch, config: Config): Promise<{ invitation: Stats; clientInvitation: Stats }> {
+  return {
+    invitation: await processQueue("invitation", client, fetcher, config),
+    clientInvitation: await processQueue("clientInvitation", client, fetcher, config),
+  };
+}
+
 // Dedicated scheduler processes only public intake emails.
 export async function processPublicEnquiryNotifications(client: WorkerClient, fetcher: typeof fetch, config: Config): Promise<{ customer: Stats; enquiry: Stats }> {
   const customer = await processQueue("customer", client, fetcher, config);
@@ -174,8 +189,8 @@ export async function processPublicEnquiryNotifications(client: WorkerClient, fe
   return { customer, enquiry };
 }
 
-export async function authorizedByDigest(request: Request, expected: string): Promise<boolean> {
-  const supplied = request.headers.get("x-enquiry-worker-token");
+export async function authorizedByDigest(request: Request, expected: string, header = "x-enquiry-worker-token"): Promise<boolean> {
+  const supplied = request.headers.get(header);
   if (!/^[0-9a-f]{64}$/.test(expected) || !supplied || supplied.length < 32 || supplied.length > 128) return false;
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(supplied)));
   const expectedBytes = expected.match(/../g)!.map(byte => Number.parseInt(byte, 16));

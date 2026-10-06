@@ -90,9 +90,9 @@ test("workspace shell keeps identity in the sidebar and supports a keyboard-safe
   assert.match(shell, /event\.key === "Escape"/);
   assert.match(shell, /inert=\{drawerMounted\}/);
   assert.doesNotMatch(shell, /identity\.email/);
-  assert.match(css, /grid-template-columns: 220px minmax\(0, 1fr\)/);
+  assert.match(css, /grid-template-columns: 224px minmax\(0, 1fr\)/);
   assert.match(css, /\.collapsed \{ grid-template-columns: 64px/);
-  assert.match(css, /width: 116px;[\s\S]*height: 38px/);
+  assert.match(css, /\.signout button \{ width: 100%; min-height: 44px/);
   assert.match(css, /width: min\(288px, 84vw\)/);
   assert.match(css, /background: var\(--navy\)/);
   assert.match(css, /border-radius: 8px/);

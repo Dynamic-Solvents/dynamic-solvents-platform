@@ -1,0 +1,43 @@
+.panel { min-width: 0; padding: clamp(18px, 2.2vw, 28px); border: 1px solid var(--workspace-line, #d6e1eb); border-radius: 10px; background: #fff; color: var(--workspace-ink, #122233); }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 18px; }
+.heading h2 { margin: 4px 0 0; font-size: var(--workspace-section-size, 18px); line-height: 25px; }
+.kicker { margin: 0; color: #526275; font-size: 13px; font-weight: 500; }
+.headingIcon { width: 25px; height: 25px; color: #526e84; }
+.field, .form label { display: grid; gap: 7px; font-weight: 500; min-width: 0; }
+.field select, .form :is(input, select, textarea) { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid #becdda; border-radius: 8px; background: #fff; color: #122233; font: inherit; }
+.form { display: grid; gap: 15px; padding-top: 22px; margin-top: 22px; border-top: 1px solid #e2e9ef; }
+.form h3, .shareList h3 { margin: 0; font-size: 16px; line-height: 23px; }
+.form fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 15px; padding: 0; margin: 0; border: 0; min-width: 0; }
+.form fieldset > :is(p, div, button, .check) { grid-column: 1 / -1; }
+.form fieldset > button { justify-self: start; }
+.form label span { font-weight: 400; color: #526275; }
+.primary, .secondary, .danger { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 15px; border: 1px solid #bccbd8; border-radius: 8px; color: #233b50; background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.primary { border-color: var(--workspace-primary, #075ea8); background: var(--workspace-primary, #075ea8); color: #fff; }
+.danger { border-color: #d7aeb4; color: #a12635; }
+.primary:disabled, .secondary:disabled, .danger:disabled { opacity: .6; cursor: default; }
+.form fieldset:disabled :is(input, select, textarea) { background: #f4f7fa; }
+.notice, .empty, .preview, .audience { padding: 13px 15px; border: 1px solid #d6e1eb; border-radius: 8px; background: #f6f9fc; color: #344e62; margin: 12px 0 0; }
+.preview, .audience { display: flex; align-items: flex-start; gap: 12px; }
+.preview > svg, .audience > svg { width: 22px; height: 22px; flex: 0 0 auto; color: #075ea8; }
+.preview p, .audience p { margin: 5px 0 0; }
+.error, .success { padding: 13px 15px; border: 1px solid #edcbd0; border-radius: 8px; background: #fff5f5; color: #962331; margin: 15px 0; }
+.error p, .success p { margin: 0 0 10px; }
+.error p:last-child, .success p:last-child { margin-bottom: 0; }
+.success { border-color: #c4e5d5; background: #f1faf6; color: #246146; }
+.hint { margin: 0; color: #526275; font-size: 14px; line-height: 21px; }
+.verified { display: flex; align-items: center; gap: 8px; color: #276848; margin: 0; }
+.verified svg { width: 18px; height: 18px; }
+.form .check { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 11px 0; }
+.form .check input { width: 18px; height: 18px; min-height: 18px; padding: 0; margin: 2px 0 0; accent-color: #075ea8; flex: 0 0 auto; }
+.shareList { margin-top: 24px; padding-top: 21px; border-top: 1px solid #e2e9ef; }
+.shareList ul, .records { display: grid; list-style: none; padding: 0; margin: 12px 0 0; }
+.shareList li, .records li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; border-top: 1px solid #e2e9ef; min-width: 0; flex-wrap: wrap; }
+.shareList li > div:first-child, .recordDetails { display: grid; gap: 5px; min-width: 0; }
+.shareList small, .recordDetails small { color: #526275; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.adminGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 22px; }
+.records p { margin: 6px 0 0; color: #526275; }
+.link { color: #075ea8; font-weight: 500; text-decoration: underline; min-height: 44px; display: inline-flex; align-items: center; }
+.panel :is(a, button, input, select, textarea):focus-visible { outline: 3px solid #0879c9; outline-offset: 3px; }
+@media (max-width: 800px) { .adminGrid, .form fieldset { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .form :is(input, select, textarea), .field select { font-size: 16px; } }

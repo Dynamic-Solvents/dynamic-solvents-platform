@@ -2,7 +2,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import styles from "./operations.module.css";
 type Stop = {id:string;sequence_number:number;stop_type?:string;name:string;progress_status?:string;progress_report_id?:string|null;exception_reason?:string|null};
-type Movement = {id:string;status:string;version:number;service_type?:string;direction?:string;operations_stops:Stop[]};
+type Movement = {sequence_number?:number;id:string;status:string;version:number;service_type?:string;direction?:string;operations_stops:Stop[]};
 type Job = { id:string; job_number:string; status:string; version:number; operations_movements:Movement[] };
 type Member = { id:string; display_name:string; role:string };
 type Access = {id:string;movement_id:string;assignee_name:string;assignee_type:string;expires_at:string;revoked_at:string|null;redeemed_at:string|null};
@@ -18,7 +18,7 @@ export function ExecutionPanel({jobs,members,onChanged,showAdmin=true}:{jobs:Job
   const access = data.access.filter(item => movementIds.has(item.movement_id));
   const accessIds = new Set(access.map(item => item.id));
   const reports = data.reports.filter(report => accessIds.has(report.access_id));
-  useEffect(()=>{let active=true;const timer=window.setTimeout(()=>{setLoading(true);setLoadError("");fetch("/api/operations/execution",{cache:"no-store"}).then(async(r)=>{const d=await r.json().catch(()=>({})) as Execution & {error?:string};if(!r.ok)throw new Error(d.error ?? "Driver activity is unavailable.");if(active)setData(d);}).catch((error:unknown)=>{if(active)setLoadError(error instanceof Error?error.message:"Driver activity is unavailable.");}).finally(()=>{if(active)setLoading(false);});},0);return()=>{active=false;window.clearTimeout(timer);};},[jobs,attempt]);
+  useEffect(()=>{let active=true;const timer=window.setTimeout(()=>{setLoading(true);setLoadError("");setLink("");fetch("/api/operations/execution",{cache:"no-store"}).then(async(r)=>{const d=await r.json().catch(()=>({})) as Execution & {error?:string};if(!r.ok)throw new Error(d.error ?? "Driver activity is unavailable.");if(active)setData(d);}).catch((error:unknown)=>{if(active)setLoadError(error instanceof Error?error.message:"Driver activity is unavailable.");}).finally(()=>{if(active)setLoading(false);});},0);return()=>{active=false;window.clearTimeout(timer);};},[jobs,attempt]);
   async function send(body:Record<string,unknown>) {
     setPending(true);setMessage("");
     try {
@@ -56,14 +56,14 @@ export function ExecutionPanel({jobs,members,onChanged,showAdmin=true}:{jobs:Job
   const eligible=jobs.filter(j=>["accepted","planned","ready","dispatched","partially_completed"].includes(j.status));
   if(loading && data.access.length===0 && data.reports.length===0) return <section className={styles.sectionBlock}><h2>Driver execution</h2><p role="status">Loading assignments and reports…</p></section>;
   if(loadError && data.access.length===0 && data.reports.length===0) return <section className={styles.sectionBlock} role="alert"><h2>Driver execution unavailable</h2><p>{loadError}</p><button type="button" onClick={()=>setAttempt(value=>value+1)}>Retry driver activity</button></section>;
-  return <section className={styles.sectionBlock}>
+  return <section className={styles.sectionBlock + " " + styles.executionPanel}>
     <div className={styles.sectionTitle}><div><p className={styles.kicker}>Driver execution</p><h2>Assign and review movements</h2></div></div>
     <p>Assignments share only the route, vehicle, contact and instructions entered here. Driver reports require staff review.</p>
     {loadError && <p role="alert">{loadError} Existing records may be out of date. <button type="button" onClick={()=>setAttempt(value=>value+1)}>Retry</button></p>}
     {message && <p role="status">{message}</p>}
     {link && <label className={styles.executionLink}>One-time task link<input readOnly value={link} onFocus={e=>e.currentTarget.select()}/></label>}
     <form className={styles.jobForm} onSubmit={assign}>
-      <label>Movement<select name="movementId" required defaultValue=""><option value="" disabled>Select accepted job</option>{eligible.flatMap(j=>j.operations_movements.map((m,i)=><option key={m.id} value={m.id}>{j.job_number} · movement {i+1}</option>))}</select></label>
+      <label>Movement<select name="movementId" required defaultValue=""><option value="" disabled>Select accepted job</option>{eligible.flatMap(j=>j.operations_movements.map((m,i)=><option key={m.id} value={m.id}>{j.job_number} · movement {m.sequence_number ?? i+1}</option>))}</select></label>
       <label>Assigned to<select value={type} onChange={e=>setType(e.target.value)}><option value="driver">Internal driver</option><option value="subcontractor">Subcontractor</option></select></label>
       {type==="driver"?<label>Driver<select name="driverMembershipId" required defaultValue=""><option value="" disabled>Select driver</option>{members.filter(m=>m.role==="driver").map(m=><option key={m.id} value={m.id}>{m.display_name}</option>)}</select></label>:<label>Subcontractor / assigned driver name<input name="assigneeName" required maxLength={160}/></label>}
       <label>Vehicle reference<input name="vehicleReference" required maxLength={80}/></label>

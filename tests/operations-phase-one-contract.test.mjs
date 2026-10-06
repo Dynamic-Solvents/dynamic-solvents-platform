@@ -22,7 +22,9 @@ test("operations API verifies staff and uses bounded service commands", async ()
   assert.match(route, /getStaffMembership/);
   assert.match(route, /parseCreateJobInput/);
   assert.match(route, /parseJobCommand/);
-  assert.match(route, /create_operations_job/);
+  assert.match(route, /submit_operations_job/);
+  assert.match(route, /handleSubmission/);
+  assert.match(route, /p_actor: identity.membership.id, p_submission_id: key/);
   assert.match(route, /command_operations_job/);
   assert.doesNotMatch(route, /SUPABASE_SERVICE_ROLE_KEY/);
 });

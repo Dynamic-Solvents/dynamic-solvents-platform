@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import styles from "./operations.module.css";
 import queueStyles from "./operations-queue.module.css";
 import { WorkspaceShell } from "../workspace/WorkspaceShell";
+import { useSubmission } from "../../lib/operations/use-submission";
 import type { WorkspaceIdentity } from "../../lib/profile/server";
 import { JOB_STATUSES, nextJobAction } from "../../lib/operations/job-list-query";
 
@@ -70,13 +71,13 @@ export function OperationsPortal({ identity, initialFilters }: Props) {
 
   return <WorkspaceShell identity={identity}><main className={queueStyles.content}>
     <header className={queueStyles.heading}>
-      <div><p className={queueStyles.kicker}>Operational control</p><h1>Jobs</h1></div>
+      <div><p className={queueStyles.kicker}>Operational control</p><h1>Work</h1></div>
       <button type="button" className={queueStyles.primaryButton} onClick={() => setShowCreate((value) => !value)} aria-expanded={showCreate}>
-        <Plus aria-hidden="true" /> {showCreate ? "Cancel" : "New job"}
+        <Plus aria-hidden="true" /> {showCreate ? "Close form" : "New job"}
       </button>
     </header>
 
-    {showCreate && <CreateJobForm members={members} onCreated={() => { setShowCreate(false); router.push("/operations"); }} />}
+    <div hidden={!showCreate}><CreateJobForm members={members} onCreated={id => { setShowCreate(false); router.push(`/operations/jobs/${id}?returnTo=${encodeURIComponent(`/operations${query ? `?${query}` : ""}`)}`); }} /></div>
 
     <section aria-labelledby="queue-title" className={queueStyles.queue}>
       <div className={queueStyles.queueHeading}>
@@ -108,11 +109,11 @@ export function OperationsPortal({ identity, initialFilters }: Props) {
                 <table className={queueStyles.table}>
                   <thead><tr><th scope="col">Job</th><th scope="col">Status</th><th scope="col">Primary owner</th><th scope="col">Next action</th><th scope="col"><span className={queueStyles.visuallyHidden}>Open record</span></th></tr></thead>
                   <tbody>{jobs.map((job) => <tr key={job.id}>
-                    <td data-label="Job"><Link href={`/operations/jobs/${job.id}`} className={queueStyles.jobLink}><strong>{job.job_number}</strong><span>{job.client_name}</span><small>{job.service_type.replaceAll("_", " ")} · {job.direction.replaceAll("_", " ")}</small></Link></td>
+                    <td data-label="Job"><Link href={`/operations/jobs/${job.id}?returnTo=${encodeURIComponent(`/operations${query ? `?${query}` : ""}`)}`} className={queueStyles.jobLink}><strong>{job.job_number}</strong><span>{job.client_name}</span><small>{job.service_type.replaceAll("_", " ")} · {job.direction.replaceAll("_", " ")}</small></Link></td>
                     <td data-label="Status"><span className={queueStyles.status} data-status={job.status}>{STATUS_LABELS[job.status] ?? job.status.replaceAll("_", " ")}</span></td>
                     <td data-label="Primary owner">{ownerName(job.primary_owner_membership_id)}</td>
                     <td data-label="Next action">{nextJobAction(job)}</td>
-                    <td data-label="Open job"><Link className={queueStyles.openLink} href={`/operations/jobs/${job.id}`} aria-label={`Open ${job.job_number}`}>Open job <span aria-hidden="true">→</span></Link></td>
+                    <td data-label="Open job"><Link className={queueStyles.openLink} href={`/operations/jobs/${job.id}?returnTo=${encodeURIComponent(`/operations${query ? `?${query}` : ""}`)}`} aria-label={`Open ${job.job_number}`}>Open job</Link></td>
                   </tr>)}</tbody>
                 </table>
               </div>
@@ -129,23 +130,28 @@ export function OperationsPortal({ identity, initialFilters }: Props) {
   </main></WorkspaceShell>;
 }
 
-function CreateJobForm({ members, onCreated }: { members: Member[]; onCreated: () => void }) {
+function CreateJobForm({ members, onCreated }: { members: Member[]; onCreated: (id: string) => void }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const submission = useSubmission();
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending) return;
     setPending(true); setError("");
     const form = new FormData(event.currentTarget);
     try {
-      const response = await fetch("/api/operations/jobs", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
+      const attempt = submission.prepare({
         clientName: form.get("clientName"), customerReference: form.get("customerReference"), serviceType: form.get("serviceType"), direction: form.get("direction"),
         cargoSummary: form.get("cargoSummary"), containerReference: form.get("containerReference"), handlingRequirements: form.getAll("handlingRequirements"),
         primaryOwnerId: form.get("primaryOwnerId"), backupOwnerId: form.get("backupOwnerId"),
         stops: [{ type: "pickup", name: form.get("pickupName"), address: form.get("pickupAddress") }, { type: "delivery", name: form.get("deliveryName"), address: form.get("deliveryAddress") }],
-      }) });
-      const result = await response.json().catch(() => ({})) as { error?: string };
-      if (!response.ok) throw new Error(result.error ?? "The job could not be created. Your entries are still here; retry when ready.");
-      onCreated();
+      });
+      const response = await fetch("/api/operations/jobs", { method: "POST", headers: { "content-type": "application/json", "Idempotency-Key": attempt.key }, body: attempt.body });
+      const result = await response.json().catch(() => ({})) as { job?: { id?: string }; error?: string };
+      if (!response.ok) { if (response.status === 400) submission.reset(); throw new Error(result.error ?? "The job could not be created. Your entries are still here; retry when ready."); }
+      if (!result.job?.id) throw new Error("The result is not confirmed yet. Retry with the same details to check the saved job.");
+      submission.reset();
+      onCreated(result.job.id);
     } catch (cause) { setError(cause instanceof TypeError ? "The connection failed. Your entries are still here; retry when ready."
       : cause instanceof Error ? cause.message : "The job could not be created. Your entries are still here; retry when ready."); }
     finally { setPending(false); }
@@ -162,7 +168,7 @@ function CreateJobForm({ members, onCreated }: { members: Member[]; onCreated: (
       <label>Pickup name<input name="pickupName" required maxLength={160} /></label><label>Pickup address<input name="pickupAddress" required maxLength={500} /></label>
       <label>Delivery name<input name="deliveryName" required maxLength={160} /></label><label>Delivery address<input name="deliveryAddress" required maxLength={500} /></label>
       <fieldset className={styles.wideField}><legend>Handling requirements</legend>{["reefer", "bonded", "non_bonded", "dangerous_goods"].map((value) => <label key={value}><input type="checkbox" name="handlingRequirements" value={value} /> {value.replaceAll("_", " ")}</label>)}</fieldset>
-      <button className={styles.newButton} type="submit" disabled={pending}>{pending ? "Creating…" : "Create job"}</button>{error && <p role="alert">{error}</p>}
+      <button className={styles.newButton} type="submit" disabled={pending}>{pending ? "Creating…" : "Create job"}</button>{error && <div role="alert"><p>{error}</p><button type="button" disabled={pending} onClick={() => { submission.reset(); setError("A new submission is ready. Check for the earlier job before creating another."); }}>Start a new submission</button></div>}
     </form>
   </section>;
 }

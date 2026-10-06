@@ -3,6 +3,10 @@ import { execFile } from "node:child_process";
 import test from "node:test";
 import { promisify } from "node:util";
 
+// Public render tests use inert configuration and no authenticated sessions.
+process.env.NEXT_PUBLIC_SUPABASE_URL ??= "https://example.supabase.co";
+process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??= "sb_publishable_inert_render_fixture";
+
 const primaryOrigin = "https://dynamicsolvents.co.za";
 const runNode = promisify(execFile);
 
