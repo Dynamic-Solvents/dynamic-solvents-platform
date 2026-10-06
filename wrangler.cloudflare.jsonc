@@ -1,10 +1,18 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "dynamic-solvents-public",
+  "account_id": "96cd418b32bd2e7f95b59c2bab8d7512",
   "main": "./worker/index.ts",
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
+  "routes": [
+    { "pattern": "dynamicsolvents.co.za", "custom_domain": true },
+    { "pattern": "www.dynamicsolvents.co.za", "custom_domain": true }
+  ],
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://dynamicsolvents.co.za"
+  },
   "assets": {
     "binding": "ASSETS"
   },

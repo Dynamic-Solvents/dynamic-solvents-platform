@@ -10,7 +10,9 @@ Deno.serve(async request => {
     config = validateConfig({
       EMAIL_FROM: Deno.env.get("EMAIL_FROM"),
       EMAIL_PROVIDER_API_KEY: Deno.env.get("EMAIL_PROVIDER_API_KEY"),
-      NEXT_PUBLIC_PORTAL_URL: Deno.env.get("NEXT_PUBLIC_PORTAL_URL") || "https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site",
+      // Public enquiries now use the verified company-domain website.
+      // Keep other notification workers' existing portal configuration intact.
+      NEXT_PUBLIC_PORTAL_URL: "https://dynamicsolvents.co.za",
     });
     if (config.from !== "no-reply@dynamicsolvents.co.za") throw new Error("sender");
   } catch { return Response.json({ error: "public email configuration unavailable" }, { status: 503 }); }

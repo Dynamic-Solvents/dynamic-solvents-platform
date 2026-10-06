@@ -1,3 +1,20 @@
+# Current launch status — company domain live
+
+The zone is ACTIVE and the registrar delegation is verified. Both Worker custom
+domains are attached. HTTPS, canonical redirects, Contact/Quote saving and all
+four customer/staff test email deliveries passed. The Supabase Site URL and six
+redirect entries were already confirmed in the user screenshot. No further DNS,
+API-key or hash-secret copying is required.
+
+Actual signed-in staff/MFA/private-file checks and the Workers billing tier remain
+unverified; these account checks are not being claimed as passed.
+See [PRODUCTION-CUTOVER.md](PRODUCTION-CUTOVER.md).
+
+**Historical checklist below:** completed registrar, domain and Auth setup steps
+are retained for reference, not repeated action requests.
+
+---
+
 # Cloudflare launch: remaining account actions
 
 Verified on 6 October 2026 (Africa/Johannesburg). The application is already

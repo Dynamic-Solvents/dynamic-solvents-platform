@@ -11,7 +11,11 @@ assert.equal(config.no_bundle, true);
 assert.equal((await stat(resolve(server, config.main))).isFile(), true);
 assert.equal(config.d1_databases?.length ?? 0, 0, "The database remains in Supabase.");
 assert.equal(config.r2_buckets?.length ?? 0, 0, "Private storage remains in Supabase.");
-assert.deepEqual(Object.keys(config.vars ?? {}), [], "Runtime settings must be configured outside source.");
+assert.deepEqual(config.vars ?? {}, { NEXT_PUBLIC_SITE_URL: "https://dynamicsolvents.co.za" }, "Only the public canonical URL may be configured in source; private bindings remain external.");
+assert.deepEqual((config.routes ?? []).map(route => ({ pattern: route.pattern, custom_domain: route.custom_domain })), [
+  { pattern: "dynamicsolvents.co.za", custom_domain: true },
+  { pattern: "www.dynamicsolvents.co.za", custom_domain: true },
+]);
 
 const client = resolve(server, config.assets.directory);
 assert.equal(client, resolve("dist/client"));

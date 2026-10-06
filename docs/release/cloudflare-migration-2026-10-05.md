@@ -1,3 +1,16 @@
+# Production update — 6 October 2026
+
+The company-domain cutover is complete. The approved public website is live at
+https://dynamicsolvents.co.za/. HTTPS and the www-to-apex redirect are verified.
+See [the production checkpoint](cloudflare-2026-10-06/PRODUCTION-CUTOVER.md) for
+current deployment, validation and remaining account checks.
+
+**Historical record below:** the preparation and pending-state notes describe
+the earlier preview, not the current production status. Production DNS and the
+public enquiry email origin have since been updated as recorded in the checkpoint.
+
+---
+
 # Standalone Cloudflare release — 5 October 2026
 
 ## Current status
