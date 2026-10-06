@@ -1,0 +1,59 @@
+.page{background:#f3f7fa;min-height:100svh;min-height:100dvh;padding-top:var(--ps-header-size,74px)}
+.layout{min-height:calc(100svh - var(--ps-header-size,74px));min-height:calc(100dvh - var(--ps-header-size,74px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1680px;margin-inline:auto;background:#fff}
+.formPanel{display:flex;align-items:center;justify-content:center;padding:64px clamp(28px,6vw,110px)}
+.formContent{width:min(100%,460px)}
+.eyebrow{margin:0 0 24px;color:#155078;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.formContent h1{margin:0 0 17px;font-size:clamp(2.6rem,4vw,4.3rem);line-height:1.02;letter-spacing:-.055em}
+.intro{margin:0 0 35px;max-width:34ch;color:#5a6874;font-size:1.04rem;line-height:1.55}
+.pageAlert,.formAlert{margin:0 0 22px;padding:13px 16px;border-left:3px solid #ab3025;background:#fff1ef;color:#71231e;font-size:.9rem;line-height:1.5}
+.formArea{width:100%}
+.loginForm{display:grid;gap:16px}
+.field{display:grid;gap:8px;color:#1a2c3b;font-size:.84rem;font-weight:750}
+.field input,.passwordField input{width:100%;height:53px;border:1px solid #b8c5d0;border-radius:4px;padding:0 15px;background:#fff;color:#10202d;font-size:1rem;outline:none;transition:border-color .15s,box-shadow .15s}
+.field input::placeholder{color:#778693}
+.field input:hover,.passwordField input:hover{border-color:#577790}
+.field input:focus-visible,.passwordField input:focus-visible{border-color:#145b8c;box-shadow:0 0 0 3px rgba(86,174,255,.25)}
+.passwordHeading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;color:#1a2c3b;font-size:.84rem;font-weight:750}
+.textButton{border:0;padding:4px 0;background:none;color:#124f7a;cursor:pointer;font-size:.83rem;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.textButton:hover{color:#082f4b}
+.textButton:focus-visible,.visibilityButton:focus-visible,.submitButton:focus-visible,.recoveryButton:focus-visible{outline:3px solid #56aeff;outline-offset:3px}
+.passwordField{position:relative}
+.passwordField input{padding-right:55px}
+.visibilityButton{position:absolute;right:6px;top:5px;width:44px;height:43px;display:grid;place-items:center;border:0;border-radius:3px;background:transparent;color:#34566e;cursor:pointer}
+.visibilityButton:hover{background:#edf5fb}
+.visibilityButton svg{width:21px;height:21px}
+.submitButton{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;margin-top:9px;padding:0 20px;border:1px solid #123f67;border-radius:4px;background:#123f67;color:#fff;cursor:pointer;font-weight:800;font-size:.93rem;transition:background .15s,transform .15s}
+.submitButton:hover{background:#0b3051;transform:translateY(-1px)}
+.submitButton:disabled,.recoveryButton:disabled{opacity:.65;cursor:wait;transform:none}
+.submitButton span{font-size:1.25rem;font-weight:400}
+.recovery{margin-top:24px;padding:24px;background:#f4f8fb;border:1px solid #d7e3ec;border-radius:4px}
+.recovery h2{font-size:1.25rem;letter-spacing:-.02em;margin:0 0 8px}
+.recovery p{margin:0 0 20px;color:#526473;font-size:.9rem;line-height:1.5}
+.recoveryForm{display:grid;gap:15px}
+.recoveryButton{min-height:46px;padding:0 16px;border:1px solid #123f67;border-radius:4px;background:#fff;color:#123f67;cursor:pointer;font-size:.88rem;font-weight:800}
+.recoveryButton:hover{background:#e7f2fb}
+.recoveryStatus{margin:0!important;color:#234e3e!important}
+.accessNote{margin:28px 0 0;padding-top:22px;border-top:1px solid #dce5eb;color:#637481;font-size:.86rem;line-height:1.5}
+.accountEmail{display:grid;gap:5px;margin:0 0 6px;padding:16px;background:#f4f8fb;border:1px solid #d7e3ec;border-radius:4px;overflow-wrap:anywhere}
+.accountEmail span{color:#526473;font-size:.78rem;font-weight:700}
+.accountEmail strong{color:#1a2c3b;font-size:.96rem}
+.fieldHint{margin:-9px 0 2px;color:#637481;font-size:.82rem}
+.supportLink{color:#124f7a;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.pendingActions{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:24px}
+.handoffBackdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(9,27,45,.78)}
+.handoffPanel{width:min(100%,480px);padding:clamp(26px,5vw,46px);border-radius:5px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.25);color:#1a2c3b}
+.handoffPanel h2{margin:0 0 16px;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.15}
+.handoffPanel>p:not(.eyebrow){margin:0;color:#526473;line-height:1.55}
+.brandPanel{position:relative;display:flex;align-items:flex-end;min-height:660px;overflow:hidden;background:#091b2d;color:#fff}
+.brandImage,.brandImage img{position:absolute;inset:0;width:100%;height:100%}
+.brandImage img{object-fit:cover;object-position:68% center}
+.brandPanel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,19,32,.04) 16%,rgba(5,19,32,.28) 50%,rgba(5,19,32,.9) 100%)}
+.brandCopy{position:relative;z-index:1;max-width:570px;padding:55px clamp(32px,6vw,90px) 76px}
+.brandLine{display:block;width:54px;height:4px;margin-bottom:23px;background:#56aeff}
+.brandKicker{margin:0 0 13px;color:#b8ddfb;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.brandCopy h2{color:#fff;font-size:clamp(2.1rem,3.5vw,3.6rem);line-height:1.08;margin:0 0 18px}
+.brandCopy>p:last-child{max-width:43ch;margin:0;color:#e3ebf2;font-size:1rem;line-height:1.55}
+.imageNote{position:absolute;right:20px;bottom:17px;z-index:1;color:#d7e1e8;font-size:.7rem}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.formPanel{padding:65px 28px 72px}.brandPanel{min-height:250px}.brandCopy{padding:34px 28px 47px}.brandCopy h2{color:#fff;font-size:1.8rem}.brandCopy>p:last-child{display:none}.imageNote{bottom:10px}}
+@media(max-width:560px){.layout{min-height:calc(100svh - var(--ps-header-size,74px));min-height:calc(100dvh - var(--ps-header-size,74px))}.formPanel{padding:43px 22px 56px}.formContent h1{font-size:2.75rem}.intro{margin-bottom:30px}.brandPanel{display:none}.passwordHeading{align-items:baseline}}
+@media(prefers-reduced-motion:reduce){.field input,.passwordField input,.submitButton{transition:none}.submitButton:hover{transform:none}}

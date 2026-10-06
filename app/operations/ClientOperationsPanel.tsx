@@ -7,7 +7,7 @@ type Job = { id: string; job_number: string; status: string };
 type Client = { id: string; display_name: string };
 type Request = { id: string; reference: string; details: string; status: string; client_organization_id: string };
 
-export function ClientOperationsPanel({ jobs, isDirector }: { jobs: Job[]; isDirector: boolean }) {
+export function ClientOperationsPanel({ jobs, canManageClientAccounts, canViewDirectorOverview }: { jobs: Job[]; canManageClientAccounts: boolean; canViewDirectorOverview: boolean }) {
   const [clients, setClients] = useState<Client[]>([]); const [requests, setRequests] = useState<Request[]>([]);
   const [message, setMessage] = useState("");
   useEffect(() => { void fetch("/api/operations/client", { cache: "no-store" }).then((response) => response.json() as Promise<{ clients?: Client[]; requests?: Request[] }>)
@@ -42,11 +42,11 @@ export function ClientOperationsPanel({ jobs, isDirector }: { jobs: Job[]; isDir
     {message && <p role="status">{message}</p>}
     <p>Only accepted linked jobs appear to clients. Staff must approve each milestone, ETA and file.</p>
     {requests.length ? <ul>{requests.map((request) => <li key={request.id}><strong>{request.reference}</strong> · {clients.find((c) => c.id === request.client_organization_id)?.display_name ?? "Client"} · {request.status}<p>{request.details}</p></li>)}</ul> : <p>No client requests.</p>}
-    {isDirector && <><form onSubmit={organizationAction} className={styles.driverActions}><input type="hidden" name="action" value="create" />
+    {canManageClientAccounts && <><form onSubmit={organizationAction} className={styles.driverActions}><input type="hidden" name="action" value="create" />
       <label>Client organisation <input name="name" required minLength={2} maxLength={160} /></label><button type="submit">Create client</button></form>
       <form onSubmit={organizationAction} className={styles.driverActions}><input type="hidden" name="action" value="revoke_member" />
         <label>Client membership ID <input name="membershipId" required /></label><button type="submit">Revoke member access</button></form></>}
-    {isDirector && <form onSubmit={invite} className={styles.driverActions}>
+    {canManageClientAccounts && <form onSubmit={invite} className={styles.driverActions}>
       <label>Client <select name="clientId" required>{clients.map((client) => <option key={client.id} value={client.id}>{client.display_name}</option>)}</select></label>
       <label>Request <select name="requestId"><option value="">No request</option>{requests.filter((request) => request.status !== "accepted").map((request) => <option key={request.id} value={request.id}>{request.reference}</option>)}</select></label>
       <label>Email <input name="email" type="email" required /></label>
@@ -69,6 +69,6 @@ export function ClientOperationsPanel({ jobs, isDirector }: { jobs: Job[]; isDir
     <form onSubmit={publish} className={styles.driverActions}><input type="hidden" name="command" value="revoke_share" />
       <label>Linked job <select name="jobId" required>{jobs.map((job) => <option key={job.id} value={job.id}>{job.job_number}</option>)}</select></label>
       <label>Share ID <input name="shareId" required /></label><button type="submit" disabled={!jobs.length}>Revoke document share</button></form>
-    {isDirector && <p><Link href="/operations/director">Director overview</Link></p>}
+    {canViewDirectorOverview && <p><Link href="/operations/director">Director overview</Link></p>}
   </section>;
 }

@@ -26,7 +26,8 @@ export async function POST(request: Request) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const hashSecret = process.env.ENQUIRY_HASH_SECRET;
-  if (!url || !serviceKey || !hashSecret) return failure("SERVICE_UNAVAILABLE", 503);
+  const organizationId = process.env.ENQUIRY_ORGANIZATION_ID;
+  if (!url || !serviceKey || !hashSecret || !organizationId || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(organizationId)) return failure("SERVICE_UNAVAILABLE", 503);
 
   try {
     const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
@@ -41,6 +42,7 @@ export async function POST(request: Request) {
         p_ip_hash: ipHash,
         p_payload_fingerprint: payloadFingerprint,
         p_notification: notification,
+        p_organization_id: organizationId,
       }),
       cache: "no-store",
     });

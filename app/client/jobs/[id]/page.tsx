@@ -1,7 +1,8 @@
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createSupabaseAdminClient } from "../../../../lib/supabase/admin";
 import { getClientScope, validUuid } from "../../../../lib/operations/client-portal";
+import Link from "next/link";
+import styles from "../../client.module.css";
 
 export const dynamic = "force-dynamic";
 export default async function ClientJobPage({ params }: { params: Promise<{ id: string }> }) {
@@ -19,13 +20,16 @@ export default async function ClientJobPage({ params }: { params: Promise<{ id: 
     admin.from("client_document_shares").select("id,display_name").eq("operator_organization_id", scope.operatorId)
       .eq("client_organization_id", scope.clientId).eq("job_id", id).is("revoked_at", null),
   ]);
-  return <main style={{ maxWidth: 900, margin: "4rem auto", padding: "1.5rem", fontFamily: "sans-serif" }}><Link href="/client">← Client portal</Link>
-    <h1>{job.job_number}</h1><p>{job.direction} · {job.service_type} · {job.status}</p>
-    {job.customer_reference && <p>Customer reference: {job.customer_reference}</p>}
-    <h2>Milestones</h2>{updates.error ? <p>Updates are temporarily unavailable.</p> : updates.data?.length ? <ol>{updates.data.map((update) =>
-      <li key={update.id}>{update.label}{update.occurred_at && ` · ${new Date(update.occurred_at).toLocaleString()}`}
-        {update.confirmed_eta_at && ` · Staff confirmed ETA ${new Date(update.confirmed_eta_at).toLocaleString()} (updated ${new Date(update.created_at).toLocaleString()})`}</li>)}</ol> : <p>No approved updates yet. An ETA is unavailable until staff confirms one.</p>}
-    <h2>Shared documents</h2>{shares.error ? <p>Documents are temporarily unavailable.</p> : shares.data?.length ?
-      <ul>{shares.data.map((share) => <li key={share.id}><a href={`/api/client/documents/${share.id}`}>{share.display_name}</a></li>)}</ul> : <p>No documents shared yet.</p>}
+  return <main className={styles.page}>
+    <Link className={styles.back} href="/client">← Your work</Link>
+    <header className={styles.header}><p className={styles.eyebrow}>Job detail</p><h1>{job.job_number}</h1><p>{job.direction.replaceAll("_", " ")} · {job.service_type.replaceAll("_", " ")} · {job.status.replaceAll("_", " ")}</p>
+      {job.customer_reference && <p>Customer reference: {job.customer_reference}</p>}</header>
+    <div className={styles.records}>
+      <section className={styles.card}><h2>Milestones</h2>{updates.error ? <p role="alert">Updates are temporarily unavailable. Reload this page to try again.</p> : updates.data?.length ? <ol className={styles.timeline}>{updates.data.map((update) =>
+        <li key={update.id}><strong>{update.label}</strong>{update.occurred_at && <time dateTime={update.occurred_at}>{new Date(update.occurred_at).toLocaleString("en-ZA")}</time>}
+          {update.confirmed_eta_at && <p>Staff confirmed ETA {new Date(update.confirmed_eta_at).toLocaleString("en-ZA")} · updated {new Date(update.created_at).toLocaleString("en-ZA")}</p>}</li>)}</ol> : <p className={styles.empty}>No approved updates yet. An ETA will appear only after staff confirms one.</p>}</section>
+      <section className={styles.card}><h2>Shared documents</h2>{shares.error ? <p role="alert">Documents are temporarily unavailable. Reload this page to try again.</p> : shares.data?.length ?
+        <ul>{shares.data.map((share) => <li key={share.id}><a href={`/api/client/documents/${share.id}`}>{share.display_name}</a></li>)}</ul> : <p className={styles.empty}>No documents have been shared for this job.</p>}</section>
+    </div>
   </main>;
 }

@@ -1,0 +1,3 @@
+[functions.process-notifications]
+# This function performs its own dedicated shared-secret check before privileged work.
+verify_jwt = false

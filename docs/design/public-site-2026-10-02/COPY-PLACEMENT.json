@@ -1,0 +1,4531 @@
+{
+ "status": "Exact proposed copy for design review; not approved publication",
+ "format": "Semantic nodes prepared offline, no runtime Markdown or unsafe HTML needed.",
+ "originalLegalDocumentsRemainVerbatim": true,
+ "pages": [
+  {
+   "key": "about",
+   "route": "/about",
+   "hero": {
+    "eyebrow": "About Dynamic Solvents",
+    "title": "A regional focus. A practical approach.",
+    "intro": "Dynamic Solvents (Pty) Ltd is a Cape Town-based freight company established in 2021. Our focus is cargo enquiries across South Africa and sub-Saharan Africa, with each movement reviewed around the load, route and handovers it requires.",
+    "variant": "split-dark",
+    "asset": "about-operations",
+    "actions": [
+     {
+      "label": "Meet the team",
+      "href": "/meet-the-team"
+     },
+     {
+      "label": "Company profile",
+      "href": "/company-profile"
+     }
+    ]
+   },
+   "sections": [
+    {
+     "id": "approach",
+     "recipe": "editorial-two-column",
+     "blocks": [
+      {
+       "editorialLabel": "approach",
+       "heading": "A cargo brief that people can work from.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "A freight enquiry brings several decisions together: what needs to move, how it is packed, where it is ready for collection and what must happen at delivery. We help clarify those details so the proposed movement can be assessed."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Containerised, break-bulk, reefer and regulated cargo each raise different questions. A container reference does not describe its contents; a delivery date does not confirm that cargo is ready. Clear information at the start helps the people involved understand the same requirements."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "editorialLabel": "services",
+       "heading": "Six service guides. One useful cargo brief.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Explore containerised deliveries, break-bulk and consolidation, reefer containers, bonded and non-bonded cargo, import and export coordination, and dangerous-goods enquiries. More than one service may apply to your movement."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "facts",
+     "recipe": "four-facts",
+     "blocks": [
+      {
+       "editorialLabel": "facts",
+       "heading": "The company at a glance.",
+       "nodes": [
+        {
+         "type": "list",
+         "items": [
+          [
+           {
+            "type": "text",
+            "text": "Legal name: Dynamic Solvents (Pty) Ltd."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Established: 2021."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Registration: 2021/480980/07."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Public location: Cape Town, South Africa."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Regional focus: South Africa and sub-Saharan Africa."
+           }
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "principles",
+     "recipe": "three-principles",
+     "blocks": [
+      {
+       "editorialLabel": "working-principles",
+       "heading": "Practical principles for the next step.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Know the load."
+          },
+          {
+           "type": "text",
+           "text": " Describe the goods, packaging, dimensions, weight and any conditions that affect their movement."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Make handovers clear."
+          },
+          {
+           "type": "text",
+           "text": " Identify collection and delivery contacts, access constraints and the party responsible for each required document or release."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Confirm what is ready."
+          },
+          {
+           "type": "text",
+           "text": " Keep cargo readiness, documentation and required timing distinct so outstanding information can be resolved before arrangements are confirmed."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "region",
+     "recipe": "navy-editorial",
+     "blocks": [
+      {
+       "editorialLabel": "region",
+       "heading": "Start with the actual locations.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Our regional focus is South Africa and sub-Saharan Africa. Send the exact collection and delivery points, the cargo and the timing required. Service availability is subject to cargo, route and operational review."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "cta",
+       "heading": "Tell us what needs to move.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Use the quote checklist to assemble your brief, or contact the team to discuss the information you already have."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  },
+  {
+   "key": "services",
+   "route": "/services",
+   "hero": {
+    "eyebrow": "Our services",
+    "title": "The right questions for every cargo movement.",
+    "intro": "Choose the guide that best describes your cargo and include any additional requirements. We review the proposed movement against its load, handling, documentation, route and timing.",
+    "variant": "photo-light",
+    "asset": "services-overview-port",
+    "actions": [
+     {
+      "label": "Explore cargo services",
+      "href": "#cargo-services"
+     },
+     {
+      "label": "Request a quote",
+      "href": "/request-a-quote"
+     }
+    ]
+   },
+   "sections": [
+    {
+     "id": "cargo-services",
+     "recipe": "service-grid-detailed",
+     "blocks": [
+      {
+       "editorialLabel": "cargo-services",
+       "heading": "Choose a starting point.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Containerised deliveries."
+          },
+          {
+           "type": "text",
+           "text": " Prepare container size and type, loaded or empty status, weight, collection readiness and delivery handovers."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Break-bulk & consolidation."
+          },
+          {
+           "type": "text",
+           "text": " Describe each item or load, its packaging, dimensions, weight and the handling needed at both ends."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Reefer containers."
+          },
+          {
+           "type": "text",
+           "text": " Provide the cargo conditions, reefer details, written operating instructions and power and handover requirements for review."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Bonded & non-bonded cargo."
+          },
+          {
+           "type": "text",
+           "text": " Identify the customs status, release information and parties responsible for declarations, carriage and completion evidence."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Import & export coordination."
+          },
+          {
+           "type": "text",
+           "text": " Bring together cargo readiness, container references, port or depot requirements and the next handover."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Dangerous goods."
+          },
+          {
+           "type": "text",
+           "text": " Disclose transport classification, packaging, quantity and safety information before cargo acceptance is considered."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "regulated",
+     "recipe": "navy-editorial",
+     "blocks": [
+      {
+       "editorialLabel": "overlapping-requirements",
+       "heading": "One movement can need several checks.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "A refrigerated container can also carry bonded cargo. A break-bulk load may contain dangerous goods. Container type, cargo conditions and customs status describe different parts of the same movement; include every relevant requirement in the enquiry."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "If you are unsure which service to select, describe the goods and explain the movement you have in mind. The service guide is a starting point for the review."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "editorialLabel": "acceptance",
+       "heading": "Requirements before arrangements.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "For regulated or temperature-sensitive cargo, disclose the additional requirements early. Acceptance, equipment suitability and the proposed arrangements are confirmed for the individual movement."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "brief",
+     "recipe": "three-numbered",
+     "blocks": [
+      {
+       "editorialLabel": "brief",
+       "heading": "The information that connects the plan.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Load."
+          },
+          {
+           "type": "text",
+           "text": " Cargo description, item count, packaging, dimensions, item weights and total weight."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Route."
+          },
+          {
+           "type": "text",
+           "text": " Exact collection and delivery points, site contacts, access and any port, depot or border involvement."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Readiness."
+          },
+          {
+           "type": "text",
+           "text": " Ready date, documents or releases still outstanding, required delivery timing and fixed handover windows."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "cta",
+       "heading": "Bring the brief together.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Send the cargo, route and timing details you have. Identify anything still to be confirmed so the next conversation can focus on the outstanding questions."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  },
+  {
+   "key": "industries",
+   "route": "/industries",
+   "hero": {
+    "eyebrow": "Who we help",
+    "title": "Cargo planning for the way your business works.",
+    "intro": "Importers, exporters and supply teams bring different cargo and handover needs. Start with the requirements of your movement so the relevant service and next questions can be identified.",
+    "variant": "photo-dark",
+    "asset": "industries-warehouse",
+    "actions": [
+     {
+      "label": "Request a quote",
+      "href": "/request-a-quote"
+     }
+    ]
+   },
+   "sections": [
+    {
+     "id": "needs",
+     "recipe": "two-column-six",
+     "blocks": [
+      {
+       "editorialLabel": "needs",
+       "heading": "Planning needs to discuss.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Importers and exporters."
+          },
+          {
+           "type": "text",
+           "text": " Connect container and cargo references, customs and release contacts, port or depot readiness and the next collection or delivery handover."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Manufacturing and industrial supply."
+          },
+          {
+           "type": "text",
+           "text": " Provide item dimensions, weights, packaging, handling instructions and the delivery sequence needed at the receiving site."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Retail and distribution."
+          },
+          {
+           "type": "text",
+           "text": " Describe quantities, packaging, requested consolidation, collection readiness and receiving-site access and delivery windows."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Construction and project teams."
+          },
+          {
+           "type": "text",
+           "text": " Flag unusual item size or weight, lifting requirements, site access and unloading arrangements before equipment or timing is considered."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Temperature-sensitive supply."
+          },
+          {
+           "type": "text",
+           "text": " Bring written cargo conditions, reefer specifications and the power and monitoring responsibilities into the brief."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Regulated cargo enquiries."
+          },
+          {
+           "type": "text",
+           "text": " Identify customs status or dangerous-goods classification and the responsible parties and documents relevant to the movement."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "match",
+     "recipe": "service-grid",
+     "blocks": [
+      {
+       "editorialLabel": "match",
+       "heading": "Match requirements, then select a guide.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Use the six service guides to prepare the enquiry. If your cargo is both refrigerated and bonded, or a consolidated load includes dangerous goods, include all of those requirements rather than choosing only one label."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "route",
+     "recipe": "navy-editorial",
+     "blocks": [
+      {
+       "editorialLabel": "handovers",
+       "heading": "Include the people who can answer the next question.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "The collection contact, receiving contact, cargo owner and responsible document provider may be different people. Include the appropriate contact for cargo readiness, access, release and unloading questions so the proposed movement can be reviewed."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "cta",
+       "heading": "Bring the cargo requirements.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Use the quote checklist to gather load, location, timing and special-cargo information."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  },
+  {
+   "key": "coverage",
+   "route": "/coverage",
+   "hero": {
+    "eyebrow": "Our coverage",
+    "title": "A regional focus. A route-specific review.",
+    "intro": "Based in Cape Town, Dynamic Solvents assesses cargo enquiries across South Africa and sub-Saharan Africa. Share the actual collection and delivery points so the proposed route can be reviewed.",
+    "variant": "photo-light",
+    "asset": "coverage-inland-road",
+    "actions": [
+     {
+      "label": "Request a quote",
+      "href": "/request-a-quote"
+     }
+    ]
+   },
+   "sections": [
+    {
+     "id": "scope",
+     "recipe": "editorial-two-column",
+     "blocks": [
+      {
+       "editorialLabel": "scope",
+       "heading": "Start with the locations, then the requirements.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "A country or city name is the beginning of the brief. Exact locations, site access, cargo status, equipment requirements and timing determine what needs to be assessed for a movement."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Our public regional focus is South Africa and sub-Saharan Africa. Service availability is subject to cargo, route and operational review."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "requirements",
+     "recipe": "two-column-four",
+     "blocks": [
+      {
+       "editorialLabel": "route-brief",
+       "heading": "What helps a route review.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Origin and destination."
+          },
+          {
+           "type": "text",
+           "text": " Exact locations, collection and receiving contacts, opening hours and access constraints."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Cargo and equipment."
+          },
+          {
+           "type": "text",
+           "text": " Description, packaging, dimensions, weight and handling or temperature conditions."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Ports and borders."
+          },
+          {
+           "type": "text",
+           "text": " Port or depot involvement, proposed border handovers if known, customs status and the responsible importer, exporter or agent."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Timing and readiness."
+          },
+          {
+           "type": "text",
+           "text": " Cargo-ready date, outstanding releases or documents, required delivery window and fixed appointments or handovers."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "borders",
+     "recipe": "editorial-two-column",
+     "blocks": [
+      {
+       "editorialLabel": "cross-border",
+       "heading": "A border adds responsibilities to the brief.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Identify origin, destination and any proposed transit countries. The route review needs to clarify the applicable operator permissions, customs procedure, cargo controls and documentation before arrangements are confirmed."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "The "
+          },
+          {
+           "type": "link",
+           "text": "C-BRTA",
+           "href": "https://www.cbrta.co.za/permits"
+          },
+          {
+           "type": "text",
+           "text": " describes cross-border road-transport permits for operators under South Africa's framework. "
+          },
+          {
+           "type": "link",
+           "text": "SARS",
+           "href": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/transit/"
+          },
+          {
+           "type": "text",
+           "text": " describes transit through South Africa and the licensed-remover and document requirements for bonded transit. Other countries' requirements must be checked for the actual route; these sources do not establish one universal regional checklist."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "editorialLabel": "handover",
+       "heading": "Make the receiving end part of the plan.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Include the receiving contact, delivery-site access and unloading arrangements. Tell us who can resolve documentation or handover questions at each end, particularly where more than one organisation is involved."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "cta",
+       "heading": "Share both ends of the movement.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Send the collection and delivery points, cargo and required timing for review."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  },
+  {
+   "key": "safety",
+   "route": "/safety-compliance",
+   "hero": {
+    "eyebrow": "Safety & compliance",
+    "title": "Care starts before cargo moves.",
+    "intro": "A useful movement review brings the load, handling, equipment, documents and route into the same conversation. Regulated cargo is assessed before acceptance, and the relevant responsibilities need to be clear at every handover.",
+    "variant": "split-ivory",
+    "asset": "safety-inspection",
+    "actions": [
+     {
+      "label": "Request a quote",
+      "href": "/request-a-quote"
+     }
+    ]
+   },
+   "sections": [
+    {
+     "id": "checks",
+     "recipe": "four-checks-diagram",
+     "blocks": [
+      {
+       "editorialLabel": "four-checks",
+       "heading": "Four areas to clarify.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Cargo."
+          },
+          {
+           "type": "text",
+           "text": " Describe the goods accurately, including mass, dimensions, packaging and any temperature-sensitive, dangerous-goods or customs status."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Handling and equipment."
+          },
+          {
+           "type": "text",
+           "text": " Identify loading and unloading arrangements, lifting needs, load distribution, securing and site access. Suitability depends on the actual cargo and transport unit."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Documents and responsibilities."
+          },
+          {
+           "type": "text",
+           "text": " Identify the parties supplying cargo instructions, declarations, releases and completion evidence. Tell us which information is available and what is still outstanding."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Route and handovers."
+          },
+          {
+           "type": "text",
+           "text": " Share the exact locations, proposed timing and any terminal, border or site constraints that affect the movement."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "The "
+          },
+          {
+           "type": "link",
+           "text": "IMO/ILO/UNECE CTU Code",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": " explains the role of accurate cargo information, suitable units, load distribution and securing across the transport chain."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "editorialLabel": "role-check",
+       "heading": "Make the responsibility visible.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Ask who prepares the load, who supplies each required document, who authorises collection and who receives the cargo. If a responsibility is undecided, identify it in the enquiry so it can be resolved before arrangements are confirmed."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "regulated",
+     "recipe": "two-column-three",
+     "blocks": [
+      {
+       "editorialLabel": "regulated-cargo",
+       "heading": "Give the additional requirements a place in the brief.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Dangerous goods."
+          },
+          {
+           "type": "text",
+           "text": " Provide transport classification, packaging, quantity, safety data and emergency information for review against the applicable road and other modal requirements. See "
+          },
+          {
+           "type": "link",
+           "text": "Department of Transport guidance",
+           "href": "https://www.transport.gov.za/wp-content/uploads/2023/02/DOT-DG-REGULATION.pdf"
+          },
+          {
+           "type": "text",
+           "text": " and our Dangerous goods guide."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Bonded cargo."
+          },
+          {
+           "type": "text",
+           "text": " Clarify the customs procedure, declarant, licensed remover role and movement and completion documents. See "
+          },
+          {
+           "type": "link",
+           "text": "SARS remover guidance",
+           "href": "https://www.sars.gov.za/customs-and-excise/registration-licensing-and-accreditation/remover-of-goods/"
+          },
+          {
+           "type": "text",
+           "text": " and our Bonded & non-bonded cargo guide."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Reefer cargo."
+          },
+          {
+           "type": "text",
+           "text": " Supply written operating conditions, equipment details and the proposed power, monitoring and handover responsibilities. See "
+          },
+          {
+           "type": "link",
+           "text": "CTU Code temperature-control guidance",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": " and our Reefer containers guide."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "visibility",
+     "recipe": "navy-editorial",
+     "blocks": [
+      {
+       "editorialLabel": "visibility",
+       "heading": "Ask the team for a movement update.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Company vehicle tracking is monitored around the clock. Contact the team with your movement details or reference to discuss a status enquiry and the information available for your movement."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "documents",
+     "recipe": "editorial-two-column",
+     "blocks": [
+      {
+       "editorialLabel": "documents",
+       "heading": "Ask for the documents relevant to your movement.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Tell the team which company, carrier, equipment or cargo document you need and what it is required for. The applicable requirements and document availability will be confirmed for the enquiry."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "cta",
+       "heading": "Share the requirements early.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Include the cargo status, handling constraints and documents you already have with your route enquiry."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  },
+  {
+   "key": "resources",
+   "route": "/resources",
+   "hero": {
+    "eyebrow": "Resources",
+    "title": "Prepare the cargo. Clarify the next step.",
+    "intro": "Find practical planning guides, service information and confirmed company details in one place. Use them to prepare the conversation about your proposed movement.",
+    "variant": "split-ivory",
+    "asset": "resources-planning-desk",
+    "actions": [
+     {
+      "label": "Use the quote checklist",
+      "href": "/resources/quote-checklist"
+     }
+    ]
+   },
+   "sections": [
+    {
+     "id": "planning",
+     "recipe": "two-resource-links",
+     "blocks": [
+      {
+       "editorialLabel": "start",
+       "heading": "Start with your cargo brief.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Cargo planning guide."
+          },
+          {
+           "type": "text",
+           "text": " Work through the load, locations, handling, readiness, documents and special-cargo questions."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Quote checklist."
+          },
+          {
+           "type": "text",
+           "text": " Collect the details to include in a quote enquiry and identify estimates or outstanding information."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "library",
+     "recipe": "two-column-four",
+     "blocks": [
+      {
+       "editorialLabel": "cargo-guides",
+       "heading": "Find the relevant cargo guide.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Containerised deliveries; Break-bulk & consolidation; Reefer containers; Bonded & non-bonded cargo; Import & export coordination; Dangerous goods."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Each guide explains the information needed for that category. Include all the requirements that apply to your movement."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "editorialLabel": "company-information",
+       "heading": "Company information and useful answers.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Frequently asked questions."
+          },
+          {
+           "type": "text",
+           "text": " Service selection, coverage enquiries, quotes, documents and movement updates."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Company profile."
+          },
+          {
+           "type": "text",
+           "text": " Confirmed identity, service categories, equipment wording and the approved company-profile document."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Safety & compliance."
+          },
+          {
+           "type": "text",
+           "text": " Cargo, handling, document and route questions, with links to relevant public guidance."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Legal information."
+          },
+          {
+           "type": "text",
+           "text": " Read the website's legal information and access guidance."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "how",
+     "recipe": "navy-editorial",
+     "blocks": [
+      {
+       "editorialLabel": "official-guidance",
+       "heading": "Follow the relevant public guidance.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "For customs questions, start with "
+          },
+          {
+           "type": "link",
+           "text": "SARS goods declarations",
+           "href": "https://www.sars.gov.za/customs-and-excise/goods-declaration/"
+          },
+          {
+           "type": "text",
+           "text": ", "
+          },
+          {
+           "type": "link",
+           "text": "imports",
+           "href": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/imports/"
+          },
+          {
+           "type": "text",
+           "text": ", "
+          },
+          {
+           "type": "link",
+           "text": "exports",
+           "href": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/exports/"
+          },
+          {
+           "type": "text",
+           "text": " and "
+          },
+          {
+           "type": "link",
+           "text": "transit",
+           "href": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/transit/"
+          },
+          {
+           "type": "text",
+           "text": ". For cross-border road-transport permits under the South African framework, see "
+          },
+          {
+           "type": "link",
+           "text": "C-BRTA",
+           "href": "https://www.cbrta.co.za/permits"
+          },
+          {
+           "type": "text",
+           "text": ". "
+          },
+          {
+           "type": "link",
+           "text": "IMO",
+           "href": "https://www.imo.org/en/OurWork/Safety/Pages/Verification-of-the-gross-mass.aspx"
+          },
+          {
+           "type": "text",
+           "text": " explains packed-container VGM for sea carriage, and the "
+          },
+          {
+           "type": "link",
+           "text": "IMO/ILO/UNECE CTU Code",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": " provides cargo packing and securing guidance."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "The source links explain general requirements. The applicable procedure and arrangements are reviewed for the actual cargo and route."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "cta",
+       "heading": "Ready to share the details?",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Send the cargo brief, collection and delivery points, and timing required."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  },
+  {
+   "key": "faqs",
+   "route": "/faqs",
+   "hero": {
+    "eyebrow": "Frequently asked questions",
+    "title": "Useful answers before you enquire.",
+    "intro": "Find guidance on service selection, cargo information, regional enquiries and the next step. Cargo-specific arrangements are reviewed with the team.",
+    "variant": "ivory",
+    "asset": null,
+    "actions": []
+   },
+   "sections": [
+    {
+     "id": "services-cargo",
+     "recipe": "faq-group",
+     "blocks": [
+      {
+       "editorialLabel": "services-cargo",
+       "heading": "Services and cargo",
+       "nodes": [
+        {
+         "type": "heading",
+         "level": 3,
+         "text": "Which cargo services can I enquire about?"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Containerised deliveries, general break-bulk and consolidation, reefer containers, bonded and non-bonded cargo, import and export coordination, and dangerous goods. Include every requirement relevant to the load; service fit is assessed for the proposed movement."
+          }
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 3,
+         "text": "Can one movement involve more than one service?"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Yes. A reefer enquiry can also involve bonded status or an import/export handover. Include the container type, cargo conditions, customs status and handling needs together."
+          }
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 3,
+         "text": "What is needed for dangerous goods?"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Supply the transport classification, including UN number, proper shipping name, class or division and packing group where assigned, plus packaging, quantity and safety information. If classification is uncertain, obtain it from the supplier or a suitably qualified person. See our Dangerous goods guide and the "
+          },
+          {
+           "type": "link",
+           "text": "CTU Code",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": ", chapter 10. Acceptance follows cargo-specific review."
+          }
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 3,
+         "text": "What is needed for reefer cargo?"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Include the commodity, written operating conditions, controller set point, equipment details, route and handovers. Identify required power and monitoring arrangements and the contact responsible for instructions or deviations. See our Reefer containers guide and the "
+          },
+          {
+           "type": "link",
+           "text": "CTU Code",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 3,
+         "text": "What makes a bonded enquiry different?"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "The customs procedure, responsible declarant, licensed remover role and movement and completion documents need to be clear. "
+          },
+          {
+           "type": "link",
+           "text": "SARS",
+           "href": "https://www.sars.gov.za/customs-and-excise/registration-licensing-and-accreditation/remover-of-goods/"
+          },
+          {
+           "type": "text",
+           "text": " states that bonded road carriers must be licensed removers of goods in bond. A service enquiry does not establish who holds that role; it must be confirmed for the movement."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "coverage-routes",
+     "recipe": "faq-group",
+     "blocks": [
+      {
+       "editorialLabel": "coverage-routes",
+       "heading": "Coverage and routes",
+       "nodes": [
+        {
+         "type": "heading",
+         "level": 3,
+         "text": "Where does Dynamic Solvents focus?"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "South Africa and sub-Saharan Africa broadly, from a Cape Town base. Send exact collection and delivery locations. Service availability is subject to cargo, route and operational review."
+          }
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 3,
+         "text": "What should I include for a cross-border enquiry?"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Origin, destination, proposed transit countries if known, cargo description and status, importer/exporter or agent contacts, documentation readiness and required timing. Operator permissions and cargo controls must be checked for the actual route. "
+          },
+          {
+           "type": "link",
+           "text": "C-BRTA",
+           "href": "https://www.cbrta.co.za/permits"
+          },
+          {
+           "type": "text",
+           "text": " and "
+          },
+          {
+           "type": "link",
+           "text": "SARS transit guidance",
+           "href": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/transit/"
+          },
+          {
+           "type": "text",
+           "text": " provide the South African starting points."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "quotes-enquiries",
+     "recipe": "faq-group",
+     "blocks": [
+      {
+       "editorialLabel": "quotes-enquiries",
+       "heading": "Quotes and enquiries",
+       "nodes": [
+        {
+         "type": "heading",
+         "level": 3,
+         "text": "What is the minimum useful cargo brief?"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Your contact details; cargo description, quantity, packaging, dimensions and weight; collection and delivery points; ready date and delivery requirement; and any special cargo or handling conditions. State which details are still estimates or outstanding."
+          }
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 3,
+         "text": "Does an enquiry confirm a booking?"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "No. An enquiry or acknowledgement is not cargo acceptance, a binding quotation or a confirmed movement. Arrangements require written operational confirmation and any applicable service agreement."
+          }
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 3,
+         "text": "Can I enquire before all documents are ready?"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Explain what information is available, what remains outstanding and who will provide it. The team can clarify the next questions; acceptance and confirmed arrangements depend on the requirements of the movement."
+          }
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 3,
+         "text": "Can a transit time be confirmed from a country name?"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "An individual movement needs exact locations, cargo and equipment information, document readiness and handover requirements. Include the delivery timing you need so it can be assessed against the proposed route."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "documents-updates",
+     "recipe": "faq-group",
+     "blocks": [
+      {
+       "editorialLabel": "documents-updates",
+       "heading": "Documents and updates",
+       "nodes": [
+        {
+         "type": "heading",
+         "level": 3,
+         "text": "Who supplies customs information?"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Identify the importer or exporter, responsible declarant and clearing-agent contact in the brief. SARS sets registration/licensing and goods-declaration requirements, including exemptions under specific rules. Any customs service in your enquiry must be confirmed separately. See "
+          },
+          {
+           "type": "link",
+           "text": "SARS goods declarations",
+           "href": "https://www.sars.gov.za/customs-and-excise/goods-declaration/"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 3,
+         "text": "What is VGM for a sea export?"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Verified gross mass is the verified mass of the packed container. For ships to which SOLAS applies, the shipper provides it in time for the vessel stowage plan; it is a condition of loading and not a guarantee of loading. See "
+          },
+          {
+           "type": "link",
+           "text": "IMO guidance",
+           "href": "https://www.imo.org/en/OurWork/Safety/Pages/Verification-of-the-gross-mass.aspx"
+          },
+          {
+           "type": "text",
+           "text": " and confirm the relevant shipping line's cut-off."
+          }
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 3,
+         "text": "How do I request a compliance document or movement update?"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Contact the team with the cargo enquiry or movement reference and explain what you need. Company vehicle tracking is monitored around the clock; document availability and status information are coordinated with the team."
+          }
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 3,
+         "text": "When can I contact the team?"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Monday to Saturday, 08:00–17:00 SAST. Call 021 873 9008 or email info@dynamicsolvents.co.za. Urgent after-hours enquiries can be directed to WhatsApp 064 228 8544."
+          }
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 3,
+         "text": "Where can I find company information?"
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "The Company profile page contains confirmed company facts and a link to the approved profile document."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "cta",
+       "heading": "Need a cargo-specific answer?",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Send the requirements of your proposed movement so the next step can be clarified."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  },
+  {
+   "key": "profile",
+   "route": "/company-profile",
+   "hero": {
+    "eyebrow": "Company profile",
+    "title": "Dynamic Solvents at a glance.",
+    "intro": "A Cape Town-based freight company established in 2021, focused on cargo enquiries across South Africa and sub-Saharan Africa.",
+    "variant": "photo-light",
+    "asset": "profile-fleet",
+    "actions": [
+     {
+      "label": "Open company profile",
+      "href": "https://drive.google.com/file/d/1K3IZPls4PVwFxZejKd3itLHNHa8EHQLq/view"
+     },
+     {
+      "label": "Request a quote",
+      "href": "/request-a-quote"
+     }
+    ]
+   },
+   "sections": [
+    {
+     "id": "facts",
+     "recipe": "four-facts",
+     "blocks": [
+      {
+       "editorialLabel": "facts",
+       "heading": "Confirmed company information.",
+       "nodes": [
+        {
+         "type": "list",
+         "items": [
+          [
+           {
+            "type": "text",
+            "text": "Legal name: Dynamic Solvents (Pty) Ltd."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Established: 2021."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Registration: 2021/480980/07."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Public location: Cape Town, South Africa."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Regional focus: South Africa and sub-Saharan Africa, subject to cargo, route and operational review."
+           }
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "services",
+     "recipe": "service-grid",
+     "blocks": [
+      {
+       "editorialLabel": "cargo-services",
+       "heading": "Cargo services to enquire about.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Containerised deliveries; general break-bulk and consolidation; reefer containers; bonded and non-bonded cargo; import and export coordination; and dangerous-goods enquiries."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Use the service guides to prepare the load, handling, documentation and handover information needed for review. Service suitability is assessed for the proposed movement."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "equipment",
+     "recipe": "three-principles",
+     "blocks": [
+      {
+       "editorialLabel": "equipment",
+       "heading": "Match equipment to the movement.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "The company profile identifies flat-deck trailers, skeletal triaxles and heavy-duty trucks. Cargo dimensions, weight, securing, container requirements and site access shape the equipment review. The equipment suitable for an individual movement is confirmed through operational review."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "scope",
+     "recipe": "navy-editorial",
+     "blocks": [
+      {
+       "editorialLabel": "visibility",
+       "heading": "Coordinate a movement enquiry with the team.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Company vehicle tracking is monitored around the clock. Contact the team with the cargo enquiry or movement details to discuss the information available for your request."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "document",
+     "recipe": "document-panel",
+     "blocks": [
+      {
+       "editorialLabel": "document",
+       "heading": "Read the approved company profile.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Open the company's approved profile document for its supplied overview."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "contact",
+       "heading": "Contact details.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Telephone: 021 873 9008. Email: info@dynamicsolvents.co.za. WhatsApp and urgent after-hours enquiries: 064 228 8544. Hours: Monday to Saturday, 08:00–17:00 SAST."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "editorialLabel": "cta",
+       "heading": "Discuss your cargo requirement.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Share the cargo, locations and timing so the proposed movement can be reviewed."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  },
+  {
+   "key": "careers",
+   "route": "/careers",
+   "hero": {
+    "eyebrow": "Careers",
+    "title": "Care in the work. Clarity at every handover.",
+    "intro": "We value safety-minded, accountable people who communicate clearly. Published roles explain the work, location and requirements so you can decide whether to apply.",
+    "variant": "split-dark",
+    "asset": "careers-shift",
+    "actions": [
+     {
+      "label": "View opportunities",
+      "href": "#opportunities"
+     }
+    ]
+   },
+   "sections": [
+    {
+     "id": "values",
+     "recipe": "three-principles",
+     "blocks": [
+      {
+       "editorialLabel": "values",
+       "heading": "The approach we value.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Safety-minded."
+          },
+          {
+           "type": "text",
+           "text": " Take cargo, handling and workplace requirements seriously and ask when something needs clarification."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Accountable."
+          },
+          {
+           "type": "text",
+           "text": " Understand the task, the responsible people and the information needed at the next handover."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Clear communicators."
+          },
+          {
+           "type": "text",
+           "text": " Share accurate information, identify what is still unknown and help others understand the next step."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "opportunities",
+     "recipe": "live-careers",
+     "blocks": [
+      {
+       "editorialLabel": "opportunities",
+       "heading": "Current opportunities.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Empty state only, when the published-vacancy query is empty: No public vacancies are listed right now. Check back for future opportunities."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "With published vacancies: render the genuine role title, location, employment type and closing date from the vacancy record. Do not use invented roles as public opportunities."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "process",
+     "recipe": "three-numbered",
+     "blocks": [
+      {
+       "editorialLabel": "applying",
+       "heading": "When a vacancy is published.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Read the role."
+          },
+          {
+           "type": "text",
+           "text": " Check the responsibilities, location, requirements, closing date and application instructions."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Prepare the requested information."
+          },
+          {
+           "type": "text",
+           "text": " Follow the role's instructions and include the contact details and documents requested for the application."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Apply through the vacancy page."
+          },
+          {
+           "type": "text",
+           "text": " Use the application form for that published role. Follow the form's accepted file type and size when adding a CV."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "region",
+     "recipe": "navy-editorial",
+     "blocks": [
+      {
+       "editorialLabel": "regional-focus",
+       "heading": "A regional business. A role-specific location.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Dynamic Solvents' public freight focus is South Africa and sub-Saharan Africa. Each published vacancy will state the actual work location and requirements of that role."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "cta",
+       "heading": "Have a careers enquiry?",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Use the Contact form and select Careers. Applications for published roles follow the vacancy page's instructions."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  },
+  {
+   "key": "contact",
+   "route": "/contact",
+   "hero": {
+    "eyebrow": "Contact",
+    "title": "Let's clarify the next step.",
+    "intro": "Tell us what needs to move, ask about the information required for an enquiry or contact the team with an existing movement reference.",
+    "variant": "ivory",
+    "asset": null,
+    "actions": []
+   },
+   "sections": [
+    {
+     "id": "contact",
+     "recipe": "contact-form-split",
+     "blocks": [
+      {
+       "editorialLabel": "channels",
+       "heading": "Contact the team.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Public location: Cape Town, South Africa."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Hours: Monday to Saturday, 08:00–17:00 SAST."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Telephone: "
+          },
+          {
+           "type": "link",
+           "text": "021 873 9008",
+           "href": "tel:+27218739008"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Email: "
+          },
+          {
+           "type": "link",
+           "text": "info@dynamicsolvents.co.za",
+           "href": "mailto:info@dynamicsolvents.co.za"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "WhatsApp and urgent after-hours enquiries: "
+          },
+          {
+           "type": "link",
+           "text": "064 228 8544",
+           "href": "https://wa.me/27642288544"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "location",
+     "recipe": "photo-editorial",
+     "blocks": [
+      {
+       "editorialLabel": "location",
+       "heading": "Based in Cape Town. Focused on the region.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "We assess cargo enquiries across South Africa and sub-Saharan Africa. Service availability is subject to cargo, route and operational review."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "next",
+     "recipe": "three-numbered",
+     "blocks": [
+      {
+       "editorialLabel": "enquiry-type",
+       "heading": "Include the information that helps us respond.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Cargo or quote enquiry."
+          },
+          {
+           "type": "text",
+           "text": " Describe the goods, collection and delivery locations, cargo-ready date and required timing. Include special handling, temperature or regulated-cargo information. Use Request a quote when you have a cargo brief ready."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Movement update."
+          },
+          {
+           "type": "text",
+           "text": " Include the movement reference if available and explain the update or handover information you need."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Company or compliance document."
+          },
+          {
+           "type": "text",
+           "text": " Name the document or requirement, explain what it is needed for and include relevant cargo or route details."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Careers or partnership enquiry."
+          },
+          {
+           "type": "text",
+           "text": " Select the relevant enquiry type and describe the request. Applications for published roles follow the instructions on the vacancy page."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "quote",
+       "heading": "Have a cargo brief ready?",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Use the quote form to share the load, locations and timing in one enquiry."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  },
+  {
+   "key": "containerised",
+   "route": "/services/containerised",
+   "hero": {
+    "eyebrow": "Containerised deliveries",
+    "title": "A clear plan for every container handover.",
+    "intro": "Enquire about container movements between port, depot and customer handovers. Share the container, cargo and readiness details so collection and delivery requirements can be reviewed.",
+    "variant": "split-ivory",
+    "asset": "services-container",
+    "actions": [
+     {
+      "label": "Request a quote",
+      "href": "/request-a-quote"
+     },
+     {
+      "label": "All services",
+      "href": "/services"
+     }
+    ]
+   },
+   "sections": [
+    {
+     "id": "understand",
+     "recipe": "editorial-two-column",
+     "blocks": [
+      {
+       "editorialLabel": "explanation",
+       "heading": "Describe the container and the cargo.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Container size and type affect the movement, but they are only part of the brief. Tell us whether the container is loaded or empty, what the loaded cargo contains, its weight and what must happen at collection and delivery."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "For a loaded unit, accurate cargo description, mass and packing information help the responsible parties assess safe carriage. The "
+          },
+          {
+           "type": "link",
+           "text": "IMO/ILO/UNECE CTU Code",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": " sets out the information and responsibilities of consignors, packers, shippers and carriers."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "requirements",
+     "recipe": "two-column-four",
+     "blocks": [
+      {
+       "editorialLabel": "requirements",
+       "heading": "Prepare these details.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Container details."
+          },
+          {
+           "type": "text",
+           "text": " Size, type, number of units, loaded or empty status, container number if assigned, and relevant booking or release references. Identify any reefer, dangerous-goods or bonded requirements."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Cargo and mass."
+          },
+          {
+           "type": "text",
+           "text": " Goods description, packaging, cargo weight and the available container gross-mass information. Explain any heavy, unevenly distributed, fragile or unusual load."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Collection and delivery."
+          },
+          {
+           "type": "text",
+           "text": " Exact locations, responsible contacts, access restrictions, loading or unloading arrangements and whether the container will remain at the delivery point or require another handover."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Readiness and timing."
+          },
+          {
+           "type": "text",
+           "text": " The ready date, collection authority or release status, terminal or depot requirements, required delivery window and any empty-return instructions supplied by the relevant party."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "review",
+     "recipe": "navy-editorial",
+     "blocks": [
+      {
+       "editorialLabel": "handover",
+       "heading": "Clarify the next handover.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Identify who provides the release information, who confirms the collection slot, who receives the container and who supplies any return instructions. Share the latest information from the relevant shipping line, terminal, depot or customer rather than treating a transport instruction as proof that collection is ready."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "editorialLabel": "sea-export",
+       "heading": "If the container is being exported by sea.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "For packed containers on ships to which SOLAS applies, the shipper is responsible for providing verified gross mass in time for the vessel stowage plan. VGM is a condition of loading and does not itself guarantee loading. Identify who obtains and submits it and include the shipping line's required cut-off. See "
+          },
+          {
+           "type": "link",
+           "text": "IMO VGM guidance",
+           "href": "https://www.imo.org/en/OurWork/Safety/Pages/Verification-of-the-gross-mass.aspx"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "cta",
+       "heading": "Have the container details ready?",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Send the locations, references, cargo and readiness information for a movement review."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  },
+  {
+   "key": "break-bulk",
+   "route": "/services/break-bulk",
+   "hero": {
+    "eyebrow": "Break-bulk & consolidation",
+    "title": "Plan around the load and how it will be handled.",
+    "intro": "General break-bulk and consolidation enquiries start with each item's dimensions, weight, packaging and handling requirements. Tell us how the cargo is prepared and what is needed at collection and delivery.",
+    "variant": "split-ivory",
+    "asset": "services-breakbulk",
+    "actions": [
+     {
+      "label": "Request a quote",
+      "href": "/request-a-quote"
+     },
+     {
+      "label": "All services",
+      "href": "/services"
+     }
+    ]
+   },
+   "sections": [
+    {
+     "id": "understand",
+     "recipe": "editorial-two-column",
+     "blocks": [
+      {
+       "editorialLabel": "explanation",
+       "heading": "Individual items need individual detail.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "A load of crates, bundles, machinery or palletised goods can include items with different weights, shapes and handling needs. Provide an item list as well as the total load so equipment and loading arrangements can be reviewed against the actual cargo."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Where consolidation is requested, identify which goods may share a movement and disclose any conditions that affect compatibility, loading order or delivery sequence. The "
+          },
+          {
+           "type": "link",
+           "text": "CTU Code",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": " explains why load distribution, packaging and suitable securing arrangements matter."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "requirements",
+     "recipe": "two-column-four",
+     "blocks": [
+      {
+       "editorialLabel": "requirements",
+       "heading": "Prepare these details.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Load description."
+          },
+          {
+           "type": "text",
+           "text": " Goods description, item count, packaging, whether items are palletised or crated, and which items you would like consolidated. Photos or drawings can help explain an unusual item."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Dimensions and weight."
+          },
+          {
+           "type": "text",
+           "text": " Length, width and height of each item as presented for transport, item weights and total weight. State the measurement units and whether figures are measured or estimated. Identify an off-centre load if known."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Handling and securing."
+          },
+          {
+           "type": "text",
+           "text": " Lifting points, loading and unloading arrangements, lifting equipment available, stackability, fragile surfaces and any supplied handling instructions. Tell us who will prepare the load and the proposed securing arrangement."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Locations and timing."
+          },
+          {
+           "type": "text",
+           "text": " Exact addresses, site contacts, entrance and unloading constraints, readiness, delivery windows and any required loading or delivery sequence."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "review",
+     "recipe": "navy-editorial",
+     "blocks": [
+      {
+       "editorialLabel": "load-fit",
+       "heading": "Flag unusual size or mass early.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Oversized or unusually heavy cargo needs a specific assessment; a general break-bulk enquiry does not establish that suitable equipment or permits are available. In the Western Cape, abnormal-load permit requirements depend on the size and nature of the load or vehicle, and applications may involve other road authorities. See "
+          },
+          {
+           "type": "link",
+           "text": "Western Cape abnormal-load guidance",
+           "href": "https://www.westerncape.gov.za/mobility/service/permits-abnormal-loads-and-vehicles"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "editorialLabel": "handling",
+       "heading": "Agree who does what at each end.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Clarify who supplies loading equipment, who unloads, which people supervise the handover and what access information the carrier needs. The "
+          },
+          {
+           "type": "link",
+           "text": "CTU Code",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": " advises checking unit suitability, cargo distribution and securing; the final arrangement must suit the load and applicable transport requirements."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "cta",
+       "heading": "Share the load list.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Include the item measurements, weights, packaging and handling details with your route enquiry."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  },
+  {
+   "key": "reefer",
+   "route": "/services/reefer",
+   "hero": {
+    "eyebrow": "Reefer containers",
+    "title": "Temperature-sensitive cargo needs precise instructions.",
+    "intro": "Share the cargo conditions, reefer details, readiness and handover requirements so the proposed movement can be reviewed. The operating conditions and responsibilities need to be clear across the journey.",
+    "variant": "split-ivory",
+    "asset": "services-reefer",
+    "actions": [
+     {
+      "label": "Request a quote",
+      "href": "/request-a-quote"
+     },
+     {
+      "label": "All services",
+      "href": "/services"
+     }
+    ]
+   },
+   "sections": [
+    {
+     "id": "understand",
+     "recipe": "editorial-two-column",
+     "blocks": [
+      {
+       "editorialLabel": "explanation",
+       "heading": "Conditions travel with the cargo brief.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Reefer containers are designed for cargo under temperature control. The required conditions depend on the commodity and the equipment; a container size alone does not describe them. The "
+          },
+          {
+           "type": "link",
+           "text": "CTU Code",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": " distinguishes temperature-controlled cargo requirements, and "
+          },
+          {
+           "type": "link",
+           "text": "Maersk's reefer guide",
+           "href": "https://www.maersk.com/logistics-explained/transportation-and-freight/2025/03/06/reefer-containers"
+          },
+          {
+           "type": "text",
+           "text": " explains the role of airflow and cargo conditions."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Provide the written instructions supplied by the cargo owner or responsible specialist. State the controller set point in degrees Celsius and identify any cargo-temperature, humidity, ventilation or atmosphere requirements that apply. Do not substitute a general product description for those instructions."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "requirements",
+     "recipe": "two-column-four",
+     "blocks": [
+      {
+       "editorialLabel": "requirements",
+       "heading": "Prepare these details.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Cargo and conditions."
+          },
+          {
+           "type": "text",
+           "text": " Commodity, packaging, quantity, required set point, loading condition and any permitted temperature limits or other operating instructions supplied for the cargo."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Container and equipment."
+          },
+          {
+           "type": "text",
+           "text": " Size, type, container number if assigned, reefer specifications and any available inspection or equipment-readiness information. State whether additional power equipment has been requested."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Power and monitoring."
+          },
+          {
+           "type": "text",
+           "text": " Identify who supplies power during road transit and each handover, what monitoring or records are required, and the contact responsible for responding to an alarm or deviation. These arrangements are reviewed for the proposed movement."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Handling and timing."
+          },
+          {
+           "type": "text",
+           "text": " Loading and unloading arrangements, door-opening or handling constraints, exact locations, cargo-ready date and collection and delivery windows."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "review",
+     "recipe": "navy-editorial",
+     "blocks": [
+      {
+       "editorialLabel": "handovers",
+       "heading": "Plan the interfaces as well as the road leg.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Include the loading point, any terminal or depot handover and the receiving site in the brief. Ask who verifies the operating instructions, who receives the unit and who takes responsibility at each handover."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "The "
+          },
+          {
+           "type": "link",
+           "text": "CTU Code",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": " calls for agreed temperatures to be communicated and monitored where applicable. The required record, monitoring method and response arrangements should be agreed for the movement before acceptance."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "cta",
+       "heading": "Send the conditions with the route.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Include the written cargo instructions and reefer details with your enquiry so equipment and handover suitability can be reviewed."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  },
+  {
+   "key": "bonded",
+   "route": "/services/bonded",
+   "hero": {
+    "eyebrow": "Bonded & non-bonded cargo",
+    "title": "Clarify the customs status before the movement.",
+    "intro": "Tell us the cargo's current customs status, proposed procedure and available release information. Documentation, carriage responsibilities and handovers are reviewed before arrangements are confirmed.",
+    "variant": "split-ivory",
+    "asset": "services-bonded",
+    "actions": [
+     {
+      "label": "Request a quote",
+      "href": "/request-a-quote"
+     },
+     {
+      "label": "All services",
+      "href": "/services"
+     }
+    ]
+   },
+   "sections": [
+    {
+     "id": "understand",
+     "recipe": "editorial-two-column",
+     "blocks": [
+      {
+       "editorialLabel": "explanation",
+       "heading": "Customs status changes the planning questions.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Bonded or transit movements concern customs-controlled goods under the relevant procedure, including movements where duties and VAT are temporarily suspended. SARS distinguishes national transit between customs-controlled areas from international transit through South Africa. See "
+          },
+          {
+           "type": "link",
+           "text": "SARS transit guidance",
+           "href": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/transit/"
+          },
+          {
+           "type": "text",
+           "text": " and "
+          },
+          {
+           "type": "link",
+           "text": "goods-declaration guidance",
+           "href": "https://www.sars.gov.za/customs-and-excise/goods-declaration/"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "For non-bonded enquiries, share the current release status and applicable cargo controls rather than assuming that no documents are required."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "requirements",
+     "recipe": "two-column-four",
+     "blocks": [
+      {
+       "editorialLabel": "requirements",
+       "heading": "Prepare these details.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Status and procedure."
+          },
+          {
+           "type": "text",
+           "text": " Bonded, transit or non-bonded status; current location; intended destination; and the customs procedure or release information supplied by the importer, exporter or clearing agent."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Responsible parties."
+          },
+          {
+           "type": "text",
+           "text": " Importer or exporter details, clearing-agent contact and the party responsible for the customs declaration. For bonded road carriage, identify the licensed remover responsible for the movement."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Movement documents."
+          },
+          {
+           "type": "text",
+           "text": " Available declaration, release and movement references; documents required to accompany the load; and any customs-controlled handover or seal instructions."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Completion evidence."
+          },
+          {
+           "type": "text",
+           "text": " Identify who provides and retains the relevant arrival or export evidence and resolves any outstanding acquittal requirement. Include the receiving party, timing and record contacts."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "review",
+     "recipe": "navy-editorial",
+     "blocks": [
+      {
+       "editorialLabel": "licensed-role",
+       "heading": "Establish the carriage role.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "SARS states that carriers transporting bonded cargo to, from or through South Africa by road must be licensed as removers of goods in bond. A bonded enquiry therefore needs the carriage role and documentation arrangements to be confirmed for the actual movement. See "
+          },
+          {
+           "type": "link",
+           "text": "SARS remover-of-goods guidance",
+           "href": "https://www.sars.gov.za/customs-and-excise/registration-licensing-and-accreditation/remover-of-goods/"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "editorialLabel": "transit",
+       "heading": "Prepare for the required records.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "SARS transit guidance describes a customs road freight manifest and the processed declaration accompanying the vehicle, together with records required for the movement. SARS also explains the importance of proof of export where duties and taxes are suspended. Ask the responsible declarant which documents and completion evidence apply to your cargo. See "
+          },
+          {
+           "type": "link",
+           "text": "transit",
+           "href": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/transit/"
+          },
+          {
+           "type": "text",
+           "text": " and "
+          },
+          {
+           "type": "link",
+           "text": "goods declarations",
+           "href": "https://www.sars.gov.za/customs-and-excise/goods-declaration/"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "cta",
+       "heading": "Start with the cargo status.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Send the route, customs status and responsible-party details with your cargo enquiry."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  },
+  {
+   "key": "import-export",
+   "route": "/services/import-export",
+   "hero": {
+    "eyebrow": "Import & export coordination",
+    "title": "Bring the next port handover into focus.",
+    "intro": "Import and export enquiries connect cargo readiness, container details, documents and several responsible parties. Tell us which movement is required and what still needs to be confirmed at the next handover.",
+    "variant": "split-ivory",
+    "asset": "services-import-export",
+    "actions": [
+     {
+      "label": "Request a quote",
+      "href": "/request-a-quote"
+     },
+     {
+      "label": "All services",
+      "href": "/services"
+     }
+    ]
+   },
+   "sections": [
+    {
+     "id": "understand",
+     "recipe": "editorial-two-column",
+     "blocks": [
+      {
+       "editorialLabel": "import",
+       "heading": "For an import collection.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Provide the container or cargo references, port or depot, delivery address and current release and collection information. Identify the importer and clearing-agent contacts, any outstanding customs or other-agency requirement, and the party confirming terminal availability and the collection window."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "SARS explains that import clearance may involve checking the goods declaration and supporting documents, examination where necessary and other government departments. The documents and release conditions depend on the actual goods. See "
+          },
+          {
+           "type": "link",
+           "text": "SARS imports guidance",
+           "href": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/imports/"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "editorialLabel": "export",
+       "heading": "For an export delivery.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Provide the booking information, required equipment, cargo-ready location, intended terminal or depot handover and the latest cut-offs supplied by the relevant party. State who packs the container, supplies the export documents, obtains VGM where required and confirms that the delivery handover is ready."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "For packed containers on ships to which SOLAS applies, the shipper supplies VGM in time for the stowage plan. VGM does not guarantee loading. See "
+          },
+          {
+           "type": "link",
+           "text": "IMO VGM guidance",
+           "href": "https://www.imo.org/en/OurWork/Safety/Pages/Verification-of-the-gross-mass.aspx"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "requirements",
+     "recipe": "two-column-four",
+     "blocks": [
+      {
+       "editorialLabel": "requirements",
+       "heading": "Prepare these details.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Movement direction."
+          },
+          {
+           "type": "text",
+           "text": " Import or export, requested road movement, port or depot involvement and the next handover."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Container and cargo."
+          },
+          {
+           "type": "text",
+           "text": " Size and type, container number if known, cargo description, quantity, weight, packaging and special conditions."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Readiness and documents."
+          },
+          {
+           "type": "text",
+           "text": " Booking, release and collection references; cargo-ready status; declarations or permits still outstanding; and the responsible contact for each item."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Route and timing."
+          },
+          {
+           "type": "text",
+           "text": " Exact collection and delivery locations, site access, latest handover windows and cut-offs, and the party supplying that timing information."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "review",
+     "recipe": "navy-editorial",
+     "blocks": [
+      {
+       "editorialLabel": "responsibilities",
+       "heading": "Keep transport and customs responsibilities clear.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "SARS assigns declaration obligations to importers, exporters and their appropriately registered or licensed agents, with exemptions under specific rules. Identify the declarant and clearing-agent contact in the brief. Any customs service or additional coordination scope must be confirmed for the enquiry. See "
+          },
+          {
+           "type": "link",
+           "text": "SARS goods-declaration guidance",
+           "href": "https://www.sars.gov.za/customs-and-excise/goods-declaration/"
+          },
+          {
+           "type": "text",
+           "text": " and "
+          },
+          {
+           "type": "link",
+           "text": "export guidance",
+           "href": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/exports/"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "editorialLabel": "deadlines",
+       "heading": "Share the source of each deadline.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Include the latest terminal, shipping-line or depot instruction with any collection, gate-in or return deadline. Tell us whether timing is fixed or still to be confirmed and who can clarify a change."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "cta",
+       "heading": "Tell us the next handover.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Share the direction, references, readiness, route and timing so the proposed movement can be reviewed."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  },
+  {
+   "key": "dangerous-goods",
+   "route": "/services/dangerous-goods",
+   "hero": {
+    "eyebrow": "Dangerous goods",
+    "title": "Cargo information first. Acceptance after review.",
+    "intro": "Disclose dangerous-goods classification, packaging, quantity and safety information before a movement is considered. The cargo, equipment, route and applicable requirements are assessed for the proposed movement.",
+    "variant": "split-ivory",
+    "asset": "services-dangerous",
+    "actions": [
+     {
+      "label": "Request a quote",
+      "href": "/request-a-quote"
+     },
+     {
+      "label": "All services",
+      "href": "/services"
+     }
+    ]
+   },
+   "sections": [
+    {
+     "id": "understand",
+     "recipe": "editorial-two-column",
+     "blocks": [
+      {
+       "editorialLabel": "classification",
+       "heading": "Use the transport classification supplied for the goods.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "A product or trade name alone does not give the information needed for dangerous-goods transport. Provide the UN number, proper shipping name, class or division, subsidiary risks and packing group where assigned, together with quantity and package details. The "
+          },
+          {
+           "type": "link",
+           "text": "CTU Code",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": " lists these core transport-information items and distinguishes requirements by mode and journey."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "If you are unsure whether the goods are classified for transport, ask the supplier or a suitably qualified person for the correct information before submitting the movement as ordinary cargo."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "requirements",
+     "recipe": "two-column-four",
+     "blocks": [
+      {
+       "editorialLabel": "requirements",
+       "heading": "Prepare these details.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Transport identification."
+          },
+          {
+           "type": "text",
+           "text": " UN number, proper shipping name, class or division, subsidiary hazards and packing group where applicable. Identify any additional commodity-specific transport conditions."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Safety and emergency information."
+          },
+          {
+           "type": "text",
+           "text": " Current safety data sheet, any available dangerous-goods declaration or transport emergency information, and the responsible supplier or technical contact. These are separate items in the cargo review."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Packaging and quantity."
+          },
+          {
+           "type": "text",
+           "text": " Number and type of packages, total quantity, gross weight and the condition of the packaging. Disclose damaged packaging, leaking goods, mixed loads and any proposed consolidation."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Route and handovers."
+          },
+          {
+           "type": "text",
+           "text": " Exact collection and delivery locations, site contacts, handling arrangements, ready date and required delivery timing. Identify any sea leg, border crossing or other transport mode."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "review",
+     "recipe": "navy-editorial",
+     "blocks": [
+      {
+       "editorialLabel": "review",
+       "heading": "Review the whole movement.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "South African dangerous-goods road transport falls within the National Road Traffic Act and its regulations, with incorporated SANS standards covering matters such as identification, packaging, operational requirements and emergency information. Driver training, vehicle suitability and documentation form part of the applicable requirements. See the "
+          },
+          {
+           "type": "link",
+           "text": "Department of Transport's framework guidance",
+           "href": "https://www.transport.gov.za/wp-content/uploads/2023/02/DOT-DG-REGULATION.pdf"
+          },
+          {
+           "type": "text",
+           "text": " and its "
+          },
+          {
+           "type": "link",
+           "text": "driver and vehicle presentation",
+           "href": "https://www.labour.gov.za/DocumentCenter/Publications/Occupational%20Health%20and%20Safety/MHI%20Conference%202024%20-%20Presentations/Transport%20of%20dangerous%20goods%20by%20road_%20National%20Raods%20Traffic%20Act%20Regulations%20and%20SANS%20Codes%20Driver%20and%20vehicle%20requirements.pdf"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "The review must identify which requirements apply to the actual goods, quantities, equipment, route and transport modes. A general service description does not establish acceptance of a class or commodity."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "editorialLabel": "packing",
+       "heading": "Information and package condition matter.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "The "
+          },
+          {
+           "type": "link",
+           "text": "CTU Code",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": " describes the consignor's responsibilities for correct classification, packaging and marking under the applicable requirements, and warns against damaged packages and incompatible goods being packed together. Share the relevant information and constraints early so suitability can be reviewed before arrangements are confirmed."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "cta",
+       "heading": "Send the complete cargo information.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Include classification, quantity, packaging, safety documents and route details with the enquiry. A form submission starts the review; it does not confirm dangerous-goods acceptance."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  },
+  {
+   "key": "cargo-guide",
+   "route": "/resources/cargo-planning-guide",
+   "hero": {
+    "eyebrow": "Cargo planning guide",
+    "title": "Build a brief that connects the movement.",
+    "intro": "Work through the cargo, route, handling, readiness and document questions before you enquire. The aim is a clear picture of what needs to move and what remains to be confirmed.",
+    "variant": "ivory",
+    "asset": null,
+    "actions": [
+     {
+      "label": "Use the quote checklist",
+      "href": "/resources/quote-checklist"
+     }
+    ]
+   },
+   "sections": [
+    {
+     "id": "cargo",
+     "recipe": "guide-step",
+     "blocks": [
+      {
+       "editorialLabel": "cargo",
+       "heading": "1. Describe the goods as they will travel.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "List the goods, number of items or units and packaging. For individual pieces, provide length, width, height and weight for each item, plus total weight. State the units and whether figures are measured or estimated. For a container, include size, type, loaded or empty status and available mass information."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Flag fragility, stackability, unusual shape, off-centre weight, temperature conditions or regulated status. Accurate cargo and mass information supports equipment and packing decisions; the "
+          },
+          {
+           "type": "link",
+           "text": "CTU Code",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": " sets out the relevant responsibilities across the transport chain."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "route",
+     "recipe": "guide-step",
+     "blocks": [
+      {
+       "editorialLabel": "locations",
+       "heading": "2. Define collection and delivery.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Provide exact locations and separate contacts for collection and receiving. Include site opening hours, vehicle access, loading space and any appointment or handover requirement."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Identify ports, depots and borders involved. For cross-border enquiries, include origin, destination and any proposed transit countries if known. Operator permissions, customs procedures and cargo controls are checked against the actual route; "
+          },
+          {
+           "type": "link",
+           "text": "C-BRTA",
+           "href": "https://www.cbrta.co.za/permits"
+          },
+          {
+           "type": "text",
+           "text": " and "
+          },
+          {
+           "type": "link",
+           "text": "SARS transit guidance",
+           "href": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/transit/"
+          },
+          {
+           "type": "text",
+           "text": " explain the South African framework."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "handling",
+     "recipe": "guide-step",
+     "blocks": [
+      {
+       "editorialLabel": "handling",
+       "heading": "3. Explain how the load will be handled.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Identify who loads and unloads, equipment available at each end, lifting or handling instructions, and any site constraint. Explain how goods are packaged and whether a proposed consolidation or delivery sequence affects access to the load."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Load distribution, securing and unit suitability need to suit the goods and transport conditions. The "
+          },
+          {
+           "type": "link",
+           "text": "CTU Code",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": " provides technical guidance; it does not replace the applicable road or cargo regulations. Flag oversized or unusually heavy pieces early. "
+          },
+          {
+           "type": "link",
+           "text": "Western Cape guidance",
+           "href": "https://www.westerncape.gov.za/mobility/service/permits-abnormal-loads-and-vehicles"
+          },
+          {
+           "type": "text",
+           "text": " explains that abnormal-load permits depend on load or vehicle size and nature."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "timing",
+     "recipe": "guide-step",
+     "blocks": [
+      {
+       "editorialLabel": "timing",
+       "heading": "4. Separate readiness from the deadline.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "State when cargo can be collected, when delivery is required and which appointments or handovers are fixed. Identify any release, inspection, document or preparation task still outstanding and the contact responsible for it."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "For terminal, depot or shipping-line deadlines, include the latest instruction and its source. If timing is provisional, say so. Explain the customer's delivery requirement without assuming a transit time from distance or a country name."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "documentation",
+     "recipe": "guide-step",
+     "blocks": [
+      {
+       "editorialLabel": "documents",
+       "heading": "5. Identify the records and the responsible parties.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Tell us the cargo's customs status and who provides the relevant declaration, release, permit or other record. For imports, SARS describes checks against supporting documents such as invoices, bills of lading, certificates of origin and permits; the actual documents depend on the goods. See "
+          },
+          {
+           "type": "link",
+           "text": "SARS imports",
+           "href": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/imports/"
+          },
+          {
+           "type": "text",
+           "text": ", "
+          },
+          {
+           "type": "link",
+           "text": "exports",
+           "href": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/exports/"
+          },
+          {
+           "type": "text",
+           "text": " and "
+          },
+          {
+           "type": "link",
+           "text": "goods declarations",
+           "href": "https://www.sars.gov.za/customs-and-excise/goods-declaration/"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "For bonded or transit cargo, identify the licensed-remover role, accompanying movement documents and the party responsible for completion or export evidence. See "
+          },
+          {
+           "type": "link",
+           "text": "SARS remover guidance",
+           "href": "https://www.sars.gov.za/customs-and-excise/registration-licensing-and-accreditation/remover-of-goods/"
+          },
+          {
+           "type": "text",
+           "text": " and "
+          },
+          {
+           "type": "link",
+           "text": "transit guidance",
+           "href": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/transit/"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "For a packed container exported by sea on a ship to which SOLAS applies, identify who obtains and supplies VGM and the relevant cut-off. See "
+          },
+          {
+           "type": "link",
+           "text": "IMO VGM guidance",
+           "href": "https://www.imo.org/en/OurWork/Safety/Pages/Verification-of-the-gross-mass.aspx"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "editorialLabel": "special-cargo",
+       "heading": "6. Add the cargo-specific information.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Reefer."
+          },
+          {
+           "type": "text",
+           "text": " Written conditions, controller set point, commodity, loading condition, container and equipment information, and the required power, monitoring and handover responsibilities. Use the Reefer containers guide. "
+          },
+          {
+           "type": "link",
+           "text": "CTU Code",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": " and "
+          },
+          {
+           "type": "link",
+           "text": "primary reefer guidance",
+           "href": "https://www.maersk.com/logistics-explained/transportation-and-freight/2025/03/06/reefer-containers"
+          },
+          {
+           "type": "text",
+           "text": " explain the general considerations."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Dangerous goods."
+          },
+          {
+           "type": "text",
+           "text": " Supplier-confirmed transport classification, UN number, proper shipping name, class or division, subsidiary risk and packing group where assigned; packaging, quantities and safety and emergency information. Use the Dangerous goods guide. See "
+          },
+          {
+           "type": "link",
+           "text": "CTU Code chapter 10",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": " and "
+          },
+          {
+           "type": "link",
+           "text": "Department of Transport guidance",
+           "href": "https://www.transport.gov.za/wp-content/uploads/2023/02/DOT-DG-REGULATION.pdf"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Bonded or cross-border."
+          },
+          {
+           "type": "text",
+           "text": " Current cargo procedure, importer/exporter and agent contacts, licensed carriage role where required, document readiness and completion evidence. Use the Bonded cargo and Coverage guides. See "
+          },
+          {
+           "type": "link",
+           "text": "SARS",
+           "href": "https://www.sars.gov.za/customs-and-excise/registration-licensing-and-accreditation/remover-of-goods/"
+          },
+          {
+           "type": "text",
+           "text": " and "
+          },
+          {
+           "type": "link",
+           "text": "C-BRTA",
+           "href": "https://www.cbrta.co.za/permits"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "example",
+     "recipe": "navy-example-brief",
+     "blocks": [
+      {
+       "editorialLabel": "example",
+       "heading": "Bring the information into one brief.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Illustrative brief — not a customer case or a confirmed movement:"
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "\"We need to enquire about eight crated machine components from [exact collection location] to [exact delivery location]. The attached item list gives measured dimensions and weights in metres and kilograms. Total gross cargo weight is [weight]. The goods are [confirmed cargo status and classification]. Loading is by [arrangement] and the receiving site will unload by [arrangement]. Collection contact: [contact]. Receiving contact: [contact]. The cargo-ready date is [date]; delivery is requested by [date/window]. Access constraints are [details]. Documents available: [list]. Outstanding information: [list and responsible party].\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "editorialLabel": "next",
+       "heading": "Mark what is still unknown.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "If a measurement is estimated or a document is still outstanding, identify it clearly. A useful early enquiry distinguishes known information from questions that need to be resolved for acceptance."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "These questions support a cargo conversation. The applicable requirements and arrangements are confirmed for the individual cargo and route."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "cta",
+       "heading": "Turn the brief into an enquiry.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Use the quote checklist, then submit the cargo, location and timing details for review."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  },
+  {
+   "key": "quote-checklist",
+   "route": "/resources/quote-checklist",
+   "hero": {
+    "eyebrow": "Quote checklist",
+    "title": "Collect the details for a useful enquiry.",
+    "intro": "Use this list to prepare your cargo brief, then submit it through the quote form. Mark estimates and outstanding information clearly; the checklist is guidance, not a separate booking form.",
+    "variant": "ivory",
+    "asset": null,
+    "actions": [
+     {
+      "label": "Request a quote",
+      "href": "/request-a-quote"
+     }
+    ]
+   },
+   "sections": [
+    {
+     "id": "contact",
+     "recipe": "static-checklist",
+     "blocks": [
+      {
+       "editorialLabel": "contact",
+       "heading": "Your contact details.",
+       "nodes": [
+        {
+         "type": "list",
+         "items": [
+          [
+           {
+            "type": "text",
+            "text": "Name and company making the enquiry."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Email and telephone number for follow-up."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Collection contact and receiving contact, if different."
+           }
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cargo",
+     "recipe": "static-checklist",
+     "blocks": [
+      {
+       "editorialLabel": "cargo",
+       "heading": "Your cargo.",
+       "nodes": [
+        {
+         "type": "list",
+         "items": [
+          [
+           {
+            "type": "text",
+            "text": "Goods description, quantity and number of items or units."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Packaging, stackability and any fragile or unusual items."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Item length, width, height and weight; total weight; measurement units."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Which dimensions or weights are measured and which are estimates."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "For containers: size, type, loaded or empty status, unit count and container/reference numbers if available."
+           }
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "locations",
+     "recipe": "static-checklist",
+     "blocks": [
+      {
+       "editorialLabel": "locations",
+       "heading": "Collection and delivery.",
+       "nodes": [
+        {
+         "type": "list",
+         "items": [
+          [
+           {
+            "type": "text",
+            "text": "Exact locations and responsible contacts."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Site access, opening hours, loading space and appointment requirements."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Loading and unloading arrangements and equipment available."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Port, terminal, depot or border involvement."
+           }
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "timing",
+     "recipe": "static-checklist",
+     "blocks": [
+      {
+       "editorialLabel": "timing",
+       "heading": "Readiness and required timing.",
+       "nodes": [
+        {
+         "type": "list",
+         "items": [
+          [
+           {
+            "type": "text",
+            "text": "Cargo-ready date and requested delivery date or window."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Latest fixed handover, collection or terminal cut-off supplied by the responsible party."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Releases, documents or preparation still outstanding and who provides them."
+           }
+          ],
+          [
+           {
+            "type": "text",
+            "text": "Source of any port, depot or shipping-line deadline."
+           }
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "additional",
+     "recipe": "static-checklist",
+     "blocks": [
+      {
+       "editorialLabel": "special",
+       "heading": "Additional information when it applies.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Reefer cargo."
+          },
+          {
+           "type": "text",
+           "text": " Commodity, written operating conditions and controller set point; container specifications; power and monitoring requirements; handover contacts. See the Reefer containers guide and "
+          },
+          {
+           "type": "link",
+           "text": "CTU Code",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Dangerous goods."
+          },
+          {
+           "type": "text",
+           "text": " UN number, proper shipping name, class or division, subsidiary risks and packing group where assigned; quantity and package details; safety data sheet and available declaration or emergency information. See the Dangerous goods guide and "
+          },
+          {
+           "type": "link",
+           "text": "CTU Code chapter 10",
+           "href": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Bonded cargo."
+          },
+          {
+           "type": "text",
+           "text": " Customs status and intended procedure, declarant or agent contact, licensed-remover role, available movement documents and completion-evidence responsibility. See the Bonded cargo guide and "
+          },
+          {
+           "type": "link",
+           "text": "SARS",
+           "href": "https://www.sars.gov.za/customs-and-excise/registration-licensing-and-accreditation/remover-of-goods/"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Import or export."
+          },
+          {
+           "type": "text",
+           "text": " Movement direction, booking and release references, terminal or depot handover, latest cut-offs and VGM responsibility where applicable to a sea export. See Import & export coordination and "
+          },
+          {
+           "type": "link",
+           "text": "IMO guidance",
+           "href": "https://www.imo.org/en/OurWork/Safety/Pages/Verification-of-the-gross-mass.aspx"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "strong",
+           "text": "Cross-border or unusual load."
+          },
+          {
+           "type": "text",
+           "text": " Origin, destination and proposed transit countries if known; cargo controls and document contacts; unusual dimensions or weight and site restrictions. See Coverage, "
+          },
+          {
+           "type": "link",
+           "text": "C-BRTA",
+           "href": "https://www.cbrta.co.za/permits"
+          },
+          {
+           "type": "text",
+           "text": " and "
+          },
+          {
+           "type": "link",
+           "text": "Western Cape abnormal-load guidance",
+           "href": "https://www.westerncape.gov.za/mobility/service/permits-abnormal-loads-and-vehicles"
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "expectations",
+     "recipe": "navy-editorial",
+     "blocks": [
+      {
+       "editorialLabel": "expectations",
+       "heading": "An enquiry starts the review.",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Submission is not a booking, binding quotation or cargo acceptance. Rates, equipment, route, timing and requirements need written operational confirmation."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    },
+    {
+     "id": "cta",
+     "recipe": "cta-band",
+     "blocks": [
+      {
+       "editorialLabel": "cta",
+       "heading": "Have the details ready?",
+       "nodes": [
+        {
+         "type": "paragraph",
+         "children": [
+          {
+           "type": "text",
+           "text": "Send the cargo brief for assessment and identify anything still to be confirmed."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "keepExistingLinks": true,
+     "specializedRenderer": "FAQ paired heading/answer; service guides retain service rows; form/live overrides retain existing contracts."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+PASS real delayed navigation, threshold, one-shot hold and commit release
+PASS fast public navigation skips presentation
+PASS full artwork requires unavailable-main fixture and bounds to compact while real pending remains
+PASS readiness interrupts the sequence
+PASS rapid cross-link cancellation preserves latest token
+PASS same-route cancellation releases ownership and stale work stays cancelled
+PASS overlapping same-Link requests preserve native navigation without ambiguous decoration
+PASS reduced motion keeps genuine pending with static artwork
+PASS save-data keeps genuine pending with static artwork
+PASS essential choices, preferences, Escape, footer reopen and persisted return at 1440px
+PASS essential choices, preferences, Escape, footer reopen and persisted return at 390px
+PASS compact navigation immediately tucks and then restores unchosen notice
+PASS disabled storage falls back to memory across public navigation
+PASS invalid or expired choice is not accepted
+PASS invalid or expired choice is not accepted
+PASS invalid or expired choice is not accepted
+PASS public form feedback takes priority over unchosen cookie notice without submission
+PASS no JavaScript preserves server content and Cookie settings policy fallback
+{"result":"passed","checks":18,"pageErrors":0}

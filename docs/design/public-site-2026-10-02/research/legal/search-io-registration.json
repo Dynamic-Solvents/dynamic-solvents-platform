@@ -1,0 +1,45 @@
+{
+  "research_date": "2026-10-02",
+  "tool": "Firecrawl firecrawl_search",
+  "query": "information officer registration guidance responsibilities 55 POPIA",
+  "includeDomains": [
+    "inforegulator.org.za"
+  ],
+  "result": {
+    "agent_hints": [
+      "The connected Firecrawl account is low on credits. Let the user know they should add more credits.",
+      "All 4 web results are excerpts only (#1 \"https://inforegulator.org.za/popia/\", #2 \"https://inforegulator.org.za/portal-posts/\", #3 \"https://inforegulator.org.za/wp-content/uploads/2025/07/Guidance_Note_on_Information_Officers_.pdf\" and 1 more). If you need more than an excerpt, use firecrawl_scrape with {\"url\":\"<one of these URLs>\",\"formats\":[\"markdown\"]}. Retrieve only needed pages; do not re-scrape results that already contain the required content."
+    ],
+    "success": true,
+    "data": {
+      "web": [
+        {
+          "url": "https://inforegulator.org.za/popia/",
+          "title": "Who makes an application to process Special Personal Information? -",
+          "description": "## Who should be registered as an Information Officer?\nInformation Officers of public and private bodies must designate and/or delegate any power or duty to Deputy Information Officers, as necessary to make the body as accessible as reasonably possible.\n\n## Registering Information Officers\nThe Information Officers are required, in terms of Section 55(2) of POPIA, to take up their duties only after being registered with the Regulator.\n\n### Your duties as the Information officer\nSection 55(1) of POPIA sets out the duties and responsibilities of an Information Officer which include the following:-\n\n- the encouragement of compliance by the Body with the conditions for the lawful processing of personal information.\n- an Information Officer may develop a policy on how employees should implement the eight (8) conditions for the lawful processing of personal information or consider issuing a circular in the case of provincial and national departments;\n- dealing with requests made to the Body pursuant to POPIA.\n- working with the Regulator in relation to investigations conducted pursuant to Chapter 6 of POPIA in relation to the body\n- ensuring compliance by a body with the provisions of POPIA\n\n## POPIA prescribes the eight (8) conditions for the lawful processing of personal information by or for a responsible party. These conditions are not applicable to the processing of personal information to the extent that such processing is exempted in terms of section 37 or 38, from one or more of the conditions concerned in relation to such processing.\n1. **What are the duties of an Information Officer?** An information officer is the person who is responsible for ensuring that a responsible party complies with POPIA. An information officer of a responsible party (or body) must: a) encourage compliance with conditions for the lawful processing of personal information, b) deal with requests made pursuant to POPIA c) work with the Regulator in relation to investigations and/or assessments conducted . d) ensure compliance by the responsible party with the provisions of POPIA, e) develop, implement and monitor a compliance framework, f) ensure that a personal information impact assessment is done to ensure that adequate measures and standards exist, g) develop, monitor, maintain and make available a PAIA manual, h) develop internal measures and adequate systems to process requests for access to information, i) ensure that internal awareness sessions are conducted. These responsibilities are set out in [section 55 of POPIA](https://popia.co.za/section-55-duties-and-responsibilities-of-information-officer/) and in the [POPIA Regulations](https://inforegulator.org.za/wp-content/uploads/2020/07/20181214-gg42110-rg10897-gon1383-POPIA-Regulations-1.pdf).",
+          "position": 1
+        },
+        {
+          "url": "https://inforegulator.org.za/portal-posts/",
+          "title": "Portal - - Information Regulator",
+          "description": "Public and Private bodies are required to register with the Information Regulator their Information Officers as outlined in  section 55 of POPIA\n\nThe Information Officers are required, in terms of Section 55(2) of POPIA, to take up their duties only after being registered with the Regulator.\n\n**Your duties as the Information officer**\n\nSection 55(1) of POPIA sets out the duties and responsibilities of an Information Officer which include the following:-\n\n- ensuring compliance by a body with the provisions of POPIA",
+          "position": 2
+        },
+        {
+          "url": "https://inforegulator.org.za/wp-content/uploads/2025/07/Guidance_Note_on_Information_Officers_.pdf",
+          "title": "[PDF] GUIDANCE NOTE ON INFORMATION OFFICERS AND DEPUTY ...",
+          "description": "# OFFICERS AND DEPUTY INFORMATION OFFICERS\n## 2. INTRODUCTION\nSection 55(2) of POPIA, to take up their duties only after being registered with the\n\nThe Information Officers referred to in section 55(1) of POPIA are the same\n\n## 3. PURPOSE\n3.2. registration of Information Officers with the Information Regulator;\n\n## 4. LIABILITIES\nrecommendation to the Regulator necessary or incidental to any action that should be\n\n## b) processing of information on criminal behaviour or on unlawful or objectionable conduct on behalf of third parties;\nhave to register to perform their duties and responsibilities in terms of POPIA.\n\n6.8 It is a duty of the responsible party to ensure that the Information Officer is registered",
+          "position": 3
+        },
+        {
+          "url": "https://inforegulator.org.za/",
+          "title": "Information Regulator",
+          "description": "# Registration of Information  Officers\nIn accordance with the stipulations laid out in Section 55 of the Protection of Personal Information Act 4 of 2013 (POPIA), Information Officers must assume their duties only after the responsible party has registered them with the Regulator.",
+          "position": 4
+        }
+      ]
+    },
+    "id": "01a0fccb-22e4-717c-b2b7-1fd60c59b481",
+    "creditsUsed": 2
+  }
+}

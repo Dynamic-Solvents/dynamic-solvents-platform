@@ -1,0 +1,162 @@
+{
+  "date": "2026-10-03",
+  "visualResult": "passed",
+  "typecheck": "passed",
+  "lint": {
+    "errors": 0,
+    "warnings": 11
+  },
+  "tests": {
+    "ui": 43,
+    "domain": 66,
+    "driver": 7,
+    "phaseGates": 15,
+    "coverageSuite": 74,
+    "rendered": 9,
+    "productionSmoke": 5
+  },
+  "coverage": {
+    "lines": 92.67,
+    "statements": 92.67,
+    "branches": 84.47,
+    "functions": 96.1,
+    "threshold": 80
+  },
+  "browser": {
+    "responsiveCases": 232,
+    "destinations": 29,
+    "viewportWidths": [
+      320,
+      360,
+      390,
+      768,
+      844,
+      1024,
+      1440
+    ],
+    "viewports": [
+      [
+        360,
+        800
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        320,
+        720
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        1440,
+        1200
+      ]
+    ],
+    "zoomCases": 28,
+    "zoomMechanism": "Chrome tabs.setZoom(2), DPR2, innerWidth720, visual scale1 and CSS zoom1",
+    "formCases": 4,
+    "motionCases": 10,
+    "consentLoadingChecks": 18,
+    "navigationLegalCases": 30,
+    "horizontalOverflow": 0,
+    "pageErrors": 0,
+    "hostingCookieFocusedCases": 3
+  },
+  "legal": {
+    "documents": 6,
+    "sections": 45,
+    "revision": "2026-10-03",
+    "officialLinksChecked": 6,
+    "unresolved": [
+      "legal address",
+      "Information Officer designation/contact/registration",
+      "retention schedule",
+      "request ownership and complete processor/transfer arrangements"
+    ],
+    "hostingSecurityCookie": "__cf_bm observed in live response; HttpOnly/Secure, observed 30-minute expiry; official Cloudflare documentation checked200"
+  },
+  "deferred": {
+    "team": "Source and six null records retained; route404 and excluded from navigation/sitemap",
+    "careers": "Existing published queries and states preserved; no roles created"
+  },
+  "security": {
+    "runtimeAuditVulnerabilities": 0,
+    "fullAuditHighEntries": 8,
+    "fullAuditDistinctAdvisories": 1,
+    "remainingAdvisory": "GHSA-vfj7-8cjw-p6xm",
+    "scope": "Unpatched braces build-tool stack exhaustion; no braces, micromatch or fast-glob text found in compiled Worker/client modules",
+    "ciAuditGate": "Full dependency-audit gate remains failing; no threshold weakened or incompatible force downgrade"
+  },
+  "integration": {
+    "runtimeOrganizationSetting": "Corrected; revision3",
+    "databaseChecks": [
+      "Contact intake",
+      "Quote intake",
+      "Idempotent replay",
+      "Conflicting replay",
+      "One notification per enquiry",
+      "Leased claims",
+      "Failed-provider retry",
+      "Fixture rollback"
+    ],
+    "recordsLeftByFixture": 0,
+    "provider": "Resend",
+    "senderDomainStatus": "verified; tracking disabled; eu-west-1",
+    "testRecipient": "gerrardlewu@gmail.com",
+    "testSender": "notifications@notify.dynamicsolvents.co.za",
+    "providerReceipts": [
+      {
+        "kind": "contact",
+        "id": "01a10290-b731-77c5-9d4c-73283c8fd310",
+        "status": "delivered"
+      },
+      {
+        "kind": "quote",
+        "id": "01a10290-b994-72ff-9a4b-351e131aa0e5",
+        "status": "delivered"
+      }
+    ],
+    "deliveryScope": "Two explicitly authorised connector delivery tests; not a claim of end-to-end Site/worker/staff delivery",
+    "remaining": [
+      "authenticated staging retrieval and session/private-upload acceptance",
+      "notification worker invocation/configuration and monitoring verification; no pg_cron/pg_net or invocation Vault entries; no Edge logs in inspected window"
+    ],
+    "previousTestRecipient": "admin@dynamicsolvents.co.za",
+    "previousProviderReceipts": [
+      {
+        "kind": "contact",
+        "id": "01a10274-b5ba-778e-b2c4-7f60cbb28572",
+        "status": "delivered"
+      },
+      {
+        "kind": "quote",
+        "id": "01a10274-b78d-7c7e-bb7d-96f491b91942",
+        "status": "delivered"
+      }
+    ],
+    "approvedTestAccountExists": true
+  },
+  "publicProfile": {
+    "driveFile": "1K3IZPls4PVwFxZejKd3itLHNHa8EHQLq",
+    "anonymousStatus": 401,
+    "permissions": "Owner permission only reported by Drive",
+    "treatment": "Working email request CTA; approved original document preserved and sharing unchanged"
+  },
+  "deployment": "pending"
+}

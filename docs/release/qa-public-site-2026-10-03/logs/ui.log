@@ -1,0 +1,55 @@
+
+> site-creator-vinext-starter@0.1.0 test:ui
+> node --test tests/operations-ui.test.mjs tests/operations-phase-one-contract.test.mjs tests/public-refinements.test.mjs tests/portal-access-contract.test.mjs tests/transnet-automation-contract.test.mjs tests/auth-contract.test.mjs tests/enquiry-contract.test.mjs tests/media-assets.test.mjs
+
+✔ login uses password auth and does not expose public registration (15.215446ms)
+✔ operations checks the user and active membership on the server (4.189162ms)
+✔ staff invitations use the verified administrator gate and reserved generation command (14.669999ms)
+✔ proxy refreshes Supabase auth only for private routes (4.763228ms)
+✔ legacy staff-login route redirects to the public login route (1.08542ms)
+✔ auth migrations extend roles and keep invitation records server-only (1.62833ms)
+✔ public forms submit to the server and expose accessible status (10.486913ms)
+✔ enquiry endpoint is compatible with Worker Web Crypto (4.466521ms)
+✔ enquiry migration denies anonymous table access and grants staff read access (6.486513ms)
+✔ the previous public media catalogue remains intact (27.579336ms)
+✔ the approved photo masters are unchanged and unique (448.462201ms)
+✔ responsive AVIF and WebP exports use the approved native dimensions and owners (366.057787ms)
+✔ each truck image retains its approved branded scene and every route gets its own art (4.464109ms)
+✔ legacy video assets remain available without being used by the new public home (2.485852ms)
+✔ phase-one migration keeps operational writes behind transactional commands (48.074114ms)
+✔ operations API verifies staff and uses bounded service commands (6.666783ms)
+✔ operations workspace requires server-verified staff membership (49.140698ms)
+✔ operations workspace exposes the phase-one job workflow (5.154108ms)
+✔ job queue filtering, pagination and detail reads stay inside the active staff organization (4.372796ms)
+✔ reviewed commands prevent duplicates and refresh stale versions (2.652437ms)
+✔ portal administrators receive the bounded staff invitation surface (2.058918ms)
+✔ operations styles provide responsive and reduced-motion behavior (1.835421ms)
+✔ workspace shell keeps identity in the sidebar and supports a keyboard-safe mobile drawer (2.416287ms)
+✔ client and driver destinations use role-specific workspace identities (2.803071ms)
+✔ high-impact controls use the server-derived workspace capabilities (2.726668ms)
+✔ movement reports stay scoped to the selected job and source decisions have labelled reasons (4.24975ms)
+✔ client access uses a separate organization boundary and safe projections (59.247935ms)
+✔ passwordless invitations store entitlement but no bearer token (10.995396ms)
+✔ phone-only drivers are separated from staff identities (16.10291ms)
+✔ approved public-site source supplies all 23 full page templates (36.925914ms)
+✔ navigation and footer cover every approved public destination (8.151606ms)
+✔ transparent navigation retains readable contrast and responsive controls (2.739556ms)
+✔ each truck photograph is owned by one approved route and retains the genuine logo (5.52844ms)
+✔ Team remains six empty profile records until real names, roles, biographies and portraits arrive (2.489049ms)
+✔ public metadata describes South Africa and sub-Saharan Africa without narrowing the region (2.89616ms)
+✔ form layouts keep the existing enquiry payload and protected application flow (1.569492ms)
+✔ public design CSS has the approved tokens, breakpoints and reduced-motion fallback (1.726512ms)
+✔ expanded legal documents keep truthful status and stable structured reading (37.445419ms)
+✔ keeps external events append-only and provider-neutral (34.63128ms)
+✔ keeps database event vocabulary aligned with the canonical TypeScript contract (1.602443ms)
+✔ keeps readiness service-only and direct status updates fail-closed (0.862924ms)
+✔ creates readiness artifacts atomically with fixed acknowledgement timing (0.49392ms)
+✔ protects integration tables with RLS and restricted grants (0.597642ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3305.937581

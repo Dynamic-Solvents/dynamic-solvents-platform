@@ -1,0 +1,115 @@
+{
+  "liveCommit": "bc15fd59b7fe2bb6df3f629754805ae0b5ef27a9",
+  "localBase": "5661d61",
+  "changes": [
+    {
+      "file": "app/about/page.tsx",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "app/careers/[id]/CareerApplicationForm.tsx",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "app/careers/[id]/page.tsx",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "app/careers/page.tsx",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "app/company-profile/page.tsx",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "app/contact/page.tsx",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "app/enquiry-form.tsx",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "app/faqs/page.tsx",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "app/industries/page.tsx",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "app/layout.tsx",
+      "decision": "conflict requires targeted reconciliation",
+      "conflictFile": "/tmp/ds-public-merge/app_layout.tsx.conflict"
+    },
+    {
+      "file": "app/legal/[document]/page.tsx",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "app/login/page.tsx",
+      "decision": "preserve current invitation, recovery, session and safe-return behavior"
+    },
+    {
+      "file": "app/motion-effects.tsx",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "app/not-found.module.css",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "app/page.tsx",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "app/request-a-quote/page.tsx",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "app/resources/page.tsx",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "app/safety-compliance/page.tsx",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "app/services/page.tsx",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "app/site-components.tsx",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "design-qa.md",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "package-lock.json",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "package.json",
+      "decision": "preserve live tests/scripts and add approved missing scripts/dependencies"
+    },
+    {
+      "file": "tests/media-assets.test.mjs",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "tests/production-smoke.spec.mjs",
+      "decision": "three-way merge preserved both updates"
+    },
+    {
+      "file": "tests/public-refinements.test.mjs",
+      "decision": "approved change applied; live baseline unchanged"
+    },
+    {
+      "file": "tests/rendered-html.test.mjs",
+      "decision": "three-way merge preserved both updates"
+    }
+  ]
+}

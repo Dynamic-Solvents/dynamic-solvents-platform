@@ -1,0 +1,3941 @@
+{
+  "status": "Design approved 2026-10-02. Implement the approved specifications after Implement Plan; preserve existing functional contracts.",
+  "direction": "Trade, with clarity",
+  "facts": {
+    "company": "Dynamic Solvents (Pty) Ltd",
+    "established": 2021,
+    "registration": "2021/480980/07",
+    "location": "Cape Town, South Africa",
+    "region": "South Africa and sub-Saharan Africa",
+    "availability": "Subject to cargo, route and operational review.",
+    "telephone": "021 873 9008",
+    "telephoneHref": "tel:+27218739008",
+    "email": "info@dynamicsolvents.co.za",
+    "emailHref": "mailto:info@dynamicsolvents.co.za",
+    "whatsapp": "064 228 8544",
+    "whatsappHref": "https://wa.me/27642288544",
+    "hours": "Monday to Saturday, 08:00–17:00 SAST"
+  },
+  "nav": {
+    "company": [
+      {
+        "label": "About Dynamic Solvents",
+        "href": "/about"
+      },
+      {
+        "label": "Meet the team",
+        "href": "/meet-the-team"
+      },
+      {
+        "label": "Careers",
+        "href": "/careers"
+      },
+      {
+        "label": "Company profile",
+        "href": "/company-profile"
+      }
+    ],
+    "services": {
+      "overview": {
+        "label": "Services overview",
+        "href": "/services"
+      },
+      "groups": [
+        {
+          "label": "Cargo services",
+          "links": [
+            {
+              "label": "Containerised deliveries",
+              "href": "/services/containerised",
+              "description": "Port, depot and customer movements."
+            },
+            {
+              "label": "Break-bulk & consolidation",
+              "href": "/services/break-bulk",
+              "description": "Plan around dimensions, handling and the load."
+            },
+            {
+              "label": "Reefer containers",
+              "href": "/services/reefer",
+              "description": "Review temperature-sensitive cargo requirements."
+            }
+          ]
+        },
+        {
+          "label": "Cargo status & handovers",
+          "links": [
+            {
+              "label": "Bonded & non-bonded cargo",
+              "href": "/services/bonded",
+              "description": "Assess the route, status and documentation."
+            },
+            {
+              "label": "Import & export coordination",
+              "href": "/services/import-export",
+              "description": "Prepare for the next port handover."
+            },
+            {
+              "label": "Dangerous goods",
+              "href": "/services/dangerous-goods",
+              "description": "Cargo assessed before acceptance."
+            }
+          ]
+        }
+      ],
+      "support": [
+        {
+          "label": "Who we help",
+          "href": "/industries"
+        },
+        {
+          "label": "Safety & compliance",
+          "href": "/safety-compliance"
+        }
+      ]
+    },
+    "resources": {
+      "overview": {
+        "label": "Resources overview",
+        "href": "/resources"
+      },
+      "groups": [
+        {
+          "label": "Plan a movement",
+          "links": [
+            {
+              "label": "Cargo planning guide",
+              "href": "/resources/cargo-planning-guide",
+              "description": "Understand the cargo and route brief."
+            },
+            {
+              "label": "Quote checklist",
+              "href": "/resources/quote-checklist",
+              "description": "Collect the details for an enquiry."
+            },
+            {
+              "label": "Frequently asked questions",
+              "href": "/faqs",
+              "description": "Find useful answers and next steps."
+            }
+          ]
+        },
+        {
+          "label": "Company information",
+          "links": [
+            {
+              "label": "Company profile",
+              "href": "/company-profile",
+              "description": "Confirmed company facts and profile."
+            },
+            {
+              "label": "PAIA access guidance",
+              "href": "/legal/paia",
+              "description": "Interim guidance for record requests."
+            }
+          ]
+        }
+      ]
+    },
+    "coverage": {
+      "label": "Coverage",
+      "href": "/coverage"
+    },
+    "contact": {
+      "label": "Contact",
+      "href": "/contact"
+    },
+    "login": {
+      "label": "Login",
+      "href": "/login"
+    },
+    "primary": {
+      "label": "Request a quote",
+      "href": "/request-a-quote"
+    }
+  },
+  "footer": {
+    "summary": "Freight services for containerised, break-bulk, reefer and regulated cargo across South Africa and sub-Saharan Africa.",
+    "company": [
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Meet the team",
+        "href": "/meet-the-team"
+      },
+      {
+        "label": "Careers",
+        "href": "/careers"
+      }
+    ],
+    "explore": [
+      {
+        "label": "Services",
+        "href": "/services"
+      },
+      {
+        "label": "Who we help",
+        "href": "/industries"
+      },
+      {
+        "label": "Coverage",
+        "href": "/coverage"
+      },
+      {
+        "label": "Safety",
+        "href": "/safety-compliance"
+      }
+    ],
+    "resources": [
+      {
+        "label": "Cargo planning guide",
+        "href": "/resources/cargo-planning-guide"
+      },
+      {
+        "label": "Quote checklist",
+        "href": "/resources/quote-checklist"
+      },
+      {
+        "label": "FAQs",
+        "href": "/faqs"
+      },
+      {
+        "label": "Company profile",
+        "href": "/company-profile"
+      },
+      {
+        "label": "PAIA",
+        "href": "/legal/paia"
+      }
+    ],
+    "legal": [
+      {
+        "label": "Privacy",
+        "href": "/legal/privacy"
+      },
+      {
+        "label": "Terms",
+        "href": "/legal/terms"
+      },
+      {
+        "label": "POPIA",
+        "href": "/legal/popia"
+      },
+      {
+        "label": "Cookies",
+        "href": "/legal/cookies"
+      },
+      {
+        "label": "Accessibility",
+        "href": "/legal/accessibility"
+      }
+    ],
+    "copyright": "© 2026 Dynamic Solvents (Pty) Ltd. · 2021/480980/07"
+  },
+  "services": [
+    {
+      "number": 16,
+      "key": "containerised",
+      "route": "/services/containerised",
+      "title": "Containerised deliveries",
+      "headline": "A clear plan for every container handover.",
+      "asset": "services-container",
+      "summary": "Port, depot and customer movements.",
+      "intro": "Prepare the container, collection, delivery and handover details so the movement can be reviewed around its actual requirements.",
+      "explanation": "Container movements connect port, depot and customer handovers. Container size and type, readiness, access and collection or delivery requirements shape the brief.",
+      "requirements": [
+        {
+          "title": "Container details",
+          "body": "Size, type, quantity and relevant reference details."
+        },
+        {
+          "title": "Collection & delivery",
+          "body": "Port or depot involvement, exact locations and site access."
+        },
+        {
+          "title": "Cargo & handling",
+          "body": "Cargo description, weight and loading or unloading requirements."
+        },
+        {
+          "title": "Timing & readiness",
+          "body": "Cargo-ready date, required delivery timing and handover constraints."
+        }
+      ],
+      "considerations": "Confirm who coordinates the collection or delivery handover and what information must be ready. Container movement availability is subject to cargo, route and operational review.",
+      "legacyOverviewId": "containerised"
+    },
+    {
+      "number": 17,
+      "key": "break-bulk",
+      "route": "/services/break-bulk",
+      "title": "Break-bulk & consolidation",
+      "headline": "Plan around the load, not just the route.",
+      "asset": "services-breakbulk",
+      "summary": "Plan around dimensions, handling and the load.",
+      "intro": "General break-bulk and consolidation enquiries start with the cargo's dimensions, weight, packaging and handling requirements.",
+      "explanation": "Cargo that moves as individual items, crates, bundles or consolidated loads needs a clear description of its physical requirements. Tell us how the load is prepared and how it will be handled at each end.",
+      "requirements": [
+        {
+          "title": "Load description",
+          "body": "Cargo type, item count, packaging and whether the load is consolidated."
+        },
+        {
+          "title": "Dimensions & weight",
+          "body": "Measurements and weight for each item and the total load."
+        },
+        {
+          "title": "Handling & securement",
+          "body": "Loading, unloading, lifting or access requirements to review."
+        },
+        {
+          "title": "Locations & timing",
+          "body": "Collection and delivery points, readiness and required delivery timing."
+        }
+      ],
+      "considerations": "Equipment and handling arrangements depend on the actual load. Disclose any unusual dimensions, fragile items or site constraints before arrangements are confirmed.",
+      "legacyOverviewId": "bulk"
+    },
+    {
+      "number": 18,
+      "key": "reefer",
+      "route": "/services/reefer",
+      "title": "Reefer containers",
+      "headline": "Temperature-sensitive cargo starts with precise requirements.",
+      "asset": "services-reefer",
+      "summary": "Review temperature-sensitive cargo requirements.",
+      "intro": "Share the cargo, required conditions, reefer specifications and timing so the team can assess the movement.",
+      "explanation": "A reefer enquiry needs more than collection and delivery addresses. The required cargo conditions, container details, readiness and handling requirements all form part of the review.",
+      "requirements": [
+        {
+          "title": "Cargo & conditions",
+          "body": "Cargo description and the required temperature or other conditions."
+        },
+        {
+          "title": "Reefer specifications",
+          "body": "Container size, equipment details and operating requirements."
+        },
+        {
+          "title": "Handling & readiness",
+          "body": "Loading, unloading, cargo-ready date and handover requirements."
+        },
+        {
+          "title": "Route & timing",
+          "body": "Exact locations, transit expectations and required delivery timing."
+        }
+      ],
+      "considerations": "Required conditions and equipment suitability must be reviewed before acceptance. Do not assume a cold-chain guarantee or a particular reefer configuration from a general service description.",
+      "legacyOverviewId": "reefer"
+    },
+    {
+      "number": 19,
+      "key": "bonded",
+      "route": "/services/bonded",
+      "title": "Bonded & non-bonded cargo",
+      "headline": "Clarify the cargo status before the movement.",
+      "asset": "services-bonded",
+      "summary": "Assess the route, status and documentation.",
+      "intro": "Identify the cargo's bonded status and documentation requirements at the start of the enquiry.",
+      "explanation": "Bonded and non-bonded movements have different documentation and handover requirements. Tell us the cargo status, origin, destination and relevant customs or release information so the request can be assessed.",
+      "requirements": [
+        {
+          "title": "Cargo status",
+          "body": "Whether the cargo is bonded or non-bonded and its current status."
+        },
+        {
+          "title": "Documentation",
+          "body": "Relevant customs, release and movement information to review."
+        },
+        {
+          "title": "Handover points",
+          "body": "Collection, delivery, port or depot involvement and responsibilities."
+        },
+        {
+          "title": "Timing & cargo",
+          "body": "Description, quantity, weight, readiness and required delivery timing."
+        }
+      ],
+      "considerations": "Bonded status does not itself confirm route or cargo acceptance. Documentation and operational requirements must be clarified before arrangements are confirmed.",
+      "legacyOverviewId": "bonded"
+    },
+    {
+      "number": 20,
+      "key": "import-export",
+      "route": "/services/import-export",
+      "title": "Import & export coordination",
+      "headline": "Prepare for the next port handover.",
+      "asset": "services-import-export",
+      "summary": "Prepare for the next port handover.",
+      "intro": "Bring together container details, cargo readiness, collection or delivery points, and the information needed for a port handover.",
+      "explanation": "Import and export enquiries involve several handover points. A clear brief identifies what is ready, where the container must move and which parties coordinate the required information.",
+      "requirements": [
+        {
+          "title": "Movement direction",
+          "body": "Import or export and the relevant port or depot handover."
+        },
+        {
+          "title": "Container & cargo",
+          "body": "Container size and type, cargo description, quantity and weight."
+        },
+        {
+          "title": "Readiness & documents",
+          "body": "Cargo readiness, release or collection information and responsibilities."
+        },
+        {
+          "title": "Route & timing",
+          "body": "Delivery or collection locations, required dates and handover constraints."
+        }
+      ],
+      "considerations": "Port requirements, documents and responsibilities need review. General coordination information is not a promise of customs clearance or guaranteed port timings.",
+      "legacyOverviewId": "import-export"
+    },
+    {
+      "number": 21,
+      "key": "dangerous-goods",
+      "route": "/services/dangerous-goods",
+      "title": "Dangerous goods",
+      "headline": "Cargo information first. Acceptance after review.",
+      "asset": "services-dangerous",
+      "summary": "Cargo assessed before acceptance.",
+      "intro": "Disclose the cargo classification, packaging, quantity and relevant safety information before a dangerous-goods movement is considered.",
+      "explanation": "Dangerous-goods enquiries require a cargo-specific assessment of information, equipment, route and regulatory requirements. Provide a complete description and relevant documentation at the start.",
+      "requirements": [
+        {
+          "title": "Classification",
+          "body": "Cargo name, classification and UN number where applicable."
+        },
+        {
+          "title": "Safety information",
+          "body": "Relevant safety data and documents required for the cargo review."
+        },
+        {
+          "title": "Packaging & quantity",
+          "body": "Packaging type, quantity, weight and handling requirements."
+        },
+        {
+          "title": "Route & timing",
+          "body": "Collection and delivery locations, readiness and required delivery timing."
+        }
+      ],
+      "considerations": "A form submission does not confirm cargo acceptance. Dangerous-goods movements require operational and regulatory review before arrangements are confirmed.",
+      "legacyOverviewId": "dangerous"
+    }
+  ],
+  "pages": [
+    {
+      "number": 1,
+      "key": "home",
+      "route": "/",
+      "hero": {
+        "eyebrow": "South Africa + sub-Saharan Africa",
+        "title": "Built for trade across sub-Saharan Africa.",
+        "intro": "Containerised, break-bulk, reefer and regulated cargo. Planned around your route, your cargo and your delivery requirements.",
+        "variant": "photo-light",
+        "asset": "home-road-hero",
+        "actions": [
+          {
+            "label": "Request a quote",
+            "href": "/request-a-quote"
+          },
+          {
+            "label": "Explore services",
+            "href": "/services"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "capabilities",
+          "layout": "three-inline",
+          "heading": "",
+          "body": [],
+          "items": [
+            {
+              "title": "Cape Town based",
+              "body": "Established in 2021 and based in Cape Town, South Africa."
+            },
+            {
+              "title": "Sub-Saharan Africa focus",
+              "body": "Cargo enquiries across South Africa and sub-Saharan Africa."
+            },
+            {
+              "title": "Cargo-led planning",
+              "body": "Every enquiry starts with cargo, route and delivery requirements."
+            }
+          ],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "story",
+          "layout": "split-photo-right",
+          "heading": "Your cargo. A clear path forward.",
+          "body": [
+            "We help importers, exporters and procurement teams plan cargo movements across South Africa and sub-Saharan Africa.",
+            "Every enquiry starts with what needs to move, where it needs to go and when. Cargo, route, handling and documentation requirements shape the next steps."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "About Dynamic Solvents",
+              "href": "/about"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "services",
+          "layout": "service-grid",
+          "heading": "Services for the way you move.",
+          "body": [],
+          "items": [],
+          "links": [
+            {
+              "label": "Explore all services",
+              "href": "/services"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "coverage",
+          "layout": "navy-split-diagram",
+          "heading": "Across borders. Around your requirements.",
+          "body": [
+            "From a South African collection point to a cross-border delivery enquiry, the movement starts with a route and cargo review. Share the origin, destination and required timing so we can assess the request.",
+            "Service availability is subject to cargo, route and operational review."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Explore our coverage",
+              "href": "/coverage"
+            }
+          ],
+          "motion": "cargo-plan"
+        },
+        {
+          "id": "process",
+          "layout": "three-numbered",
+          "heading": "From brief to next steps.",
+          "body": [],
+          "items": [
+            {
+              "title": "Share your cargo brief",
+              "body": "Tell us the cargo type, quantity, collection and delivery points, and timing."
+            },
+            {
+              "title": "Review the requirements",
+              "body": "We assess service fit, handling, documentation and the proposed route."
+            },
+            {
+              "title": "Confirm the next steps",
+              "body": "Discuss the movement plan and any information still required before arrangements are confirmed."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "people",
+          "layout": "three-principles",
+          "heading": "People who take care of the details.",
+          "body": [
+            "Clear communication, practical planning and accountability support every enquiry."
+          ],
+          "items": [
+            {
+              "title": "Know the cargo",
+              "body": "Listen, ask the right questions and focus on what needs to move."
+            },
+            {
+              "title": "Clarify the route",
+              "body": "Review collection, delivery, handling and documentation requirements."
+            },
+            {
+              "title": "Keep the next step clear",
+              "body": "Communicate what is required before arrangements are confirmed."
+            }
+          ],
+          "links": [
+            {
+              "label": "Meet the team",
+              "href": "/meet-the-team"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "resources",
+          "layout": "two-resource-links",
+          "heading": "Prepare a better cargo brief.",
+          "body": [],
+          "items": [
+            {
+              "title": "Cargo planning guide",
+              "body": "Work through cargo, route, handling and documentation questions."
+            },
+            {
+              "title": "Quote checklist",
+              "body": "Collect the details that help us assess your request."
+            }
+          ],
+          "links": [
+            {
+              "label": "Cargo planning guide",
+              "href": "/resources/cargo-planning-guide"
+            },
+            {
+              "label": "Quote checklist",
+              "href": "/resources/quote-checklist"
+            },
+            {
+              "label": "Browse resources",
+              "href": "/resources"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Have a movement in mind?",
+          "body": [
+            "Start with the cargo. We will help clarify the next steps."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ],
+      "secondaryAsset": "home-terminal-story",
+      "heroHeight": 760
+    },
+    {
+      "number": 2,
+      "key": "about",
+      "route": "/about",
+      "hero": {
+        "eyebrow": "About Dynamic Solvents",
+        "title": "A regional focus. A practical approach.",
+        "intro": "Established in 2021 and based in Cape Town, Dynamic Solvents helps customers assess cargo movements across South Africa and sub-Saharan Africa.",
+        "variant": "split-dark",
+        "asset": "about-operations",
+        "actions": [
+          {
+            "label": "Meet the team",
+            "href": "/meet-the-team"
+          },
+          {
+            "label": "Company profile",
+            "href": "/company-profile"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "approach",
+          "layout": "editorial-two-column",
+          "heading": "Start with the movement.",
+          "body": [
+            "A useful freight plan starts with the cargo, its collection and delivery points, and the timing required. We bring those details together before the next steps are confirmed.",
+            "Containerised, break-bulk, reefer, bonded and dangerous-goods enquiries each need a different set of questions. Handling and documentation requirements form part of that review."
+          ],
+          "items": [],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "facts",
+          "layout": "four-facts",
+          "heading": "The company at a glance.",
+          "body": [],
+          "items": [
+            {
+              "title": "Established",
+              "body": "2021"
+            },
+            {
+              "title": "Based in",
+              "body": "Cape Town, South Africa"
+            },
+            {
+              "title": "Regional focus",
+              "body": "South Africa and sub-Saharan Africa"
+            },
+            {
+              "title": "Registration",
+              "body": "2021/480980/07"
+            }
+          ],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "principles",
+          "layout": "three-principles",
+          "heading": "Care in the details.",
+          "body": [],
+          "items": [
+            {
+              "title": "Cargo first",
+              "body": "Understand the load, dimensions, quantity and handling requirements."
+            },
+            {
+              "title": "Route reviewed",
+              "body": "Assess the proposed collection, delivery and cross-border requirements."
+            },
+            {
+              "title": "Clear next steps",
+              "body": "Explain the information still needed before arrangements are confirmed."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "region",
+          "layout": "navy-editorial",
+          "heading": "Built for sub-Saharan cargo enquiries.",
+          "body": [
+            "Our regional focus starts in South Africa and extends to sub-Saharan Africa broadly. Service availability depends on the cargo, route and operational review; a location enquiry is assessed before a movement is confirmed."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Explore our coverage",
+              "href": "/coverage"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "people",
+          "layout": "editorial-two-column",
+          "heading": "People behind the plan.",
+          "body": [
+            "Explore the people and working principles behind Dynamic Solvents."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Meet the team",
+              "href": "/meet-the-team"
+            },
+            {
+              "label": "Careers",
+              "href": "/careers"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Tell us what needs to move.",
+          "body": [
+            "Share the cargo, route and timing to start a useful conversation."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ],
+      "heroHeight": 680
+    },
+    {
+      "number": 3,
+      "key": "services",
+      "route": "/services",
+      "hero": {
+        "eyebrow": "Our services",
+        "title": "The right questions for every cargo movement.",
+        "intro": "Explore freight services for containerised, break-bulk, temperature-sensitive and regulated cargo. Every request is reviewed against the cargo, route and operational requirements.",
+        "variant": "photo-light",
+        "asset": "services-overview-port",
+        "actions": [
+          {
+            "label": "Explore cargo services",
+            "href": "#cargo-services"
+          },
+          {
+            "label": "Request a quote",
+            "href": "/request-a-quote"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "cargo-services",
+          "layout": "service-grid-detailed",
+          "heading": "Choose the service that fits your cargo.",
+          "body": [
+            "Use these service guides to understand the details we need for an enquiry. If more than one service applies, include those requirements in your quote request."
+          ],
+          "items": [],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "regulated",
+          "layout": "navy-editorial",
+          "heading": "Requirements before arrangements.",
+          "body": [
+            "Bonded, dangerous-goods and reefer movements need cargo-specific information. Acceptance and equipment suitability are assessed before arrangements are confirmed.",
+            "Share the cargo classification or status, documentation requirements and any handling constraints at the start."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Safety & compliance",
+              "href": "/safety-compliance"
+            },
+            {
+              "label": "Cargo planning guide",
+              "href": "/resources/cargo-planning-guide"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "brief",
+          "layout": "three-numbered",
+          "heading": "Help us assess your request.",
+          "body": [],
+          "items": [
+            {
+              "title": "Describe the load",
+              "body": "Cargo description, quantity, dimensions, weight and packaging."
+            },
+            {
+              "title": "Describe the route",
+              "body": "Collection and delivery points, access requirements and port or border involvement."
+            },
+            {
+              "title": "Describe the timing",
+              "body": "Ready date, required delivery date and any time-sensitive requirements."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "help",
+          "layout": "two-resource-links",
+          "heading": "Prepare the details before you enquire.",
+          "body": [],
+          "items": [
+            {
+              "title": "Quote checklist",
+              "body": "A practical list of information to collect."
+            },
+            {
+              "title": "Who we help",
+              "body": "Match your planning needs to a cargo service."
+            }
+          ],
+          "links": [
+            {
+              "label": "Quote checklist",
+              "href": "/resources/quote-checklist"
+            },
+            {
+              "label": "Who we help",
+              "href": "/industries"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Unsure which service to select?",
+          "body": [
+            "Send the cargo brief and tell us the movement you have in mind."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ],
+      "heroHeight": 640
+    },
+    {
+      "number": 4,
+      "key": "industries",
+      "route": "/industries",
+      "hero": {
+        "eyebrow": "Who we help",
+        "title": "Cargo planning for the way your business works.",
+        "intro": "Different businesses share the need for a clear cargo brief, a reviewed route and an agreed next step. Start with the requirements of your movement.",
+        "variant": "photo-dark",
+        "asset": "industries-warehouse",
+        "actions": [
+          {
+            "label": "Request a quote",
+            "href": "/request-a-quote"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "needs",
+          "layout": "two-column-six",
+          "heading": "Planning needs we can help assess.",
+          "body": [
+            "Collection, handling and timing requirements help shape the next step for each movement."
+          ],
+          "items": [
+            {
+              "title": "Importers & exporters",
+              "body": "Collection, delivery, container details, handover points and documentation readiness."
+            },
+            {
+              "title": "Manufacturing & industrial supply",
+              "body": "Dimensions, weight, packaging, load handling and the required delivery sequence."
+            },
+            {
+              "title": "Retail & distribution",
+              "body": "Collection readiness, quantities, delivery access and consolidation requirements."
+            },
+            {
+              "title": "Construction & project cargo",
+              "body": "Load dimensions, site access, lifting or handling arrangements and delivery timing."
+            },
+            {
+              "title": "Temperature-sensitive cargo",
+              "body": "Required conditions, reefer specifications and the handling information to review."
+            },
+            {
+              "title": "Regulated cargo enquiries",
+              "body": "Bonded status, dangerous-goods information and documentation requirements."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "match",
+          "layout": "service-grid",
+          "heading": "Start with the cargo type.",
+          "body": [
+            "Select the closest service and include any additional requirements in your enquiry."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Explore all services",
+              "href": "/services"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "route",
+          "layout": "navy-editorial",
+          "heading": "A regional enquiry needs local detail.",
+          "body": [
+            "For South Africa and sub-Saharan Africa enquiries, share the exact collection and delivery locations. Access, cargo readiness and documentation help shape the route review.",
+            "Service availability remains subject to cargo, route and operational review."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Explore our coverage",
+              "href": "/coverage"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "check",
+          "layout": "three-numbered",
+          "heading": "Before you request a quote.",
+          "body": [],
+          "items": [
+            {
+              "title": "Load details",
+              "body": "Cargo, packaging, quantity, dimensions and weight."
+            },
+            {
+              "title": "Location details",
+              "body": "Collection and delivery addresses, contacts and access restrictions."
+            },
+            {
+              "title": "Timing details",
+              "body": "Cargo-ready date, required delivery timing and any fixed handover."
+            }
+          ],
+          "links": [
+            {
+              "label": "Use the quote checklist",
+              "href": "/resources/quote-checklist"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Bring us your cargo requirements.",
+          "body": [
+            "We will help identify the information needed for the next step."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "key": "coverage",
+      "route": "/coverage",
+      "hero": {
+        "eyebrow": "Our coverage",
+        "title": "Built around sub-Saharan trade.",
+        "intro": "Based in Cape Town, we assess cargo enquiries across South Africa and sub-Saharan Africa. Tell us the collection and delivery points so we can review your route.",
+        "variant": "photo-light",
+        "asset": "coverage-inland-road",
+        "actions": [
+          {
+            "label": "Request a quote",
+            "href": "/request-a-quote"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "scope",
+          "layout": "editorial-two-column",
+          "heading": "A broad regional focus. A route-specific review.",
+          "body": [
+            "South Africa and sub-Saharan Africa are our public service focus. The suitability of an individual movement depends on cargo, route, equipment, documentation and operational review.",
+            "We do not confirm a movement from a country name alone. Exact locations, handover requirements and timing help us assess the request."
+          ],
+          "items": [],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "schematic",
+          "layout": "navy-regional-diagram",
+          "heading": "From collection point to delivery brief.",
+          "body": [
+            "Collection and delivery requirements come together in the route review."
+          ],
+          "items": [
+            {
+              "title": "South Africa",
+              "body": "Collection and delivery enquiries."
+            },
+            {
+              "title": "Sub-Saharan Africa",
+              "body": "Cross-border requests subject to review."
+            }
+          ],
+          "links": [],
+          "motion": "route-brief"
+        },
+        {
+          "id": "requirements",
+          "layout": "two-column-four",
+          "heading": "What we need to review a route.",
+          "body": [],
+          "items": [
+            {
+              "title": "Collection & delivery",
+              "body": "Exact locations, contact details, site access and cargo readiness."
+            },
+            {
+              "title": "Cargo & equipment",
+              "body": "Cargo description, weight, dimensions, packaging and handling requirements."
+            },
+            {
+              "title": "Ports & borders",
+              "body": "Any port handover, customs or border documentation requirements."
+            },
+            {
+              "title": "Timing & constraints",
+              "body": "Cargo-ready date, delivery requirements and any access or handover windows."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "borders",
+          "layout": "editorial-two-column",
+          "heading": "Prepare for cross-border requirements.",
+          "body": [
+            "Tell us whether the movement involves a border, port handover or bonded cargo. Documentation, responsibilities and readiness must be clarified before arrangements are confirmed.",
+            "The cargo planning guide helps you assemble the brief; requirements for the actual movement are reviewed with the team."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Cargo planning guide",
+              "href": "/resources/cargo-planning-guide"
+            },
+            {
+              "label": "Frequently asked questions",
+              "href": "/faqs"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Have a collection and delivery point?",
+          "body": [
+            "Share both locations, the cargo and the timing you have in mind."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "key": "safety",
+      "route": "/safety-compliance",
+      "hero": {
+        "eyebrow": "Safety & compliance",
+        "title": "Care starts before cargo moves.",
+        "intro": "Handling, securement, documentation and cargo status form part of a movement review. Regulated cargo is assessed before acceptance.",
+        "variant": "split-ivory",
+        "asset": "safety-inspection",
+        "actions": [
+          {
+            "label": "Request a quote",
+            "href": "/request-a-quote"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "checks",
+          "layout": "four-checks-diagram",
+          "heading": "Review the requirements at every handover.",
+          "body": [
+            "Discuss the cargo, handling, documentation and route requirements relevant to the proposed movement."
+          ],
+          "items": [
+            {
+              "title": "Cargo",
+              "body": "Description, weight, dimensions, packaging and classification."
+            },
+            {
+              "title": "Handling",
+              "body": "Loading, unloading, access, securement and equipment suitability."
+            },
+            {
+              "title": "Documentation",
+              "body": "Required records, cargo status, handovers and responsibilities."
+            },
+            {
+              "title": "Route",
+              "body": "Collection, delivery, timing and port or border requirements."
+            }
+          ],
+          "links": [],
+          "motion": "safety-checks"
+        },
+        {
+          "id": "regulated",
+          "layout": "two-column-three",
+          "heading": "Cargo-specific information matters.",
+          "body": [],
+          "items": [
+            {
+              "title": "Dangerous goods",
+              "body": "Disclose the classification and relevant safety information before a movement is considered."
+            },
+            {
+              "title": "Bonded cargo",
+              "body": "Identify bonded status and the customs or documentation requirements to review."
+            },
+            {
+              "title": "Reefer containers",
+              "body": "Provide required conditions, reefer details and handling requirements."
+            }
+          ],
+          "links": [
+            {
+              "label": "Dangerous goods",
+              "href": "/services/dangerous-goods"
+            },
+            {
+              "label": "Bonded & non-bonded cargo",
+              "href": "/services/bonded"
+            },
+            {
+              "label": "Reefer containers",
+              "href": "/services/reefer"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "visibility",
+          "layout": "navy-editorial",
+          "heading": "Communication remains part of the plan.",
+          "body": [
+            "Company vehicle tracking is monitored around the clock. Cargo status enquiries and movement updates are coordinated with the team.",
+            "Contact the team with the details of your movement to discuss a status enquiry."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Contact the team",
+              "href": "/contact"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "documents",
+          "layout": "editorial-two-column",
+          "heading": "Request the documents relevant to your cargo.",
+          "body": [
+            "Tell the team which operational or compliance documents are relevant to the proposed movement. Requirements and document availability will be confirmed for the enquiry."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Ask about compliance documents",
+              "href": "/contact"
+            },
+            {
+              "label": "Cargo planning guide",
+              "href": "/resources/cargo-planning-guide"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Share the requirements early.",
+          "body": [
+            "Include handling, regulated-cargo and documentation details with the cargo brief."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "key": "team",
+      "route": "/meet-the-team",
+      "hero": {
+        "eyebrow": "Our people",
+        "title": "People behind every movement.",
+        "intro": "Cargo planning depends on people who listen, ask the right questions and make the next step clear. Meet the people behind Dynamic Solvents.",
+        "variant": "ivory",
+        "asset": null,
+        "actions": [
+          {
+            "label": "About Dynamic Solvents",
+            "href": "/about"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "team",
+          "layout": "six-team-placeholders",
+          "heading": "Meet the team.",
+          "body": [
+            "Team profiles and portraits will be added here."
+          ],
+          "items": [
+            {
+              "title": "Name to be confirmed",
+              "role": "Role to be confirmed",
+              "body": "Biography to be supplied.",
+              "portrait": "Portrait to be supplied"
+            },
+            {
+              "title": "Name to be confirmed",
+              "role": "Role to be confirmed",
+              "body": "Biography to be supplied.",
+              "portrait": "Portrait to be supplied"
+            },
+            {
+              "title": "Name to be confirmed",
+              "role": "Role to be confirmed",
+              "body": "Biography to be supplied.",
+              "portrait": "Portrait to be supplied"
+            },
+            {
+              "title": "Name to be confirmed",
+              "role": "Role to be confirmed",
+              "body": "Biography to be supplied.",
+              "portrait": "Portrait to be supplied"
+            },
+            {
+              "title": "Name to be confirmed",
+              "role": "Role to be confirmed",
+              "body": "Biography to be supplied.",
+              "portrait": "Portrait to be supplied"
+            },
+            {
+              "title": "Name to be confirmed",
+              "role": "Role to be confirmed",
+              "body": "Biography to be supplied.",
+              "portrait": "Portrait to be supplied"
+            }
+          ],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "values",
+          "layout": "three-principles",
+          "heading": "How we work together.",
+          "body": [],
+          "items": [
+            {
+              "title": "Listen first",
+              "body": "Start with the cargo, route and the customer's requirements."
+            },
+            {
+              "title": "Plan with care",
+              "body": "Review handling, timing and documentation before confirming arrangements."
+            },
+            {
+              "title": "Communicate clearly",
+              "body": "Keep questions, responsibilities and the next step easy to understand."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "region",
+          "layout": "navy-editorial",
+          "heading": "Built around a regional perspective.",
+          "body": [
+            "Based in Cape Town, we focus on cargo enquiries across South Africa and sub-Saharan Africa. Each movement is assessed for its cargo, route and operational requirements."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Explore our coverage",
+              "href": "/coverage"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Talk to the people behind the plan.",
+          "body": [
+            "Share your cargo brief and the route you have in mind."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Contact us",
+              "href": "/contact"
+            },
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "key": "resources",
+      "route": "/resources",
+      "hero": {
+        "eyebrow": "Resources",
+        "title": "Useful information before cargo moves.",
+        "intro": "Prepare your cargo brief, learn what a quote request needs and find company or legal information in one place.",
+        "variant": "split-ivory",
+        "asset": "resources-planning-desk",
+        "actions": [
+          {
+            "label": "Use the quote checklist",
+            "href": "/resources/quote-checklist"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "planning",
+          "layout": "two-resource-links",
+          "heading": "Start with a useful cargo brief.",
+          "body": [],
+          "items": [
+            {
+              "title": "Cargo planning guide",
+              "body": "Understand cargo, route, handling, timing and documentation questions."
+            },
+            {
+              "title": "Quote checklist",
+              "body": "Collect the details that help the team assess your enquiry."
+            }
+          ],
+          "links": [
+            {
+              "label": "Read the cargo planning guide",
+              "href": "/resources/cargo-planning-guide"
+            },
+            {
+              "label": "Open the quote checklist",
+              "href": "/resources/quote-checklist"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "library",
+          "layout": "two-column-four",
+          "heading": "Find the information you need.",
+          "body": [],
+          "items": [
+            {
+              "title": "Frequently asked questions",
+              "body": "Services, coverage, enquiries and practical next steps."
+            },
+            {
+              "title": "Company profile",
+              "body": "Company facts, service categories and the approved profile document."
+            },
+            {
+              "title": "Safety & compliance",
+              "body": "Cargo status, handling and documentation considerations."
+            },
+            {
+              "title": "PAIA access guidance",
+              "body": "Interim guidance for requests to access company records."
+            }
+          ],
+          "links": [
+            {
+              "label": "Frequently asked questions",
+              "href": "/faqs"
+            },
+            {
+              "label": "Company profile",
+              "href": "/company-profile"
+            },
+            {
+              "label": "Safety & compliance",
+              "href": "/safety-compliance"
+            },
+            {
+              "label": "PAIA access guidance",
+              "href": "/legal/paia"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "how",
+          "layout": "navy-editorial",
+          "heading": "Guidance supports a conversation.",
+          "body": [
+            "Use these resources to prepare the brief, then discuss cargo-specific route, operational and regulatory requirements with the team."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Contact the team",
+              "href": "/contact"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Ready to share the details?",
+          "body": [
+            "Send the cargo brief, collection and delivery points, and required timing."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "key": "faqs",
+      "route": "/faqs",
+      "hero": {
+        "eyebrow": "Frequently asked questions",
+        "title": "Clear answers. Useful next steps.",
+        "intro": "Find guidance on services, regional enquiries, quote requests and cargo requirements.",
+        "variant": "ivory",
+        "asset": null,
+        "actions": []
+      },
+      "sections": [
+        {
+          "id": "topics",
+          "layout": "topic-links",
+          "heading": "Browse a topic.",
+          "body": [],
+          "items": [],
+          "links": [
+            {
+              "label": "Services & cargo",
+              "href": "#services-cargo"
+            },
+            {
+              "label": "Coverage & routes",
+              "href": "#coverage-routes"
+            },
+            {
+              "label": "Quotes & enquiries",
+              "href": "#quotes-enquiries"
+            },
+            {
+              "label": "Documents & updates",
+              "href": "#documents-updates"
+            }
+          ],
+          "motion": "none"
+        },
+        {
+          "id": "services-cargo",
+          "layout": "faq-group",
+          "heading": "Services & cargo",
+          "body": [],
+          "items": [
+            {
+              "title": "Which cargo services can I enquire about?",
+              "body": "Containerised, break-bulk and consolidation, reefer, bonded and non-bonded cargo, import and export coordination, and dangerous goods. Service fit is assessed for the cargo and proposed movement.",
+              "defaultOpen": true
+            },
+            {
+              "title": "Can dangerous goods or bonded cargo be accepted?",
+              "body": "These enquiries require relevant cargo status, classification and documentation information. Acceptance is subject to operational and regulatory review before arrangements are confirmed.",
+              "defaultOpen": false
+            },
+            {
+              "title": "What details are needed for reefer cargo?",
+              "body": "Include the cargo description, required conditions, container or equipment details, route, timing and any handling requirements. The team will confirm what further information is needed.",
+              "defaultOpen": false
+            }
+          ],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "coverage-routes",
+          "layout": "faq-group",
+          "heading": "Coverage & routes",
+          "body": [],
+          "items": [
+            {
+              "title": "Where does Dynamic Solvents focus?",
+              "body": "South Africa and sub-Saharan Africa broadly, from a Cape Town base. An individual route is assessed against the cargo, equipment, documentation and operational requirements.",
+              "defaultOpen": false
+            },
+            {
+              "title": "Is every route available?",
+              "body": "Service availability is subject to cargo, route and operational review. Send exact collection and delivery points so the team can assess the request.",
+              "defaultOpen": false
+            }
+          ],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "quotes-enquiries",
+          "layout": "faq-group",
+          "heading": "Quotes & enquiries",
+          "body": [],
+          "items": [
+            {
+              "title": "What should I include in a quote request?",
+              "body": "Your contact and company details; cargo description, quantity, dimensions and weight; collection and delivery points; cargo-ready date and delivery requirements; and any regulated-cargo or handling needs.",
+              "defaultOpen": true
+            },
+            {
+              "title": "Does sending an enquiry confirm a booking?",
+              "body": "No. An enquiry or acknowledgement is not cargo acceptance, a binding quotation or a confirmed movement. Arrangements require written operational confirmation and any applicable service agreement.",
+              "defaultOpen": false
+            },
+            {
+              "title": "When can I contact the team?",
+              "body": "Monday to Saturday, 08:00–17:00 SAST. Use 021 873 9008 or info@dynamicsolvents.co.za. Urgent after-hours enquiries can be directed to WhatsApp 064 228 8544.",
+              "defaultOpen": false
+            }
+          ],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "documents-updates",
+          "layout": "faq-group",
+          "heading": "Documents & updates",
+          "body": [],
+          "items": [
+            {
+              "title": "How do I ask for compliance documents?",
+              "body": "Use the Contact form and select Compliance documents, or email the team. Explain the proposed cargo and movement so the relevant requirements can be reviewed.",
+              "defaultOpen": false
+            },
+            {
+              "title": "How do I ask for a movement update?",
+              "body": "Contact the team with the details of the movement. Company vehicle tracking is monitored around the clock; updates are coordinated with the team.",
+              "defaultOpen": false
+            },
+            {
+              "title": "Where can I find company information?",
+              "body": "The Company profile page contains confirmed company facts and a link to the approved profile document.",
+              "defaultOpen": false
+            }
+          ],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Still need a cargo-specific answer?",
+          "body": [
+            "Talk to the team about the movement you have in mind."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Contact us",
+              "href": "/contact"
+            },
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ],
+      "faqDefaultOpen": [
+        "services-cargo:0",
+        "quotes-enquiries:0"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "profile",
+      "route": "/company-profile",
+      "hero": {
+        "eyebrow": "Company profile",
+        "title": "Dynamic Solvents at a glance.",
+        "intro": "A Cape Town-based freight company established in 2021, focused on cargo enquiries across South Africa and sub-Saharan Africa.",
+        "variant": "photo-light",
+        "asset": "profile-fleet",
+        "actions": [
+          {
+            "label": "Open company profile",
+            "href": "https://drive.google.com/file/d/1K3IZPls4PVwFxZejKd3itLHNHa8EHQLq/view"
+          },
+          {
+            "label": "Request a quote",
+            "href": "/request-a-quote"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "facts",
+          "layout": "four-facts",
+          "heading": "Confirmed company information.",
+          "body": [],
+          "items": [
+            {
+              "title": "Legal name",
+              "body": "Dynamic Solvents (Pty) Ltd"
+            },
+            {
+              "title": "Established",
+              "body": "2021"
+            },
+            {
+              "title": "Registration",
+              "body": "2021/480980/07"
+            },
+            {
+              "title": "Public location",
+              "body": "Cape Town, South Africa"
+            }
+          ],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "services",
+          "layout": "service-grid",
+          "heading": "Cargo services.",
+          "body": [
+            "Containerised, general break-bulk and consolidation, reefer, bonded and dangerous-goods enquiries are reviewed against the proposed movement."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Explore service details",
+              "href": "/services"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "equipment",
+          "layout": "three-principles",
+          "heading": "Equipment information.",
+          "body": [
+            "Equipment mentioned in the company information includes flat-deck trailers, skeletal triaxles and heavy-duty trucks. The equipment suitable for an individual movement is confirmed through operational review."
+          ],
+          "items": [
+            {
+              "title": "Flat-deck trailers",
+              "body": "Cargo dimensions, handling and securement requirements."
+            },
+            {
+              "title": "Skeletal triaxles",
+              "body": "Container movements and equipment suitability."
+            },
+            {
+              "title": "Heavy-duty trucks",
+              "body": "The vehicle requirement for the proposed cargo and route."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "scope",
+          "layout": "navy-editorial",
+          "heading": "A regional focus, assessed movement by movement.",
+          "body": [
+            "South Africa and sub-Saharan Africa, subject to cargo, route and operational review. Company vehicle tracking is monitored around the clock."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Explore coverage",
+              "href": "/coverage"
+            },
+            {
+              "label": "Safety & compliance",
+              "href": "/safety-compliance"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "document",
+          "layout": "document-panel",
+          "heading": "Read the approved company profile.",
+          "body": [
+            "Open the company profile document for the company's supplied overview. This link opens the approved external document."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Open company profile",
+              "href": "https://drive.google.com/file/d/1K3IZPls4PVwFxZejKd3itLHNHa8EHQLq/view"
+            }
+          ],
+          "motion": "none"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Discuss a cargo enquiry.",
+          "body": [
+            "Contact the team or share the details needed for a quote request."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Contact us",
+              "href": "/contact"
+            },
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "key": "careers",
+      "route": "/careers",
+      "hero": {
+        "eyebrow": "Careers",
+        "title": "Help move trade forward.",
+        "intro": "We value safety-minded, accountable people who understand that each handover matters. Explore opportunities with a company focused on South Africa and sub-Saharan Africa.",
+        "variant": "split-dark",
+        "asset": "careers-shift",
+        "actions": [
+          {
+            "label": "View opportunities",
+            "href": "#opportunities"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "values",
+          "layout": "three-principles",
+          "heading": "Care in how we work.",
+          "body": [],
+          "items": [
+            {
+              "title": "Safety-minded",
+              "body": "Take cargo, handling and workplace requirements seriously."
+            },
+            {
+              "title": "Accountable",
+              "body": "Understand responsibilities and keep the next step clear."
+            },
+            {
+              "title": "Clear communicators",
+              "body": "Ask useful questions and share the information others need."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "opportunities",
+          "layout": "live-careers",
+          "heading": "Current opportunities.",
+          "body": [
+            "No public vacancies are listed right now.",
+            "Check back for future opportunities."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Contact the team",
+              "href": "/contact"
+            }
+          ],
+          "motion": "none"
+        },
+        {
+          "id": "process",
+          "layout": "three-numbered",
+          "heading": "When a vacancy is published.",
+          "body": [],
+          "items": [
+            {
+              "title": "Read the role",
+              "body": "Review the published responsibilities, requirements and closing date."
+            },
+            {
+              "title": "Prepare your application",
+              "body": "Collect your contact details and a PDF CV of up to 5 MB."
+            },
+            {
+              "title": "Apply through the vacancy page",
+              "body": "Use the published role's form and receive its submission confirmation."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "region",
+          "layout": "navy-editorial",
+          "heading": "A regional perspective.",
+          "body": [
+            "Our public freight focus is South Africa and sub-Saharan Africa. The location and requirements of each role will be stated in its published vacancy."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "About Dynamic Solvents",
+              "href": "/about"
+            },
+            {
+              "label": "Meet the team",
+              "href": "/meet-the-team"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Have a careers enquiry?",
+          "body": [
+            "Use the Contact form and select Careers. Applications for published roles use the vacancy page."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Contact us",
+              "href": "/contact"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ],
+      "states": [
+        "Server data: published vacancy list",
+        "Empty: no public vacancies",
+        "Unavailable: Vacancies are temporarily unavailable. Please try again shortly."
+      ],
+      "mockState": "empty"
+    },
+    {
+      "number": 12,
+      "key": "vacancy",
+      "route": "/careers/[id]",
+      "hero": {
+        "eyebrow": "Careers / vacancy",
+        "title": "Role title to be supplied",
+        "intro": "Published role information will appear here. This screen is a layout preview; it does not advertise an opening.",
+        "variant": "photo-light",
+        "asset": "vacancy-yard",
+        "actions": [
+          {
+            "label": "Back to careers",
+            "href": "/careers"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "role-facts",
+          "layout": "three-inline",
+          "heading": "Role information.",
+          "body": [],
+          "items": [
+            {
+              "title": "Location",
+              "body": "From published vacancy"
+            },
+            {
+              "title": "Employment type",
+              "body": "From published vacancy"
+            },
+            {
+              "title": "Closing date",
+              "body": "Shown only when supplied"
+            }
+          ],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "role",
+          "layout": "vacancy-copy",
+          "heading": "About the role.",
+          "body": [
+            "Published vacancy description appears here.",
+            "Responsibilities and requirements are rendered from the published role record. Do not replace them with invented positions or qualifications."
+          ],
+          "items": [],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "application",
+          "layout": "career-application-form",
+          "heading": "Apply for this role.",
+          "body": [
+            "When a real vacancy is published, complete your contact details and upload a PDF CV of up to 5 MB. Optional cover note."
+          ],
+          "items": [],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "privacy",
+          "layout": "quiet-note",
+          "heading": "Your application information.",
+          "body": [
+            "Application information is processed for recruitment and the assessment of this role. Review the privacy notice before submitting."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Privacy policy",
+              "href": "/legal/privacy"
+            }
+          ],
+          "motion": "none"
+        }
+      ],
+      "mockState": "Published-vacancy template preview; not a live opening",
+      "states": [
+        "Published record: description, requirements, optional closing date and application form",
+        "Invalid id format: existing notFound",
+        "Valid-format missing/unpublished record: existing closed-vacancy message; no application form",
+        "Busy/success/failure application states preserved"
+      ]
+    },
+    {
+      "number": 13,
+      "key": "contact",
+      "route": "/contact",
+      "hero": {
+        "eyebrow": "Contact",
+        "title": "Start a useful conversation.",
+        "intro": "Tell us what you need to move or ask the question that will help clarify the next step.",
+        "variant": "ivory",
+        "asset": null,
+        "actions": []
+      },
+      "sections": [
+        {
+          "id": "contact",
+          "layout": "contact-form-split",
+          "heading": "Contact the team.",
+          "body": [
+            "Cape Town, South Africa. Monday to Saturday, 08:00–17:00 SAST."
+          ],
+          "items": [
+            {
+              "title": "Telephone",
+              "body": "021 873 9008"
+            },
+            {
+              "title": "Email",
+              "body": "info@dynamicsolvents.co.za"
+            },
+            {
+              "title": "WhatsApp / urgent after-hours",
+              "body": "064 228 8544"
+            }
+          ],
+          "links": [
+            {
+              "label": "Call the team",
+              "href": "tel:+27218739008"
+            },
+            {
+              "label": "Email us",
+              "href": "mailto:info@dynamicsolvents.co.za"
+            },
+            {
+              "label": "Open WhatsApp",
+              "href": "https://wa.me/27642288544"
+            }
+          ],
+          "motion": "none"
+        },
+        {
+          "id": "location",
+          "layout": "photo-editorial",
+          "heading": "Based in Cape Town. Focused on the region.",
+          "body": [
+            "We assess cargo enquiries across South Africa and sub-Saharan Africa. Service availability is subject to cargo, route and operational review."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Explore our coverage",
+              "href": "/coverage"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "next",
+          "layout": "three-numbered",
+          "heading": "Help us understand your enquiry.",
+          "body": [],
+          "items": [
+            {
+              "title": "Cargo enquiry",
+              "body": "Describe the cargo, locations and timing."
+            },
+            {
+              "title": "Company or compliance question",
+              "body": "Tell us which document or requirement you need to discuss."
+            },
+            {
+              "title": "Careers or partnership",
+              "body": "Select the relevant enquiry type and explain the request."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Already have a cargo brief?",
+          "body": [
+            "Use the dedicated form to share collection, delivery and cargo requirements."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "strong"
+        }
+      ],
+      "secondaryAsset": "contact-cape-town",
+      "states": [
+        "idle",
+        "sending",
+        "success",
+        "error",
+        "field validation"
+      ]
+    },
+    {
+      "number": 14,
+      "key": "quote",
+      "route": "/request-a-quote",
+      "hero": {
+        "eyebrow": "Request a quote",
+        "title": "Start with the cargo.",
+        "intro": "Share your cargo, collection and delivery points, and required timing. The more complete the brief, the easier it is to assess the request.",
+        "variant": "ivory",
+        "asset": null,
+        "actions": []
+      },
+      "sections": [
+        {
+          "id": "form",
+          "layout": "quote-form-with-sidebar",
+          "heading": "Your movement details.",
+          "body": [
+            "Required fields are marked. Service availability and cargo acceptance remain subject to review."
+          ],
+          "items": [],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "next",
+          "layout": "three-numbered",
+          "heading": "What happens after your enquiry.",
+          "body": [],
+          "items": [
+            {
+              "title": "Review the brief",
+              "body": "The team assesses the cargo, proposed route and requirements."
+            },
+            {
+              "title": "Clarify the details",
+              "body": "Any missing handling, documentation or timing information is discussed."
+            },
+            {
+              "title": "Confirm the next steps",
+              "body": "A submission is not a booking; arrangements need written operational confirmation."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "help",
+          "layout": "quiet-contact-band",
+          "heading": "Need help with the brief?",
+          "body": [
+            "Call 021 873 9008 during Monday–Saturday, 08:00–17:00 SAST, or email info@dynamicsolvents.co.za."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Quote checklist",
+              "href": "/resources/quote-checklist"
+            },
+            {
+              "label": "Contact the team",
+              "href": "/contact"
+            }
+          ],
+          "motion": "none"
+        }
+      ],
+      "secondaryAsset": "quote-container-detail",
+      "states": [
+        "idle",
+        "sending",
+        "success",
+        "error",
+        "field validation"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "legal",
+      "route": "/legal/[document]",
+      "hero": {
+        "eyebrow": "Legal & governance — draft",
+        "title": "Privacy policy",
+        "intro": "How personal information submitted through this website is handled.",
+        "variant": "ivory",
+        "asset": null,
+        "actions": []
+      },
+      "sections": [
+        {
+          "id": "status",
+          "layout": "review-notice",
+          "heading": "Draft for company and legal review.",
+          "body": [
+            "Information Officer registration, retention periods, approved operators, the PAIA manual and final legal wording remain approval gates."
+          ],
+          "items": [],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "reading",
+          "layout": "legal-reading-with-toc",
+          "heading": "Information we collect",
+          "body": [
+            "When you contact us or request a quote, we may collect the details you provide, including your name, contact details, company, cargo, collection and delivery information, and the content of your enquiry. Essential technical information may also be processed to keep the website and authenticated areas secure."
+          ],
+          "items": [
+            {
+              "title": "Why we use it",
+              "body": "We use this information to assess and respond to enquiries, prepare requested quotations, communicate about services, protect the website, and meet applicable business and legal obligations. Submitting an enquiry does not create a transport contract or guarantee cargo acceptance."
+            },
+            {
+              "title": "Sharing and safeguards",
+              "body": "Access is limited to authorised personnel and approved service providers that support hosting, authentication, data storage, email delivery or website operations. Providers must be assessed and governed under appropriate agreements before production use. We do not sell personal information."
+            },
+            {
+              "title": "Retention",
+              "body": "Information is kept only for as long as reasonably required for the purpose for which it was collected and for applicable legal, contractual or dispute requirements. The formal retention schedule is awaiting company and legal approval."
+            },
+            {
+              "title": "Your choices and rights",
+              "body": "You may ask about personal information held about you or request access, correction, deletion, restriction or objection where applicable. Email info@dynamicsolvents.co.za; we may need to verify your identity before acting on a request."
+            }
+          ],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "other",
+          "layout": "legal-links",
+          "heading": "Other legal information.",
+          "body": [],
+          "items": [],
+          "links": [
+            {
+              "label": "Website terms",
+              "href": "/legal/terms"
+            },
+            {
+              "label": "POPIA privacy notice",
+              "href": "/legal/popia"
+            },
+            {
+              "label": "Cookie policy",
+              "href": "/legal/cookies"
+            },
+            {
+              "label": "Accessibility statement",
+              "href": "/legal/accessibility"
+            },
+            {
+              "label": "PAIA access guidance",
+              "href": "/legal/paia"
+            }
+          ],
+          "motion": "none"
+        }
+      ],
+      "contentAuthority": "Preserve all six document objects in app/legal/[document]/page.tsx verbatim. This privacy example defines shared layout, not replacement legal content."
+    },
+    {
+      "number": 16,
+      "key": "containerised",
+      "route": "/services/containerised",
+      "hero": {
+        "eyebrow": "Services / Containerised deliveries",
+        "title": "A clear plan for every container handover.",
+        "intro": "Prepare the container, collection, delivery and handover details so the movement can be reviewed around its actual requirements.",
+        "variant": "split-ivory",
+        "asset": "services-container",
+        "actions": [
+          {
+            "label": "Request a quote",
+            "href": "/request-a-quote"
+          },
+          {
+            "label": "All services",
+            "href": "/services"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "understand",
+          "layout": "editorial-two-column",
+          "heading": "Understand the movement.",
+          "body": [
+            "Container movements connect port, depot and customer handovers. Container size and type, readiness, access and collection or delivery requirements shape the brief."
+          ],
+          "items": [],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "requirements",
+          "layout": "two-column-four",
+          "heading": "Information to include in your enquiry.",
+          "body": [],
+          "items": [
+            {
+              "title": "Container details",
+              "body": "Size, type, quantity and relevant reference details."
+            },
+            {
+              "title": "Collection & delivery",
+              "body": "Port or depot involvement, exact locations and site access."
+            },
+            {
+              "title": "Cargo & handling",
+              "body": "Cargo description, weight and loading or unloading requirements."
+            },
+            {
+              "title": "Timing & readiness",
+              "body": "Cargo-ready date, required delivery timing and handover constraints."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "review",
+          "layout": "navy-editorial",
+          "heading": "Before arrangements are confirmed.",
+          "body": [
+            "Confirm who coordinates the collection or delivery handover and what information must be ready. Container movement availability is subject to cargo, route and operational review.",
+            "Service availability is subject to cargo, route and operational review."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Safety & compliance",
+              "href": "/safety-compliance"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "steps",
+          "layout": "three-numbered",
+          "heading": "From cargo brief to next steps.",
+          "body": [],
+          "items": [
+            {
+              "title": "Share the brief",
+              "body": "Describe the cargo, collection and delivery points, and timing."
+            },
+            {
+              "title": "Review requirements",
+              "body": "The team assesses the service, handling and documents needed."
+            },
+            {
+              "title": "Confirm arrangements",
+              "body": "Discuss the movement plan and any information still required."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "resources",
+          "layout": "two-resource-links",
+          "heading": "Prepare a useful brief.",
+          "body": [],
+          "items": [
+            {
+              "title": "Cargo planning guide",
+              "body": "Work through route, handling and documentation questions."
+            },
+            {
+              "title": "Quote checklist",
+              "body": "Collect the information needed for the request."
+            }
+          ],
+          "links": [
+            {
+              "label": "Cargo planning guide",
+              "href": "/resources/cargo-planning-guide"
+            },
+            {
+              "label": "Quote checklist",
+              "href": "/resources/quote-checklist"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Ready to discuss this movement?",
+          "body": [
+            "Share the details so the team can assess the request."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ],
+      "serviceKey": "containerised"
+    },
+    {
+      "number": 17,
+      "key": "break-bulk",
+      "route": "/services/break-bulk",
+      "hero": {
+        "eyebrow": "Services / Break-bulk & consolidation",
+        "title": "Plan around the load, not just the route.",
+        "intro": "General break-bulk and consolidation enquiries start with the cargo's dimensions, weight, packaging and handling requirements.",
+        "variant": "split-ivory",
+        "asset": "services-breakbulk",
+        "actions": [
+          {
+            "label": "Request a quote",
+            "href": "/request-a-quote"
+          },
+          {
+            "label": "All services",
+            "href": "/services"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "understand",
+          "layout": "editorial-two-column",
+          "heading": "Understand the movement.",
+          "body": [
+            "Cargo that moves as individual items, crates, bundles or consolidated loads needs a clear description of its physical requirements. Tell us how the load is prepared and how it will be handled at each end."
+          ],
+          "items": [],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "requirements",
+          "layout": "two-column-four",
+          "heading": "Information to include in your enquiry.",
+          "body": [],
+          "items": [
+            {
+              "title": "Load description",
+              "body": "Cargo type, item count, packaging and whether the load is consolidated."
+            },
+            {
+              "title": "Dimensions & weight",
+              "body": "Measurements and weight for each item and the total load."
+            },
+            {
+              "title": "Handling & securement",
+              "body": "Loading, unloading, lifting or access requirements to review."
+            },
+            {
+              "title": "Locations & timing",
+              "body": "Collection and delivery points, readiness and required delivery timing."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "review",
+          "layout": "navy-editorial",
+          "heading": "Before arrangements are confirmed.",
+          "body": [
+            "Equipment and handling arrangements depend on the actual load. Disclose any unusual dimensions, fragile items or site constraints before arrangements are confirmed.",
+            "Service availability is subject to cargo, route and operational review."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Safety & compliance",
+              "href": "/safety-compliance"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "steps",
+          "layout": "three-numbered",
+          "heading": "From cargo brief to next steps.",
+          "body": [],
+          "items": [
+            {
+              "title": "Share the brief",
+              "body": "Describe the cargo, collection and delivery points, and timing."
+            },
+            {
+              "title": "Review requirements",
+              "body": "The team assesses the service, handling and documents needed."
+            },
+            {
+              "title": "Confirm arrangements",
+              "body": "Discuss the movement plan and any information still required."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "resources",
+          "layout": "two-resource-links",
+          "heading": "Prepare a useful brief.",
+          "body": [],
+          "items": [
+            {
+              "title": "Cargo planning guide",
+              "body": "Work through route, handling and documentation questions."
+            },
+            {
+              "title": "Quote checklist",
+              "body": "Collect the information needed for the request."
+            }
+          ],
+          "links": [
+            {
+              "label": "Cargo planning guide",
+              "href": "/resources/cargo-planning-guide"
+            },
+            {
+              "label": "Quote checklist",
+              "href": "/resources/quote-checklist"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Ready to discuss this movement?",
+          "body": [
+            "Share the details so the team can assess the request."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ],
+      "serviceKey": "break-bulk"
+    },
+    {
+      "number": 18,
+      "key": "reefer",
+      "route": "/services/reefer",
+      "hero": {
+        "eyebrow": "Services / Reefer containers",
+        "title": "Temperature-sensitive cargo starts with precise requirements.",
+        "intro": "Share the cargo, required conditions, reefer specifications and timing so the team can assess the movement.",
+        "variant": "split-ivory",
+        "asset": "services-reefer",
+        "actions": [
+          {
+            "label": "Request a quote",
+            "href": "/request-a-quote"
+          },
+          {
+            "label": "All services",
+            "href": "/services"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "understand",
+          "layout": "editorial-two-column",
+          "heading": "Understand the movement.",
+          "body": [
+            "A reefer enquiry needs more than collection and delivery addresses. The required cargo conditions, container details, readiness and handling requirements all form part of the review."
+          ],
+          "items": [],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "requirements",
+          "layout": "two-column-four",
+          "heading": "Information to include in your enquiry.",
+          "body": [],
+          "items": [
+            {
+              "title": "Cargo & conditions",
+              "body": "Cargo description and the required temperature or other conditions."
+            },
+            {
+              "title": "Reefer specifications",
+              "body": "Container size, equipment details and operating requirements."
+            },
+            {
+              "title": "Handling & readiness",
+              "body": "Loading, unloading, cargo-ready date and handover requirements."
+            },
+            {
+              "title": "Route & timing",
+              "body": "Exact locations, transit expectations and required delivery timing."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "review",
+          "layout": "navy-editorial",
+          "heading": "Before arrangements are confirmed.",
+          "body": [
+            "Required conditions and equipment suitability must be reviewed before acceptance. Do not assume a cold-chain guarantee or a particular reefer configuration from a general service description.",
+            "Service availability is subject to cargo, route and operational review."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Safety & compliance",
+              "href": "/safety-compliance"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "steps",
+          "layout": "three-numbered",
+          "heading": "From cargo brief to next steps.",
+          "body": [],
+          "items": [
+            {
+              "title": "Share the brief",
+              "body": "Describe the cargo, collection and delivery points, and timing."
+            },
+            {
+              "title": "Review requirements",
+              "body": "The team assesses the service, handling and documents needed."
+            },
+            {
+              "title": "Confirm arrangements",
+              "body": "Discuss the movement plan and any information still required."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "resources",
+          "layout": "two-resource-links",
+          "heading": "Prepare a useful brief.",
+          "body": [],
+          "items": [
+            {
+              "title": "Cargo planning guide",
+              "body": "Work through route, handling and documentation questions."
+            },
+            {
+              "title": "Quote checklist",
+              "body": "Collect the information needed for the request."
+            }
+          ],
+          "links": [
+            {
+              "label": "Cargo planning guide",
+              "href": "/resources/cargo-planning-guide"
+            },
+            {
+              "label": "Quote checklist",
+              "href": "/resources/quote-checklist"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Ready to discuss this movement?",
+          "body": [
+            "Share the details so the team can assess the request."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ],
+      "serviceKey": "reefer"
+    },
+    {
+      "number": 19,
+      "key": "bonded",
+      "route": "/services/bonded",
+      "hero": {
+        "eyebrow": "Services / Bonded & non-bonded cargo",
+        "title": "Clarify the cargo status before the movement.",
+        "intro": "Identify the cargo's bonded status and documentation requirements at the start of the enquiry.",
+        "variant": "split-ivory",
+        "asset": "services-bonded",
+        "actions": [
+          {
+            "label": "Request a quote",
+            "href": "/request-a-quote"
+          },
+          {
+            "label": "All services",
+            "href": "/services"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "understand",
+          "layout": "editorial-two-column",
+          "heading": "Understand the movement.",
+          "body": [
+            "Bonded and non-bonded movements have different documentation and handover requirements. Tell us the cargo status, origin, destination and relevant customs or release information so the request can be assessed."
+          ],
+          "items": [],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "requirements",
+          "layout": "two-column-four",
+          "heading": "Information to include in your enquiry.",
+          "body": [],
+          "items": [
+            {
+              "title": "Cargo status",
+              "body": "Whether the cargo is bonded or non-bonded and its current status."
+            },
+            {
+              "title": "Documentation",
+              "body": "Relevant customs, release and movement information to review."
+            },
+            {
+              "title": "Handover points",
+              "body": "Collection, delivery, port or depot involvement and responsibilities."
+            },
+            {
+              "title": "Timing & cargo",
+              "body": "Description, quantity, weight, readiness and required delivery timing."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "review",
+          "layout": "navy-editorial",
+          "heading": "Before arrangements are confirmed.",
+          "body": [
+            "Bonded status does not itself confirm route or cargo acceptance. Documentation and operational requirements must be clarified before arrangements are confirmed.",
+            "Service availability is subject to cargo, route and operational review."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Safety & compliance",
+              "href": "/safety-compliance"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "steps",
+          "layout": "three-numbered",
+          "heading": "From cargo brief to next steps.",
+          "body": [],
+          "items": [
+            {
+              "title": "Share the brief",
+              "body": "Describe the cargo, collection and delivery points, and timing."
+            },
+            {
+              "title": "Review requirements",
+              "body": "The team assesses the service, handling and documents needed."
+            },
+            {
+              "title": "Confirm arrangements",
+              "body": "Discuss the movement plan and any information still required."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "resources",
+          "layout": "two-resource-links",
+          "heading": "Prepare a useful brief.",
+          "body": [],
+          "items": [
+            {
+              "title": "Cargo planning guide",
+              "body": "Work through route, handling and documentation questions."
+            },
+            {
+              "title": "Quote checklist",
+              "body": "Collect the information needed for the request."
+            }
+          ],
+          "links": [
+            {
+              "label": "Cargo planning guide",
+              "href": "/resources/cargo-planning-guide"
+            },
+            {
+              "label": "Quote checklist",
+              "href": "/resources/quote-checklist"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Ready to discuss this movement?",
+          "body": [
+            "Share the details so the team can assess the request."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ],
+      "serviceKey": "bonded"
+    },
+    {
+      "number": 20,
+      "key": "import-export",
+      "route": "/services/import-export",
+      "hero": {
+        "eyebrow": "Services / Import & export coordination",
+        "title": "Prepare for the next port handover.",
+        "intro": "Bring together container details, cargo readiness, collection or delivery points, and the information needed for a port handover.",
+        "variant": "split-ivory",
+        "asset": "services-import-export",
+        "actions": [
+          {
+            "label": "Request a quote",
+            "href": "/request-a-quote"
+          },
+          {
+            "label": "All services",
+            "href": "/services"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "understand",
+          "layout": "editorial-two-column",
+          "heading": "Understand the movement.",
+          "body": [
+            "Import and export enquiries involve several handover points. A clear brief identifies what is ready, where the container must move and which parties coordinate the required information."
+          ],
+          "items": [],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "requirements",
+          "layout": "two-column-four",
+          "heading": "Information to include in your enquiry.",
+          "body": [],
+          "items": [
+            {
+              "title": "Movement direction",
+              "body": "Import or export and the relevant port or depot handover."
+            },
+            {
+              "title": "Container & cargo",
+              "body": "Container size and type, cargo description, quantity and weight."
+            },
+            {
+              "title": "Readiness & documents",
+              "body": "Cargo readiness, release or collection information and responsibilities."
+            },
+            {
+              "title": "Route & timing",
+              "body": "Delivery or collection locations, required dates and handover constraints."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "review",
+          "layout": "navy-editorial",
+          "heading": "Before arrangements are confirmed.",
+          "body": [
+            "Port requirements, documents and responsibilities need review. General coordination information is not a promise of customs clearance or guaranteed port timings.",
+            "Service availability is subject to cargo, route and operational review."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Safety & compliance",
+              "href": "/safety-compliance"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "steps",
+          "layout": "three-numbered",
+          "heading": "From cargo brief to next steps.",
+          "body": [],
+          "items": [
+            {
+              "title": "Share the brief",
+              "body": "Describe the cargo, collection and delivery points, and timing."
+            },
+            {
+              "title": "Review requirements",
+              "body": "The team assesses the service, handling and documents needed."
+            },
+            {
+              "title": "Confirm arrangements",
+              "body": "Discuss the movement plan and any information still required."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "resources",
+          "layout": "two-resource-links",
+          "heading": "Prepare a useful brief.",
+          "body": [],
+          "items": [
+            {
+              "title": "Cargo planning guide",
+              "body": "Work through route, handling and documentation questions."
+            },
+            {
+              "title": "Quote checklist",
+              "body": "Collect the information needed for the request."
+            }
+          ],
+          "links": [
+            {
+              "label": "Cargo planning guide",
+              "href": "/resources/cargo-planning-guide"
+            },
+            {
+              "label": "Quote checklist",
+              "href": "/resources/quote-checklist"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Ready to discuss this movement?",
+          "body": [
+            "Share the details so the team can assess the request."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ],
+      "serviceKey": "import-export"
+    },
+    {
+      "number": 21,
+      "key": "dangerous-goods",
+      "route": "/services/dangerous-goods",
+      "hero": {
+        "eyebrow": "Services / Dangerous goods",
+        "title": "Cargo information first. Acceptance after review.",
+        "intro": "Disclose the cargo classification, packaging, quantity and relevant safety information before a dangerous-goods movement is considered.",
+        "variant": "split-ivory",
+        "asset": "services-dangerous",
+        "actions": [
+          {
+            "label": "Request a quote",
+            "href": "/request-a-quote"
+          },
+          {
+            "label": "All services",
+            "href": "/services"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "understand",
+          "layout": "editorial-two-column",
+          "heading": "Understand the movement.",
+          "body": [
+            "Dangerous-goods enquiries require a cargo-specific assessment of information, equipment, route and regulatory requirements. Provide a complete description and relevant documentation at the start."
+          ],
+          "items": [],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "requirements",
+          "layout": "two-column-four",
+          "heading": "Information to include in your enquiry.",
+          "body": [],
+          "items": [
+            {
+              "title": "Classification",
+              "body": "Cargo name, classification and UN number where applicable."
+            },
+            {
+              "title": "Safety information",
+              "body": "Relevant safety data and documents required for the cargo review."
+            },
+            {
+              "title": "Packaging & quantity",
+              "body": "Packaging type, quantity, weight and handling requirements."
+            },
+            {
+              "title": "Route & timing",
+              "body": "Collection and delivery locations, readiness and required delivery timing."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "review",
+          "layout": "navy-editorial",
+          "heading": "Before arrangements are confirmed.",
+          "body": [
+            "A form submission does not confirm cargo acceptance. Dangerous-goods movements require operational and regulatory review before arrangements are confirmed.",
+            "Service availability is subject to cargo, route and operational review."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Safety & compliance",
+              "href": "/safety-compliance"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "steps",
+          "layout": "three-numbered",
+          "heading": "From cargo brief to next steps.",
+          "body": [],
+          "items": [
+            {
+              "title": "Share the brief",
+              "body": "Describe the cargo, collection and delivery points, and timing."
+            },
+            {
+              "title": "Review requirements",
+              "body": "The team assesses the service, handling and documents needed."
+            },
+            {
+              "title": "Confirm arrangements",
+              "body": "Discuss the movement plan and any information still required."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "resources",
+          "layout": "two-resource-links",
+          "heading": "Prepare a useful brief.",
+          "body": [],
+          "items": [
+            {
+              "title": "Cargo planning guide",
+              "body": "Work through route, handling and documentation questions."
+            },
+            {
+              "title": "Quote checklist",
+              "body": "Collect the information needed for the request."
+            }
+          ],
+          "links": [
+            {
+              "label": "Cargo planning guide",
+              "href": "/resources/cargo-planning-guide"
+            },
+            {
+              "label": "Quote checklist",
+              "href": "/resources/quote-checklist"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Ready to discuss this movement?",
+          "body": [
+            "Share the details so the team can assess the request."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ],
+      "serviceKey": "dangerous-goods"
+    },
+    {
+      "number": 22,
+      "key": "cargo-guide",
+      "route": "/resources/cargo-planning-guide",
+      "hero": {
+        "eyebrow": "Resources / planning guide",
+        "title": "Plan the brief before the movement.",
+        "intro": "A practical guide to the information that helps assess a cargo enquiry across South Africa and sub-Saharan Africa.",
+        "variant": "ivory",
+        "asset": null,
+        "actions": [
+          {
+            "label": "Use the quote checklist",
+            "href": "/resources/quote-checklist"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "guide-nav",
+          "layout": "topic-links",
+          "heading": "In this guide.",
+          "body": [],
+          "items": [],
+          "links": [
+            {
+              "label": "Cargo",
+              "href": "#cargo"
+            },
+            {
+              "label": "Route",
+              "href": "#route"
+            },
+            {
+              "label": "Handling",
+              "href": "#handling"
+            },
+            {
+              "label": "Timing",
+              "href": "#timing"
+            },
+            {
+              "label": "Documentation",
+              "href": "#documentation"
+            }
+          ],
+          "motion": "none"
+        },
+        {
+          "id": "cargo",
+          "layout": "guide-step",
+          "heading": "1. Describe the cargo.",
+          "body": [
+            "Start with what needs to move. Include item count or quantity, packaging, dimensions and weight. Identify fragile, temperature-sensitive, bonded or dangerous cargo early."
+          ],
+          "items": [
+            {
+              "title": "Useful details",
+              "body": "Cargo description; quantity; packaging; item and total weight; dimensions; any special status."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "route",
+          "layout": "guide-step",
+          "heading": "2. Define collection and delivery.",
+          "body": [
+            "Provide exact collection and delivery points, site contacts and access requirements. Identify any port, depot or border involvement."
+          ],
+          "items": [
+            {
+              "title": "Useful details",
+              "body": "Locations; responsible contacts; access restrictions; cargo readiness; handover responsibilities."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "handling",
+          "layout": "guide-step",
+          "heading": "3. Explain handling needs.",
+          "body": [
+            "Describe how cargo will be loaded, secured and unloaded. Note any lifting, equipment or site constraints that need review."
+          ],
+          "items": [
+            {
+              "title": "Useful details",
+              "body": "Loading and unloading arrangements; equipment needs; securement information; restricted access."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "timing",
+          "layout": "guide-step",
+          "heading": "4. State the timing.",
+          "body": [
+            "Share the cargo-ready date and required delivery timing. Explain fixed handover requirements rather than assuming a transit time."
+          ],
+          "items": [
+            {
+              "title": "Useful details",
+              "body": "Ready date; required delivery date; handover windows; any time-sensitive conditions."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "documentation",
+          "layout": "guide-step",
+          "heading": "5. Clarify documentation.",
+          "body": [
+            "Tell the team about cargo status, required records and the information available for a port or cross-border movement. Requirements depend on the actual cargo and route."
+          ],
+          "items": [
+            {
+              "title": "Useful details",
+              "body": "Bonded status; relevant release or customs information; safety data where applicable; who provides each record."
+            }
+          ],
+          "links": [],
+          "motion": "reveal"
+        },
+        {
+          "id": "example",
+          "layout": "navy-example-brief",
+          "heading": "A useful brief brings the details together.",
+          "body": [
+            "Cargo: description, quantity, dimensions and weight.",
+            "Route: exact collection and delivery points.",
+            "Requirements: handling, regulated-cargo status and documentation.",
+            "Timing: ready date and required delivery timing.",
+            "This is an information structure, not a quotation, booking or cargo acceptance."
+          ],
+          "items": [],
+          "links": [],
+          "motion": "brief-build"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Turn the brief into an enquiry.",
+          "body": [
+            "Use the checklist, then submit the details for review."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Quote checklist",
+              "href": "/resources/quote-checklist"
+            },
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "key": "quote-checklist",
+      "route": "/resources/quote-checklist",
+      "hero": {
+        "eyebrow": "Resources / quote checklist",
+        "title": "The details behind a useful quote request.",
+        "intro": "Collect the information below, then use the quote form to submit your cargo enquiry. You do not need to complete this page as a separate form.",
+        "variant": "ivory",
+        "asset": null,
+        "actions": [
+          {
+            "label": "Request a quote",
+            "href": "/request-a-quote"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "contact",
+          "layout": "static-checklist",
+          "heading": "Your contact details.",
+          "body": [],
+          "items": [
+            {
+              "title": "Name & company",
+              "body": "The person and company making the enquiry."
+            },
+            {
+              "title": "Email & phone",
+              "body": "Contact details the team can use to clarify the request."
+            }
+          ],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "cargo",
+          "layout": "static-checklist",
+          "heading": "Your cargo.",
+          "body": [],
+          "items": [
+            {
+              "title": "Service & description",
+              "body": "The closest service, cargo description and quantity."
+            },
+            {
+              "title": "Dimensions & weight",
+              "body": "Item measurements, item weights and total load weight."
+            },
+            {
+              "title": "Packaging & handling",
+              "body": "Packaging and loading or unloading requirements."
+            }
+          ],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "locations",
+          "layout": "static-checklist",
+          "heading": "The collection and delivery points.",
+          "body": [],
+          "items": [
+            {
+              "title": "Exact locations",
+              "body": "Collection and delivery addresses or clearly described locations."
+            },
+            {
+              "title": "Access & handovers",
+              "body": "Site access, port or depot involvement and responsible contacts."
+            }
+          ],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "timing",
+          "layout": "static-checklist",
+          "heading": "The timing.",
+          "body": [],
+          "items": [
+            {
+              "title": "Cargo-ready date",
+              "body": "When the cargo is ready for the proposed collection."
+            },
+            {
+              "title": "Delivery requirement",
+              "body": "Any required deadline, handover window or time-sensitive need."
+            }
+          ],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "additional",
+          "layout": "static-checklist",
+          "heading": "Additional requirements.",
+          "body": [],
+          "items": [
+            {
+              "title": "Bonded cargo",
+              "body": "Cargo status and relevant documentation requirements."
+            },
+            {
+              "title": "Reefer cargo",
+              "body": "Required conditions and container or equipment specifications."
+            },
+            {
+              "title": "Dangerous goods",
+              "body": "Cargo classification, packaging and relevant safety information."
+            },
+            {
+              "title": "Import or export",
+              "body": "Movement direction, container details and port handover information."
+            }
+          ],
+          "links": [],
+          "motion": "none"
+        },
+        {
+          "id": "expectations",
+          "layout": "navy-editorial",
+          "heading": "An enquiry starts a review.",
+          "body": [
+            "Submission is not a booking, binding quotation or cargo acceptance. Rates, equipment, route, timing and requirements need written operational confirmation."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Cargo planning guide",
+              "href": "/resources/cargo-planning-guide"
+            }
+          ],
+          "motion": "reveal"
+        },
+        {
+          "id": "cta",
+          "layout": "cta-band",
+          "heading": "Have the details ready?",
+          "body": [
+            "Send your cargo brief for assessment."
+          ],
+          "items": [],
+          "links": [
+            {
+              "label": "Request a quote",
+              "href": "/request-a-quote"
+            }
+          ],
+          "motion": "none",
+          "tone": "light"
+        }
+      ]
+    }
+  ],
+  "forms": {
+    "contact": {
+      "component": "EnquiryForm",
+      "kind": "contact",
+      "endpoint": "/api/enquiries",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Full name",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "email",
+          "label": "Email address",
+          "required": true,
+          "type": "email"
+        },
+        {
+          "name": "company",
+          "label": "Company",
+          "required": false,
+          "type": "text"
+        },
+        {
+          "name": "enquiryType",
+          "label": "Enquiry type",
+          "required": false,
+          "type": "select",
+          "options": [
+            "General enquiry",
+            "Compliance documents",
+            "Careers",
+            "Partnership"
+          ]
+        },
+        {
+          "name": "message",
+          "label": "Message",
+          "required": true,
+          "type": "textarea",
+          "minLength": 10,
+          "maxLength": 4000
+        },
+        {
+          "name": "consent",
+          "label": "I agree that these details may be used to respond to my enquiry.",
+          "required": true,
+          "type": "checkbox"
+        }
+      ]
+    },
+    "quote": {
+      "component": "QuoteForm → EnquiryForm",
+      "kind": "quote",
+      "endpoint": "/api/enquiries",
+      "groups": [
+        {
+          "legend": "Contact details",
+          "fields": [
+            "name",
+            "company",
+            "email",
+            "phone"
+          ]
+        },
+        {
+          "legend": "Cargo and route",
+          "fields": [
+            "serviceType",
+            "cargo",
+            "collection",
+            "delivery",
+            "date",
+            "deadline"
+          ]
+        },
+        {
+          "legend": "Handling requirements",
+          "fields": [
+            "bonded",
+            "reefer",
+            "dangerousGoods",
+            "importExport",
+            "notes"
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "label": "Full name",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "company",
+          "label": "Company name",
+          "required": true,
+          "type": "text"
+        },
+        {
+          "name": "email",
+          "label": "Email address",
+          "required": true,
+          "type": "email"
+        },
+        {
+          "name": "phone",
+          "label": "Phone number",
+          "required": true,
+          "type": "tel"
+        },
+        {
+          "name": "serviceType",
+          "label": "Service type",
+          "required": true,
+          "type": "select",
+          "options": [
+            {
+              "label": "Containerised delivery",
+              "value": "Containerised delivery"
+            },
+            {
+              "label": "Break-bulk & consolidation",
+              "value": "Bulk load delivery"
+            },
+            {
+              "label": "Reefer container",
+              "value": "Reefer container"
+            },
+            {
+              "label": "Bonded cargo",
+              "value": "Bonded cargo"
+            },
+            {
+              "label": "Dangerous goods",
+              "value": "Dangerous goods"
+            },
+            {
+              "label": "Import / export container",
+              "value": "Import / export container"
+            }
+          ]
+        },
+        {
+          "name": "cargo",
+          "label": "Cargo description",
+          "required": true,
+          "type": "text",
+          "helper": "Include quantity, packaging, dimensions and weight."
+        },
+        {
+          "name": "collection",
+          "label": "Collection address",
+          "required": true,
+          "type": "text",
+          "helper": "Include the country and exact collection location."
+        },
+        {
+          "name": "delivery",
+          "label": "Delivery address",
+          "required": true,
+          "type": "text",
+          "helper": "Include the country and exact delivery location."
+        },
+        {
+          "name": "date",
+          "label": "Preferred collection date",
+          "required": true,
+          "type": "date"
+        },
+        {
+          "name": "deadline",
+          "label": "Delivery deadline",
+          "required": false,
+          "type": "date"
+        },
+        {
+          "name": "bonded",
+          "label": "Bonded cargo",
+          "type": "checkbox"
+        },
+        {
+          "name": "reefer",
+          "label": "Reefer / temperature control",
+          "type": "checkbox"
+        },
+        {
+          "name": "dangerousGoods",
+          "label": "Dangerous goods",
+          "type": "checkbox"
+        },
+        {
+          "name": "importExport",
+          "label": "Import / export movement",
+          "type": "checkbox"
+        },
+        {
+          "name": "notes",
+          "label": "Additional information",
+          "required": false,
+          "type": "textarea",
+          "helper": "Tell us about access, timing, documentation or special handling needs."
+        },
+        {
+          "name": "consent",
+          "label": "I agree that these details may be used to respond to my enquiry.",
+          "required": true,
+          "type": "checkbox"
+        }
+      ]
+    },
+    "enquiryStates": {
+      "idleButton": "Send enquiry",
+      "sendingButton": "Sending…",
+      "validationTitle": "Please check these details:",
+      "validationMessage": "Please correct the highlighted details before sending.",
+      "success": "Thank you. Your enquiry has been received and our team will respond as soon as possible.",
+      "genericError": "We could not send your enquiry right now. Please try again or contact us directly.",
+      "sourceAuthority": "Preserve app/enquiry-form.tsx state machine, honeypot, idempotency, response.ok && result.ok===true, field-focus buttons and aria bindings."
+    },
+    "application": {
+      "component": "CareerApplicationForm",
+      "endpoint": "/api/careers/applications",
+      "encoding": "FormData",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Full name",
+          "required": true,
+          "type": "text",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        {
+          "name": "email",
+          "label": "Email",
+          "required": true,
+          "type": "email",
+          "maxLength": 254
+        },
+        {
+          "name": "phone",
+          "label": "Phone",
+          "required": true,
+          "type": "tel",
+          "maxLength": 40
+        },
+        {
+          "name": "coverNote",
+          "label": "Cover note (optional)",
+          "required": false,
+          "type": "textarea",
+          "maxLength": 4000
+        },
+        {
+          "name": "cv",
+          "label": "CV (PDF, maximum 5 MB)",
+          "required": true,
+          "type": "file",
+          "accept": "application/pdf,.pdf"
+        },
+        {
+          "name": "consent",
+          "label": "I agree to Dynamic Solvents using my details and CV to assess this application and contact me about it.",
+          "required": true,
+          "type": "checkbox"
+        }
+      ],
+      "submit": "Submit application",
+      "busy": "Submitting…",
+      "success": "Application received. An acknowledgement is queued for delivery.",
+      "hiddenServerField": "vacancyId",
+      "sourceAuthority": "Keep existing CareerApplicationForm submit/response and private file-storage contract."
+    }
+  },
+  "vacancyArtworkRule": "Unique artwork is mapped to confirmed vacancy UUIDs in a local frontend map, initially empty. Never reuse vacancy-yard as the default hero on multiple vacancy URLs. Without a uniquely assigned image, a published vacancy uses the ivory text hero and the same application layout. vacancy-yard is the review-template artwork, available for one future approved role assignment. Do not add database columns or publish a fake vacancy.",
+  "legalDocuments": {
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "How personal information submitted through this website is handled.",
+      "sections": [
+        [
+          "Information we collect",
+          "When you contact us or request a quote, we may collect the details you provide, including your name, contact details, company, cargo, collection and delivery information, and the content of your enquiry. Essential technical information may also be processed to keep the website and authenticated areas secure."
+        ],
+        [
+          "Why we use it",
+          "We use this information to assess and respond to enquiries, prepare requested quotations, communicate about services, protect the website, and meet applicable business and legal obligations. Submitting an enquiry does not create a transport contract or guarantee cargo acceptance."
+        ],
+        [
+          "Sharing and safeguards",
+          "Access is limited to authorised personnel and approved service providers that support hosting, authentication, data storage, email delivery or website operations. Providers must be assessed and governed under appropriate agreements before production use. We do not sell personal information."
+        ],
+        [
+          "Retention",
+          "Information is kept only for as long as reasonably required for the purpose for which it was collected and for applicable legal, contractual or dispute requirements. The formal retention schedule is awaiting company and legal approval."
+        ],
+        [
+          "Your choices and rights",
+          "You may ask about personal information held about you or request access, correction, deletion, restriction or objection where applicable. Email info@dynamicsolvents.co.za; we may need to verify your identity before acting on a request."
+        ]
+      ]
+    },
+    "popia": {
+      "title": "POPIA privacy notice",
+      "intro": "A notice about the processing of personal information under South African law.",
+      "sections": [
+        [
+          "Responsible party",
+          "Dynamic Solvents (Pty) Ltd (registration number 2021/480980/07) is the responsible party for personal information it determines how and why to process. The Information Officer registration and approved privacy-contact designation remain production approval gates."
+        ],
+        [
+          "Purpose and information",
+          "We process information supplied through enquiries, quote requests and authorised staff access for customer administration, requested services, operational communication, website security, and applicable record-keeping. We aim to collect only information reasonably needed for those purposes."
+        ],
+        [
+          "Operators and transfers",
+          "Technology and communications providers may process information on our behalf for hosting, authentication, secure storage and email delivery. The approved operator list, processing agreements, hosting region and any cross-border safeguards must be confirmed before production approval."
+        ],
+        [
+          "Security and retention",
+          "We use role-based access and appropriate technical and organisational safeguards. No internet service can be guaranteed completely secure. Records are retained according to purpose and applicable obligations; final retention and deletion periods await approval."
+        ],
+        [
+          "Access, correction and objection",
+          "To request access, correction or deletion, or to object to processing where applicable, email info@dynamicsolvents.co.za. We may ask for information needed to verify identity and locate the relevant record."
+        ],
+        [
+          "Complaints",
+          "Please raise a privacy concern with us first so it can be investigated. You may also complain to South Africa's Information Regulator through the Regulator's official channels. Final Information Officer contact details will be published after registration and legal approval."
+        ]
+      ]
+    },
+    "terms": {
+      "title": "Website terms and conditions",
+      "intro": "Draft terms governing use of the public website.",
+      "sections": [
+        [
+          "Website use",
+          "You may use this website for lawful information and enquiry purposes. Do not attempt to interfere with its security, access restricted areas without authorisation, submit unlawful material, or misuse another person's information."
+        ],
+        [
+          "Information and availability",
+          "Website content is general information and may change. Although reasonable care is taken, availability, completeness and accuracy are not guaranteed, and the website may be suspended for maintenance or security reasons."
+        ],
+        [
+          "Enquiries and quotations",
+          "An enquiry, form submission or acknowledgement is not a binding quotation, cargo acceptance or service commitment. Rates, equipment, routes, timing, regulatory requirements and cargo acceptance remain subject to written operational confirmation and any applicable service agreement."
+        ],
+        [
+          "Third-party services",
+          "Links and communications may rely on third-party services. Their availability and privacy practices are outside our control, and you should review their applicable terms before using them."
+        ],
+        [
+          "Approval status",
+          "These draft terms require Director or legal-review approval before they are represented as the company's final terms. Approved liability, governing-law and dispute provisions remain an explicit release gate."
+        ]
+      ]
+    },
+    "cookies": {
+      "title": "Cookie policy",
+      "intro": "How essential browser technologies are used on this website.",
+      "sections": [
+        [
+          "Essential cookies only",
+          "The website uses only cookies or equivalent browser storage that are necessary for security, authentication, session continuity and reliable form operation. These technologies are not used for advertising or behavioural profiling."
+        ],
+        [
+          "Authenticated sessions",
+          "When an authorised staff member signs in, an essential session cookie may be used to keep the account authenticated and protect restricted pages. Blocking essential cookies may prevent login or other secure features from working."
+        ],
+        [
+          "Analytics and marketing",
+          "No optional analytics or marketing cookies are enabled. If optional technologies are introduced later, this notice and an appropriate consent mechanism will be updated before they are activated."
+        ]
+      ]
+    },
+    "accessibility": {
+      "title": "Accessibility statement",
+      "intro": "Our approach to an inclusive and usable digital experience.",
+      "sections": [
+        [
+          "Commitment",
+          "The website is designed to support keyboard use, visible focus, readable contrast, responsive text and zoom, descriptive labels, and reduced-motion preferences."
+        ],
+        [
+          "Target",
+          "The public journeys target WCAG 2.2 Level AA. This is a product target rather than a claim that every page has completed independent conformance certification."
+        ],
+        [
+          "Report a barrier",
+          "If you encounter an accessibility barrier, email info@dynamicsolvents.co.za with the page, the problem and the assistive technology or browser used where relevant. We will acknowledge the report, investigate it and provide an alternative way to obtain the information where reasonably possible."
+        ],
+        [
+          "Ongoing improvement",
+          "Accessibility is reviewed as content and functionality change. Formal accessibility approval and a named accessibility owner remain release-governance items."
+        ]
+      ]
+    },
+    "paia": {
+      "title": "PAIA access guidance",
+      "intro": "Interim guidance for requests to access company records.",
+      "sections": [
+        [
+          "How to enquire",
+          "To ask whether a record is available or how to submit a formal access request, email info@dynamicsolvents.co.za. Describe the record clearly, explain the preferred form of access, and provide contact details. Do not send identity documents unless they are requested through an approved private channel."
+        ],
+        [
+          "Assessment",
+          "A request may require identity or authority verification and will be assessed under the Promotion of Access to Information Act and other applicable law. Access may be subject to the prescribed process, fees, lawful grounds for refusal, or protection of another person's information."
+        ],
+        [
+          "Manual and forms",
+          "The approved PAIA manual, Information Officer details, record categories, prescribed forms and request process are awaiting company and legal approval. This page is interim guidance and is not presented as the final PAIA manual."
+        ]
+      ]
+    }
+  },
+  "controls": {
+    "inputBorder": "#7C8C99",
+    "inputBorderContrastOnWhite": 3.46,
+    "inputBorderContrastOnIvory": 3.17,
+    "compactQuoteLabel": "Request a quote",
+    "narrowQuoteLabel": "Quote",
+    "narrowQuoteBreakpoint": 360,
+    "homeReplay": "Replay graphic"
+  },
+  "approval": {
+    "date": "2026-10-02",
+    "userConfirmation": "this is perfect",
+    "scope": "All 34 current selected screens and all 20 original photo master/variant files in GENERATED-MEDIA.json; superseded drafts excluded.",
+    "implementationStart": "After the user switches to Luna Max and chooses Implement Plan.",
+    "implementationApproved": false
+  }
+}

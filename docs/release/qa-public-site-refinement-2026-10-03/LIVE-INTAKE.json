@@ -1,0 +1,52 @@
+{
+  "base": "https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site",
+  "checkedAtUTC": "2026-10-03T18:35:39.596Z",
+  "results": [
+    {
+      "kind": "contact",
+      "idempotencyKey": "1172ce4e-1e8b-4cd7-9ade-c03c3009e0b9",
+      "responseStatus": 201,
+      "reply": {
+        "ok": true,
+        "enquiryId": "0f5ee386-fb96-4b48-9d69-3b2590017f6d",
+        "status": "queued"
+      },
+      "originalSubmissionReused": true,
+      "duplicate": "same enquiry ID",
+      "strictSuccess": "rendered"
+    },
+    {
+      "kind": "quote",
+      "idempotencyKey": "f0df8786-1739-4f4e-ad65-84cf7dd10836",
+      "responseStatus": 201,
+      "reply": {
+        "ok": true,
+        "enquiryId": "ed7622b0-c894-48c1-bb56-624aaed33e25",
+        "status": "queued"
+      },
+      "originalSubmissionReused": false,
+      "duplicate": "same enquiry ID",
+      "strictSuccess": "rendered"
+    }
+  ],
+  "anonymousStaffApi": 403,
+  "errors": [],
+  "cleanup": {
+    "verified": true,
+    "enquiriesRemoved": 2,
+    "pendingNoticesRemoved": 2,
+    "remainingEnquiries": 0,
+    "remainingNotices": 0,
+    "scope": "Exact two synthetic IDs with matching test labels, pending/unattempted notices, no history or job links. Rate-limit records retained."
+  },
+  "delivery": "No shared production worker invoked; verify queue separately",
+  "contactConflict": "409 IDEMPOTENCY_CONFLICT",
+  "staffPolicyVerification": {
+    "context": "PostgreSQL authenticated role with existing account subject and explicit AAL claims; not a signed-in browser session",
+    "aal2ReadCount": 2,
+    "aal1ReadCount": 0,
+    "nonmemberReadCount": 0,
+    "privateConfigReadGrant": false,
+    "fix": "20261003184232_enquiry_cover_read"
+  }
+}

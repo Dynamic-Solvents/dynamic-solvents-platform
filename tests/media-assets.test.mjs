@@ -1,12 +1,15 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
+import sharp from "sharp";
 
-const read = (name) => readFile(new URL(`../app/${name}`, import.meta.url), "utf8");
+const designRoot = new URL("../docs/design/public-site-2026-10-01/", import.meta.url);
+const readApp = (path) => readFile(new URL(`../app/${path}`, import.meta.url), "utf8");
 
-test("all public media exists in both delivery formats within size budgets", async () => {
+test("the previous public media catalogue remains intact", async () => {
   const manifest = JSON.parse(await readFile(new URL("../docs/media/generated-assets.json", import.meta.url), "utf8"));
-  const names = manifest.assets.filter(asset => !asset.name.endsWith("-end")).map(asset => asset.name);
+  const names = manifest.assets.filter((asset) => !asset.name.endsWith("-end")).map((asset) => asset.name);
   assert.equal(new Set(names).size, 16);
   for (const name of names) {
     for (const extension of ["webp", "avif"]) {
@@ -20,35 +23,78 @@ test("all public media exists in both delivery formats within size budgets", asy
   assert.equal(social.readUInt32BE(20), 630);
 });
 
-test("home places the commissioned media collection without provisional photographs", async () => {
-  const home = await read("page.tsx");
-  for (const name of ["hero-regional-road-branded-v4", "story-truck-branded-v3", "vessel-overhead", "service-container", "service-reefer", "service-bulk", "service-coordination", "human-handover", "compliance", "cape-town", "road-freight-start"]) {
-    assert.ok(home.includes(name), `Missing placement for ${name}`);
+test("the approved photo masters are unchanged and unique", async () => {
+  const manifest = JSON.parse(await readFile(new URL("ASSET-MANIFEST.json", designRoot), "utf8"));
+  const masters = manifest.assets.filter((asset) => asset.role === "master");
+  assert.equal(manifest.assets.length, 20);
+  assert.equal(masters.length, 19);
+  assert.equal(new Set(masters.map((asset) => asset.sha256)).size, masters.length);
+  assert.equal(new Set(masters.map((asset) => asset.key)).size, masters.length);
+
+  for (const asset of manifest.assets) {
+    const original = await readFile(new URL(asset.file, designRoot));
+    const hash = createHash("sha256").update(original).digest("hex");
+    assert.equal(hash, asset.sha256, `${asset.key} matches its approved SHA-256`);
   }
-  assert.doesNotMatch(home, /hero-port-start|hero-port-mobile/);
-  assert.doesNotMatch(home, /hero-port-truck\.png|container-yard\.png|compliance-dossier\.png/);
 });
 
-test("homepage uses optimized regional-road hero still while the remaining approved video stays gated", async () => {
-  const home = await read("page.tsx");
-  assert.match(home, /hero-regional-road-branded-v4\.avif/);
-  assert.match(home, /hero-regional-road-branded-v4\.webp/);
-  assert.match(home, /alt=""/);
-  assert.doesNotMatch(home, /hero-terminal-v1/);
-  assert.match(home, /image\/avif/);
-  assert.doesNotMatch(home, /data-parallax/);
-  assert.equal((home.match(/<BackgroundVideo/g) ?? []).length, 1);
-  const player = await read("background-video.tsx");
-  for (const contract of ["IntersectionObserver", "visibilitychange", "prefers-reduced-motion", "saveData", "onEnded", "onError", "playsInline", "muted", "preload=\"none\"", "aria-label", "Pause", "Resume"]) {
-    assert.ok(player.includes(contract), `Missing playback contract: ${contract}`);
+test("responsive AVIF and WebP exports use the approved native dimensions and owners", async () => {
+  const manifest = JSON.parse(await readFile(new URL("ASSET-MANIFEST.json", designRoot), "utf8"));
+  const mapSource = await readApp("public-site/asset-map.generated.ts");
+  const mapJson = mapSource.match(/export const publicAssets = ([\s\S]*?) as const;/)?.[1];
+  assert.ok(mapJson);
+  const assetMap = JSON.parse(mapJson);
+  assert.equal(Object.keys(assetMap).length, 20);
+
+  for (const asset of manifest.assets) {
+    const record = assetMap[asset.key];
+    assert.ok(record, `Missing responsive map entry for ${asset.key}`);
+    assert.equal(record.ownerRoute, asset.ownerRoute);
+    assert.equal(record.width, asset.width);
+    assert.equal(record.height, asset.height);
+    assert.deepEqual(record.variants.map((variant) => variant.width), record.variants.map((variant) => variant.width).sort((a, b) => a - b));
+
+    for (const variant of record.variants) {
+      assert.ok(variant.width <= asset.width, `${asset.key} does not upscale beyond its original width`);
+      for (const format of ["avif", "webp"]) {
+        const source = variant[format];
+        const filePath = new URL(`../public${source}`, import.meta.url);
+        const info = await stat(filePath);
+        const metadata = await sharp(filePath.pathname).metadata();
+        assert.ok(info.size > 1000, `${source} contains an image`);
+        assert.ok(info.size < 650000, `${source} stays within the delivery budget`);
+        assert.equal(metadata.width, variant.width);
+        assert.equal(metadata.height, variant.height);
+      }
+    }
   }
-  assert.doesNotMatch(player, /\bloop[ =]/);
-  const css = await read("globals.css");
-  assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.match(css, /\.regional-hero \.hero-media img\{object-position:center 54%;transform:none\}/);
 });
 
-test("delivery videos and actual frame posters exist within web budgets", async () => {
+test("each truck image retains its approved branded scene and every route gets its own art", async () => {
+  const manifest = JSON.parse(await readFile(new URL("ASSET-MANIFEST.json", designRoot), "utf8"));
+  const mapSource = await readApp("public-site/asset-map.generated.ts");
+  const mapJson = mapSource.match(/export const publicAssets = ([\s\S]*?) as const;/)?.[1];
+  const assetMap = JSON.parse(mapJson);
+  const publicPhoto = await readApp("public-site/PublicPhoto.tsx");
+  const truckImages = Object.entries(assetMap).filter(([, asset]) => /truck|road|fleet/i.test(asset.alt));
+  assert.ok(truckImages.length >= 5);
+  for (const [key, asset] of truckImages) {
+    const approved = manifest.assets.find((entry) => entry.key === key);
+    assert.ok(approved);
+    assert.match(asset.alt, /branded/i, `${key} identifies the branded vehicle scene`);
+  }
+  for (const [key, asset] of Object.entries(assetMap)) {
+    const approved = manifest.assets.find((entry) => entry.key === key);
+    assert.equal(asset.ownerRoute, approved.ownerRoute);
+  }
+  assert.match(publicPhoto, /record\.ownerRoute !== ownerRoute/);
+  assert.match(publicPhoto, /type="image\/avif"/);
+  assert.match(publicPhoto, /type="image\/webp"/);
+  assert.match(publicPhoto, /media="\(max-width:599px\)"/);
+  assert.match(await readApp("site-components.tsx"), /dynamic-solvents-logo\.png/);
+});
+
+test("legacy video assets remain available without being used by the new public home", async () => {
   for (const clip of ["hero-terminal-v1", "regional-road-v1"]) {
     const video = await stat(new URL(`../public/media/${clip}.mp4`, import.meta.url));
     assert.ok(video.size > 100000 && video.size < 5000000);
@@ -57,10 +103,8 @@ test("delivery videos and actual frame posters exist within web budgets", async 
       assert.ok(poster.size > 1000 && poster.size < 650000);
     }
   }
-});
-
-test("supporting pages reuse approved illustrative assets and social metadata", async () => {
-  assert.match(await read("about/page.tsx"), /human-handover\.webp/);
-  assert.match(await read("safety-compliance/page.tsx"), /compliance\.webp/);
-  assert.match(await read("layout.tsx"), /\/media\/social-sharing\.png/);
+  const home = await readApp("page.tsx");
+  assert.match(home, /PublicPage/);
+  assert.doesNotMatch(home, /BackgroundVideo|hero-terminal-v1|regional-road-v1/);
+  assert.match(await readApp("layout.tsx"), /\/media\/social-sharing\.png/);
 });

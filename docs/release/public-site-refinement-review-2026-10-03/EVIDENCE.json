@@ -1,0 +1,37 @@
+{
+  "liveURL": "https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site",
+  "sourceCommit": "272a78f9f1ee114257c78508a3f9788b9b5c1ba0",
+  "captures": [
+    "01-home-planning-desktop.png",
+    "02-footer-desktop.png",
+    "03-footer-mobile.png",
+    "04-cookie-mobile.png"
+  ],
+  "planningNodes": [
+    {
+      "index": "0",
+      "fill": "rgb(20, 54, 80)",
+      "stroke": "none",
+      "r": "6"
+    },
+    {
+      "index": "1",
+      "fill": "rgb(84, 172, 255)",
+      "stroke": "none",
+      "r": "6"
+    },
+    {
+      "index": "2",
+      "fill": "rgb(84, 172, 255)",
+      "stroke": "none",
+      "r": "6"
+    }
+  ],
+  "mobileCookieBox": {
+    "x": 12,
+    "y": 396.0625,
+    "width": 366,
+    "height": 435.9375
+  },
+  "scope": "Read-only installed Chromium capture; no application or deployment changes; loader appearance supplied by user and confirmed in source"
+}

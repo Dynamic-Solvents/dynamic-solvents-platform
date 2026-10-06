@@ -1,0 +1,47 @@
+{
+  "research_date": "2026-10-02",
+  "tool": "Firecrawl firecrawl_search",
+  "query": "Promotion of Access to Information Act section 51 amended private manual",
+  "includeDomains": [
+    "gov.za",
+    "justice.gov.za",
+    "inforegulator.org.za"
+  ],
+  "result": {
+    "agent_hints": [
+      "The connected Firecrawl account is low on credits. Let the user know they should add more credits.",
+      "All 4 web results are excerpts only (#1 \"https://inforegulator.org.za/wp-content/uploads/2020/07/InfoRegSA-PAIA-Manual-2021-Eng.pdf\", #2 \"https://inforegulator.org.za/wp-content/uploads/2022/01/PAIA-Presentation-International-Human-Rights-Day-Webina.pdf\", #3 \"https://www.justice.gov.za/legislation/acts/2000-002.pdf\" and 1 more). If you need more than an excerpt, use firecrawl_scrape with {\"url\":\"<one of these URLs>\",\"formats\":[\"markdown\"]}. Retrieve only needed pages; do not re-scrape results that already contain the required content."
+    ],
+    "success": true,
+    "data": {
+      "web": [
+        {
+          "url": "https://inforegulator.org.za/wp-content/uploads/2020/07/InfoRegSA-PAIA-Manual-2021-Eng.pdf",
+          "title": "[PDF] PAIA MANUAL - Information Regulator",
+          "description": "The Information Regulator (Regulator), in compliance with the Promotion of Access to. Information Act 2 of 2000, as amended1 (PAIA), has prepared this PAIA ...",
+          "position": 1
+        },
+        {
+          "url": "https://inforegulator.org.za/wp-content/uploads/2022/01/PAIA-Presentation-International-Human-Rights-Day-Webina.pdf",
+          "title": "[PDF] INTERNATIONAL HUMAN RIGHTS DAY WEBINAR Right of Access to ...",
+          "description": "Please note that section 14 and 51 of PAIA has been amended and the. PAIA Manual must include information relating to processing of personal information ...",
+          "position": 2
+        },
+        {
+          "url": "https://www.justice.gov.za/legislation/acts/2000-002.pdf",
+          "title": "[PDF] Promotion of Access to Information Act 2 of 2000",
+          "description": "# (English text signed by the President)\n## 51 Manual\nthe _Gazette,_ exempt any private body or category of private bodies from any provision of this section for such period as the",
+          "position": 3
+        },
+        {
+          "url": "https://inforegulator.org.za/wp-content/uploads/2020/07/PAIA-Guide-English_20210905.pdf",
+          "title": "[PDF] PAIA Guide - Information Regulator",
+          "description": "The Promotion of Access to Information Act, No. 2 of 2000 (hereinafter referred to as. “PAIA”, or “the Act” interchangeably), as amended, is the national ...",
+          "position": 4
+        }
+      ]
+    },
+    "id": "01a0fccb-22f4-75be-bfd8-1f1c29e07005",
+    "creditsUsed": 2
+  }
+}

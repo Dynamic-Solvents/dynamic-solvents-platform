@@ -1,0 +1,64 @@
+{
+  "date": "2026-10-02",
+  "purpose": "Visual reference only; no artwork is a production asset.",
+  "references": [
+    {
+      "name": "waabi-hero.jpg",
+      "source": {
+        "id": "bcc69c0a-d540-4630-ab2a-b9635edd0283",
+        "image_url": "https://mobbin.com/api/mcp/short/kH8U8ukR",
+        "mobbin_url": "https://mobbin.com/sites/sections/bcc69c0a-d540-4630-ab2a-b9635edd0283",
+        "site_name": "Waabi"
+      }
+    },
+    {
+      "name": "united-carriers-hero.jpg",
+      "source": {
+        "id": "37385ce8-62bc-44ac-8235-cdf2a9c8c5ca",
+        "image_url": "https://mobbin.com/api/mcp/short/ksLmayvo",
+        "mobbin_url": "https://mobbin.com/sites/sections/37385ce8-62bc-44ac-8235-cdf2a9c8c5ca",
+        "site_name": "United Carriers"
+      }
+    },
+    {
+      "name": "schoolai-cookie-settings.jpg",
+      "source": {
+        "id": "915ef29e-f471-44b7-bb48-dba81aea56b6",
+        "image_url": "https://mobbin.com/api/mcp/short/VY1ExpF0",
+        "mobbin_url": "https://mobbin.com/screens/915ef29e-f471-44b7-bb48-dba81aea56b6",
+        "app_name": "SchoolAI",
+        "platform": "web"
+      }
+    },
+    {
+      "name": "frameio-cookie-settings.jpg",
+      "source": {
+        "id": "62c9bcb3-1ad3-48e7-b00f-b43fa6b8939d",
+        "image_url": "https://mobbin.com/api/mcp/short/0wbLgRMZ",
+        "mobbin_url": "https://mobbin.com/screens/62c9bcb3-1ad3-48e7-b00f-b43fa6b8939d",
+        "app_name": "Frame.io",
+        "platform": "web"
+      }
+    },
+    {
+      "name": "kiwi-grouped-menu.jpg",
+      "source": {
+        "id": "c5cacefd-1a46-4de5-9eed-34a77d07d7c1",
+        "image_url": "https://mobbin.com/api/mcp/short/SW35NbvQ",
+        "mobbin_url": "https://mobbin.com/screens/c5cacefd-1a46-4de5-9eed-34a77d07d7c1",
+        "app_name": "Kiwi.com",
+        "platform": "web"
+      }
+    },
+    {
+      "name": "writer-loading.jpg",
+      "source": {
+        "id": "34b71104-bd8a-4da5-8156-a099daac80cf",
+        "image_url": "https://mobbin.com/api/mcp/short/hVXemWLu",
+        "mobbin_url": "https://mobbin.com/screens/34b71104-bd8a-4da5-8156-a099daac80cf",
+        "app_name": "WRITER",
+        "platform": "web"
+      }
+    }
+  ]
+}
