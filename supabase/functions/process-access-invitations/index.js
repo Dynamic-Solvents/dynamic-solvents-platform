@@ -8,7 +8,7 @@ Deno.serve(async request => {
   let config;
   const url = Deno.env.get("SUPABASE_URL"), key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   try {
-    config = validateConfig({ EMAIL_PROVIDER_API_KEY: Deno.env.get("EMAIL_PROVIDER_API_KEY"), EMAIL_FROM: Deno.env.get("EMAIL_FROM"), NEXT_PUBLIC_PORTAL_URL: Deno.env.get("NEXT_PUBLIC_PORTAL_URL") });
+    config = validateConfig({ EMAIL_PROVIDER_API_KEY: Deno.env.get("EMAIL_PROVIDER_API_KEY"), EMAIL_FROM: Deno.env.get("EMAIL_FROM"), NEXT_PUBLIC_PORTAL_URL: "https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site" });
     if (!url || new URL(url).protocol !== "https:" || !key) throw new Error("configuration");
   } catch { return Response.json({ error: "Invitation worker configuration unavailable" }, { status: 503 }); }
   const client = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
