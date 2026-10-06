@@ -34,3 +34,9 @@ A valid IndexNow key and an accepted notification confirm submission, not indexi
 `2026-10-06-local-discovery.md` contains ready business details, listing copy and the next local-search actions. Publishing a Google Business Profile or customer-facing address still requires confirming the existing profile, owner access and whether customers visit a staffed location or the company serves them at their premises.
 
 References: [Core Web Vitals](https://web.dev/articles/vitals), [Lighthouse performance scoring](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring), [IndexNow](https://www.indexnow.org/documentation).
+
+## Published receipts
+
+Cloudflare Worker version 9 is live at 100% traffic, retaining all seven bindings, compatibility settings and observability. Retained Sites version 21 published successfully with runtime environment revision 3 unchanged. All 26 live public pages, four preview checks and twelve live Chromium scenarios passed. HTTP apex redirects to HTTPS.
+
+IndexNow accepted all 26 changed URLs with HTTP 200 and key validation complete; this confirms received notifications, not indexing. Google still reports the existing sitemap pending with zero warnings/errors. Full identifiers and responses are recorded in `2026-10-06-performance-deployment.json` and `2026-10-06-performance-live-verification.json`.

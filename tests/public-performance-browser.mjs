@@ -1,14 +1,17 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import {writeFile} from 'node:fs/promises';
-const browser=await chromium.launch({headless:true,executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+const proxyURL = process.env.SEO_BROWSER_PROXY ? new URL(process.env.SEO_BROWSER_PROXY) : null;
+const proxy = proxyURL ? {server:proxyURL.origin,username:decodeURIComponent(proxyURL.username),password:decodeURIComponent(proxyURL.password)} : undefined;
+const contextOptions = {ignoreHTTPSErrors:Boolean(proxyURL)};
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',args:['--no-sandbox'],proxy});
 const results=[];
 const origin=process.env.SEO_CHECK_ORIGIN || 'http://localhost:8787';
 const outputDirectory = process.env.SEO_CHECK_OUTPUT || '/workspace/outputs/dynamic-solvents-seo';
 const token=['eyJhbGciOiJIUzI1NiJ9',Buffer.from(JSON.stringify({sub:'00000000-0000-4000-8000-000000000001',exp:Math.floor(Date.now()/1000)+3600})).toString('base64url'),'test'].join('.');
 try {
  for(const viewport of [{width:390,height:844},{width:1440,height:1000}]) {
-  const context=await browser.newContext({viewport}); const page=await context.newPage();const errors=[],requests=[];
+  const context=await browser.newContext({...contextOptions,viewport}); const page=await context.newPage();const errors=[],requests=[];
   page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
   await page.goto(origin,{waitUntil:'networkidle'});
   assert(!requests.some(u=>/InviteSessionHandoff|ScrollTrigger|\/gsap|\/api\/auth\/config|login-.*\.css/.test(u)), 'No initial authentication or decorative motion downloads');
@@ -25,16 +28,16 @@ try {
   assert(await page.locator('nav[aria-label=Breadcrumb]').isVisible());
   assert.deepEqual(errors,[]); results.push({test:'public page and motion',viewport:viewport.width,passed:true});await context.close();
  }
- const reduced=await browser.newContext({reducedMotion:'reduce'});const reducedPage=await reduced.newPage();const reducedRequests=[];
+ const reduced=await browser.newContext({...contextOptions,reducedMotion:'reduce'});const reducedPage=await reduced.newPage();const reducedRequests=[];
  reducedPage.on('request',r=>reducedRequests.push(r.url()));await reducedPage.goto(origin,{waitUntil:'networkidle'});await reducedPage.mouse.wheel(0,700);await reducedPage.waitForTimeout(600);assert(!reducedRequests.some(u=>/ScrollTrigger|\/gsap/.test(u)));await reduced.close();results.push({test:'reduced motion',passed:true});
- const saved=await browser.newContext();
+ const saved=await browser.newContext(contextOptions);
  await saved.addInitScript(() => Object.defineProperty(navigator, 'connection', {value:Object.assign(new EventTarget(),{saveData:true}),configurable:true}));
  const savedPage=await saved.newPage(), savedRequests=[];
  savedPage.on('request',r=>savedRequests.push(r.url()));await savedPage.goto(origin+'/#public-main',{waitUntil:'networkidle'});await savedPage.mouse.wheel(0,600);await savedPage.waitForTimeout(600);
  assert.equal(new URL(savedPage.url()).hash,'#public-main');assert(!savedRequests.some(u=>/ScrollTrigger|\/gsap|\/api\/auth\/config|InviteSessionHandoff/.test(u)));assert(await savedPage.locator('h1').isVisible());
  await saved.close();results.push({test:'save-data and ordinary anchor',passed:true});
  for (const kind of ['contact','quote']) {
-  const context=await browser.newContext(), page=await context.newPage(), payloads=[];
+  const context=await browser.newContext(contextOptions), page=await context.newPage(), payloads=[];
   await page.route('**/api/enquiries',r=>{
    payloads.push(r.request().postDataJSON());
    return r.fulfill(payloads.length===1?{status:400,json:{ok:false,code:'VALIDATION_ERROR',fieldErrors:{name:'Test validation response'}}}:{json:{ok:true}});
@@ -55,7 +58,7 @@ try {
   results.push({test:'mocked '+kind+' validation and submission',passed:true});await context.close();
  }
  for(const mode of ['invite','recovery','expired','retry','storage','chunk-error']) {
-  const context=await browser.newContext(); const page=await context.newPage();let configCalls=0;
+  const context=await browser.newContext(contextOptions); const page=await context.newPage();let configCalls=0;
   if(mode==='chunk-error') await page.route('**/assets/InviteSessionHandoff-*.js',r=>r.abort());
   await page.route('**/api/auth/config',async route=>{
    configCalls++; assert.equal(new URL(page.url()).hash,'','Tokens scrubbed before network');

@@ -1,0 +1,292 @@
+{
+  "checkedAt": "2026-10-06T20:56:15.957Z",
+  "source": {
+    "repository": "https://github.com/Dynamic-Solvents/dynamic-solvents-platform",
+    "branch": "codex/seo-improvements-20261006",
+    "commit": "a78b9a9e75f041bc4c984498d5c48bae2f4c3aec",
+    "pullRequest": "https://github.com/Dynamic-Solvents/dynamic-solvents-platform/pull/20"
+  },
+  "cloudflare": {
+    "accountId": "96cd418b32bd2e7f95b59c2bab8d7512",
+    "worker": "dynamic-solvents-public",
+    "version": {
+      "success": true,
+      "status": 200,
+      "errors": [],
+      "id": "4acee416-bcbd-4eaf-ad35-04b8f04c6679",
+      "number": 9
+    },
+    "deployment": {
+      "success": true,
+      "status": 200,
+      "id": "24329e56-6493-4c08-ab87-ca8040fdc6f9",
+      "errors": []
+    },
+    "previousVersion": "efbe3aba-8c14-4f52-8d23-2dda9e27b2fa",
+    "bindings": [
+      {
+        "name": "ASSETS",
+        "type": "assets"
+      },
+      {
+        "name": "ENQUIRY_HASH_SECRET",
+        "type": "secret_text"
+      },
+      {
+        "name": "ENQUIRY_ORGANIZATION_ID",
+        "type": "plain_text"
+      },
+      {
+        "name": "NEXT_PUBLIC_SITE_URL",
+        "type": "plain_text"
+      },
+      {
+        "name": "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+        "type": "plain_text"
+      },
+      {
+        "name": "NEXT_PUBLIC_SUPABASE_URL",
+        "type": "plain_text"
+      },
+      {
+        "name": "SUPABASE_SERVICE_ROLE_KEY",
+        "type": "secret_text"
+      }
+    ],
+    "runtime": {
+      "compatibility_date": "2026-10-01",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ]
+    },
+    "traffic": 100,
+    "observabilityEnabled": true
+  },
+  "sites": {
+    "projectId": "appgprj_6a52571252248191ae1882054fb6d504",
+    "sourceCommit": "cc98efbc139be9932505b07586db74a171079662",
+    "version": {
+      "id": "appgprj_6a52571252248191ae1882054fb6d504~appgver_86408fb3aeb08191b08943c0192d0771",
+      "project_id": "appgprj_6a52571252248191ae1882054fb6d504",
+      "version_number": 21,
+      "source": {
+        "commit_sha": "cc98efbc139be9932505b07586db74a171079662"
+      },
+      "archive_storage": {
+        "archive_format": "tar",
+        "sediment_file_id": "file_000000002a70820e82bdbb2501b0b4e8",
+        "content_hash": "sha256:f60b6b9c211cb3ad4cbe3870c17c54acbfe107a3ef3f210abef534d38f7d0c56",
+        "size_bytes": 38871040,
+        "file_count": 429
+      },
+      "screenshot_url": null,
+      "deployment_id": null
+    },
+    "deployment": {
+      "id": "appgdep_6ac55f8b9b188191a29d3e7700112dab",
+      "project_id": "appgprj_6a52571252248191ae1882054fb6d504",
+      "title": "Dynamic Solvents",
+      "version_id": "appgprj_6a52571252248191ae1882054fb6d504~appgver_86408fb3aeb08191b08943c0192d0771",
+      "type": "publish",
+      "status": "succeeded",
+      "url": "https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site",
+      "has_mcp": false,
+      "screenshot_asset_pointer": null,
+      "provider_deployment_id": "gerrardlewu--dynamic-solvents-logistics",
+      "failure_message": null,
+      "env_set_revision": 3,
+      "updated_at": "2026-10-06T20:52:52.542605+00:00"
+    }
+  },
+  "indexNow": {
+    "siteUrl": "sc-domain:dynamicsolvents.co.za",
+    "batchId": "a6390039-323b-40de-9f16-02cd47deb378",
+    "submitted": 26,
+    "failed": 0,
+    "attempted": 26,
+    "pendingKeyValidation": false,
+    "outcome": "submitted",
+    "keyFile": [
+      {
+        "host": "dynamicsolvents.co.za",
+        "url": null,
+        "verified": true,
+        "error": null
+      }
+    ],
+    "submissions": [
+      {
+        "url": "https://dynamicsolvents.co.za/",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/about",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/services",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/industries",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/coverage",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/safety-compliance",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/resources",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/faqs",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/company-profile",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/careers",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/contact",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/request-a-quote",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/services/containerised",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/services/break-bulk",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/services/reefer",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/services/bonded",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/services/import-export",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/services/dangerous-goods",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/resources/cargo-planning-guide",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/resources/quote-checklist",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/legal/privacy",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/legal/popia",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/legal/terms",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/legal/cookies",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/legal/accessibility",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      },
+      {
+        "url": "https://dynamicsolvents.co.za/legal/paia",
+        "responseCode": 200,
+        "status": "submitted, key validated",
+        "accepted": true
+      }
+    ],
+    "message": "26 of 26 URL(s) sent were accepted by IndexNow."
+  },
+  "googleSitemap": {
+    "siteUrl": "sc-domain:dynamicsolvents.co.za",
+    "sitemaps": [
+      {
+        "path": "https://dynamicsolvents.co.za/sitemap.xml",
+        "lastSubmitted": "2026-10-06T15:47:36.273Z",
+        "isPending": true,
+        "isSitemapsIndex": false,
+        "warnings": "0",
+        "errors": "0"
+      }
+    ]
+  },
+  "bingIndexingVisibility": "Bing Webmaster API key not configured in GSC Wizard",
+  "businessProfile": "Draft prepared; existing profile/owner access and customer-facing/service-area eligibility awaiting confirmation"
+}
