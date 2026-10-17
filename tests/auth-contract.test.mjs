@@ -22,6 +22,27 @@ test("login uses password auth and does not expose public registration", async (
   assert.doesNotMatch(`${page}\n${actions}`, /signUp\s*\(/);
 });
 
+test("login carries a safe public back path independently through the MFA challenge", async () => {
+  const [form, actions, continuePage, securityPage, securityForm, shell] = await Promise.all([
+    readFile(new URL("app/staff-login/LoginForm.tsx", root), "utf8"),
+    readFile(new URL("app/staff-login/actions.ts", root), "utf8"),
+    readFile(new URL("app/login/continue/page.tsx", root), "utf8"),
+    readFile(new URL("app/account-security/page.tsx", root), "utf8"),
+    readFile(new URL("app/account-security/SecurityForms.tsx", root), "utf8"),
+    readFile(new URL("app/login/AuthPageShell.tsx", root), "utf8"),
+  ]);
+
+  assert.match(form, /name="next" value=\{next\}/);
+  assert.match(form, /name="from" value=\{returnTo\}/);
+  assert.match(actions, /safeWorkspaceReturnPath\(formData\.get\("next"\)\)/);
+  assert.match(actions, /safePublicReturnPath\(formData\.get\("from"\)\)/);
+  assert.match(continuePage, /intent=signin&from=/);
+  assert.match(securityPage, /returnTo=\{returnTo\}/);
+  assert.match(securityForm, /window\.location\.replace\(`\/login\/continue\?next=/);
+  assert.match(shell, /href=\{backPath\}[^>]+aria-label="Return to the previous page"/);
+  assert.doesNotMatch(shell, /PublicFrame/);
+});
+
 test("operations checks the user and active membership on the server", async () => {
   const [page, auth] = await Promise.all([
     readFile(new URL("app/operations/page.tsx", root), "utf8"),

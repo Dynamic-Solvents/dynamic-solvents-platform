@@ -5,6 +5,7 @@ import test from "node:test";
 const home = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
 const copy = JSON.parse(await readFile(new URL("../app/public-site/copy.json", import.meta.url), "utf8"));
 const footer = await readFile(new URL("../app/public-site/PublicFooter.tsx", import.meta.url), "utf8");
+const loginLink = await readFile(new URL("../app/public-site/PublicLoginLink.tsx", import.meta.url), "utf8");
 const styles = await readFile(new URL("../app/public-site.css", import.meta.url), "utf8");
 
 test("homepage uses the published service-region copy", () => {
@@ -21,7 +22,9 @@ function contrast(a, b) { const [low, high] = [luminance(a), luminance(b)].sort(
 
 test("active public footer quote and login links retain readable contrast", () => {
   assert.match(footer, /className="ps-footer-quote">Request a quote/);
-  assert.match(footer, /PublicLink href="\/login">Login/);
+  assert.match(footer, /PublicLoginLink>Login<\/PublicLoginLink/);
+  assert.match(loginLink, /window\.location\.pathname\}\$\{window\.location\.search/);
+  assert.match(loginLink, /router\.push\(`\/login\?from=\$\{encodeURIComponent\(from\)\}`\)/);
   assert.match(styles, /\.ps-footer\[data-public-footer\]\{[^}]*background:var\(--ps-navy\);color:var\(--ps-ivory\)/);
   assert.match(styles, /\.ps-footer-contact-actions>\.ps-footer-quote\{background:var\(--ps-sky\);color:var\(--ps-navy\)/);
   const colors = Object.fromEntries(["navy", "sky", "ivory"].map(name => [name, styles.match(new RegExp(`--ps-${name}:(#[a-fA-F0-9]{6})`))?.[1]]));

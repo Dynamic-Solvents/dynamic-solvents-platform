@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- Pre-exported, dimensioned logo; hosting has no image transformation binding. */
 import { ArrowUpRight, Clock, EnvelopeSimple, MapPin, Phone, WhatsappLogo } from "@phosphor-icons/react/ssr";
 import { PublicLink } from "./PublicLink";
+import { PublicLoginLink } from "./PublicLoginLink";
 import { publicFacts, publicFooter, type MenuLink } from "./navigation";
 
 function FooterGroup({ title, links }: { title: string; links: MenuLink[] }) {
@@ -36,7 +37,7 @@ export function PublicFooter() {
           <p className="ps-footer-contact-detail"><MapPin aria-hidden="true" /><span><strong>Legal &amp; PAIA correspondence</strong>{facts.legalAddress}</span></p>
           <div className="ps-footer-contact-actions">
             <PublicLink href="/request-a-quote" className="ps-footer-quote">Request a quote <ArrowUpRight aria-hidden="true" /></PublicLink>
-            <PublicLink href="/login">Login</PublicLink>
+            <PublicLoginLink>Login</PublicLoginLink>
           </div>
         </div>
       </div>

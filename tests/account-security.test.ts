@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { hasStaffAccess, parseNewEmail, parseTotpCode, safeSecurityReturnPath, safeWorkspaceReturnPath } from "../lib/account-security/policy";
+import { hasStaffAccess, parseNewEmail, parseTotpCode, safePublicReturnPath, safeSecurityReturnPath, safeWorkspaceReturnPath } from "../lib/account-security/policy";
 import { safePostAuthRedirect } from "../lib/supabase/safe-redirect";
 
 test("privileged staff need an aal2 session", () => {
@@ -50,4 +50,19 @@ test("security preserves scoped client jobs and settings origins without allowin
   assert.equal(safeSecurityReturnPath(settings), settings);
   for (const value of ["/settings?next=//evil.example", "/settings?section=security&next=/settings?next=/client", "/settings?section=security&section=profile", "/settings?unknown=value", "/client/jobs/not-a-uuid"])
     assert.equal(safeWorkspaceReturnPath(value), "/operations");
+});
+
+test("sign-in back destination preserves a public page and query while rejecting unsafe or protected routes", () => {
+  assert.equal(safePublicReturnPath("/services/road-freight?region=western-cape"), "/services/road-freight?region=western-cape");
+  assert.equal(safePublicReturnPath("/"), "/");
+  for (const value of [
+    "https://attacker.example/",
+    "//attacker.example/",
+    "/\\attacker.example/",
+    "/login?from=/contact",
+    "/account-security",
+    "/%6cogin/continue",
+    "/operations/jobs/123",
+    "/client",
+  ]) assert.equal(safePublicReturnPath(value), "/", value);
 });

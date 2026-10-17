@@ -168,7 +168,7 @@ test("server-renders the complete Home design, transparent navigation and route 
   assert.doesNotMatch(html, /Your site is taking shape|Codex is working|react-loading-skeleton/i);
 });
 
-test("server-renders all approved public routes from complete page data", async () => {
+test("server-renders public pages and the private login screen", async () => {
   const titles = new Set();
   const descriptions = new Set();
   for (const path of routes) {
@@ -176,7 +176,13 @@ test("server-renders all approved public routes from complete page data", async 
     assert.equal(response.status, 200, `${path} renders successfully`);
     const html = await response.text();
     assert.match(html, /<h1(?:\s|>)/, `${path} has one visible page heading`);
-    assert.match(html, /class="ps-footer"/, `${path} includes the shared footer`);
+    if (path === "/login") {
+      assert.doesNotMatch(html, /class="ps-footer"|class="ps-header/, "private login omits public navigation and footer");
+      assert.match(html, /story-truck-branded-v3\.webp/, "private login uses the branded truck photograph");
+      assert.match(html, /aria-label="Return to the previous page"/, "private login exposes the icon-only return control");
+    } else {
+      assert.match(html, /class="ps-footer"/, `${path} includes the shared footer`);
+    }
     assert.match(html, /href="(?:https:\/\/[^"\s]+)?\/dynamic-solvents-logo\.png"/, `${path} uses the genuine logo`);
     assert.doesNotMatch(html, /data-page="coming-soon"|Your site is taking shape|react-loading-skeleton/i);
     assert.doesNotMatch(html, /href="\/meet-the-team"/, `${path} does not advertise the withheld Team page`);

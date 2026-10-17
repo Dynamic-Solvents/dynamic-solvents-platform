@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { beginTotpEnrollment, removeTotpFactor, requestEmailChange, verifyTotpChallenge, verifyTotpEnrollment, type SecurityActionState } from "./actions";
 import { CodeVerificationForm } from "./CodeVerificationForm";
 import styles from "./security.module.css";
+import authStyles from "../login/login.module.css";
 
 type Factor = { id: string; name: string };
 
@@ -39,6 +40,13 @@ export function SecurityForms({ factors, level, email, privileged, returnPath, s
   const needsChallenge = factors.length > 0 && level !== "aal2";
   const canAdd = factors.length === 0 || level === "aal2";
 
+  if (signInMode && needsChallenge) return <div className={authStyles.mfaFlow}>
+    <CodeVerificationForm id="challenge" action={verifyTotpChallenge} onVerified={onVerified} factors={factors} mode="signin" />
+    <p className={authStyles.mfaReassurance}>You’ll go straight to your workspace after verification.</p>
+    <p className={authStyles.mfaSupport}><a href="/contact">Having trouble? Contact support</a></p>
+    <p className={authStyles.mfaRecoveryNote}>Lost your authenticator? Contact your administrator for identity-checked recovery. Password recovery does not reset MFA.</p>
+  </div>;
+
   return <div className={styles.stack}>
     {needsChallenge && <section className={styles.card} aria-labelledby="security-challenge-title">
       <h2 id="security-challenge-title">Confirm your authenticator</h2>
@@ -49,7 +57,7 @@ export function SecurityForms({ factors, level, email, privileged, returnPath, s
 
     {(!signInMode || !needsChallenge) && <section className={styles.card} aria-labelledby="security-mfa-title">
       <h2 id="security-mfa-title">Authenticator app</h2>
-      {factors.length ? <p>{factors.length} confirmed authenticator{factors.length === 1 ? "" : "s"} on this account.</p> : <p>{privileged ? "Your staff role requires an authenticator before workspace access." : "Add an authenticator for stronger account protection."}</p>}
+      {factors.length ? <p>{factors.length} confirmed authenticator{factors.length === 1 ? "" : "s"} on this account.</p> : <p>{signInMode ? "Your workspace requires an authenticator. Set one up to continue." : privileged ? "Your staff role requires an authenticator before workspace access." : "Add an authenticator for stronger account protection."}</p>}
       {canAdd && !enrollment.enrollment && <button type="button" onClick={() => void startEnrollment()} disabled={enrolling}>{enrolling ? "Starting…" : "Add authenticator"}</button>}
       {enrollment.message && <p role="alert">{enrollment.message}</p>}
       {enrollment.enrollment && <div className={styles.setup}>

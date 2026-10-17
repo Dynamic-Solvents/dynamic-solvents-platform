@@ -2,6 +2,7 @@
 import { ArrowRight, ArrowUpRight, CaretDown, List, Plus, X } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
 import { PublicLink } from "./PublicLink";
+import { PublicLoginLink } from "./PublicLoginLink";
 import { PublicNavigationBehavior } from "./PublicNavigationBehavior";
 import { publicControls, publicNavigation, type MenuLink } from "./navigation";
 
@@ -82,7 +83,7 @@ export function PublicHeader({ theme = "light", mobileTheme, overlayForHomeHero 
           <DesktopGroup label="Resources" id="ps-resources-menu"><GroupedMenu overview={nav.resources.overview} groups={nav.resources.groups} /></DesktopGroup>
           <PublicLink href={nav.contact.href}>{nav.contact.label}</PublicLink>
         </nav>
-        <PublicLink className="ps-login-link" href={nav.login.href}>{nav.login.label}</PublicLink>
+        <PublicLoginLink className="ps-login-link">{nav.login.label}</PublicLoginLink>
         <PublicLink className="ps-button ps-button-primary ps-header-quote" href={nav.primary.href} aria-label={nav.primary.label}>
           <span className="ps-quote-label">{nav.primary.label}</span><span className="ps-quote-narrow-label" aria-hidden="true">{publicControls.narrowQuoteLabel}</span>
           <ArrowUpRight size={20} aria-hidden="true" />
@@ -98,7 +99,7 @@ export function PublicHeader({ theme = "light", mobileTheme, overlayForHomeHero 
               <CompactGroup label="Resources" id="ps-mobile-resources-menu"><GroupedMenu overview={nav.resources.overview} groups={nav.resources.groups} /></CompactGroup>
               <PublicLink href={nav.coverage.href} data-public-row>{nav.coverage.label}</PublicLink>
               <PublicLink href={nav.contact.href} data-public-row>{nav.contact.label}</PublicLink>
-              <PublicLink href={nav.login.href} data-public-row>{nav.login.label}</PublicLink>
+              <PublicLoginLink data-public-row>{nav.login.label}</PublicLoginLink>
               <PublicLink className="ps-button ps-button-primary" href={nav.primary.href} data-public-row>{nav.primary.label}<ArrowUpRight size={20} aria-hidden="true" /></PublicLink>
             </nav>
           </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, EyeSlash } from "@phosphor-icons/react";
+import { ArrowRight, Eye, EyeSlash } from "@phosphor-icons/react";
 import { useActionState, useState } from "react";
 import { setupAccount, updatePassword, type AuthActionState } from "../staff-login/actions";
 import styles from "./login.module.css";
@@ -16,6 +16,6 @@ export function AccountPasswordForm({ mode, email }: { mode: "setup" | "reset"; 
     <p id="password-hint" className={styles.fieldHint}>Use at least 12 characters.</p>
     <label className={styles.field} htmlFor="account-confirmation"><span>Confirm password</span><input id="account-confirmation" name="confirmation" type={visible ? "text" : "password"} autoComplete="new-password" minLength={12} maxLength={128} required /></label>
     {state.message && <p className={styles.formAlert} role="alert">{state.message}</p>}
-    <button className={styles.submitButton} type="submit" disabled={pending}>{pending ? "Saving…" : mode === "setup" ? "Set up account" : "Save new password"}<span aria-hidden="true">→</span></button>
+    <button className={styles.submitButton} type="submit" disabled={pending}>{pending ? "Saving…" : mode === "setup" ? "Set up account" : "Save new password"}<ArrowRight aria-hidden="true" /></button>
   </form>;
 }

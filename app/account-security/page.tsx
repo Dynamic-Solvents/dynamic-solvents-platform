@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "../../lib/supabase/server";
 import { getPreMfaStaffMembership } from "../../lib/supabase/auth";
 import { getWorkspaceIdentity } from "../../lib/profile/server";
-import { requiresStaffMfa, safeSecurityReturnPath } from "../../lib/account-security/policy";
+import { requiresStaffMfa, safePublicReturnPath, safeSecurityReturnPath } from "../../lib/account-security/policy";
 import { AuthPageShell } from "../login/AuthPageShell";
 import { WorkspaceShell } from "../workspace/WorkspaceShell";
 import { SecurityForms } from "./SecurityForms";
@@ -22,13 +22,19 @@ export default async function AccountSecurityPage({ searchParams }: { searchPara
   ]);
   const privileged = Boolean(staff && requiresStaffMfa(staff.membership.role));
   const returnPath = safeSecurityReturnPath(params.next);
+  const returnTo = safePublicReturnPath(params.from);
   const signInMode = params.intent === "signin" || returnPath.startsWith("/operations") || returnPath.startsWith("/client") || returnPath.startsWith("/assignments") || returnPath === "/driver";
   if (signInMode && !assuranceError && assurance?.currentLevel === "aal2")
     redirect(`/login/continue?next=${encodeURIComponent(returnPath)}`);
   const content = factorError || assuranceError || !factors || !assurance ? <p className={styles.alert} role="alert">Account security is unavailable right now. Please reload or try again later.</p> :
     <SecurityForms email={user.email ?? ""} factors={factors.totp.map((factor, index) => ({ id: factor.id, name: factor.friendly_name || `Authenticator ${index + 1}` }))}
       level={assurance.currentLevel} privileged={privileged} returnPath={returnPath} signInMode={signInMode} />;
-  if (signInMode) return <AuthPageShell title="Verify your sign-in" intro="Confirm or set up your authenticator to continue to the workspace.">{content}</AuthPageShell>;
+  if (signInMode) {
+    const hasFactor = Boolean(factors?.totp.length);
+    return <AuthPageShell title={hasFactor ? "Verify your sign-in" : "Set up your authenticator"}
+      intro={hasFactor ? "Enter the 6-digit code from your authenticator app." : "Secure your account before continuing to the workspace."}
+      returnTo={returnTo}>{content}</AuthPageShell>;
+  }
   const identity = await getWorkspaceIdentity();
   if (!identity) redirect("/login/continue");
   return <WorkspaceShell identity={identity}><main className={styles.workspacePage}>
