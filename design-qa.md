@@ -5,7 +5,7 @@ Date: 17 October 2026
 ## Screen direction
 
 - Keep the branded port-truck image on the right on desktop and at the top on narrow layouts.
-- Match the public header logo's dimensions: 84 px on standard desktop screens, 64 px on compact or short screens, aligned to the same page gutter.
+- Keep the logo at the viewport's top-left across aspect ratios, with a responsive 20–32 px left inset. Use the public header's dimensions: 84 px on standard desktop screens and 64 px on compact or short screens.
 - Remove the “Private operations portal” eyebrow and the in-page back control from both screens. Browser history handles returning to the prior page.
 - Increase the gap after the login intro before the email field: 52 px on desktop, 34 px on narrow screens, with smaller values on short screens to preserve the no-scroll layout.
 - Keep the sign-in MFA's six visual code slots and existing verification behavior.
@@ -39,6 +39,6 @@ The approved replacement mockups were selected before implementation:
 
 A connected browser screenshot and viewport comparison are unavailable in this session. The responsive layout remains visually unverified at desktop, tablet, mobile, short-landscape, keyboard, and zoom states. Automated checks and build output do not replace that comparison.
 
-The live site was version 24 before this refinement. The approved login and MFA implementation was first published in version 25; this release finalizes its QA record.
+The live site was version 24 before the login and MFA refinement. That implementation was published in version 25, its QA record in version 26, and the top-left logo positioning update in version 27.
 
-final result: implementation verified; login and MFA published in version 25; QA record finalized for version 26; visual QA unverified
+final result: login and MFA published in version 25; logo position updated in version 27; visual QA unverified
