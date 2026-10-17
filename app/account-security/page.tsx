@@ -30,7 +30,7 @@ export default async function AccountSecurityPage({ searchParams }: { searchPara
       level={assurance.currentLevel} privileged={privileged} returnPath={returnPath} signInMode={signInMode} />;
   if (signInMode) {
     const hasFactor = Boolean(factors?.totp.length);
-    return <AuthPageShell title={hasFactor ? "Verify your sign-in" : "Set up your authenticator"}
+    return <AuthPageShell variant={hasFactor ? "signinMfa" : undefined} title={hasFactor ? "Verify your sign-in" : "Set up your authenticator"}
       intro={hasFactor ? "Enter the 6-digit code from your authenticator app." : "Secure your account before continuing to the workspace."}>{content}</AuthPageShell>;
   }
   const identity = await getWorkspaceIdentity();

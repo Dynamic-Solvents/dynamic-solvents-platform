@@ -3,8 +3,9 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import styles from "./login.module.css";
 
-export function AuthPageShell({ title, intro, children, variant }: { title: string; intro: string; children: ReactNode; variant?: "login" }) {
-  return <main className={variant === "login" ? `${styles.page} ${styles.loginPage}` : styles.page}>
+export function AuthPageShell({ title, intro, children, variant }: { title: string; intro: string; children: ReactNode; variant?: "login" | "signinMfa" }) {
+  const variantClass = variant === "login" ? styles.loginPage : variant === "signinMfa" ? styles.signinMfaPage : "";
+  return <main className={variantClass ? `${styles.page} ${variantClass}` : styles.page}>
     <Link href="/" className={styles.logoLink} aria-label="Dynamic Solvents home">
       <img src="/dynamic-solvents-logo.webp" width={424} height={299} alt="Dynamic Solvents" fetchPriority="high" />
     </Link>

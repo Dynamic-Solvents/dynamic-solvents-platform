@@ -12,7 +12,7 @@ Date: 17 October 2026
 
 ## Design references
 
-The replacement mockups were created before implementing this refinement:
+The approved replacement mockups were selected before implementation:
 
 - [Login](docs/design/auth-login-mfa-2026-10-17/screens/login.png)
 - [Sign-in MFA](docs/design/auth-login-mfa-2026-10-17/screens/mfa.png)
@@ -21,6 +21,8 @@ The replacement mockups were created before implementing this refinement:
 
 - The shared authentication shell applies the public header logo scale and horizontal alignment and no longer renders the eyebrow or a custom return button.
 - Login uses a dedicated layout variant for the larger intro-to-email gap. Compact and short-landscape breakpoints reduce that gap to keep the full form visible.
+- Sign-in MFA uses a dedicated layout variant with a smaller title, an explicit title-to-instruction gap, and additional separation from the brand mark. Short and landscape viewports use compact sizing.
+- The approved MFA layout keeps recovery guidance available to assistive technology without adding it to the visual stack.
 - Login and sign-in MFA omit the public navigation, hero copy, and footer.
 - Public login links use the normal `/login` route, leaving back navigation to browser history.
 - The protected workspace destination remains separate and preserved through password sign-in and MFA.
@@ -29,17 +31,14 @@ The replacement mockups were created before implementing this refinement:
 
 ## Automated verification
 
-- `npm run test:domain`: 151 passed; 1 PostgreSQL concurrency test skipped because no isolated PostgreSQL container was configured.
-- `npm run test:driver`: 7 passed.
-- `npm run test:ui`: 54 passed.
-- `npm run test:rendered`: production build succeeded and all 13 rendered-page checks passed.
+- `npm test`: passed. Domain tests: 151 passed and one PostgreSQL concurrency test skipped because no isolated PostgreSQL container was configured; driver tests: 7 passed; UI contract tests passed; production build succeeded; rendered-page checks: 13 passed.
 - `npm run typecheck`: passed.
-- `npm run lint`: passed with 9 warnings in untouched image/documentation files.
+- `npm run lint`: passed with 9 warnings and no errors. The warnings are the existing authenticator QR `<img>` warning and design-prototype lint warnings.
 
 ## Visual QA status
 
-A connected browser screenshot and viewport comparison were unavailable in this session. The responsive layout remains visually unverified at desktop, tablet, mobile, short-landscape, keyboard, and zoom states. Automated checks and build output do not replace that comparison.
+A connected browser screenshot and viewport comparison are unavailable in this session. The responsive layout remains visually unverified at desktop, tablet, mobile, short-landscape, keyboard, and zoom states. Automated checks and build output do not replace that comparison.
 
-The live site was version 23 before this refinement.
+The live site was version 24 before this refinement. Publication status is recorded after the release completes.
 
-final result: implementation verified; visual QA unverified
+final result: implementation verified; visual QA unverified; publication pending

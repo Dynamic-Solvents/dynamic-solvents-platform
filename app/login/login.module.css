@@ -87,3 +87,55 @@
 @media(max-width:850px){.loginPage .intro{margin-bottom:34px}}
 @media(max-height:760px) and (max-width:850px){.loginPage .intro{margin-bottom:28px}}
 @media(orientation:landscape) and (max-height:540px) and (min-width:700px){.loginPage .intro{margin-bottom:14px}}
+
+/* Spacing and type scale from the selected login and sign-in MFA mockups. */
+.loginPage .formPanel,.signinMfaPage .formPanel{padding-inline:clamp(32px,6.5vw,104px)}
+.loginPage .authColumn,.signinMfaPage .authColumn{transform:translateY(clamp(22px,3.2vh,32px))}
+.loginPage .formContent h1,.signinMfaPage .formContent h1{font-size:clamp(2.25rem,2.65vw,2.5rem);line-height:1.05}
+.signinMfaPage .formContent h1{margin-bottom:26px}
+
+@media(max-width:850px){
+  .loginPage .formPanel,.signinMfaPage .formPanel{padding-inline:24px}
+  .loginPage .authColumn,.signinMfaPage .authColumn{transform:none}
+  .loginPage .formContent{margin-top:36px}
+  .signinMfaPage .formContent{margin-top:42px}
+  .loginPage .formContent h1,.signinMfaPage .formContent h1{font-size:clamp(2rem,8vw,2.35rem)}
+  .signinMfaPage .formContent h1{margin-bottom:22px}
+}
+
+@media(max-height:760px) and (max-width:850px){
+  .loginPage .formPanel,.signinMfaPage .formPanel{padding-top:92px;padding-bottom:14px}
+  .loginPage .formContent,.signinMfaPage .formContent{margin-top:0}
+  .loginPage .formContent h1,.signinMfaPage .formContent h1{margin-top:0;font-size:2rem}
+  .loginPage .intro{margin-bottom:22px}
+  .signinMfaPage .formContent h1{margin-bottom:18px}
+  .signinMfaPage .intro{margin-bottom:16px}
+  .field input,.passwordField>input,.inputWithIcon input{height:48px}
+  .submitButton,.mfaForm button{min-height:50px}
+}
+
+@media(orientation:landscape) and (max-height:540px) and (min-width:700px){
+  .page{display:grid;grid-template-columns:minmax(0,55%) minmax(0,45%)}
+  .formPanel{order:0;align-items:flex-start;justify-content:flex-start;min-height:100svh;min-height:100dvh;padding:82px clamp(20px,3vw,40px) 8px}
+  .brandPanel{order:1;height:auto;min-height:100svh;min-height:100dvh}
+  .loginPage .formPanel,.signinMfaPage .formPanel{padding-inline:clamp(20px,3vw,40px)}
+  .loginPage .authColumn,.signinMfaPage .authColumn{margin:0 auto;transform:none}
+  .formContent{margin-top:0}
+  .loginPage .formContent h1,.signinMfaPage .formContent h1{margin:4px 0 8px;font-size:1.8rem;line-height:1.05}
+  .signinMfaPage .formContent h1{margin-bottom:12px}
+  .loginPage .intro,.signinMfaPage .intro{margin-bottom:10px;font-size:.82rem}
+  .loginForm{gap:6px}
+  .field{gap:3px;font-size:.78rem}
+  .passwordHeading{font-size:.78rem;margin-top:0}
+  .textButton{font-size:.76rem}
+  .field input,.passwordField>input,.inputWithIcon input{height:40px;font-size:.9rem}
+  .visibilityButton{top:1px;height:38px}
+  .submitButton,.mfaForm button{min-height:42px;margin-top:2px;font-size:.88rem}
+  .accessNote{display:none}
+  .helpLine{margin-top:8px;font-size:.78rem}
+  .mfaForm{gap:8px}
+  .otpSlot{height:42px}
+  .otpHint{font-size:.74rem}
+  .mfaFlow{margin-top:0}
+  .mfaReassurance,.mfaSupport{margin-top:7px;font-size:.76rem}
+}

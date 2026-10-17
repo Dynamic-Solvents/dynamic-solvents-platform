@@ -47,6 +47,16 @@ test("login keeps workspace routing intact while using standard browser history"
   assert.match(loginPage, /variant="login"/);
   assert.match(loginCss, /\.loginPage \.intro\{margin-bottom:52px\}/);
   assert.match(loginCss, /@media\(max-width:850px\)\{\.loginPage \.intro\{margin-bottom:34px\}\}/);
+  assert.match(securityPage, /variant=\{hasFactor \? "signinMfa" : undefined\}/);
+  assert.match(securityPage, /Verify your sign-in/);
+  assert.match(securityPage, /Enter the 6-digit code from your authenticator app\./);
+  assert.match(securityForm, /window\.location\.replace\(`\/login\/continue\?next=/);
+  assert.match(securityForm, /You’ll go straight to your workspace after verification\./);
+  assert.match(loginCss, /\.loginPage \.formContent h1,\.signinMfaPage \.formContent h1\{font-size:clamp\(2\.25rem,2\.65vw,2\.5rem\);line-height:1\.05\}/);
+  assert.match(loginCss, /\.signinMfaPage \.formContent h1\{margin-bottom:26px\}/);
+  assert.match(loginCss, /\.loginPage \.authColumn,\.signinMfaPage \.authColumn\{transform:translateY/);
+  assert.match(loginCss, /@media\(orientation:landscape\) and \(max-height:540px\) and \(min-width:700px\)/);
+  assert.match(securityForm, /className=\{authStyles\.visuallyHidden\}>Lost your authenticator/);
 });
 
 test("operations checks the user and active membership on the server", async () => {

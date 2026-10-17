@@ -44,7 +44,7 @@ export function SecurityForms({ factors, level, email, privileged, returnPath, s
     <CodeVerificationForm id="challenge" action={verifyTotpChallenge} onVerified={onVerified} factors={factors} mode="signin" />
     <p className={authStyles.mfaReassurance}>You’ll go straight to your workspace after verification.</p>
     <p className={authStyles.mfaSupport}><a href="/contact">Having trouble? Contact support</a></p>
-    <p className={authStyles.mfaRecoveryNote}>Lost your authenticator? Contact your administrator for identity-checked recovery. Password recovery does not reset MFA.</p>
+    <p className={authStyles.visuallyHidden}>Lost your authenticator? Contact your administrator for identity-checked recovery. Password recovery does not reset MFA.</p>
   </div>;
 
   return <div className={styles.stack}>
