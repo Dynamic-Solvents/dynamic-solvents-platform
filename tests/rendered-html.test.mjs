@@ -179,7 +179,7 @@ test("server-renders public pages and the private login screen", async () => {
     if (path === "/login") {
       assert.doesNotMatch(html, /class="ps-footer"|class="ps-header/, "private login omits public navigation and footer");
       assert.match(html, /story-truck-branded-v3\.webp/, "private login uses the branded truck photograph");
-      assert.match(html, /aria-label="Return to the previous page"/, "private login exposes the icon-only return control");
+      assert.doesNotMatch(html, /Private operations portal|Return to the previous page|backButton/, "private login leaves navigation to the browser");
     } else {
       assert.match(html, /class="ps-footer"/, `${path} includes the shared footer`);
     }

@@ -22,25 +22,31 @@ test("login uses password auth and does not expose public registration", async (
   assert.doesNotMatch(`${page}\n${actions}`, /signUp\s*\(/);
 });
 
-test("login carries a safe public back path independently through the MFA challenge", async () => {
-  const [form, actions, continuePage, securityPage, securityForm, shell] = await Promise.all([
+test("login keeps workspace routing intact while using standard browser history", async () => {
+  const [form, actions, continuePage, securityPage, securityForm, shell, loginPage, loginCss] = await Promise.all([
     readFile(new URL("app/staff-login/LoginForm.tsx", root), "utf8"),
     readFile(new URL("app/staff-login/actions.ts", root), "utf8"),
     readFile(new URL("app/login/continue/page.tsx", root), "utf8"),
     readFile(new URL("app/account-security/page.tsx", root), "utf8"),
     readFile(new URL("app/account-security/SecurityForms.tsx", root), "utf8"),
     readFile(new URL("app/login/AuthPageShell.tsx", root), "utf8"),
+    readFile(new URL("app/login/page.tsx", root), "utf8"),
+    readFile(new URL("app/login/login.module.css", root), "utf8"),
   ]);
 
   assert.match(form, /name="next" value=\{next\}/);
-  assert.match(form, /name="from" value=\{returnTo\}/);
+  assert.doesNotMatch(form, /name="from"/);
   assert.match(actions, /safeWorkspaceReturnPath\(formData\.get\("next"\)\)/);
-  assert.match(actions, /safePublicReturnPath\(formData\.get\("from"\)\)/);
-  assert.match(continuePage, /intent=signin&from=/);
-  assert.match(securityPage, /returnTo=\{returnTo\}/);
+  assert.match(continuePage, /account-security\?next=\$\{encodeURIComponent\(next\)\}&intent=signin/);
+  assert.doesNotMatch(`${actions}\n${continuePage}\n${securityPage}`, /safePublicReturnPath|params\.from|formData\.get\("from"\)/);
   assert.match(securityForm, /window\.location\.replace\(`\/login\/continue\?next=/);
-  assert.match(shell, /href=\{backPath\}[^>]+aria-label="Return to the previous page"/);
+  assert.match(shell, /className=\{styles\.logoLink\}/);
+  assert.doesNotMatch(shell, /Private operations portal|eyebrow/);
+  assert.doesNotMatch(shell, /ArrowLeft|backButton|Return to the previous page/);
   assert.doesNotMatch(shell, /PublicFrame/);
+  assert.match(loginPage, /variant="login"/);
+  assert.match(loginCss, /\.loginPage \.intro\{margin-bottom:52px\}/);
+  assert.match(loginCss, /@media\(max-width:850px\)\{\.loginPage \.intro\{margin-bottom:34px\}\}/);
 });
 
 test("operations checks the user and active membership on the server", async () => {

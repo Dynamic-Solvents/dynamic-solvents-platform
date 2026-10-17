@@ -43,21 +43,3 @@ export function safeSecurityReturnPath(value: unknown): string {
   const path = safeWorkspaceReturnPath(value);
   return path !== "/operations" || value === "/operations" ? path : "/settings";
 }
-
-const AUTH_RETURN_PATHS = ["/login", "/staff-login", "/account-security", "/login/continue", "/login/reset", "/login/setup", "/auth", "/api"];
-const PROTECTED_RETURN_PATHS = ["/operations", "/client", "/assignments", "/driver", "/settings"];
-
-/** Keep the sign-in back action on a public, same-origin page and out of auth loops. */
-export function safePublicReturnPath(value: unknown): string {
-  if (typeof value !== "string" || value.length > 2048 || !value.startsWith("/") || value.startsWith("//") || value.includes("\\") || value.includes("#")) return "/";
-  try {
-    const url = new URL(value, "https://public.invalid");
-    if (url.origin !== "https://public.invalid") return "/";
-    const pathname = decodeURIComponent(url.pathname).toLowerCase();
-    if (pathname.startsWith("//") || pathname.includes("\\")) return "/";
-    if ([...AUTH_RETURN_PATHS, ...PROTECTED_RETURN_PATHS].some(prefix => pathname === prefix || pathname.startsWith(prefix + "/"))) return "/";
-    return url.pathname + url.search;
-  } catch {
-    return "/";
-  }
-}

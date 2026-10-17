@@ -23,8 +23,8 @@ function contrast(a, b) { const [low, high] = [luminance(a), luminance(b)].sort(
 test("active public footer quote and login links retain readable contrast", () => {
   assert.match(footer, /className="ps-footer-quote">Request a quote/);
   assert.match(footer, /PublicLoginLink>Login<\/PublicLoginLink/);
-  assert.match(loginLink, /window\.location\.pathname\}\$\{window\.location\.search/);
-  assert.match(loginLink, /router\.push\(`\/login\?from=\$\{encodeURIComponent\(from\)\}`\)/);
+  assert.match(loginLink, /href="\/login"/);
+  assert.doesNotMatch(loginLink, /router\.push|\breturnTo\b|returnPath|from=/);
   assert.match(styles, /\.ps-footer\[data-public-footer\]\{[^}]*background:var\(--ps-navy\);color:var\(--ps-ivory\)/);
   assert.match(styles, /\.ps-footer-contact-actions>\.ps-footer-quote\{background:var\(--ps-sky\);color:var\(--ps-navy\)/);
   const colors = Object.fromEntries(["navy", "sky", "ivory"].map(name => [name, styles.match(new RegExp(`--ps-${name}:(#[a-fA-F0-9]{6})`))?.[1]]));

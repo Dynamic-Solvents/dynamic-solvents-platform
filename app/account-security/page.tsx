@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "../../lib/supabase/server";
 import { getPreMfaStaffMembership } from "../../lib/supabase/auth";
 import { getWorkspaceIdentity } from "../../lib/profile/server";
-import { requiresStaffMfa, safePublicReturnPath, safeSecurityReturnPath } from "../../lib/account-security/policy";
+import { requiresStaffMfa, safeSecurityReturnPath } from "../../lib/account-security/policy";
 import { AuthPageShell } from "../login/AuthPageShell";
 import { WorkspaceShell } from "../workspace/WorkspaceShell";
 import { SecurityForms } from "./SecurityForms";
@@ -22,7 +22,6 @@ export default async function AccountSecurityPage({ searchParams }: { searchPara
   ]);
   const privileged = Boolean(staff && requiresStaffMfa(staff.membership.role));
   const returnPath = safeSecurityReturnPath(params.next);
-  const returnTo = safePublicReturnPath(params.from);
   const signInMode = params.intent === "signin" || returnPath.startsWith("/operations") || returnPath.startsWith("/client") || returnPath.startsWith("/assignments") || returnPath === "/driver";
   if (signInMode && !assuranceError && assurance?.currentLevel === "aal2")
     redirect(`/login/continue?next=${encodeURIComponent(returnPath)}`);
@@ -32,8 +31,7 @@ export default async function AccountSecurityPage({ searchParams }: { searchPara
   if (signInMode) {
     const hasFactor = Boolean(factors?.totp.length);
     return <AuthPageShell title={hasFactor ? "Verify your sign-in" : "Set up your authenticator"}
-      intro={hasFactor ? "Enter the 6-digit code from your authenticator app." : "Secure your account before continuing to the workspace."}
-      returnTo={returnTo}>{content}</AuthPageShell>;
+      intro={hasFactor ? "Enter the 6-digit code from your authenticator app." : "Secure your account before continuing to the workspace."}>{content}</AuthPageShell>;
   }
   const identity = await getWorkspaceIdentity();
   if (!identity) redirect("/login/continue");

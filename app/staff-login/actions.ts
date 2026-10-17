@@ -6,7 +6,7 @@ import { parseAccountName, parseNewPassword } from "../../lib/supabase/auth-inpu
 import { createSupabaseAdminClient } from "../../lib/supabase/admin";
 import { getSupabasePublicConfig } from "../../lib/supabase/env";
 import { createSupabaseServerClient } from "../../lib/supabase/server";
-import { safePublicReturnPath, safeWorkspaceReturnPath } from "../../lib/account-security/policy";
+import { safeWorkspaceReturnPath } from "../../lib/account-security/policy";
 
 export type AuthActionState = { message?: string };
 
@@ -26,8 +26,7 @@ export async function login(_state: AuthActionState, formData: FormData): Promis
   if (error) return { message: "The email or password is incorrect, or the account is unavailable." };
 
   const next = safeWorkspaceReturnPath(formData.get("next"));
-  const returnTo = safePublicReturnPath(formData.get("from"));
-  redirect(`/login/continue?next=${encodeURIComponent(next)}&from=${encodeURIComponent(returnTo)}`);
+  redirect(`/login/continue?next=${encodeURIComponent(next)}`);
 }
 
 export async function requestPasswordReset(_state: AuthActionState, formData: FormData): Promise<AuthActionState> {

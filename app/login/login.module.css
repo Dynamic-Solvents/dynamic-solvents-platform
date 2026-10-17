@@ -1,16 +1,12 @@
-.page{min-height:100svh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,46%) minmax(0,54%);background:#fff;color:#0b2548;font-family:var(--font-inter-tight),"Inter Tight",Arial,sans-serif}
+.page{position:relative;min-height:100svh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,46%) minmax(0,54%);background:#fff;color:#0b2548;font-family:var(--font-inter-tight),"Inter Tight",Arial,sans-serif}
 .formPanel{display:flex;align-items:center;justify-content:center;min-width:0;min-height:100svh;min-height:100dvh;padding:clamp(24px,4.5vh,46px) clamp(32px,7.6vw,122px);background:#fff}
 .authColumn{width:min(100%,510px);margin:auto}
-.authHeader{display:flex;flex-direction:column;align-items:flex-start}
-.logoLink{display:block;width:clamp(148px,12vw,178px);line-height:0}
-.logoLink img{display:block;width:100%;height:auto}
-.backButton{display:grid;place-items:center;width:56px;height:48px;margin-top:20px;border:1px solid #879bb2;border-radius:5px;background:#fff;color:#0d2c53;text-decoration:none;transition:background-color .16s,border-color .16s,transform .16s}
-.backButton svg{width:23px;height:23px}
-.backButton:hover{border-color:#168cf2;background:#f3f9ff;transform:translateX(-2px)}
-.backButton:focus-visible,.logoLink:focus-visible{outline:3px solid #168cf2;outline-offset:4px}
-.formContent{margin-top:30px}
+.logoLink{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 14px);left:max(80px,calc((100vw - 1280px)/2));display:block;width:84px;height:60px;line-height:0}
+.logoLink img{display:block;width:84px;height:auto;object-fit:contain}
+.logoLink:focus-visible{outline:3px solid #168cf2;outline-offset:4px}
+.formContent{margin-top:0}
 .formContent h1{margin:21px 0 11px;color:#0b2548;font-size:clamp(2.55rem,4vw,3.55rem);font-weight:750;line-height:.99;letter-spacing:-.055em}
-.eyebrow{width:fit-content;margin:0;padding:5px 0 5px 15px;border-left:3px solid #168cf2;color:#667998;font-size:.76rem;font-weight:800;letter-spacing:.17em;line-height:1.35;text-transform:uppercase}
+
 .intro{max-width:42ch;margin:0 0 28px;color:#627594;font-size:clamp(1rem,1.4vw,1.12rem);line-height:1.45}
 .pageAlert,.formAlert{margin:0 0 18px;padding:12px 15px;border-left:3px solid #ab3025;background:#fff1ef;color:#71231e;font-size:.9rem;line-height:1.5}
 .formArea{width:100%}
@@ -77,9 +73,17 @@
 .mfaRecoveryNote{margin:14px 0 0;color:#73819a;font-size:.76rem;line-height:1.45;text-align:center}
 .otpCaret{animation:otpBlink 1.1s step-end infinite}
 @keyframes otpBlink{0%,50%{opacity:1}51%,100%{opacity:0}}
-@media(max-width:920px){.page{grid-template-columns:minmax(0,48%) minmax(0,52%)}.formPanel{padding-inline:clamp(28px,5.4vw,56px)}.logoLink{width:156px}}
-@media(max-width:850px){.page{display:flex;flex-direction:column;min-height:100svh;min-height:100dvh}.formPanel{order:1;align-items:flex-start;min-height:0;padding:22px 24px 28px}.authColumn{width:min(100%,510px);margin:0 auto}.brandPanel{order:0;min-height:clamp(118px,17dvh,158px);height:clamp(118px,17dvh,158px)}.brandImage img{object-position:52% 70%}.logoLink{width:142px}.backButton{width:48px;height:42px;margin-top:13px}.formContent{margin-top:21px}.formContent h1{margin:15px 0 8px;font-size:clamp(2.15rem,9.4vw,2.6rem)}.intro{margin-bottom:20px;font-size:1rem}.loginForm{gap:11px}.field input,.passwordField>input,.inputWithIcon input{height:52px}.submitButton,.mfaForm button{min-height:54px}.mfaForm{gap:13px}.mfaFlow{margin-top:2px}.otpContainer{width:100%}.otpSlots{justify-content:space-between;gap:clamp(5px,2.1vw,9px)}.otpSlot{width:clamp(38px,11vw,49px);height:48px;font-size:1.32rem}.mfaForm button{margin-top:8px}}
-@media(max-height:760px) and (max-width:850px){.brandPanel{display:none}.formPanel{padding-top:16px;padding-bottom:20px}.logoLink{width:130px}.backButton{margin-top:9px}.formContent{margin-top:16px}.formContent h1{font-size:2.25rem}.intro{margin-bottom:16px}.accessNote{margin-top:16px;padding-top:13px}.helpLine{margin-top:10px}}
-@media(orientation:landscape) and (max-height:540px) and (min-width:700px){.page{grid-template-columns:minmax(0,55%) minmax(0,45%)}.formPanel{min-height:100svh;min-height:100dvh;padding:8px clamp(20px,3vw,40px)}.authHeader{flex-direction:row;align-items:center;justify-content:space-between}.logoLink{width:104px}.backButton{width:42px;height:38px;margin-top:0}.formContent{margin-top:7px}.formContent h1{margin:7px 0 4px;font-size:1.8rem}.eyebrow{font-size:.66rem;padding-block:3px}.intro{margin-bottom:8px;font-size:.86rem}.loginForm{gap:6px}.field{gap:3px;font-size:.78rem}.passwordHeading{font-size:.78rem;margin-top:0}.textButton{font-size:.76rem}.field input,.passwordField>input,.inputWithIcon input{height:40px;font-size:.9rem}.visibilityButton{top:1px;height:38px}.submitButton,.mfaForm button{min-height:42px;margin-top:2px;font-size:.88rem}.accessNote{display:none}.helpLine{margin-top:8px;font-size:.78rem}.mfaForm{gap:8px}.otpSlot{height:42px}.otpHint{font-size:.74rem}.mfaFlow{margin-top:0}.mfaReassurance,.mfaSupport{margin-top:7px;font-size:.76rem}.mfaRecoveryNote{margin-top:4px;font-size:.68rem}}
+@media(max-width:1439px){.logoLink{left:32px}}
+@media(max-width:1099px),(max-height:500px){.logoLink,.logoLink img{width:64px;height:auto}}
+@media(max-width:599px){.logoLink{left:20px}}
+@media(max-width:920px){.page{grid-template-columns:minmax(0,48%) minmax(0,52%)}.formPanel{padding-inline:clamp(28px,5.4vw,56px)}}
+@media(max-width:850px){.page{display:flex;flex-direction:column;min-height:100svh;min-height:100dvh}.formPanel{order:1;align-items:flex-start;min-height:0;padding:22px 24px 28px}.authColumn{width:min(100%,510px);margin:0 auto}.brandPanel{order:0;min-height:clamp(118px,17dvh,158px);height:clamp(118px,17dvh,158px)}.brandImage img{object-position:52% 70%}.formContent{margin-top:21px}.formContent h1{margin:15px 0 8px;font-size:clamp(2.15rem,9.4vw,2.6rem)}.intro{margin-bottom:20px;font-size:1rem}.loginForm{gap:11px}.field input,.passwordField>input,.inputWithIcon input{height:52px}.submitButton,.mfaForm button{min-height:54px}.mfaForm{gap:13px}.mfaFlow{margin-top:2px}.otpContainer{width:100%}.otpSlots{justify-content:space-between;gap:clamp(5px,2.1vw,9px)}.otpSlot{width:clamp(38px,11vw,49px);height:48px;font-size:1.32rem}.mfaForm button{margin-top:8px}}
+@media(max-height:760px) and (max-width:850px){.brandPanel{display:none}.formPanel{padding-top:16px;padding-bottom:20px}.formContent{margin-top:16px}.formContent h1{font-size:2.25rem}.intro{margin-bottom:16px}.accessNote{margin-top:16px;padding-top:13px}.helpLine{margin-top:10px}}
+@media(orientation:landscape) and (max-height:540px) and (min-width:700px){.page{grid-template-columns:minmax(0,55%) minmax(0,45%)}.formPanel{min-height:100svh;min-height:100dvh;padding:8px clamp(20px,3vw,40px)}.formContent{margin-top:7px}.formContent h1{margin:7px 0 4px;font-size:1.8rem}.intro{margin-bottom:8px;font-size:.86rem}.loginForm{gap:6px}.field{gap:3px;font-size:.78rem}.passwordHeading{font-size:.78rem;margin-top:0}.textButton{font-size:.76rem}.field input,.passwordField>input,.inputWithIcon input{height:40px;font-size:.9rem}.visibilityButton{top:1px;height:38px}.submitButton,.mfaForm button{min-height:42px;margin-top:2px;font-size:.88rem}.accessNote{display:none}.helpLine{margin-top:8px;font-size:.78rem}.mfaForm{gap:8px}.otpSlot{height:42px}.otpHint{font-size:.74rem}.mfaFlow{margin-top:0}.mfaReassurance,.mfaSupport{margin-top:7px;font-size:.76rem}.mfaRecoveryNote{margin-top:4px;font-size:.68rem}}
 @media(max-width:380px){.formPanel{padding-inline:18px}.otpSlot{width:clamp(36px,10.5vw,40px)}}
-@media(prefers-reduced-motion:reduce){.backButton,.field input,.passwordField>input,.inputWithIcon input,.submitButton,.otpSlot{transition:none}.backButton:hover,.submitButton:hover{transform:none}.otpCaret{animation:none}}
+@media(prefers-reduced-motion:reduce){.field input,.passwordField>input,.inputWithIcon input,.submitButton,.otpSlot{transition:none}.submitButton:hover{transform:none}.otpCaret{animation:none}}
+
+.loginPage .intro{margin-bottom:52px}
+@media(max-width:850px){.loginPage .intro{margin-bottom:34px}}
+@media(max-height:760px) and (max-width:850px){.loginPage .intro{margin-bottom:28px}}
+@media(orientation:landscape) and (max-height:540px) and (min-width:700px){.loginPage .intro{margin-bottom:14px}}

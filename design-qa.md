@@ -1,34 +1,45 @@
-# Design QA — login and sign-in MFA redesign
+# Design QA — login and sign-in MFA refinement
 
 Date: 17 October 2026
 
-## Selected references
+## Screen direction
 
-- Login: `/workspace/generated_images/exec-45e37f2d-899c-4338-9c0b-76b1fe2d19f6.png`
-- MFA: `/workspace/generated_images/exec-d28c8daa-7665-4553-89f3-e4461eb7d679.png`
+- Keep the branded port-truck image on the right on desktop and at the top on narrow layouts.
+- Match the public header logo's dimensions: 84 px on standard desktop screens, 64 px on compact or short screens, aligned to the same page gutter.
+- Remove the “Private operations portal” eyebrow and the in-page back control from both screens. Browser history handles returning to the prior page.
+- Increase the gap after the login intro before the email field: 52 px on desktop, 34 px on narrow screens, with smaller values on short screens to preserve the no-scroll layout.
+- Keep the sign-in MFA's six visual code slots and existing verification behavior.
+
+## Design references
+
+The replacement mockups were created before implementing this refinement:
+
+- [Login](docs/design/auth-login-mfa-2026-10-17/screens/login.png)
+- [Sign-in MFA](docs/design/auth-login-mfa-2026-10-17/screens/mfa.png)
 
 ## Implemented in the workspace
 
-- Shared full-screen authentication layout with the approved logo and branded port-truck photo.
-- Login and sign-in MFA omit the public site header, hero copy, and footer.
-- The icon-only back link returns to the sanitized public page that initiated login; direct entry falls back to `/`.
-- The protected workspace destination is preserved separately through password sign-in and the MFA challenge.
-- Sign-in MFA uses six visual slots backed by one accessible numeric one-time-code input. Paste, autofill, leading zeroes, single-submit protection, retry errors, and automatic continuation after successful verification are retained.
+- The shared authentication shell applies the public header logo scale and horizontal alignment and no longer renders the eyebrow or a custom return button.
+- Login uses a dedicated layout variant for the larger intro-to-email gap. Compact and short-landscape breakpoints reduce that gap to keep the full form visible.
+- Login and sign-in MFA omit the public navigation, hero copy, and footer.
+- Public login links use the normal `/login` route, leaving back navigation to browser history.
+- The protected workspace destination remains separate and preserved through password sign-in and MFA.
+- Sign-in MFA uses six visual slots backed by one accessible numeric one-time-code input. Paste, autofill, leading zeroes, single-submit protection, retry errors, and automatic continuation after successful verification remain.
 - Authenticator enrollment and account-security management keep their existing flows.
 
 ## Automated verification
 
-- `npm test`: passed; one optional PostgreSQL-container concurrency test was skipped because `SUBMISSION_POSTGRES_CONTAINER` was not configured.
+- `npm run test:domain`: 151 passed; 1 PostgreSQL concurrency test skipped because no isolated PostgreSQL container was configured.
+- `npm run test:driver`: 7 passed.
+- `npm run test:ui`: 54 passed.
+- `npm run test:rendered`: production build succeeded and all 13 rendered-page checks passed.
 - `npm run typecheck`: passed.
-- `npm run lint`: passed with existing warnings in the account-security QR image and archived design prototype files.
-- TOTP interaction test: passed for six slots, pasted codes, leading zeroes, duplicate-submit protection, and retry focus.
-- Rendered login assertion: passed for the branded image and accessible back control, and for the absence of public navigation and footer.
-- No live Supabase authenticator challenge was performed; provider verification tests use the repository's test provider.
+- `npm run lint`: passed with 9 warnings in untouched image/documentation files.
 
-## Visual QA blocker
+## Visual QA status
 
-No local prototype screenshot, connected-browser interaction, viewport fit check, or side-by-side visual comparison was captured. Browser control is unavailable in this session. The Sites workflow says to skip preview when its Browser control tool is unavailable; the Product Design image-to-code gate requires visual QA and says to stop if prototype capture or comparison is blocked. The responsive layout therefore has not been visually verified at the requested desktop, tablet, mobile, short-landscape, keyboard, or zoom states.
+A connected browser screenshot and viewport comparison were unavailable in this session. The responsive layout remains visually unverified at desktop, tablet, mobile, short-landscape, keyboard, and zoom states. Automated checks and build output do not replace that comparison.
 
-The published Site remains on version 22. Deployment is held until the required visual QA can be completed.
+The live site was version 23 before this refinement.
 
-final result: blocked
+final result: implementation verified; visual QA unverified
