@@ -39,6 +39,6 @@ The approved replacement mockups were selected before implementation:
 
 A connected browser screenshot and viewport comparison are unavailable in this session. The responsive layout remains visually unverified at desktop, tablet, mobile, short-landscape, keyboard, and zoom states. Automated checks and build output do not replace that comparison.
 
-The live site was version 24 before this refinement. Publication status is recorded after the release completes.
+The live site was version 24 before this refinement. The approved login and MFA implementation was first published in version 25; this release finalizes its QA record.
 
-final result: implementation verified; visual QA unverified; publication pending
+final result: implementation verified; login and MFA published in version 25; QA record finalized for version 26; visual QA unverified
