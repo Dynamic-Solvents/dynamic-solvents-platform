@@ -1,4 +1,5 @@
 "use client";
+import { BookingReviewQueue } from "./BookingReviewQueue";
 
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useState } from "react";
@@ -11,7 +12,7 @@ type Member = { id: string; display_name: string; role: string };
 type History = { id: number; enquiry_id: string; actor_membership_id: string; action: string; note: string | null; created_at: string };
 type Queue = { enquiries: Enquiry[]; members: Member[]; history: History[]; canTriage: boolean };
 
-export function EnquiryQueue({ canTriageEnquiries }: { canTriageEnquiries: boolean }) {
+export function EnquiryQueue({ canTriageEnquiries,canReviewBookings=true }: { canTriageEnquiries: boolean;canReviewBookings?:boolean }) {
   const [data, setData] = useState<Queue>({ enquiries: [], members: [], history: [], canTriage: false });
   const [message, setMessage] = useState("");
   const [loadError, setLoadError] = useState("");
@@ -64,8 +65,11 @@ export function EnquiryQueue({ canTriageEnquiries }: { canTriageEnquiries: boole
     }
   }
   return <main className={styles.shell}>
-    <header className={styles.header}><p className={styles.kicker}>Operations</p><h1>Enquiries</h1><p>{manager ? "Triage, assign and follow up on public requests." : "Your assigned enquiries and follow-ups."}</p>
+    <header className={styles.header}><p className={styles.kicker}>Operations</p><h1>Bookings &amp; enquiries</h1><p>{manager ? "Triage, assign and follow up on public requests." : "Your assigned enquiries and follow-ups."}</p>
+      <Link className={styles.configLink} href="/operations/tools#client-accounts">Review client booking requests</Link>
       {settingsManager && <Link className={styles.configLink} href="/operations/enquiries/triage">Configure owners and reminders <span aria-hidden="true">→</span></Link>}</header>
+    {canReviewBookings&&<BookingReviewQueue/>}
+
     {message && <p className={styles.feedback} role="status" aria-live="polite">{message}</p>}
     <div className={styles.layout}>
       <aside className={styles.list} aria-label="Enquiry queue" aria-busy={loading}>

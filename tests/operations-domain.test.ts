@@ -157,7 +157,7 @@ test("requires evidence for closure unless a manager records an override reason"
 
   const closed = transitionShipment(delivered, "closed", {
     actorId: "manager-1",
-    actorRole: "manager",
+    actorRole: "director",
     managerOverrideReason: "Terminal system unavailable; gate-out verified by controller.",
     occurredAt: "2026-08-05T08:00:00.000Z",
   });

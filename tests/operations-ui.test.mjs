@@ -20,7 +20,7 @@ test("operations workspace requires server-verified staff membership", async () 
 test("operations workspace exposes the phase-one job workflow", async () => {
   const portal = await readFile(new URL("OperationsPortal.tsx", operationsRoot), "utf8");
 
-  assert.match(portal, /New job/);
+  assert.match(portal, /New shipment/);
   assert.match(portal, /\/api\/operations\/jobs/);
   assert.match(portal, /Primary owner/);
   assert.match(portal, /Backup owner/);
@@ -90,11 +90,12 @@ test("workspace shell keeps identity in the sidebar and supports a keyboard-safe
   assert.match(shell, /event\.key === "Escape"/);
   assert.match(shell, /inert=\{drawerMounted\}/);
   assert.doesNotMatch(shell, /identity\.email/);
-  assert.match(css, /grid-template-columns: 224px minmax\(0, 1fr\)/);
+  assert.match(css, /grid-template-columns:\s*224px minmax\(0,\s*1fr\)/);
   assert.match(css, /\.collapsed \{ grid-template-columns: 64px/);
   assert.match(css, /\.signout button \{ width: 100%; min-height: 44px/);
-  assert.match(css, /width: min\(288px, 84vw\)/);
-  assert.match(css, /background: var\(--navy\)/);
+  assert.match(css, /width:\s*min\(300px,86vw\)/);
+  assert.match(css, /\.navigation \{[^}]*overflow-y: auto/);
+  assert.match(css, /\.sidebar \{[^}]*overflow: hidden/);
   assert.match(css, /border-radius: 8px/);
   assert.doesNotMatch(shell, /WORKSPACE/);
 });

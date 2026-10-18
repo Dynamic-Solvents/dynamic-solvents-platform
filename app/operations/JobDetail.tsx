@@ -1,4 +1,6 @@
 "use client";
+import type { CargoItem } from "../../lib/operations/cargo";
+import { ClassificationForm } from "./ClassificationForm";
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -16,8 +18,8 @@ import { ClientHandoverPanel } from "./ClientHandoverPanel";
 
 type Member = { id: string; display_name: string; role: string };
 type Stop = { id: string; sequence_number: number; stop_type: string; name: string; address_text: string; progress_status: string; progress_report_id: string | null; exception_reason: string | null };
-type Movement = { id: string; sequence_number: number; status: string; version: number; service_type?: string; direction?: string; handling_requirements?: string[]; container_reference?: string | null; operations_stops: Stop[] };
-type Job = { id: string; job_number: string; client_name: string; customer_reference: string | null; service_type: string; direction: string; status: string; cargo_summary: string; container_reference: string | null; handling_requirements: string[]; primary_owner_membership_id: string; backup_owner_membership_id: string; version: number; operations_movements: Movement[] };
+type Movement = { id: string; sequence_number: number; status: string; version: number; service_type?: string; direction?: string; geography?:string|null; trade_process?:string|null; handling_requirements?: string[]; container_reference?: string | null; operations_stops: Stop[] };
+type Job = { id: string; job_number: string; client_name: string; customer_reference: string | null; service_type: string; direction: string; status: string; cargo_summary: string; geography:string|null; trade_process:string|null; cargo_items:CargoItem[]; container_reference: string | null; handling_requirements: string[]; primary_owner_membership_id: string; backup_owner_membership_id: string; version: number; operations_movements: Movement[] };
 type ReadinessFact = { id: string; movement_id: string; code: string; source_document_id: string | null; source_fact_id: string | null; review_note: string; evidence_current: boolean; verified_at: string };
 type Document = { id: string; original_filename: string; status: string; scan_status: string };
 type DetailPayload = { job?: Job; members?: Member[]; readinessFacts?: ReadinessFact[]; documents?: Document[]; error?: string };
@@ -38,7 +40,7 @@ const FACT_LABELS: Record<string, string> = {
   terminal_acceptance: "Terminal acceptance", reefer_setpoint: "Reefer setpoint", dangerous_goods_docs: "Dangerous-goods documents", bonded_docs: "Bonded documents",
 };
 
-export function JobDetail({ jobId }: { jobId: string }) {
+export function JobDetail({ jobId,canPrepare=true }: { jobId: string;canPrepare?:boolean }) {
   const router = useRouter();
   const params = useSearchParams();
   const backPath = safeQueueReturnPath(params.get("returnTo"));
@@ -159,7 +161,8 @@ export function JobDetail({ jobId }: { jobId: string }) {
 
     <section className={styles.reviewPanel} aria-labelledby="job-overview-title">
       <div className={styles.sectionTitle}><div><p className={styles.kicker}>Job overview</p><h2 id="job-overview-title">Cargo and ownership</h2></div><small>Record version {job.version}</small></div>
-      <p className={styles.cargo}>{job.cargo_summary}</p>
+      {canPrepare&&["draft","accepted","planned"].includes(job.status)&&job.operations_movements.every(m=>m.status==="planned")&&<ClassificationForm key={job.version} job={job} onSaved={()=>load(true)}/>}
+      <p className={styles.cargo}>{job.cargo_summary}</p><p>Geography: {job.geography?.replaceAll("_"," ")??"Not classified"} · Trade process: {job.trade_process??"Not classified"}</p>{!!job.cargo_items?.length&&<ul>{job.cargo_items.map((item,index)=><li key={index}>{item.name} · {item.quantity} {item.unit}{item.unNumber?` · ${item.unNumber}`:""}</li>)}</ul>}
       {job.container_reference && <p>Container reference: <strong>{job.container_reference}</strong></p>}
       <dl className={styles.ownerFacts}><div><dt>Primary owner</dt><dd>{primaryOwner}</dd></div><div><dt>Backup owner</dt><dd>{backupOwner}</dd></div></dl>
       {!!job.handling_requirements.length && <div className={styles.tags} aria-label="Handling requirements">{job.handling_requirements.map((item) => <span key={item}>{item.replaceAll("_", " ")}</span>)}</div>}
@@ -176,7 +179,7 @@ export function JobDetail({ jobId }: { jobId: string }) {
             : movement.status === "ready" ? { action: "dispatch", label: "dispatch", button: "Review and dispatch" }
               : movement.status === "dispatched" ? { action: "complete", label: "completion", button: "Review completion" } : null;
           return <article key={movement.id} className={styles.movement}>
-            <header className={styles.movementHeading}><div><h3>Movement {movement.sequence_number}</h3><p>{movement.service_type ?? job.service_type} · {movement.direction ?? job.direction}{movement.container_reference ? ` · ${movement.container_reference}` : ""}</p></div><span className={styles.status}>{STATUS_LABELS[movement.status] ?? movement.status.replaceAll("_", " ")}</span></header>
+            <header className={styles.movementHeading}><div><h3>Movement {movement.sequence_number}</h3><p>{movement.service_type ?? job.service_type} · {movement.geography??job.geography??"Geography unclassified"} · {movement.trade_process??job.trade_process??movement.direction??job.direction}{movement.container_reference ? ` · ${movement.container_reference}` : ""}</p></div><span className={styles.status}>{STATUS_LABELS[movement.status] ?? movement.status.replaceAll("_", " ")}</span></header>
             {orderedStops.length ? <ol className={styles.stops}>{orderedStops.map((stop) => <li key={stop.id}>
               <div><strong>{stop.name}</strong><span>{stop.stop_type.replaceAll("_", " ")} · {stop.address_text}</span></div>
               <p>Progress: {stop.progress_status.replaceAll("_", " ")}{stop.exception_reason ? ` · ${stop.exception_reason}` : ""}</p>
@@ -249,7 +252,7 @@ function AddMovementForm({ job, onSaved }: { job: Job; onSaved: () => Promise<vo
     try {
       const response = await fetch("/api/operations/movements", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
         jobId: job.id, expectedVersion: job.version, stops, handlingRequirements: form.getAll("handlingRequirements"), containerReference: form.get("containerReference"),
-        serviceType: form.get("serviceType"), direction: form.get("direction"),
+        serviceType: form.get("serviceType"), direction: form.get("tradeProcess")?form.get("tradeProcess")==="none"?form.get("geography")||job.direction:form.get("tradeProcess"):null, geography:form.get("geography")||undefined,tradeProcess:form.get("tradeProcess")||undefined,
       }) });
       const result = await response.json().catch(() => ({})) as { error?: string };
       if (!response.ok) throw new Error(result.error ?? "Movement could not be added. Your entries are still here; retry when ready.");
@@ -265,7 +268,7 @@ function AddMovementForm({ job, onSaved }: { job: Job; onSaved: () => Promise<vo
     <div className={styles.stopControls}><button type="button" disabled={pending || count >= 12} onClick={() => setCount((value) => Math.min(value + 1, 12))}>Add stop</button><button type="button" disabled={pending || count <= 2} onClick={() => setCount((value) => Math.max(value - 1, 2))}>Remove last stop</button></div>
     <label>Container reference (optional)<input name="containerReference" maxLength={32} /></label>
     <label>Movement service<select name="serviceType" defaultValue=""><option value="">Same as job ({job.service_type})</option><option value="containerised">Containerised</option><option value="bulk">Bulk</option><option value="reefer">Reefer</option><option value="general_road">General road</option></select></label>
-    <label>Movement direction<select name="direction" defaultValue=""><option value="">Same as job ({job.direction})</option><option value="import">Import</option><option value="export">Export</option><option value="domestic">Domestic</option><option value="cross_border">Cross border</option></select></label>
+    <label>Movement geography<select name="geography" defaultValue=""><option value="">Same as job</option><option value="domestic">Domestic</option><option value="cross_border">Cross-border</option></select></label><label>Movement trade process<select name="tradeProcess" defaultValue=""><option value="">Same as job</option><option value="none">No import/export process</option><option value="import">Import</option><option value="export">Export</option></select></label>
     <fieldset><legend>Movement handling</legend>{["reefer", "bonded", "dangerous_goods"].map((item) => <label key={item}><input type="checkbox" name="handlingRequirements" value={item} /> {item.replaceAll("_", " ")}</label>)}</fieldset>
     <button type="submit" className={styles.primaryButton} disabled={pending}>{pending ? "Saving…" : "Save movement"}</button>{error && <p role="alert">{error}</p>}
   </form></details>;

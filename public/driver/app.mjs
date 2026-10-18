@@ -1,10 +1,11 @@
 import {allReports,saveReport,getTask,saveTask,clearDevice} from "./store.mjs";
 import {flushReports} from "./outbox.mjs";
 const el=(id)=>document.getElementById(id);
-let task=null, syncing=false, installPrompt=null, storageReady=true;
+let task=null, syncing=false, installPrompt=null, storageReady=true, savedCopy=false;
 let token=location.hash.slice(1);
+const openSubmissions=new URLSearchParams(location.search).get("view")==="submissions";
 history.replaceState(null,"",location.pathname);
-const say=(message)=>{el("status").textContent=message;};
+const say=(message)=>{el("status").textContent=message;el("status").dataset.tone=!storageReady ? "critical" : (!navigator.onLine || /offline|reconnect|not connect/i.test(message)) ? "warning" : "info";};
 function updateStopOptions(){
   const kind=el("kind").value, selected=el("stop").value;el("stop").replaceChildren();
   for(const stop of task?.stops||[]){
@@ -13,6 +14,18 @@ function updateStopOptions(){
     const option=document.createElement("option");option.value=stop.id;option.textContent=stop.name;el("stop").append(option);
   }
   if([...el("stop").options].some(option=>option.value===selected))el("stop").value=selected;
+  renderStopFocus();
+}
+function renderStopFocus() {
+  const stops=task?.stops||[];
+  const reportedStop=!el("stop-field").hidden && stops.find(stop=>stop.id===el("stop").value);
+  const authoritative=stops.length>0 && stops.every(stop=>["planned","arrived","completed"].includes(stop.progressStatus));
+  const next=authoritative ? stops.find(stop=>stop.progressStatus!=="completed") : null;
+  const focused=reportedStop||next||(!authoritative ? stops[0] : null);
+  el("next-stop-label").textContent=reportedStop ? "Reporting at this stop" : authoritative ? "Next stop" : "First assigned stop";
+  el("next-stop-name").textContent=focused?.name||(authoritative ? "All stops confirmed complete" : "No stops recorded");
+  el("next-stop-address").textContent=focused?.address||"";
+  el("next-stop-note").textContent=reportedStop ? "Check the stop before saving your report. Operations reviews all reports." : authoritative ? "Stop progress is confirmed by operations. Your reports remain subject to review." : "Follow the instructions from operations. Stop completion is not available in this saved task.";
 }
 const storageFailure=(error)=>["QuotaExceededError","SecurityError","InvalidStateError","NotReadableError"].includes(error?.name);
 function stopOfflineCapture() {
@@ -40,18 +53,36 @@ function renderTask() {
   el("instructions").textContent=task.instructions || "No additional instructions recorded.";
   el("contact").textContent=task.operationsContact;
   el("expiry").textContent=`Access expires ${new Date(task.expiresAt).toLocaleString()}`;
-  el("connection").textContent=navigator.onLine ? "Online" : "Offline copy";
+  const offline=!navigator.onLine||savedCopy;
+  el("connection").textContent=offline ? "Saved copy" : "Online";
+  el("connection").dataset.mode=offline ? "offline" : "online";
+  el("cargo").textContent=typeof task.cargoSummary==="string" ? task.cargoSummary : "";
+  el("cargo").hidden=!el("cargo").textContent;
   el("stops").replaceChildren(); el("stop").replaceChildren();
-  for(const stop of task.stops) {const li=document.createElement("li");li.textContent=`${stop.name} — ${stop.address}`;el("stops").append(li);}
+  for(const stop of task.stops) {
+    const li=document.createElement("li"), name=document.createElement("strong"), detail=document.createElement("span");
+    name.textContent=stop.name;detail.className="stop-detail";detail.textContent=stop.address;li.append(name,detail);
+    const type=stop.type==="pickup" ? "Collection" : stop.type==="delivery" ? "Delivery" : "Stop";
+    const progress=["planned","arrived","completed"].includes(stop.progressStatus) ? stop.progressStatus : null;
+    const state=document.createElement("span");state.className="stop-progress";state.textContent=`${type}${progress ? ` · ${progress==="completed" ? "Complete · confirmed by operations" : progress==="arrived" ? "Arrival confirmed by operations" : "Planned"}` : ""}`;
+    if(progress)li.dataset.progress=progress;li.append(state);el("stops").append(li);
+  }
   updateStopOptions();
   let reviews=el("reviews");if(!reviews){reviews=document.createElement("section");reviews.id="reviews";el("task").append(reviews);}reviews.replaceChildren();
   const heading=document.createElement("h2");heading.textContent="Received by operations";reviews.append(heading);
+  if(!(task.reports||[]).length){const empty=document.createElement("p");empty.textContent="No reports received for this assignment yet.";reviews.append(empty);}
   for(const report of task.reports||[]) {const p=document.createElement("p");p.textContent=`${report.kind.replaceAll("_"," ")} · ${report.review}`;if(report.hasProof && report.scan==="clean"){const a=document.createElement("a");a.href=`/api/driver/evidence/${report.id}`;a.textContent=" · Download scanned proof";p.append(a);}reviews.append(p);}
 }
 async function renderQueue() {
   const rows=await allReports(); el("queue").replaceChildren();
   el("queue-summary").textContent=`${rows.filter((r)=>r.state!=="synced").length} pending or failed; ${rows.filter((r)=>r.state==="synced").length} received by operations.`;
-  for(const row of rows) {const li=document.createElement("li");li.textContent=`${row.report.kind.replaceAll("_"," ")} · ${row.state}${row.report.grantId!==task?.grantId ? " · previous assignment" : ""}${row.error ? ` — ${row.error}` : ""}`;el("queue").append(li);}
+  for(const row of rows) {
+    const li=document.createElement("li"), heading=document.createElement("div"), name=document.createElement("strong"), state=document.createElement("span"), detail=document.createElement("p");
+    li.dataset.state=row.state;heading.className="queue-report";name.textContent=row.report.kind.replaceAll("_"," ");state.className="queue-state";
+    state.textContent=row.state==="synced" ? "Received by operations" : row.state==="failed" ? "Needs attention" : "Not yet received";
+    heading.append(name,state);detail.className="queue-detail";detail.textContent=`${row.state==="synced" ? "Receipt confirmed; staff review is separate." : "Saved on this device. Keep this page and your evidence."}${row.report.grantId!==task?.grantId ? " Previous assignment: open the matching task to retry." : ""}${row.error ? ` ${row.error}` : ""}`;
+    li.append(heading,detail);el("queue").append(li);
+  }
 }
 async function sync() {
   if(syncing || !storageReady || !task || localStorage.getItem("ds-driver-logout")) return;
@@ -68,10 +99,11 @@ async function refresh() {
       localStorage.removeItem("ds-driver-logout");
     }
     const response=await api("task");
-    if(response.ok) {task=response;await saveTask(task);el("access").hidden=true;renderTask();say("Assignment loaded. Reports are reviewed by operations.");await sync();}
+    if(response.ok) {savedCopy=false;task=response;await saveTask(task);el("access").hidden=true;renderTask();say("Assignment loaded. Reports are reviewed by operations.");await sync();}
     else if(response.status===403) {task=null;await saveTask(null);renderTask();el("access").hidden=false;say(response.error);}
     else throw new Error();
   } catch {
+    savedCopy=true;
     task=localStorage.getItem("ds-driver-logout") ? null : await getTask().catch(()=>null);
     if(task && Date.parse(task.expiresAt)<=Date.now()) task=null;
     renderTask();say(localStorage.getItem("ds-driver-logout") ? "Logout is pending. Local data may still be on this device. Keep it secure and reconnect to clear data and revoke access." : task ? "Offline copy. Reports will stay on this device until received by operations." : "Cannot connect. Reconnect to open a task.");
@@ -84,7 +116,8 @@ el("activate").addEventListener("click",async()=>{
   catch{say("Could not open the link. Reconnect and retry; if it was already used, ask operations for a replacement.");}
   finally{el("activate").disabled=false;}
 });
-el("kind").addEventListener("change",()=>{const kind=el("kind").value;el("stop-field").hidden=!['arrived','collected','completion'].includes(kind);el("stop").required=!el("stop-field").hidden;updateStopOptions();el("temperature-fields").hidden=kind!=="reefer_check";el("temperature").required=kind==="reefer_check";el("note").required=kind==="problem";el("proof").required=kind==="completion";});
+el("kind").addEventListener("change",()=>{const kind=el("kind").value;el("stop-field").hidden=!['arrived','collected','completion'].includes(kind);el("stop").required=!el("stop-field").hidden;updateStopOptions();el("temperature-fields").hidden=kind!=="reefer_check";el("temperature").required=kind==="reefer_check";el("note").required=kind==="problem";el("proof").required=kind==="completion";renderStopFocus();});
+el("stop").addEventListener("change",renderStopFocus);
 el("report").addEventListener("submit",async(event)=>{
   event.preventDefault();if(!task)return;el("save").disabled=true;el("logout").disabled=true;
   try {
@@ -122,3 +155,5 @@ try {
   try {const response=await api("task");if(response.ok){task=response;renderTask();}} catch {}
   stopOfflineCapture();
 }
+
+if(openSubmissions)document.getElementById("submission-queue")?.scrollIntoView();

@@ -194,3 +194,29 @@
   .table td { border-left: 0; }
 }
 @media (max-width: 760px) { .content, .toolsContent { padding: 16px; } .queue { padding: 16px; } }
+
+.subtitle { margin:7px 0 0; color:#657796; font-size:16px; }
+.workColumns { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr); gap:20px; align-items:start; }
+.context { min-width:0; padding:24px; border:1px solid #dfe7f1; border-radius:8px; background:#fff; }
+.context header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.context h2 { margin:0; color:#12204b; font-size:22px; line-height:28px; }
+.context h3 { margin:20px 0 8px; font-size:15px; color:#12204b; }
+.context p { color:#647695; font-size:14px; line-height:22px; }
+.context dl { display:grid; gap:16px; padding:20px 0; border-block:1px solid #e2e9f2; }
+.context dl div { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.context dt { color:#647695; font-size:13px; }
+.context dd { margin:0; font-size:14px; color:#12204b; }
+.context .primaryButton { width:100%; margin-top:12px; }
+.supportLinks { display:grid; gap:12px; margin-top:24px; padding-top:12px; border-top:1px solid #e1e8f1; }
+.supportLinks a { font-size:14px; color:#0064df; }
+.contextButton { min-height:44px; border:0; border-radius:5px; background:transparent; padding:8px 10px; color:#0064df; font:inherit; cursor:pointer; }
+.contextButton:hover { background:#e7f2ff; }
+.table tbody tr[data-selected="true"] { background:#edf5ff; }
+.queue { padding:20px; border-color:#dfe7f1; border-radius:8px; }
+.table { border-spacing:0; }
+.table tbody tr { box-shadow:none; }
+.table td { border-left:0; border-bottom:1px solid #e1e8f1; padding:18px 12px; }
+.primaryButton,.filterButton { background:#0067ed; border-color:#0067ed; }
+.heading h1 { font-size:30px; line-height:38px; color:#12204b; }
+@media(max-width:1100px) { .workColumns { grid-template-columns:1fr; } }
+@media(max-width:600px) { .context { padding:18px; } .heading { align-items:flex-start; gap:12px; } .heading h1 { font-size:27px; line-height:34px; } }

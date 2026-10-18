@@ -68,7 +68,7 @@ export function ExternalAccessManager() {
         void send("POST", { ...invitation, requestId: pendingInvitation.current.id }); }}>
         <label>Full name <input name="name" minLength={2} maxLength={160} required /></label>{" "}
         <label>Email <input type="email" name="email" maxLength={254} required /></label>{" "}
-        <label>Role <select name="role"><option value="driver">Driver</option><option value="subcontractor">Subcontractor contact</option></select></label>{" "}
+        <label>Role <select name="role"><option value="driver">Driver</option></select></label>{" "}
         <button disabled={busy || needsReload || !loaded || Boolean(loadError)} type="submit">Send invitation</button>
       </form>
     </section>

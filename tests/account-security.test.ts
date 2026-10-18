@@ -4,13 +4,14 @@ import { hasStaffAccess, parseNewEmail, parseTotpCode, safeSecurityReturnPath, s
 import { safePostAuthRedirect } from "../lib/supabase/safe-redirect";
 
 test("privileged staff need an aal2 session", () => {
-  for (const role of ["administrator", "portal_admin", "director_manager"]) {
+  for (const role of ["administrator", "director"]) {
     assert.equal(hasStaffAccess(role, "aal1"), false);
     assert.equal(hasStaffAccess(role, null), false);
     assert.equal(hasStaffAccess(role, "aal2"), true);
   }
-  assert.equal(hasStaffAccess("staff", "aal1"), true);
-  assert.equal(hasStaffAccess("operations_controller", "aal1"), true);
+  assert.equal(hasStaffAccess("coordinator", "aal1"), true);
+  for (const role of ["staff", "portal_admin", "director_manager", "operations_controller", "driver", "client", "unknown"])
+    assert.equal(hasStaffAccess(role, "aal2"), false);
 });
 
 test("email confirmation callback can return only to approved local paths", () => {

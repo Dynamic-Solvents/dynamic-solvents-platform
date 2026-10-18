@@ -12,6 +12,7 @@ export async function POST(request: Request) {
     const { data,error }=await createSupabaseAdminClient().rpc("redeem_movement_access",{ p_token_hash:await sha256(token as string),p_session_hash:await sha256(secret) });
     if(error) return rpcFailure(error);
     const response=privateJson(data);
+    response.cookies.set(EXTERNAL_SELECTION_COOKIE,"",{httpOnly:true,secure:new URL(request.url).protocol === "https:",sameSite:"strict",path:"/api/driver",maxAge:0});
     response.cookies.set(DRIVER_COOKIE,secret,{ httpOnly:true,secure:new URL(request.url).protocol === "https:",sameSite:"strict",path:"/api/driver",expires:new Date(data.expiresAt) });
     return response;
   } catch { return rpcFailure(null); }

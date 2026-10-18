@@ -1,50 +1,42 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight } from "@phosphor-icons/react/ssr";
 import { createSupabaseAdminClient } from "../../lib/supabase/admin";
 import { getClientScope } from "../../lib/operations/client-portal";
-import { clientStatusLabel } from "../../lib/operations/client-workflow";
-import { ClientRequestForm } from "./request-form";
+import { getWorkspaceIdentity } from "../../lib/profile/server";
+import { CLIENT_PAGE_SIZES, parseClientListQuery, clientListPages, clientListHref, clientShipmentListQuery, type ClientSearchParams } from "../../lib/operations/client-list-query";
+import { ShipmentBoard } from "./ShipmentBoard";
 import { ClientRetry } from "./ClientRetry";
-import styles from "./client.module.css";
-import finish from "./client-finish.module.css";
-
-export const metadata = { title: "Client portal | Dynamic Solvents", robots: { index: false, follow: false } };
+import styles from "../workspace/role-pages.module.css";
+export const metadata = { title: "Your shipments", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
-
-export default async function ClientPage() {
-  const scope = await getClientScope();
-  if (!scope) redirect("/login?next=/client");
+export default async function ClientPage({ searchParams }: { searchParams: Promise<ClientSearchParams> }) {
+  const scope = await getClientScope(); if (!scope) redirect("/login?next=/client");
+  let query;
+  try { query = parseClientListQuery(await searchParams); }
+  catch (error) { return <main className={styles.page}><h1>Your shipments</h1><p role="alert">{error instanceof Error ? error.message : "Choose valid filters."}</p><Link className={styles.secondary} href="/client">Reset shipment filters</Link></main>; }
   const admin = createSupabaseAdminClient();
-  const [requests, jobs] = await Promise.all([
-    admin.from("client_requests").select("id,reference,status,job_id,created_at", { count: "exact" }).eq("operator_organization_id", scope.operatorId)
-      .eq("client_organization_id", scope.clientId).order("created_at", { ascending: false }).limit(100),
-    admin.from("operations_jobs").select("id,job_number,status,direction,service_type,customer_reference", { count: "exact" }).eq("organization_id", scope.operatorId)
-      .eq("client_organization_id", scope.clientId).neq("status", "draft").order("created_at", { ascending: false }).limit(100),
+  const [jobs, identity] = await Promise.all([
+    clientShipmentListQuery(admin, scope, query), getWorkspaceIdentity("client"),
   ]);
-  const linkedIds = [...new Set((requests.data ?? []).filter(request => request.status === "accepted" && request.job_id).map(request => request.job_id))] as string[];
-  const linkedJobs = linkedIds.length ? await admin.from("operations_jobs").select("id").eq("organization_id", scope.operatorId)
-    .eq("client_organization_id", scope.clientId).neq("status", "draft").in("id", linkedIds) : { data: [], error: null };
-  const acceptedIds = new Set((linkedJobs.data ?? []).map(job => job.id));
-  return <main className={styles.page}>
-    <header className={styles.header}><div className={finish.headerRow}><div><p className={styles.eyebrow}>Client workspace</p><h1>Your work</h1><p>Follow accepted jobs, approved updates and shared documents.</p></div><Link className={finish.primary} href="#new-request">New request<ArrowRight aria-hidden="true" /></Link></div></header>
-    <div className={finish.portalColumns}>
-      <div className={styles.records + " " + finish.workRecords}>
-        <section className={styles.card} aria-labelledby="accepted-work-title"><div className={styles.sectionHead}><h2 id="accepted-work-title">Accepted work</h2>{!jobs.error && <span>{jobs.count ?? 0}</span>}</div>
-          {jobs.error ? <div role="alert"><p>Accepted work is temporarily unavailable.</p><ClientRetry /></div> : jobs.data?.length ?
-            <ul>{jobs.data.map(job => <li key={job.id}><div className={finish.recordDetail}><Link className={finish.recordLink} href={"/client/jobs/" + job.id}><strong>{job.job_number}</strong><ArrowRight aria-hidden="true" /></Link><small>{job.service_type.replaceAll("_", " ")} · {job.direction.replaceAll("_", " ")}{job.customer_reference ? " · " + job.customer_reference : ""}</small></div><span className={finish.status}>{clientStatusLabel(job.status)}</span></li>)}</ul> :
-            <p className={styles.empty}>Your accepted jobs will appear here. Send a request when you are ready to begin.</p>}
-          {!jobs.error && (jobs.count ?? 0) > (jobs.data?.length ?? 0) && <p className={finish.limitNote}>Showing the latest {jobs.data?.length} of {jobs.count} jobs.</p>}
-        </section>
-        <section className={styles.card} aria-labelledby="client-requests-title"><div className={styles.sectionHead}><h2 id="client-requests-title">Your requests</h2>{!requests.error && <span>{requests.count ?? 0}</span>}</div>
-          {requests.error ? <div role="alert"><p>Requests are temporarily unavailable.</p><ClientRetry /></div> : requests.data?.length ?
-            <ul>{requests.data.map(item => <li key={item.id}><div className={finish.recordDetail}><strong>{item.reference}</strong><time dateTime={item.created_at}>{new Date(item.created_at).toLocaleDateString("en-ZA", { timeZone: "Africa/Johannesburg" })}</time>{item.status === "accepted" && item.job_id && acceptedIds.has(item.job_id) && <Link className={finish.recordLink} href={"/client/jobs/" + item.job_id}>Open accepted job<ArrowRight aria-hidden="true" /></Link>}</div><span className={finish.status}>{clientStatusLabel(item.status)}</span></li>)}</ul> :
-            <p className={styles.empty}>No requests yet. Operations reviews every request before accepting work.</p>}
-          {linkedJobs.error && <div role="alert"><p>Accepted request links are temporarily unavailable.</p><ClientRetry /></div>}
-          {!requests.error && (requests.count ?? 0) > (requests.data?.length ?? 0) && <p className={finish.limitNote}>Showing the latest {requests.data?.length} of {requests.count} requests.</p>}
-        </section>
-      </div>
-      <section className={styles.request + " " + finish.requestPanel}><ClientRequestForm key={scope.userId + ":" + scope.clientId} userId={scope.userId} clientId={scope.clientId} /></section>
-    </div>
+  const ids = (jobs.data ?? []).map(job => job.id);
+  const updates = ids.length ? await admin.from("client_job_updates").select("id,job_id,label,occurred_at,confirmed_eta_at,created_at")
+    .eq("operator_organization_id", scope.operatorId).eq("client_organization_id", scope.clientId).in("job_id", ids)
+    .order("created_at", { ascending: false }).order("id", { ascending: false }).limit(500) : { data: [], error: null };
+  const total = jobs.count ?? 0, pages = clientListPages(total, query);
+  return <main className={styles.page}><header className={styles.heading}><div><h1>Your shipments <span className={styles.badge}>Client</span></h1><p><strong>{identity?.organization}</strong></p><p>Published updates for your company’s shipments.</p></div><Link className={styles.primary} href="/client/bookings#new-request">Request booking</Link></header>
+    <form method="get" action="/client" className={styles.panel} style={{ marginBottom: 20 }} aria-label="Search company shipments"><div className={styles.actions}>
+      <label className={styles.field} style={{ flex: "1 1 240px" }}>Shipment number or your reference<input type="search" name="q" maxLength={80} defaultValue={query.search} /></label>
+      <label className={styles.field}>Per page<select name="pageSize" defaultValue={query.pageSize}>{CLIENT_PAGE_SIZES.map(size => <option key={size} value={size}>{size}</option>)}</select></label>
+      <button className={styles.primary} type="submit">Search shipments</button>{query.search && <Link className={styles.secondary} href="/client">Clear search</Link>}
+    </div></form>
+    {jobs.error ? <div role="alert"><p>Shipments are temporarily unavailable.</p><ClientRetry /></div> : <>
+      {jobs.data?.length ? <ShipmentBoard key={`${query.search}:${query.page}:${query.pageSize}`} shipments={jobs.data} updates={updates.data ?? []} updatesUnavailable={!!updates.error} /> : <p className={styles.empty}>{query.search ? "No shipments match this search on this page." : total ? "There are no shipments on this page. Return to an earlier page." : "Your published shipments will appear here once operations accepts and shares your work."}</p>}
+      <nav className={styles.actions} aria-label="Shipment pages"><span role="status">{total} matching shipments · Page {query.page} of {pages}</span>
+        {query.page > 1 && <Link className={styles.secondary} href={clientListHref("/client", query, Math.min(query.page - 1, pages))}>Previous</Link>}
+        {query.page < pages && <Link className={styles.secondary} href={clientListHref("/client", query, query.page + 1)}>Next</Link>}
+        {query.page > pages && <Link className={styles.secondary} href={clientListHref("/client", query, 1)}>First page</Link>}
+      </nav>
+    </>}
+    {updates.data?.length === 500 && <p className={styles.notice}>Showing the latest 500 updates for this page. Open a shipment for its available timeline.</p>}
   </main>;
 }

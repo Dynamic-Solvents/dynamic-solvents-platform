@@ -8,7 +8,7 @@ export function parseExternalInvitation(value: unknown) {
   const email = typeof v.email === "string" ? v.email.trim().toLowerCase() : "";
   const name = typeof v.name === "string" ? v.name.trim().replace(/\s+/g, " ") : "";
   if (!EMAIL.test(email) || email.length > 254 || name.length < 2 || name.length > 160 ||
-      (v.role !== "driver" && v.role !== "subcontractor") || typeof v.requestId !== "string" || !UUID.test(v.requestId)) return null;
+      v.role !== "driver" || typeof v.requestId !== "string" || !UUID.test(v.requestId)) return null;
   return { email, name, role: v.role, requestId: v.requestId };
 }
 

@@ -7,9 +7,11 @@ type Failure = { id: string; alert_id: string; status: string; attempt_count: nu
 type Issue = { id: string; alert_id: string; escalation_level: number; reason: string };
 type Member = { id: string; display_name: string; role: string };
 type Duty = { id: string; director_membership_id: string; starts_at: string; ends_at: string };
-type NotificationResult = { alerts?: Alert[]; outbox?: Failure[]; issues?: Issue[]; roster?: Duty[]; members?: Member[]; error?: string };
+type WorkspaceEmail={counts:Record<string,number>|null;review:{id:string;kind:string;attempt_count:number;created_at:string}[]};
+type NotificationResult = { alerts?: Alert[]; outbox?: Failure[]; issues?: Issue[]; roster?: Duty[]; members?: Member[]; workspaceEmail?:WorkspaceEmail; error?: string };
 
 export function NotificationsPanel({ canManageDutySchedule }: { canManageDutySchedule: boolean }) {
+  const [workspaceEmail,setWorkspaceEmail]=useState<WorkspaceEmail|null>(null);
   const [alerts, setAlerts] = useState<Alert[]>([]);
   const [outbox, setOutbox] = useState<Failure[]>([]);
   const [issues, setIssues] = useState<Issue[]>([]);
@@ -32,6 +34,7 @@ export function NotificationsPanel({ canManageDutySchedule }: { canManageDutySch
       setIssues(result.issues ?? []);
       setRoster(result.roster ?? []);
       setMembers(result.members ?? []);
+      setWorkspaceEmail(result.workspaceEmail??null);
     } catch (error) {
       setLoadError(error instanceof Error ? error.message : "Could not load alerts. Check your connection and retry.");
     } finally {
@@ -94,11 +97,12 @@ export function NotificationsPanel({ canManageDutySchedule }: { canManageDutySch
   return <div aria-busy={Boolean(pending)}>
     {message && <p role="status" aria-live="polite">{message}</p>}
     <section><h2>Open and recent alerts</h2>{alerts.length === 0 ? <p>No critical alerts.</p> : alerts.map((alert) => <article className="career-admin-card" key={alert.id}><h3>{alert.title}</h3><p>{alert.status.replaceAll("_", " ")} · acknowledgement due {alert.acknowledgement_due_at ? new Date(alert.acknowledgement_due_at).toLocaleString("en-ZA") : "not set"} · escalation level {alert.escalation_level}</p>{alert.status === "open" && <button type="button" onClick={() => void acknowledge(alert.id)} disabled={Boolean(pending)}>{pending === alert.id ? "Saving…" : "Acknowledge"}</button>}</article>)}</section>
+    {workspaceEmail&&<section><h2>Workspace email delivery</h2><p>{workspaceEmail.counts?.pending??0} queued · {workspaceEmail.counts?.processing??0} processing · {workspaceEmail.counts?.sent??0} accepted by email provider · {workspaceEmail.counts?.cancelled??0} cancelled · {workspaceEmail.counts?.review??0} requiring review.</p><p>Provider acceptance is separate from inbox delivery and staff acknowledgement.</p>{workspaceEmail.review.length>0&&<><p>Reconcile these outcomes with the email provider before any reissue. Automatic retries have stopped.</p><ul>{workspaceEmail.review.map(item=><li key={item.id}>{item.kind.replaceAll("_"," ")} · {item.attempt_count} attempts · Delivery {item.id}</li>)}</ul></>}</section>}
     <section><h2>Delivery failures</h2>{outbox.length === 0 ? <p>No pending delivery failures.</p> : outbox.map((item) => <p key={item.id}>Alert {item.alert_id}: {item.status}, attempt {item.attempt_count}{item.last_error ? ` · ${item.last_error}` : ""}</p>)}</section>
     <section><h2>Escalation gaps</h2>{issues.length === 0 ? <p>No recorded gaps.</p> : issues.map((issue) => <p key={issue.id}>Alert {issue.alert_id}, level {issue.escalation_level}: {issue.reason}</p>)}</section>
     <section><h2>Duty roster</h2>{roster.length === 0 ? <p>No future duty cover recorded. Escalation to a director cannot be delivered without one.</p> : roster.map((duty) => <p key={duty.id}>{members.find((member) => member.id === duty.director_membership_id)?.display_name ?? "Director"}: {new Date(duty.starts_at).toLocaleString("en-ZA")}–{new Date(duty.ends_at).toLocaleString("en-ZA")}</p>)}</section>
     {canManageDutySchedule && <section className="career-admin-grid">
-      <form className="career-form" onSubmit={(event) => void schedule(event, "duty")} aria-busy={pending === "duty"}><h2>Schedule director duty</h2><label>Director<select name="memberId" required defaultValue=""><option value="" disabled>Select director</option>{members.filter((member) => ["administrator", "director_manager"].includes(member.role)).map((member) => <option key={member.id} value={member.id}>{member.display_name}</option>)}</select></label><label>Starts<input name="startsAt" type="datetime-local" required /></label><label>Ends<input name="endsAt" type="datetime-local" required /></label><button disabled={Boolean(pending)}>{pending === "duty" ? "Saving…" : "Save duty period"}</button></form>
+      <form className="career-form" onSubmit={(event) => void schedule(event, "duty")} aria-busy={pending === "duty"}><h2>Schedule director duty</h2><label>Director<select name="memberId" required defaultValue=""><option value="" disabled>Select director</option>{members.filter((member) => ["administrator", "director"].includes(member.role)).map((member) => <option key={member.id} value={member.id}>{member.display_name}</option>)}</select></label><label>Starts<input name="startsAt" type="datetime-local" required /></label><label>Ends<input name="endsAt" type="datetime-local" required /></label><button disabled={Boolean(pending)}>{pending === "duty" ? "Saving…" : "Save duty period"}</button></form>
       <form className="career-form" onSubmit={(event) => void schedule(event, "absence")} aria-busy={pending === "absence"}><h2>Record staff absence</h2><label>Member<select name="memberId" required defaultValue=""><option value="" disabled>Select member</option>{members.map((member) => <option key={member.id} value={member.id}>{member.display_name}</option>)}</select></label><label>Starts<input name="startsAt" type="datetime-local" required /></label><label>Ends<input name="endsAt" type="datetime-local" required /></label><button disabled={Boolean(pending)}>{pending === "absence" ? "Saving…" : "Save absence"}</button></form>
     </section>}
   </div>;

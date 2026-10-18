@@ -7,7 +7,7 @@ export const EXTERNAL_SELECTION_COOKIE = "ds_external_assignment";
 
 export async function getExternalManager() {
   const actor = await getStaffMembership();
-  return actor && ["administrator", "director_manager", "portal_admin"].includes(actor.membership.role) ? actor : null;
+  return actor && actor.membership.role === "administrator" ? actor : null;
 }
 
 export async function selectedExternalAccountHash(): Promise<string | null> {

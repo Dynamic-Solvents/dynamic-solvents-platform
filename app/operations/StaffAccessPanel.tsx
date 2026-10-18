@@ -4,12 +4,11 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./operations.module.css";
 
-type StaffRole = "administrator" | "director_manager" | "operations_controller" | "coordinator" | "staff" | "portal_admin";
-type Staff = { id: string; email: string; displayName: string; role: StaffRole; active: boolean; status: string };
-const roleOptions: { value: Exclude<StaffRole, "staff" | "portal_admin">; label: string }[] = [
-  { value: "operations_controller", label: "Operations controller" },
+type StaffRole = "administrator" | "director" | "coordinator";
+type Staff = { id: string; email: string; displayName: string; role: string; active: boolean; status: string };
+const roleOptions: { value: StaffRole; label: string }[] = [
   { value: "coordinator", label: "Coordinator" },
-  { value: "director_manager", label: "Director / manager" },
+  { value: "director", label: "Director" },
   { value: "administrator", label: "Administrator" },
 ];
 
@@ -92,7 +91,7 @@ export function StaffAccessPanel() {
     {needsMfa ? <p>Verify your administrator sign-in to manage access. <Link href="/account-security">Verify authenticator</Link></p> : <>
       <form className={styles.staffGrant} onSubmit={(event) => { event.preventDefault(); const form = new FormData(event.currentTarget); void grant(String(form.get("email")), String(form.get("role"))); }}>
         <label>Email <input name="email" type="email" required maxLength={254} /></label>
-        <label>Role <select name="role" defaultValue="operations_controller">{roleOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
+        <label>Role <select name="role" defaultValue="coordinator">{roleOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
         <button type="submit" disabled={busy || needsReload || !loaded || Boolean(loadError)}>Grant access</button>
       </form>
       <div className={styles.staffList}>

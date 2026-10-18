@@ -11,15 +11,16 @@ export async function GET() {
   if (!actor) return NextResponse.json({ error: "Staff access is required." }, { status: 403, headers });
   try {
     const admin = createSupabaseAdminClient(), org = actor.membership.organization_id;
-    const [alerts, outbox, issues, roster, members] = await Promise.all([
+    const [alerts, outbox, issues, roster, members, workspaceEmail] = await Promise.all([
       admin.from("alerts").select("id,title,severity,status,acknowledgement_due_at,acknowledged_at,escalation_level,shipment_id").eq("organization_id", org).eq("severity", "critical").order("created_at", { ascending: false }).limit(100),
       admin.from("notification_outbox").select("id,alert_id,status,attempt_count,last_error,recipient_membership_id,escalation_level,created_at").eq("organization_id", org).in("status", ["failed", "dead_letter", "processing"]).order("created_at", { ascending: false }).limit(100),
       admin.from("phase4_escalation_issues").select("id,alert_id,escalation_level,reason,created_at").eq("organization_id", org).order("created_at", { ascending: false }).limit(100),
       admin.from("phase4_duty_roster").select("id,director_membership_id,starts_at,ends_at").eq("organization_id", org).gte("ends_at", new Date().toISOString()).order("starts_at").limit(100),
       admin.from("organization_memberships").select("id,display_name,role").eq("organization_id", org).eq("is_active", true).order("display_name"),
+      admin.rpc("workspace_email_status",{p_actor:actor.membership.id}),
     ]);
-    if (alerts.error || outbox.error || issues.error || roster.error || members.error) throw new Error("query failed");
-    return NextResponse.json({ alerts: alerts.data, outbox: outbox.data, issues: issues.data, roster: roster.data, members: members.data }, { headers });
+    if (alerts.error || outbox.error || issues.error || roster.error || members.error || workspaceEmail.error) throw new Error("query failed");
+    return NextResponse.json({ alerts: alerts.data, outbox: outbox.data, issues: issues.data, roster: roster.data, members: members.data, workspaceEmail:workspaceEmail.data }, { headers });
   } catch { return NextResponse.json({ error: "Notifications are unavailable." }, { status: 503, headers }); }
 }
 export async function POST(request: Request) {

@@ -14,5 +14,5 @@ export default async function OperationsJobPage({ params }: { params: Promise<{ 
   await requireStaffMembership(`/operations/jobs/${jobId}`);
   const workspaceIdentity = await getWorkspaceIdentity("staff");
   if (!workspaceIdentity) notFound();
-  return <WorkspaceShell identity={workspaceIdentity}><JobDetail jobId={jobId} /></WorkspaceShell>;
+  return <WorkspaceShell identity={workspaceIdentity}><JobDetail jobId={jobId} canPrepare={workspaceIdentity.role!=="director"} /></WorkspaceShell>;
 }

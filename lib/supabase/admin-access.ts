@@ -1,4 +1,4 @@
-const STAFF_INVITATION_ROLES = new Set(["portal_admin", "administrator"]);
+const STAFF_INVITATION_ROLES = new Set(["administrator"]);
 
 export function canInviteStaff(role: string, currentLevel: string | null | undefined): boolean {
   return STAFF_INVITATION_ROLES.has(role) && currentLevel === "aal2";

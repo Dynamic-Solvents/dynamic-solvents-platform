@@ -12,14 +12,7 @@ export type ShipmentStatus =
   | "delivered_or_returned"
   | "closed";
 
-export type UserRole =
-  | "administrator"
-  | "director"
-  | "manager"
-  | "operations_controller"
-  | "coordinator"
-  | "driver"
-  | "finance";
+export type UserRole = "administrator" | "director" | "coordinator" | "driver" | "client";
 
 export interface VerifiedReadinessSource {
   readonly documentId: string;

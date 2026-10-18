@@ -28,7 +28,7 @@ async function findPreMfaStaffMembership(client: Awaited<ReturnType<typeof creat
     .select("id, organization_id, role, display_name")
     .eq("user_id", userId)
     .eq("is_active", true)
-    .in("role", ["portal_admin", "staff", "administrator", "director_manager", "operations_controller", "coordinator"]);
+    .in("role", ["administrator", "director", "coordinator"]);
   const membership = memberships?.find(item => requiresStaffMfa(item.role)) ?? memberships?.[0];
   if (!membership) return null;
   return { userId, email, membership };

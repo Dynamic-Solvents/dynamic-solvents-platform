@@ -1,5 +1,5 @@
 :root {
-  --workspace-font-family: "Inter", Arial, "Helvetica Neue", sans-serif;
+  --workspace-font-family: "Inter Tight", "Inter", Arial, "Helvetica Neue", sans-serif;
   --workspace-title-size: 26px;
   --workspace-title-line: 32px;
   --workspace-section-size: 18px;
@@ -24,6 +24,7 @@
 }
 
 [data-workspace] {
+  --ink: #12204b; --line: #dfe7f1; --muted: #657796; --blue-deep: #0064df; --danger: #b22c40;
   font-family: var(--workspace-font-family);
   font-size: var(--workspace-body-size);
   line-height: 1.45;

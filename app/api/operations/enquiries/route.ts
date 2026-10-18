@@ -4,7 +4,7 @@ import { getStaffMembership } from "../../../../lib/supabase/auth";
 import { parseEnquiryCommand } from "../../../../lib/enquiries/command";
 import { readLimitedJson } from "../../../../lib/enquiries/read-limited-json";
 
-const MANAGERS = new Set(["administrator", "portal_admin", "director_manager"]);
+const MANAGERS = new Set(["administrator", "director"]);
 function safeRequest(request: Request) {
   return request.headers.get("origin") === new URL(request.url).origin;
 }

@@ -10,5 +10,5 @@ export default async function EnquiriesPage() {
   await requireStaffMembership();
   const workspaceIdentity = await getWorkspaceIdentity("staff");
   if (!workspaceIdentity) throw new Error("Staff workspace identity unavailable");
-  return <WorkspaceShell identity={workspaceIdentity}><EnquiryQueue canTriageEnquiries={workspaceIdentity.capabilities.canTriageEnquiries} /></WorkspaceShell>;
+  return <WorkspaceShell identity={workspaceIdentity}><EnquiryQueue canTriageEnquiries={workspaceIdentity.capabilities.canTriageEnquiries} canReviewBookings={workspaceIdentity.role!=="director"} /></WorkspaceShell>;
 }

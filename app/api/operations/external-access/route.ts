@@ -15,7 +15,7 @@ export async function GET() {
   const org = actor.membership.organization_id;
   const [members, grants] = await Promise.all([
     admin.from("organization_memberships").select("id,display_name,role,is_active")
-      .eq("organization_id", org).in("role", ["driver", "subcontractor"]).order("display_name").limit(500),
+      .eq("organization_id", org).eq("role", "driver").order("display_name").limit(500),
     admin.from("movement_access").select("id,movement_id,assignee_type,assignee_name,assignee_membership_id,driver_membership_id,expires_at,revoked_at")
       .eq("organization_id", org).is("revoked_at", null).gt("expires_at", new Date().toISOString())
       .order("created_at", { ascending: false }).limit(500),

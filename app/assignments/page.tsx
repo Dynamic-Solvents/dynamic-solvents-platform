@@ -14,14 +14,14 @@ export default async function AssignmentsPage() {
   if (!user) redirect("/login");
   const admin = createSupabaseAdminClient();
   const memberships = await admin.from("organization_memberships").select("id")
-    .eq("user_id", user.id).eq("is_active", true).in("role", ["driver", "subcontractor"]).limit(1);
+    .eq("user_id", user.id).eq("is_active", true).eq("role", "driver").limit(1);
   if (memberships.error || !memberships.data?.length) redirect("/login/continue");
   const identity = await getWorkspaceIdentity("driver");
   if (!identity) redirect("/login/continue");
   const result = await admin.rpc("list_external_assignments", { p_user: user.id });
   if (result.error) throw new Error("Assignments are temporarily unavailable.");
   return <WorkspaceShell identity={identity}><main className={styles.page}>
-    <header className={styles.header}><p className={styles.eyebrow}>Driver workspace</p><h1>Assigned movements</h1><p>Select a current movement to report progress and upload proof.</p></header>
+    <header className={styles.header}><p className={styles.eyebrow}>Driver workspace</p><h1>My assignments</h1><p>Your assigned work and next stop.</p></header>
     <section className={styles.card}><AssignmentList assignments={Array.isArray(result.data) ? result.data : []} /></section>
   </main></WorkspaceShell>;
 }

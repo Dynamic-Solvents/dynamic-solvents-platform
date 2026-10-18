@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { workspaceCapabilities } from "../lib/profile/capabilities";
 
-test("operations controllers get baseline staff navigation without administration controls", () => {
-  const capabilities = workspaceCapabilities("staff", "operations_controller", "aal1");
+test("coordinators get baseline staff navigation without administration controls", () => {
+  const capabilities = workspaceCapabilities("staff", "coordinator", "aal1");
   assert.equal(capabilities.canAccessStaffWorkspace, true);
   assert.equal(capabilities.canViewExternalAccounts, false);
   assert.equal(capabilities.canViewDirectorOverview, false);
@@ -12,9 +12,9 @@ test("operations controllers get baseline staff navigation without administratio
   assert.equal(capabilities.canManageDutySchedule, false);
 });
 
-test("director managers can review leadership and external access but cannot use portal-admin controls", () => {
-  const capabilities = workspaceCapabilities("staff", "director_manager", "aal2");
-  assert.equal(capabilities.canViewExternalAccounts, true);
+test("directors can review leadership without administering user accounts", () => {
+  const capabilities = workspaceCapabilities("staff", "director", "aal2");
+  assert.equal(capabilities.canViewExternalAccounts, false);
   assert.equal(capabilities.canViewDirectorOverview, true);
   assert.equal(capabilities.canTriageEnquiries, true);
   assert.equal(capabilities.canManageStaffAccounts, false);
@@ -24,7 +24,7 @@ test("director managers can review leadership and external access but cannot use
 });
 
 test("privileged navigation stays hidden before the required aal2 verification", () => {
-  const capabilities = workspaceCapabilities("staff", "director_manager", "aal1");
+  const capabilities = workspaceCapabilities("staff", "director", "aal1");
   assert.equal(capabilities.canViewExternalAccounts, false);
   assert.equal(capabilities.canViewDirectorOverview, false);
   assert.equal(capabilities.canTriageEnquiries, false);
@@ -57,4 +57,20 @@ test("client and driver identities never receive internal administration capabil
     assert.equal(identity.canViewExternalAccounts, false);
     assert.equal(identity.canViewDirectorOverview, false);
   }
+});
+
+
+test("legacy or unknown staff roles never receive a workspace capability", () => {
+  for (const role of ["portal_admin", "staff", "director_manager", "operations_controller", "finance_read_only", "unknown"]) {
+    assert.ok(Object.values(workspaceCapabilities("staff", role, "aal2")).every(value => value === false));
+  }
+});
+
+
+test("only verified Directors receive the outsourcing decision capability", () => {
+  assert.equal(workspaceCapabilities("staff", "director", "aal2").canApproveOutsourcing, true);
+  for (const role of ["administrator", "coordinator", "driver", "client", "portal_admin"]) {
+    assert.equal(workspaceCapabilities("staff", role, "aal2").canApproveOutsourcing, false);
+  }
+  assert.equal(workspaceCapabilities("staff", "director", "aal1").canApproveOutsourcing, false);
 });

@@ -7,7 +7,7 @@ import { parseTriageSettings } from "../../../../../lib/enquiries/triage-input";
 const headers = { "Cache-Control": "private, no-store" };
 async function manager() {
   const actor = await getStaffMembership();
-  return actor && ["administrator", "portal_admin", "director_manager"].includes(actor.membership.role) ? actor : null;
+  return actor && ["administrator", "director"].includes(actor.membership.role) ? actor : null;
 }
 
 export async function GET() {
@@ -19,7 +19,7 @@ export async function GET() {
       .eq("organization_id", org).maybeSingle(),
     admin.from("enquiry_public_holidays").select("holiday_date,label").eq("organization_id", org).order("holiday_date").limit(40),
     admin.from("organization_memberships").select("id,display_name,role").eq("organization_id", org).eq("is_active", true)
-      .in("role", ["administrator", "portal_admin", "director_manager", "operations_controller", "coordinator", "staff"])
+      .in("role", ["administrator", "director", "coordinator"])
       .order("display_name").limit(200),
   ]);
   if (config.error || holidays.error || members.error)

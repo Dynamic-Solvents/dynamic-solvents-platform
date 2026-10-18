@@ -21,7 +21,7 @@ test("post-auth redirects are limited to canonical allowlisted same-origin paths
 });
 
 test("staff invitation authorization requires an allowed administrator role and AAL2", () => {
-  assert.equal(canInviteStaff("portal_admin", "aal2"), true);
+  assert.equal(canInviteStaff("portal_admin", "aal2"), false);
   assert.equal(canInviteStaff("administrator", "aal2"), true);
   assert.equal(canInviteStaff("portal_admin", "aal1"), false);
   assert.equal(canInviteStaff("staff", "aal2"), false);

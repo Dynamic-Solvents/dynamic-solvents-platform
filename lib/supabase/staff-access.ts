@@ -1,4 +1,4 @@
-export type StaffRole = "administrator" | "director_manager" | "operations_controller" | "coordinator";
+export type StaffRole = "administrator" | "director" | "coordinator";
 export type StaffAction =
   | { action: "role"; membershipId: string; role: StaffRole }
   | { action: "revoke"; membershipId: string };
@@ -6,8 +6,7 @@ export type StaffAction =
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export function canChangeStaffRole(role: string): role is StaffRole {
-  return role === "administrator" || role === "director_manager" ||
-    role === "operations_controller" || role === "coordinator";
+  return role === "administrator" || role === "director" || role === "coordinator";
 }
 
 export function parseStaffAction(value: unknown): StaffAction | null {

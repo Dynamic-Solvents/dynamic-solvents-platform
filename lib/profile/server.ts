@@ -26,7 +26,7 @@ export async function getWorkspaceIdentity(preferred?: "staff" | "client" | "dri
   const client = clientScope ?? otherClient;
   const { data: driver } = !staff && !client && (!preferred || preferred === "driver")
     ? await admin.from("organization_memberships").select("id,organization_id,role,display_name,phone_e164")
-      .eq("user_id", user.id).eq("is_active", true).in("role", ["driver", "subcontractor"]).limit(1).maybeSingle()
+      .eq("user_id", user.id).eq("is_active", true).eq("role", "driver").limit(1).maybeSingle()
     : { data: null };
   if (!staff && !client && !driver) return null;
   let assuranceLevel: string | null = null;
@@ -58,7 +58,7 @@ export async function getWorkspaceIdentity(preferred?: "staff" | "client" | "dri
     email: user.email ?? "",
     fullName: profile.data?.full_name ?? fallbackName,
     phone: profile.data?.phone_e164 ?? staffContact.data?.phone_e164 ?? driver?.phone_e164 ?? "",
-    role: staff?.membership.role ?? driver?.role ?? client!.role,
+    role: staff?.membership.role ?? (driver ? "driver" : "client"),
     organization: organizationName,
     capabilities: workspaceCapabilities(staff ? "staff" : driver ? "driver" : "client", staff?.membership.role ?? driver?.role ?? client!.role, assuranceLevel),
   };

@@ -64,7 +64,7 @@ export function ExecutionPanel({jobs,members,onChanged,showAdmin=true}:{jobs:Job
     {link && <label className={styles.executionLink}>One-time task link<input readOnly value={link} onFocus={e=>e.currentTarget.select()}/></label>}
     <form className={styles.jobForm} onSubmit={assign}>
       <label>Movement<select name="movementId" required defaultValue=""><option value="" disabled>Select accepted job</option>{eligible.flatMap(j=>j.operations_movements.map((m,i)=><option key={m.id} value={m.id}>{j.job_number} · movement {m.sequence_number ?? i+1}</option>))}</select></label>
-      <label>Assigned to<select value={type} onChange={e=>setType(e.target.value)}><option value="driver">Internal driver</option><option value="subcontractor">Subcontractor</option></select></label>
+      <label>Assigned to<select value={type} onChange={e=>setType(e.target.value)}><option value="driver">Internal driver</option></select></label>
       {type==="driver"?<label>Driver<select name="driverMembershipId" required defaultValue=""><option value="" disabled>Select driver</option>{members.filter(m=>m.role==="driver").map(m=><option key={m.id} value={m.id}>{m.display_name}</option>)}</select></label>:<label>Subcontractor / assigned driver name<input name="assigneeName" required maxLength={160}/></label>}
       <label>Vehicle reference<input name="vehicleReference" required maxLength={80}/></label>
       <label>Operations contact shown to driver<input name="operationsContact" required maxLength={200}/></label>

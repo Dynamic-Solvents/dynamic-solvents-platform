@@ -1,7 +1,7 @@
 export const JOB_STATUSES = ["draft", "accepted", "planned", "ready", "dispatched", "partially_completed", "completed", "closed", "cancelled"] as const;
 export const OPEN_JOB_STATUSES = ["draft", "accepted", "planned", "ready", "dispatched", "partially_completed", "completed"] as const;
 export const JOB_PAGE_SIZES = [25, 50, 100, 200] as const;
-export const OPERATIONS_JOB_SELECT = "id,job_number,client_name,customer_reference,service_type,direction,status,cargo_summary,container_reference,handling_requirements,primary_owner_membership_id,backup_owner_membership_id,version,created_at,updated_at,operations_movements(id,sequence_number,status,version,service_type,direction,handling_requirements,container_reference,operations_stops(id,sequence_number,stop_type,name,address_text,progress_status,progress_report_id,exception_reason))";
+export const OPERATIONS_JOB_SELECT = "id,job_number,client_name,customer_reference,service_type,direction,status,cargo_summary,geography,trade_process,cargo_items,container_reference,handling_requirements,primary_owner_membership_id,backup_owner_membership_id,version,created_at,updated_at,operations_movements(id,sequence_number,status,version,service_type,direction,geography,trade_process,handling_requirements,container_reference,operations_stops(id,sequence_number,stop_type,name,address_text,progress_status,progress_report_id,exception_reason))";
 
 export class JobListQueryError extends Error {}
 

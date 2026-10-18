@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   Bell,
@@ -9,6 +9,9 @@ import {
   ChartLineUp,
   ChatCircleDots,
   Database,
+  ClipboardText,
+  FileText,
+  ClockCounterClockwise,
   Gear,
   House,
   IdentificationBadge,
@@ -22,6 +25,7 @@ import {
   X,
 } from "@phosphor-icons/react";
 import Image from "../site-image";
+import { workspaceNavigation, workspaceHome, workspaceLinkActive } from "../../lib/profile/navigation";
 import { profileInitials, profileRoleLabel } from "../../lib/profile/validation";
 import type { WorkspaceIdentity } from "../../lib/profile/server";
 import styles from "./workspace.module.css";
@@ -56,28 +60,29 @@ function subscribeSidebar(callback: () => void) {
 }
 
 function navigationIcon(href: string) {
-  if (href === "/operations") return ICONS.overview;
-  if (href === "/operations/tools") return ICONS.tools;
+  if (href === "/operations?view=all") return Truck;
+  if (href === "/client/documents") return FileText;
+  if (href === "/client/bookings") return ClipboardText;
+  if (href === "/client") return Truck;
+  if (href === "/assignments/submissions") return ClockCounterClockwise;
+  if (href === "/operations" || href === "/operations/overview") return ICONS.overview;
+  if (href === "/operations/tools" || href === "/operations/administration") return ICONS.tools;
   if (href.startsWith("/operations/enquiries")) return ICONS.enquiries;
   if (href.startsWith("/operations/sources")) return ICONS.sources;
   if (href === "/operations/fleet") return ICONS.fleet;
   if (href === "/operations/notifications") return ICONS.notifications;
-  if (href === "/assignments/manage") return ICONS.external;
-  if (href === "/operations/director") return ICONS.director;
+  if (["/assignments/manage", "/operations/people", "/operations/partners", "/operations/outsourcing"].includes(href)) return ICONS.external;
+  if (href.startsWith("/operations/director") || href === "/operations/approvals") return ICONS.director;
   if (href === "/operations/careers") return ICONS.careers;
-  if (href === "/client") return ICONS.client;
-  if (href === "/assignments") return ICONS.assignments;
+  if (href.startsWith("/client")) return ICONS.client;
+  if (href.startsWith("/assignments")) return ICONS.assignments;
   if (href === "/settings") return ICONS.settings;
   return ICONS.security;
 }
 
-function isActiveLink(pathname: string, href: string) {
-  if (href === "/operations") return pathname === href || pathname.startsWith("/operations/jobs/");
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
-
 export function WorkspaceShell({ identity, children }: { identity: WorkspaceIdentity; children: React.ReactNode }) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const sidebarKey = `${SIDEBAR_KEY}:${identity.userId}`;
   const [fallbackHidden, setFallbackHidden] = useState(false);
   const storedHidden = useSyncExternalStore(
@@ -161,34 +166,15 @@ export function WorkspaceShell({ identity, children }: { identity: WorkspaceIden
     }
   }
 
-  const homeHref = identity.kind === "staff" ? "/operations" : identity.kind === "client" ? "/client" : "/assignments";
-  const nav = identity.kind === "staff"
-    ? [
-        { group: "Workspace", links: [
-          { href: "/operations", text: "Work" },
-          { href: "/operations/tools", text: "Tools & access" },
-          { href: "/operations/enquiries", text: "Enquiries" },
-          { href: "/operations/sources", text: "Sources & evidence" },
-          { href: "/operations/fleet", text: "Fleet" },
-          { href: "/operations/notifications", text: "Alerts" },
-          ...(identity.capabilities.canViewExternalAccounts ? [{ href: "/assignments/manage", text: "External accounts" }] : []),
-          ...(identity.capabilities.canViewDirectorOverview ? [{ href: "/operations/director", text: "Director overview" }] : []),
-          ...(identity.capabilities.canManageCareers ? [{ href: "/operations/careers", text: "Careers" }] : []),
-        ] },
-        { group: "Account", links: [
-          { href: "/settings", text: "Settings" },
-          { href: "/account-security", text: "Account security" },
-        ] },
-      ]
-    : identity.kind === "client"
-      ? [
-          { group: "Workspace", links: [{ href: "/client", text: "Client portal" }] },
-          { group: "Account", links: [{ href: "/settings", text: "Settings" }, { href: "/account-security", text: "Account security" }] },
-        ]
-      : [
-          { group: "Workspace", links: [{ href: "/assignments", text: "Assignments" }] },
-          { group: "Account", links: [{ href: "/settings", text: "Settings" }, { href: "/account-security", text: "Account security" }] },
-        ];
+  const homeHref = workspaceHome(identity);
+  const nav = [
+    { group: "Workspace", links: workspaceNavigation(identity) },
+    { group: "Account", links: [
+      { href: "/settings", text: "Settings" },
+      { href: "/account-security", text: "Account security" },
+    ] },
+  ];
+  const currentLink = nav.flatMap(section => section.links).find(link => workspaceLinkActive(pathname, searchParams.toString(), link.href));
 
   function renderNavigation(mobile = false) {
     return <>
@@ -207,7 +193,7 @@ export function WorkspaceShell({ identity, children }: { identity: WorkspaceIden
           <p>{section.group}</p>
           {section.links.map(link => {
             const Icon = navigationIcon(link.href);
-            const active = isActiveLink(pathname, link.href);
+            const active = workspaceLinkActive(pathname, searchParams.toString(), link.href);
             return <Link key={link.href} href={link.href} aria-current={active ? "page" : undefined} className={active ? styles.active : undefined} onClick={() => {
               if (mobile) closeDrawer();
             }} title={collapsed && !mobile ? link.text : undefined}>
@@ -234,9 +220,17 @@ export function WorkspaceShell({ identity, children }: { identity: WorkspaceIden
       {renderNavigation()}
     </aside>
     <div className={styles.main} inert={drawerMounted}>
-      <div className={styles.mobileBar}>
-        <button ref={menuRef} type="button" onClick={openDrawer} aria-label="Open navigation" aria-expanded={drawerOpen}><List aria-hidden="true" /></button>
-      </div>
+      <header className={styles.topbar}>
+        <div className={styles.mobileBar}>
+          <button ref={menuRef} type="button" onClick={openDrawer} aria-label="Open navigation" aria-expanded={drawerOpen}><List aria-hidden="true" /></button>
+          <Link href={homeHref} className={styles.mobileBrand} aria-label="Dynamic Solvents workspace home"><Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="" /></Link>
+        </div>
+        <span className={styles.pageLabel}>{pathname.startsWith("/notifications/") ? "Notifications" : currentLink?.text ?? "Workspace"}</span>
+        <div className={styles.topbarActions}>
+          <Link href={`/notifications/${identity.kind}`} className={styles.iconButton} aria-label="Notifications"><Bell aria-hidden="true" /></Link>
+          <Link href="/settings" className={styles.avatar} aria-label={`Account settings for ${identity.fullName}`}>{profileInitials(identity.fullName)}</Link>
+        </div>
+      </header>
       {children}
     </div>
     <SubmissionNavigationGuard />

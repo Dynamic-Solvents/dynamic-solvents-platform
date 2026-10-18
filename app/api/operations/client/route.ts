@@ -11,7 +11,7 @@ export async function GET(request: Request) {
   const jobId = new URL(request.url).searchParams.get("jobId") || undefined;
   if (jobId && !validUuid(jobId)) return NextResponse.json({ error: "Invalid job selection." }, { status: 400 });
   try {
-    const result = await loadStaffClientWorkflow(actor.membership.organization_id, ["administrator", "portal_admin"].includes(actor.membership.role), jobId);
+    const result = await loadStaffClientWorkflow(actor.membership.organization_id, ["administrator"].includes(actor.membership.role), jobId);
     return NextResponse.json(result, { headers: { "Cache-Control": "private, no-store" } });
   } catch {
     return NextResponse.json({ error: "Client data is temporarily unavailable. Retry shortly." }, { status: 503 });

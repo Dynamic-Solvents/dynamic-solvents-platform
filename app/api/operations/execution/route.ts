@@ -31,7 +31,9 @@ export async function POST(request: Request) {
       return error ? rpcFailure(error) : privateJson({ok:true});
     }
     if(body.action === "assign") {
-      const input=parseAssignment(body); const secret=randomSecret();
+      const input=parseAssignment(body);
+      if (input.assigneeType === "subcontractor") return privateJson({error:"Outsourced appointments require a Director-approved proposal and partner acceptance."},409);
+      const secret=randomSecret();
       const {data,error}=await admin.rpc("issue_movement_access",{...args,p_input:input,p_token_hash:await sha256(secret)});
       if(error) return rpcFailure(error);
       return privateJson({...data,link:`${new URL(request.url).origin}/driver/#${secret}`},201);

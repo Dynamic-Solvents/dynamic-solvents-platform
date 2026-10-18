@@ -1,3 +1,4 @@
+import { routeClassification } from "./cargo";
 import { DomainError } from "./errors";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -42,7 +43,7 @@ export function parseAddMovement(value: unknown) {
   if (serviceType && !SERVICE_TYPES.has(serviceType)) throw new DomainError("INVALID_INPUT", "Unsupported movement service type.");
   if (direction && !DIRECTIONS.has(direction)) throw new DomainError("INVALID_INPUT", "Unsupported movement direction.");
   return { jobId: id(input.jobId,"jobId"), expectedVersion: version(input.expectedVersion,"expectedVersion"),
-    stops, handlingRequirements: [...new Set(input.handlingRequirements as string[])], containerReference, serviceType, direction };
+    stops, handlingRequirements: [...new Set(input.handlingRequirements as string[])], containerReference, serviceType, direction, ...routeClassification(input) };
 }
 export function parseMovementAction(value: unknown) {
   const input = object(value); const action = field(input.action,"action",32);

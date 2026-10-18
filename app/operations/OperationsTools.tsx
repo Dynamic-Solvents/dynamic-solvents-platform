@@ -58,7 +58,7 @@ export function OperationsTools({ capabilities }: { capabilities: WorkspaceCapab
       </form>
       <section id="driver-execution"><ExecutionPanel jobs={jobs} members={members} onChanged={async () => { setLoading(true); setAttempt((value) => value + 1); }} /></section>
       <OperationsDocumentsPanel jobs={jobs.map(({ id, job_number }) => ({ id, job_number }))} />
-      <ClientOperationsPanel jobs={jobs} canManageClientAccounts={capabilities.canManageClientAccounts} canViewDirectorOverview={capabilities.canViewDirectorOverview} />
+      <div id="client-accounts"><ClientOperationsPanel jobs={jobs} canManageClientAccounts={capabilities.canManageClientAccounts} canViewDirectorOverview={capabilities.canViewDirectorOverview} /></div>
       {capabilities.canManageStaffAccounts && <StaffAccessPanel />}
     </>}
   </main>;

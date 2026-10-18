@@ -29,7 +29,7 @@ export default async function ContinuePage({ searchParams }: { searchParams: Pro
   }
   if (await getClientScope()) redirect(next.startsWith("/client") || next.startsWith("/settings") ? next : "/client");
   const external = await createSupabaseAdminClient().from("organization_memberships").select("id")
-    .eq("user_id", user.id).eq("is_active", true).in("role", ["driver", "subcontractor"]).limit(1);
+    .eq("user_id", user.id).eq("is_active", true).eq("role", "driver").limit(1);
   if (!external.error && external.data?.length) redirect(next.startsWith("/assignments") || next === "/driver" || next.startsWith("/settings") ? next : "/assignments");
 
   return <AuthPageShell title="Access is being checked." intro="Your account is ready, but there is no active workspace assignment for this email yet.">

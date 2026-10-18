@@ -1,14 +1,16 @@
 "use client";
+import { CargoFields,cargoFieldsValue } from "./CargoFields";
 
 import Link from "next/link";
 import { ArrowClockwise, Plus } from "@phosphor-icons/react";
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./operations.module.css";
 import queueStyles from "./operations-queue.module.css";
 import { WorkspaceShell } from "../workspace/WorkspaceShell";
 import { useSubmission } from "../../lib/operations/use-submission";
 import type { WorkspaceIdentity } from "../../lib/profile/server";
+import { profileRoleLabel } from "../../lib/profile/validation";
 import { JOB_STATUSES, nextJobAction } from "../../lib/operations/job-list-query";
 
 type Props = { identity: WorkspaceIdentity; initialFilters: Record<string, string> };
@@ -41,6 +43,7 @@ export function OperationsPortal({ identity, initialFilters }: Props) {
   const [result, setResult] = useState<{ key: string; jobs: Job[]; members: Member[]; total: number; page: number; pageSize: number; error: string } | null>(null);
   const [refreshToken, setRefreshToken] = useState(0);
   const [showCreate, setShowCreate] = useState(false);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const query = useMemo(() => filterQuery(initialFilters), [initialFilters]);
   const filters = useMemo(() => Object.fromEntries(new URLSearchParams(query)), [query]);
   const requestKey = `${query}#${refreshToken}`;
@@ -67,21 +70,22 @@ export function OperationsPortal({ identity, initialFilters }: Props) {
   }, [query, requestKey]);
 
   const ownerName = (id: string) => members.find((member) => member.id === id)?.display_name ?? "Unassigned";
+  const selectedJob = jobs.find(job => job.id === selectedId) ?? jobs[0];
   const lastPage = Math.max(1, Math.ceil(total / pageSize));
 
   return <WorkspaceShell identity={identity}><main className={queueStyles.content}>
     <header className={queueStyles.heading}>
-      <div><p className={queueStyles.kicker}>Operational control</p><h1>Work</h1></div>
+      <div><p className={queueStyles.kicker}>{profileRoleLabel(identity.role)}</p><h1>{filters.view === "all" ? "Shipments" : "Work queue"}</h1><p className={queueStyles.subtitle}>The next actions for your operations team.</p></div>
       <button type="button" className={queueStyles.primaryButton} onClick={() => setShowCreate((value) => !value)} aria-expanded={showCreate}>
-        <Plus aria-hidden="true" /> {showCreate ? "Close form" : "New job"}
+        <Plus aria-hidden="true" /> {showCreate ? "Close form" : "New shipment"}
       </button>
     </header>
 
     <div hidden={!showCreate}><CreateJobForm members={members} onCreated={id => { setShowCreate(false); router.push(`/operations/jobs/${id}?returnTo=${encodeURIComponent(`/operations${query ? `?${query}` : ""}`)}`); }} /></div>
 
-    <section aria-labelledby="queue-title" className={queueStyles.queue}>
+    <div className={queueStyles.workColumns}><section aria-labelledby="queue-title" className={queueStyles.queue}>
       <div className={queueStyles.queueHeading}>
-        <div><p className={queueStyles.kicker}>Operational work</p><h2 id="queue-title">Operations queue</h2></div>
+        <div><p className={queueStyles.kicker}>Operational work</p><h2 id="queue-title">Shipment queue</h2></div>
         <button type="button" className={queueStyles.refresh} onClick={() => setRefreshToken((value) => value + 1)} disabled={loading}>
           <ArrowClockwise aria-hidden="true" /> {loading ? "Refreshing…" : "Refresh"}
         </button>
@@ -108,12 +112,12 @@ export function OperationsPortal({ identity, initialFilters }: Props) {
               <div className={queueStyles.tableWrap}>
                 <table className={queueStyles.table}>
                   <thead><tr><th scope="col">Job</th><th scope="col">Status</th><th scope="col">Primary owner</th><th scope="col">Next action</th><th scope="col"><span className={queueStyles.visuallyHidden}>Open record</span></th></tr></thead>
-                  <tbody>{jobs.map((job) => <tr key={job.id}>
+                  <tbody>{jobs.map((job) => <tr key={job.id} data-selected={job.id === selectedJob?.id}>
                     <td data-label="Job"><Link href={`/operations/jobs/${job.id}?returnTo=${encodeURIComponent(`/operations${query ? `?${query}` : ""}`)}`} className={queueStyles.jobLink}><strong>{job.job_number}</strong><span>{job.client_name}</span><small>{job.service_type.replaceAll("_", " ")} · {job.direction.replaceAll("_", " ")}</small></Link></td>
                     <td data-label="Status"><span className={queueStyles.status} data-status={job.status}>{STATUS_LABELS[job.status] ?? job.status.replaceAll("_", " ")}</span></td>
                     <td data-label="Primary owner">{ownerName(job.primary_owner_membership_id)}</td>
                     <td data-label="Next action">{nextJobAction(job)}</td>
-                    <td data-label="Open job"><Link className={queueStyles.openLink} href={`/operations/jobs/${job.id}?returnTo=${encodeURIComponent(`/operations${query ? `?${query}` : ""}`)}`} aria-label={`Open ${job.job_number}`}>Open job</Link></td>
+                    <td data-label="Review shipment"><button className={queueStyles.contextButton} type="button" onClick={() => setSelectedId(job.id)} aria-pressed={job.id === selectedJob?.id} aria-label={`Review ${job.job_number}`}>Review</button></td>
                   </tr>)}</tbody>
                 </table>
               </div>
@@ -126,7 +130,10 @@ export function OperationsPortal({ identity, initialFilters }: Props) {
                 <span className={queueStyles.pageSummary}>Page {page} of {lastPage}</span>
               </nav>
             </>}
-    </section>
+    </section><aside className={queueStyles.context} aria-label="Shipment context">
+      {selectedJob ? <><header><h2>{selectedJob.job_number}</h2><span className={queueStyles.status} data-status={selectedJob.status}>{STATUS_LABELS[selectedJob.status]}</span></header><p>{selectedJob.client_name}</p><dl><div><dt>Primary owner</dt><dd>{ownerName(selectedJob.primary_owner_membership_id)}</dd></div><div><dt>Backup</dt><dd>{ownerName(selectedJob.backup_owner_membership_id)}</dd></div></dl><h3>Next action</h3><p>{nextJobAction(selectedJob)}</p><Link className={queueStyles.primaryButton} href={`/operations/jobs/${selectedJob.id}?returnTo=${encodeURIComponent(`/operations${query ? `?${query}` : ""}`)}`}>Open shipment</Link></> : <><h2>Shipment context</h2><p>{loading ? "Loading shipment details…" : "Select a shipment when work is available."}</p></>}
+      <div className={queueStyles.supportLinks}><h3>Operational tools</h3><Link href="/operations/sources">Sources &amp; evidence</Link><Link href="/operations/tools">Execution &amp; client updates</Link><Link href="/operations/outsourcing">Outsourcing proposals</Link></div>
+    </aside></div>
   </main></WorkspaceShell>;
 }
 
@@ -134,41 +141,39 @@ function CreateJobForm({ members, onCreated }: { members: Member[]; onCreated: (
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const submission = useSubmission();
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (pending) return;
-    setPending(true); setError("");
-    const form = new FormData(event.currentTarget);
-    try {
-      const attempt = submission.prepare({
-        clientName: form.get("clientName"), customerReference: form.get("customerReference"), serviceType: form.get("serviceType"), direction: form.get("direction"),
+  const original=useRef<Record<string,unknown>|null>(null),lock=useRef(false);
+  const [uncertain,setUncertain]=useState(false);
+  async function perform(payload:Record<string,unknown>){
+    if(lock.current)return;lock.current=true;setPending(true);setError("");
+    try{
+      const attempt=submission.prepare(payload);original.current??=payload;
+      const response=await fetch("/api/operations/jobs",{method:"POST",headers:{"content-type":"application/json","Idempotency-Key":attempt.key},body:attempt.body});
+      const result=await response.json().catch(()=>({})) as {job?:{id?:string};error?:string;code?:string;replayed?:boolean};
+      if(!response.ok){if(response.status<500&&result.code!=="IDEMPOTENCY_CONFLICT"){submission.reset();original.current=null;setUncertain(false);}throw new Error(result.error??"The job could not be confirmed. Retry the original submission.");}
+      if(!result.job?.id||typeof result.replayed!=="boolean")throw new Error("The result is not confirmed. Retry the original submission.");
+      submission.reset();original.current=null;setUncertain(false);onCreated(result.job.id);
+    }catch(error){setUncertain(submission.hasAttempt());setError(error instanceof Error?error.message:"The connection could not confirm the result. Retry the original submission.");}
+    finally{lock.current=false;setPending(false);}
+  }
+  async function submit(event:FormEvent<HTMLFormElement>){event.preventDefault();const form=new FormData(event.currentTarget);await perform({
+        clientName: form.get("clientName"), customerReference: form.get("customerReference"), serviceType: form.get("serviceType"), direction: form.get("tradeProcess")==="none"?form.get("geography"):form.get("tradeProcess"), geography:form.get("geography"),tradeProcess:form.get("tradeProcess"),cargoItems:cargoFieldsValue(form),
         cargoSummary: form.get("cargoSummary"), containerReference: form.get("containerReference"), handlingRequirements: form.getAll("handlingRequirements"),
         primaryOwnerId: form.get("primaryOwnerId"), backupOwnerId: form.get("backupOwnerId"),
         stops: [{ type: "pickup", name: form.get("pickupName"), address: form.get("pickupAddress") }, { type: "delivery", name: form.get("deliveryName"), address: form.get("deliveryAddress") }],
-      });
-      const response = await fetch("/api/operations/jobs", { method: "POST", headers: { "content-type": "application/json", "Idempotency-Key": attempt.key }, body: attempt.body });
-      const result = await response.json().catch(() => ({})) as { job?: { id?: string }; error?: string };
-      if (!response.ok) { if (response.status === 400) submission.reset(); throw new Error(result.error ?? "The job could not be created. Your entries are still here; retry when ready."); }
-      if (!result.job?.id) throw new Error("The result is not confirmed yet. Retry with the same details to check the saved job.");
-      submission.reset();
-      onCreated(result.job.id);
-    } catch (cause) { setError(cause instanceof TypeError ? "The connection failed. Your entries are still here; retry when ready."
-      : cause instanceof Error ? cause.message : "The job could not be created. Your entries are still here; retry when ready."); }
-    finally { setPending(false); }
-  }
+      });}
 
   return <section className={styles.sectionBlock} aria-labelledby="create-job-title"><div className={styles.sectionTitle}><div><p className={styles.kicker}>Confirmed instruction</p><h2 id="create-job-title">Create job</h2></div></div>
-    <form className={styles.jobForm} onSubmit={submit}>
+    <form className={styles.jobForm} onSubmit={submit}><fieldset aria-label="Job details" disabled={pending||uncertain} style={{display:"contents"}}>
       <label>Client name<input name="clientName" required maxLength={160} /></label><label>Customer reference<input name="customerReference" maxLength={160} /></label>
       <label>Service<select name="serviceType"><option value="containerised">Containerised</option><option value="bulk">Bulk</option><option value="reefer">Reefer</option><option value="general_road">General road</option></select></label>
-      <label>Direction<select name="direction"><option value="import">Import</option><option value="export">Export</option><option value="domestic">Domestic</option><option value="cross_border">Cross-border</option></select></label>
+      <label>Geography<select name="geography"><option value="domestic">Domestic</option><option value="cross_border">Cross-border</option></select></label><label>Trade process<select name="tradeProcess"><option value="none">No import/export process</option><option value="import">Import</option><option value="export">Export</option></select></label><CargoFields/>
       <label className={styles.wideField}>Cargo summary<textarea name="cargoSummary" required maxLength={500} /></label><label>Container reference (optional)<input name="containerReference" maxLength={32} /></label>
       <label>Primary owner<select name="primaryOwnerId" required defaultValue=""><option value="" disabled>Select owner</option>{members.map((member) => <option key={member.id} value={member.id}>{member.display_name}</option>)}</select></label>
       <label>Backup owner<select name="backupOwnerId" required defaultValue=""><option value="" disabled>Select backup</option>{members.map((member) => <option key={member.id} value={member.id}>{member.display_name}</option>)}</select></label>
       <label>Pickup name<input name="pickupName" required maxLength={160} /></label><label>Pickup address<input name="pickupAddress" required maxLength={500} /></label>
       <label>Delivery name<input name="deliveryName" required maxLength={160} /></label><label>Delivery address<input name="deliveryAddress" required maxLength={500} /></label>
       <fieldset className={styles.wideField}><legend>Handling requirements</legend>{["reefer", "bonded", "non_bonded", "dangerous_goods"].map((value) => <label key={value}><input type="checkbox" name="handlingRequirements" value={value} /> {value.replaceAll("_", " ")}</label>)}</fieldset>
-      <button className={styles.newButton} type="submit" disabled={pending}>{pending ? "Creating…" : "Create job"}</button>{error && <div role="alert"><p>{error}</p><button type="button" disabled={pending} onClick={() => { submission.reset(); setError("A new submission is ready. Check for the earlier job before creating another."); }}>Start a new submission</button></div>}
+      <button className={styles.newButton} type="submit" disabled={pending}>{pending ? "Creating…" : "Create job"}</button></fieldset>{error && <div role="alert"><p>{error}</p>{uncertain&&<button type="button" disabled={pending} onClick={()=>{if(original.current)void perform(original.current);}}>Retry original submission</button>}</div>}
     </form>
   </section>;
 }

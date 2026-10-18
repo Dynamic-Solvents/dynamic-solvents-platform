@@ -1,1 +1,27 @@
 .page{width:min(100%,1200px);margin:0 auto;padding:clamp(24px,3vw,48px);color:#101820}.header{padding-bottom:24px;border-bottom:1px solid #dbe3e8}.header h1{margin:.25rem 0;font-size:var(--workspace-title-size);line-height:var(--workspace-title-line);font-weight:600;letter-spacing:-.025em}.header p{margin:.35rem 0;color:#526675}.eyebrow{font-size:var(--workspace-meta-size)!important;line-height:var(--workspace-meta-line)!important;font-weight:600;color:#285875!important;letter-spacing:.04em}.card{margin-top:22px;padding:clamp(18px,2.4vw,28px);border:1px solid #d6e0e6;border-radius:9px;background:#fff}.card ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}.card li{padding:16px;border:1px solid #d9e3e8;border-radius:8px;background:#fafcfd}.card li strong{display:inline-block;margin-bottom:8px;font-variant-numeric:tabular-nums}.card button{min-height:42px;padding:9px 15px;border:1px solid #124a69;border-radius:8px;background:#124a69;color:#fff;font:inherit;font-weight:600;cursor:pointer}.card button:disabled{opacity:.6;cursor:wait}.card :is(a,button):focus-visible{outline:3px solid #1776a6;outline-offset:3px}
+.page { width:min(100%,1500px); color:#12204b; }
+.header h1 { font-size:30px; line-height:38px; color:#12204b; }
+.header p { color:#657796; }
+.card { border-color:#dfe7f1; border-radius:8px; }
+.card ul { gap:0; }
+.card li { padding:22px 4px; border:0; border-bottom:1px solid #e2e9f2; border-radius:0; background:#fff; }
+.card li strong { font-size:18px; color:#12204b; }
+.card button { min-height:44px; background:#0067ed; border-color:#0067ed; border-radius:6px; font-size:14px; }
+@media(max-width:600px) { .page { padding:24px 18px 36px; } .header h1 { font-size:27px; line-height:34px; } }
+.card .assignmentList { display:grid; gap:14px; }
+.card .assignmentCard { display:flex; align-items:center; gap:18px; padding:22px; border:1px solid #dce6f3; border-radius:10px; background:#fff; }
+.assignmentIcon { display:grid; place-items:center; width:48px; height:48px; flex:none; border-radius:10px; color:#0067ed; background:#edf5ff; }
+.assignmentBody { flex:1; min-width:0; }
+.assignmentHeading { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.card .assignmentHeading strong { margin:0; font-size:20px; line-height:27px; overflow-wrap:anywhere; }
+.assignmentRole { font-size:12px; line-height:18px; font-weight:500; padding:4px 8px; background:#eaf3ff; color:#1768c1; border-radius:5px; }
+.vehicle { margin:6px 0; color:#596f92; font-size:14px; }
+.availability { display:flex; align-items:flex-start; gap:6px; margin:7px 0 0; color:#6a7d9c; font-size:12px; line-height:19px; }
+.availability svg { flex:none; margin-top:2px; }
+.openAssignment { display:inline-flex; align-items:center; justify-content:center; gap:9px; white-space:nowrap; }
+.assignmentError { border:1px solid #f0ccd0; background:#fff3f4; color:#94323b; padding:14px 16px; border-radius:8px; }
+.emptyAssignments { display:grid; justify-items:center; padding:32px 16px; text-align:center; color:#647a9c; }
+.emptyAssignments>svg { color:#3177c8; }
+.emptyAssignments h2 { color:#12204b; font-size:20px; margin:15px 0 0; }
+.emptyAssignments p { max-width:440px; line-height:1.6; margin:10px 0 20px; }
+@media(max-width:700px) { .card .assignmentCard { gap:12px; padding:18px; flex-wrap:wrap; align-items:flex-start; } .assignmentIcon { width:40px; height:40px; border-radius:8px; } .card .assignmentHeading strong { font-size:18px; line-height:25px; } .openAssignment { width:100%; margin-top:4px; } .assignmentBody { flex-basis:calc(100% - 60px); } }

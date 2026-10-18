@@ -7,7 +7,7 @@ export const metadata = { title: "Enquiry triage settings", robots: { index: fal
 
 export default async function TriageSettingsPage() {
   const actor = await getStaffMembership();
-  if (!actor || !["administrator", "portal_admin", "director_manager"].includes(actor.membership.role)) redirect("/operations/enquiries");
+  if (!actor || !["administrator", "director"].includes(actor.membership.role)) redirect("/operations/enquiries");
   return <main className="shell section-pad" style={{ maxWidth: 850 }}>
     <p><Link href="/operations/enquiries">← Enquiries</Link></p>
     <h1>Enquiry triage settings</h1>
