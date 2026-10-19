@@ -1,5 +1,10 @@
 "use client";
 import type { CargoItem } from "../../lib/operations/cargo";
+import { VerifiedDocumentPicker } from "./VerifiedDocumentPicker";
+import { SubmissionRecovery } from "./SubmissionRecovery";
+import { IncidentPanel } from "./IncidentPanel";
+import { PlanningPanel } from "./planning/PlanningPanel";
+import { ClientProgressPublication } from "./ClientProgressPublication";
 import { ClassificationForm } from "./ClassificationForm";
 
 import Link from "next/link";
@@ -41,6 +46,7 @@ const FACT_LABELS: Record<string, string> = {
 };
 
 export function JobDetail({ jobId,canPrepare=true }: { jobId: string;canPrepare?:boolean }) {
+  const submission = useSubmission({scope:`job-command:${jobId}`,endpoint:"/api/operations/commands",method:"POST"});
   const router = useRouter();
   const params = useSearchParams();
   const backPath = safeQueueReturnPath(params.get("returnTo"));
@@ -107,21 +113,22 @@ export function JobDetail({ jobId,canPrepare=true }: { jobId: string;canPrepare?
     if (selected.kind === "job" && selected.action === "close" && !evidence) return;
     setPending(true); setMessage("");
     try {
-      const endpoint = selected.kind === "job" ? "/api/operations/jobs" : "/api/operations/movements";
+      const endpoint = "/api/operations/commands";
       const body = selected.kind === "job"
         ? { jobId: job.id, expectedVersion: job.version, action: selected.action, ...(selected.action === "close" ? { evidenceReference: evidence } : {}) }
         : { movementId: selected.id, expectedMovementVersion: job.operations_movements.find((movement) => movement.id === selected.id)?.version,
             expectedJobVersion: job.version, action: selected.action };
-      const response = await fetch(endpoint, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const intent=submission.prepare({kind:selected.kind,input:body});
+      const response = await fetch(endpoint, { method: "POST", headers: { "content-type": "application/json", "Idempotency-Key":intent.key }, body:intent.body });
       const result = await response.json().catch(() => ({})) as { error?: string };
       if (response.status === 409) {
-        setReview(null); setEvidenceReference("");
+        submission.reset(); setReview(null); setEvidenceReference("");
         await load();
         setMessage("The record changed or a prerequisite needs attention. Review the refreshed job before trying again.");
         return;
       }
       if (!response.ok) throw new Error(result.error ?? "The action could not be saved. Your evidence is still here; retry when ready.");
-      setReview(null); setEvidenceReference("");
+      submission.reset(); setReview(null); setEvidenceReference("");
       await load();
       setMessage(`${selected.label} recorded.`);
     } catch (error) {
@@ -148,6 +155,7 @@ export function JobDetail({ jobId,canPrepare=true }: { jobId: string;canPrepare?
   const targetMovement = review?.kind === "movement" ? job.operations_movements.find((movement) => movement.id === review.id) : undefined;
 
   return <main className={styles.content}>
+    <SubmissionRecovery key={jobId} submission={submission} onRecovered={()=>void load()}/>
     <Link href={backPath} className={styles.back}><ArrowLeft aria-hidden="true" /> Back to jobs</Link>
     <header className={styles.heading}>
       <div><p className={styles.kicker}>Job {job.job_number}</p><div className={styles.titleLine}><h1>{job.client_name}</h1><span className={styles.status}>{STATUS_LABELS[job.status] ?? job.status.replaceAll("_", " ")}</span></div>
@@ -187,7 +195,7 @@ export function JobDetail({ jobId,canPrepare=true }: { jobId: string;canPrepare?
             </li>)}</ol> : <p className={styles.empty}>No stops recorded.</p>}
             <ul className={styles.checklist} aria-label="Required readiness evidence">{required.map(code => <li key={code} data-missing={!hasEvidence(code)}><strong>{FACT_LABELS[code] ?? code}</strong><span>{hasEvidence(code) ? "Reviewed evidence recorded" : "Evidence needed"}</span></li>)}</ul>
             {movementAction && <button type="button" disabled={movementAction.action === "mark_ready" && missing.length > 0} className={movement.status === "ready" ? styles.primaryButton : styles.secondaryButton} onClick={() => setReview({ kind: "movement", id: movement.id, action: movementAction.action, label: movementAction.label })}>{movementAction.button}</button>}
-            {movement.status === "planned" && <ReadinessForm movementId={movement.id} documents={eligibleDocuments} onSaved={load} />}
+            {movement.status === "planned" && <ReadinessForm jobId={job.id} movementId={movement.id} documents={eligibleDocuments} onSaved={load} />}
             <ReadinessFacts facts={facts.filter((fact) => fact.movement_id === movement.id)} />
           </article>;
         })}
@@ -195,12 +203,15 @@ export function JobDetail({ jobId,canPrepare=true }: { jobId: string;canPrepare?
       {["draft", "accepted", "planned"].includes(job.status) && <AddMovementForm job={job} onSaved={load} />}
     </section>
 
-    <ExecutionPanel jobs={executionJobs} members={members} onChanged={load} showAdmin={false} />
+    <IncidentPanel jobId={job.id} canCreate={canPrepare&&!(["closed","cancelled"].includes(job.status))}/>
+    <PlanningPanel jobId={job.id} canEdit={canPrepare} onSaved={()=>load(true)}/>
+    <ExecutionPanel jobs={executionJobs} members={members} onChanged={()=>load(true)} showAdmin={false} />
 
+    {canPrepare && !["draft","cancelled"].includes(job.status) && <ClientProgressPublication key={job.id} jobId={job.id}/>}
     {job.status !== "draft" && <ClientHandoverPanel jobId={job.id} onChanged={() => load(true)} />}
     <div className={styles.supportGrid}>
       <section className={styles.section}><ChargeForm jobId={job.id} documents={eligibleDocuments} /></section>
-      <OperationsDocumentsPanel jobId={job.id} jobNumber={job.job_number} onChanged={() => load(true)} />
+      <OperationsDocumentsPanel key={job.id} jobId={job.id} jobNumber={job.job_number} onChanged={() => load(true)} />
     </div>
 
     {review && <dialog ref={dialogRef} aria-labelledby="review-title" className={styles.dialog}
@@ -243,6 +254,7 @@ function ReadinessFacts({ facts }: { facts: ReadinessFact[] }) {
 }
 
 function AddMovementForm({ job, onSaved }: { job: Job; onSaved: () => Promise<void> }) {
+  const submission=useSubmission({scope:`movement-add:${job.id}`,endpoint:"/api/operations/movements",method:"POST"});
   const [count, setCount] = useState(2); const [pending, setPending] = useState(false); const [error, setError] = useState("");
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (pending) return;
@@ -250,18 +262,19 @@ function AddMovementForm({ job, onSaved }: { job: Job; onSaved: () => Promise<vo
     const stops = Array.from({ length: count }, (_, index) => ({ type: form.get(`type${index}`), name: form.get(`name${index}`), address: form.get(`address${index}`) }));
     setPending(true); setError("");
     try {
-      const response = await fetch("/api/operations/movements", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
+      const intent=submission.prepare({
         jobId: job.id, expectedVersion: job.version, stops, handlingRequirements: form.getAll("handlingRequirements"), containerReference: form.get("containerReference"),
         serviceType: form.get("serviceType"), direction: form.get("tradeProcess")?form.get("tradeProcess")==="none"?form.get("geography")||job.direction:form.get("tradeProcess"):null, geography:form.get("geography")||undefined,tradeProcess:form.get("tradeProcess")||undefined,
-      }) });
+      });
+      const response=await fetch("/api/operations/movements",{method:"POST",headers:{"content-type":"application/json","Idempotency-Key":intent.key},body:intent.body});
       const result = await response.json().catch(() => ({})) as { error?: string };
       if (!response.ok) throw new Error(result.error ?? "Movement could not be added. Your entries are still here; retry when ready.");
-      formElement.reset(); await onSaved();
+      submission.reset(); formElement.reset(); await onSaved();
     } catch (cause) { setError(cause instanceof TypeError ? "The connection failed. Your entries are still here; retry when ready."
       : cause instanceof Error ? cause.message : "The connection failed. Your entries are still here; retry when ready."); }
     finally { setPending(false); }
   }
-  return <details className={styles.formDisclosure}><summary>Add movement</summary><form onSubmit={submit} className={formStyles.jobForm}>
+  return <details className={styles.formDisclosure}><summary>Add movement</summary><SubmissionRecovery submission={submission} onRecovered={()=>void onSaved()}/><form onSubmit={submit} className={formStyles.jobForm}>
     {Array.from({ length: count }, (_, index) => <fieldset key={index}><legend>Stop {index + 1}</legend>
       <label>Type<select name={`type${index}`} defaultValue={index === 0 ? "pickup" : "delivery"}><option value="pickup">Pickup</option><option value="delivery">Delivery</option><option value="terminal">Terminal</option><option value="depot">Depot</option><option value="customer">Customer</option><option value="border">Border</option><option value="other">Other</option></select></label>
       <label>Name<input name={`name${index}`} required maxLength={160} /></label><label>Address<input name={`address${index}`} required maxLength={500} /></label></fieldset>)}
@@ -274,29 +287,31 @@ function AddMovementForm({ job, onSaved }: { job: Job; onSaved: () => Promise<vo
   </form></details>;
 }
 
-function ReadinessForm({ movementId, documents, onSaved }: { movementId: string; documents: Document[]; onSaved: () => Promise<void> }) {
+function ReadinessForm({ jobId,movementId, documents, onSaved }: { jobId:string;movementId: string; documents: Document[]; onSaved: () => Promise<void> }) {
+  const submission=useSubmission({scope:`readiness:${movementId}`,endpoint:"/api/operations/movements",method:"PATCH"});
   const [pending, setPending] = useState(false); const [message, setMessage] = useState("");
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (pending) return;
     const form = new FormData(event.currentTarget); setPending(true); setMessage("");
     try {
-      const response = await fetch("/api/operations/movements", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "readiness", movementId, code: form.get("code"), documentId: form.get("documentId"), note: form.get("note") }) });
+      const intent=submission.prepare({action:"readiness",movementId,code:form.get("code"),documentId:form.get("documentId"),note:form.get("note")});
+      const response=await fetch("/api/operations/movements",{method:"PATCH",headers:{"content-type":"application/json","Idempotency-Key":intent.key},body:intent.body});
       const result = await response.json().catch(() => ({})) as { error?: string };
       if (!response.ok) throw new Error(result.error ?? "Readiness could not be saved. Your entries are still here; retry when ready.");
-      setMessage("Readiness fact recorded."); await onSaved();
+      submission.reset(); setMessage("Readiness fact recorded."); await onSaved();
     } catch (error) { setMessage(error instanceof TypeError ? "The connection failed. Your entries are still here; retry when ready."
       : error instanceof Error ? error.message : "The connection failed. Your entries are still here; retry when ready."); }
     finally { setPending(false); }
   }
-  return <details className={styles.formDisclosure}><summary>Record reviewed readiness fact</summary><form onSubmit={submit} className={formStyles.jobForm}>
+  return <details className={styles.formDisclosure}><summary>Record reviewed readiness fact</summary><SubmissionRecovery submission={submission} onRecovered={()=>void onSaved()}/><form onSubmit={submit} className={formStyles.jobForm}>
     <label>Fact<select name="code">{Object.keys(FACT_LABELS).map((code) => <option key={code} value={code}>{FACT_LABELS[code]}</option>)}</select></label>
-    <label>Verified source document<select name="documentId" defaultValue=""><option value="">No document — cargo check only</option>{documents.map(document => <option key={document.id} value={document.id}>{document.original_filename}</option>)}</select></label><label>Review note<input name="note" required minLength={3} maxLength={500} /></label>
+    <VerifiedDocumentPicker key={jobId} jobId={jobId} name="documentId" initial={documents}/><p>A cargo check may be recorded without a document; other requirements need reviewed evidence.</p><label>Review note<input name="note" required minLength={3} maxLength={500} /></label>
     <button type="submit" className={styles.secondaryButton} disabled={pending}>{pending ? "Saving…" : "Record fact"}</button>{message && <p role="status">{message}</p>}
   </form></details>;
 }
 
 function ChargeForm({ jobId, documents }: { jobId: string; documents: Document[] }) {
-  const submission = useSubmission();
+  const submission = useSubmission({scope:`charge:${jobId}`,endpoint:"/api/operations/charges",method:"POST"});
   const [message, setMessage] = useState("");
   const [charges, setCharges] = useState<{ id: string; amount_minor: number; currency: string; description: string; supersedes_id: string | null }[]>([]);
   const [loading, setLoading] = useState(true); const [pending, setPending] = useState(false);
@@ -346,11 +361,11 @@ function ChargeForm({ jobId, documents }: { jobId: string; documents: Document[]
       : error instanceof Error ? error.message : "The connection failed. Your entries are still here; retry when ready."); }
     finally { setPending(false); }
   }
-  return <><h2>Internal charges</h2><p>Charges require a verified source document and are checked by the server before saving.</p>
+  return <><SubmissionRecovery submission={submission} onRecovered={()=>void load()}/><h2>Internal charges</h2><p>Charges require a verified source document and are checked by the server before saving.</p>
     <details className={styles.formDisclosure}><summary>Record internal charge</summary><form onSubmit={submit} className={formStyles.jobForm}>
       <label>Amount<input name="amount" inputMode="decimal" pattern="[0-9]+([.][0-9]+)?" required /></label>
       <label>Currency (ISO 4217)<input name="currency" defaultValue="ZAR" pattern="[A-Za-z]{3}" maxLength={3} required /></label>
-      <label>Verified source document<select name="sourceDocumentId" required defaultValue=""><option value="" disabled>Select a clean, verified file</option>{documents.map(document => <option key={document.id} value={document.id}>{document.original_filename}</option>)}</select></label><label>Description<input name="description" required minLength={3} maxLength={240} /></label>
+      <VerifiedDocumentPicker key={jobId} jobId={jobId} name="sourceDocumentId" initial={documents} required/><label>Description<input name="description" required minLength={3} maxLength={240} /></label>
       <button type="submit" className={styles.secondaryButton} disabled={pending}>{pending ? "Saving…" : "Record charge"}</button></form></details>
     {message && <p role="status">{message}</p>}
     {message && submission.hasAttempt() && <button type="button" className={styles.textButton} onClick={() => { submission.reset(); setMessage("New submission started. Check the charge list for the earlier attempt before saving again."); }}>Start a new submission</button>}

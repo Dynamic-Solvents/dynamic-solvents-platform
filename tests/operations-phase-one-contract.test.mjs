@@ -25,6 +25,10 @@ test("operations API verifies staff and uses bounded service commands", async ()
   assert.match(route, /submit_operations_job/);
   assert.match(route, /handleSubmission/);
   assert.match(route, /p_actor: identity.membership.id, p_submission_id: key/);
-  assert.match(route, /command_operations_job/);
+  assert.match(route, /submit_workspace_command/);
+  assert.match(route, /submissionKey\(request\)/);
+  const commands=await readFile(new URL("supabase/migrations/20261018061431_recoverable_workspace_commands.sql",root),"utf8");
+  assert.match(commands,/public\.command_operations_job/);
+  assert.match(commands,/private\.replay_submission/);
   assert.doesNotMatch(route, /SUPABASE_SERVICE_ROLE_KEY/);
 });

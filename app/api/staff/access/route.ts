@@ -3,6 +3,9 @@ import { createSupabaseAdminClient } from "../../../../lib/supabase/admin";
 import { requirePortalAdmin } from "../../../../lib/supabase/auth";
 import { parseStaffAction } from "../../../../lib/supabase/staff-access";
 
+import {handleSubmission} from "../../../../lib/operations/submissions";
+import {DomainError} from "../../../../lib/operations/errors";
+
 const privateHeaders = { "Cache-Control": "private, no-store" };
 
 export async function GET() {
@@ -42,14 +45,5 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ error: "Invalid request." }, { status: 413, headers: privateHeaders });
   const actor = await requirePortalAdmin();
   if (!actor) return NextResponse.json({ error: "Administrator verification is required." }, { status: 403, headers: privateHeaders });
-  const input = parseStaffAction(await request.json().catch(() => null));
-  if (!input) return NextResponse.json({ error: "Invalid staff action." }, { status: 400, headers: privateHeaders });
-  const requestId = crypto.randomUUID();
-  const { error } = await createSupabaseAdminClient().rpc("manage_staff_membership", {
-    p_actor: actor.membership.id, p_target: input.membershipId, p_action: input.action,
-    p_role: input.action === "role" ? input.role : null, p_request_id: requestId,
-  });
-  if (error) return NextResponse.json({ error: error.code === "23514" ? "Keep at least one active administrator." : "Staff access could not be changed.", requestId },
-    { status: error.code === "23514" ? 409 : 400, headers: privateHeaders });
-  return NextResponse.json({ ok: true }, { headers: privateHeaders });
+  return handleSubmission(request,{maxBytes:4096,resultKey:"id",successStatus:200,failureMessage:"Staff access changed or this would remove the last administrator. Review current access before starting another action.",parse(value:unknown){const input=parseStaffAction(value);if(!input)throw new DomainError("INVALID_INPUT","Invalid staff action.");return input;},execute:(input,key)=>createSupabaseAdminClient().rpc("submit_legacy_access",{p_actor:actor.membership.id,p_submission_id:key,p_kind:input.action==="role"?"staff.role":"staff.revoke",p_input:input})});
 }

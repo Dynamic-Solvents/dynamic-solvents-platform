@@ -14,7 +14,7 @@ test("empty document queues skip scanner work and query all four queues", async 
   };
   const result = await checkDocumentQueues(endpoint, "secret", fetcher);
   assert.equal(result.hasWork, false);
-  assert.equal(seen.length, 4);
+  assert.equal(seen.length, 5);
   assert.ok(seen.every(({ options }) => options.method === "HEAD" && options.headers.Prefer === "count=exact"));
   assert.equal(seen[2].url.searchParams.get("idempotency_key"), "like.operations:*");
   assert.equal(seen[0].url.searchParams.get("proof_path"), "not.is.null");
@@ -34,8 +34,8 @@ test("document cycle excludes email jobs and continues after a failed scanner", 
     return { status: called.length === 2 ? 1 : 0 };
   });
   assert.equal(failures, 1);
-  assert.equal(called.length, 4);
-  assert.deepEqual(jobs.map((job) => job.name), ["driver_scans", "career_scans", "operations_scans", "source_reports"]);
+  assert.equal(called.length, 5);
+  assert.deepEqual(jobs.map((job) => job.name), ["driver_scans", "career_scans", "operations_scans", "instruction_drafts", "source_reports"]);
   assert.ok(called.every(({ options }) => options.shell === false && options.timeout <= 420_000));
   assert.ok(called[3].args.includes("tsx"));
 });
@@ -43,6 +43,7 @@ test("document cycle excludes email jobs and continues after a failed scanner", 
 test("monitor reports stale documents and email dead letters in aggregate", async () => {
   const fetcher = async (url) => {
     const query = new URL(url);
+    if(query.pathname.includes("/rpc/"))return {ok:true,json:async()=>({rows:[{queue:"workspace_update_email",stale:0,deadLetters:1},{queue:"outsourcing_email",stale:0,deadLetters:0}]})};
     const count = query.pathname.endsWith("career_email_outbox") && query.searchParams.get("status") === "eq.dead_letter" ? 2 : 0;
     return { ok: true, headers: new Headers({ "content-range": `*/${count}` }) };
   };
@@ -50,4 +51,5 @@ test("monitor reports stale documents and email dead letters in aggregate", asyn
   assert.equal(result.unhealthy, true);
   assert.deepEqual(result.rows.find((row) => row.queue === "career_email"), { queue: "career_email", stale: 0, deadLetters: 2 });
   assert.ok(result.rows.some((row) => row.queue === "source_reports_processing"));
+  assert.equal(result.rows.find(row=>row.queue==="workspace_update_email").deadLetters,1);
 });

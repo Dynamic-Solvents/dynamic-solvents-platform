@@ -35,8 +35,12 @@ export function useClientWorkflow(jobId?: string) {
 }
 
 type Attempt = { url: string; key: string; body: string; successMessage: string; retryable: boolean; receipt: "publication" | "invitation" | "organization" | "revocation" };
-export function useClientMutation(onSaved: () => Promise<unknown>) {
-  const submission = useSubmission();
+export function useClientMutation(onSaved: () => Promise<unknown>,scope:string) {
+  const publication=useSubmission({scope:scope+":publication",endpoint:"/api/operations/client",method:"POST"});
+  const organization=useSubmission({scope:scope+":organization",endpoint:"/api/operations/client/organizations",method:"POST"});
+  const invitation=useSubmission({scope:scope+":invitation",endpoint:"/api/operations/client/invitations",method:"POST"});
+  const submissionFor=(url:string)=>url==="/api/operations/client"?publication:url==="/api/operations/client/organizations"?organization:url==="/api/operations/client/invitations"?invitation:null;
+  const clear=()=>{attempted.current=null;setUncertain(false);setMessage("");};
   const attempted = useRef<Attempt | null>(null);
   const busy = useRef(false);
   const [pending, setPending] = useState(false);
@@ -49,6 +53,7 @@ export function useClientMutation(onSaved: () => Promise<unknown>) {
     busy.current = true;
     setPending(true); setMessage(""); setSaved(false);
     try {
+      const submission=submissionFor(attempt.url);if(!submission)throw new Error("Unsupported client command.");
       const response = await fetch(attempt.url, { method: "POST", headers: { "content-type": "application/json", "Idempotency-Key": attempt.key }, body: attempt.body });
       const result = await response.json().catch(() => null) as { error?: string; code?: string } | null;
       if (!response.ok) {
@@ -76,14 +81,20 @@ export function useClientMutation(onSaved: () => Promise<unknown>) {
   }
   async function run(url: string, payload: unknown, successMessage: string, canRetry = true, receipt: Attempt["receipt"] = "publication") {
     if (busy.current || attempted.current) return false;
-    const prepared = submission.prepare(payload);
+    const submission=submissionFor(url);if(!submission)throw new Error("Unsupported client command.");
+    let prepared;try{prepared=submission.prepare(payload);}catch(error){setUncertain(true);setMessage(error instanceof Error?error.message:"Review the original submission.");return false;}
     const attempt = { url, ...prepared, successMessage, retryable: canRetry, receipt };
     attempted.current = attempt;
     setRetryable(canRetry);
     return send(attempt);
   }
+  function discardPublication(){publication.discard();clear();}
+  function discardOrganization(){organization.discard();clear();}
+  function discardInvitation(){invitation.discard();clear();}
   return { run, pending, uncertain, locked: pending || uncertain, message, saved, retryable,
     retry: () => attempted.current?.retryable ? send(attempted.current) : Promise.resolve(false),
-    reviewed: () => { attempted.current = null; submission.reset(); setUncertain(false); setMessage(""); },
+    submissions:[{...publication,discard:discardPublication},{...organization,discard:discardOrganization},{...invitation,discard:discardInvitation}],
+    recovered:async()=>{clear();setSaved(true);setMessage("Original client command confirmed.");await onSaved();},
+    reviewed: () => { if(attempted.current)submissionFor(attempted.current.url)?.discard();clear(); },
   };
 }

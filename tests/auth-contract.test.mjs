@@ -36,7 +36,9 @@ test("login keeps workspace routing intact while using standard browser history"
 
   assert.match(form, /name="next" value=\{next\}/);
   assert.doesNotMatch(form, /name="from"/);
-  assert.match(actions, /safeWorkspaceReturnPath\(formData\.get\("next"\)\)/);
+  assert.match(actions, /const requested = formData\.get\("next"\)/);
+  assert.match(actions, /safeWorkspaceReturnPath\(requested\)/);
+  assert.match(continuePage, /workspaceDestination/);
   assert.match(continuePage, /account-security\?next=\$\{encodeURIComponent\(next\)\}&intent=signin/);
   assert.doesNotMatch(`${actions}\n${continuePage}\n${securityPage}`, /safePublicReturnPath|params\.from|formData\.get\("from"\)/);
   assert.match(securityForm, /window\.location\.replace\(`\/login\/continue\?next=/);

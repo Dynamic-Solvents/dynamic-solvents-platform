@@ -4,6 +4,9 @@ import { getExternalManager } from "../../../../lib/external-access/server";
 import { parseExternalAction, parseExternalInvitation } from "../../../../lib/external-access/input";
 import { readLimitedJson } from "../../../../lib/enquiries/read-limited-json";
 
+import {handleSubmission} from "../../../../lib/operations/submissions";
+import {DomainError} from "../../../../lib/operations/errors";
+
 const headers = { "Cache-Control": "private, no-store" };
 const failure = (status = 503) => NextResponse.json({ error: "External access could not be changed. Check the account and assignment, then try again." }, { status, headers });
 const sameOrigin = (request: Request) => request.headers.get("origin") === new URL(request.url).origin;
@@ -84,17 +87,6 @@ export async function POST(request: Request) {
 
 export async function PATCH(request: Request) {
   if (!sameOrigin(request)) return failure(403);
-  const body = await readLimitedJson(request, 4096);
-  if (!body.ok) return failure(body.reason === "too_large" ? 413 : 400);
-  const actor = await getExternalManager();
-  if (!actor) return failure(403);
-  const input = parseExternalAction(body.value);
-  if (!input) return failure(400);
-  const admin = createSupabaseAdminClient();
-  const result = input.action === "link"
-    ? await admin.rpc("assign_external_membership", { p_actor: actor.membership.id, p_access: input.accessId,
-      p_membership: input.membershipId, p_request_id: crypto.randomUUID() })
-    : await admin.rpc("revoke_external_membership", { p_actor: actor.membership.id,
-      p_membership: input.membershipId, p_request_id: crypto.randomUUID() });
-  return result.error ? failure(result.error.code === "42501" ? 403 : 409) : NextResponse.json({ ok: true }, { headers });
+  const actor=await getExternalManager();if(!actor)return failure(403);
+  return handleSubmission(request,{maxBytes:4096,resultKey:"id",successStatus:200,failureMessage:"Account or assignment changed. Review current access before starting another action.",parse(value:unknown){const input=parseExternalAction(value);if(!input)throw new DomainError("INVALID_INPUT","Invalid external action.");return input;},execute:(input,key)=>createSupabaseAdminClient().rpc("submit_legacy_access",{p_actor:actor.membership.id,p_submission_id:key,p_kind:input.action==="link"?"external.link":"external.revoke",p_input:input})});
 }

@@ -49,7 +49,11 @@ test("job queue filtering, pagination and detail reads stay inside the active st
   assert.match(detail, /status: 404/);
   assert.match(detail, /operations_readiness_facts/);
   assert.match(page, /requireStaffMembership\(`\/operations\/jobs\/\$\{jobId\}`\)/);
-  assert.match(documents, /\.eq\("organization_id", actor\.membership\.organization_id\)\.eq\("job_id", jobId\)/);
+  assert.match(documents, /read_staff_history/);
+  assert.match(documents, /p_actor:actor.membership.id/);
+  assert.match(documents, /historyQuery\(url,[\s\S]*jobId\)/);
+  const history=await readFile(new URL("../../supabase/migrations/20261018115035_retained_staff_histories.sql",operationsRoot),"utf8");
+  assert.match(history,/p_parent is not null and not exists\(select 1 from public.operations_jobs where id=p_parent and organization_id=a.organization_id\)/);
 });
 
 test("reviewed commands prevent duplicates and refresh stale versions", async () => {
@@ -62,15 +66,16 @@ test("reviewed commands prevent duplicates and refresh stale versions", async ()
   assert.doesNotMatch(detail, /window\.prompt/);
 });
 
-test("portal administrators receive the bounded staff invitation surface", async () => {
+test("portal administrators receive recovery and the consolidated staff invitation entry", async () => {
   const [tools, access] = await Promise.all([
     readFile(new URL("OperationsTools.tsx", operationsRoot), "utf8"),
     readFile(new URL("StaffAccessPanel.tsx", operationsRoot), "utf8"),
   ]);
   assert.match(tools, /capabilities\.canManageStaffAccounts && <StaffAccessPanel/);
   assert.doesNotMatch(tools, /director_manager/);
-  assert.match(access, /Grant access/);
-  assert.match(access, /\/api\/staff\/invitations/);
+  assert.match(access, /href="\/operations\/people"/);
+  assert.match(access, /SubmissionRecovery/);
+  assert.match(access, /Idempotency-Key/);
 });
 
 test("operations styles provide responsive and reduced-motion behavior", async () => {
@@ -92,7 +97,7 @@ test("workspace shell keeps identity in the sidebar and supports a keyboard-safe
   assert.doesNotMatch(shell, /identity\.email/);
   assert.match(css, /grid-template-columns:\s*224px minmax\(0,\s*1fr\)/);
   assert.match(css, /\.collapsed \{ grid-template-columns: 64px/);
-  assert.match(css, /\.signout button \{ width: 100%; min-height: 44px/);
+  assert.match(css, /\.signout :is\(button,a\) \{ width: 100%; min-height: 44px/);
   assert.match(css, /width:\s*min\(300px,86vw\)/);
   assert.match(css, /\.navigation \{[^}]*overflow-y: auto/);
   assert.match(css, /\.sidebar \{[^}]*overflow: hidden/);
@@ -141,7 +146,10 @@ test("movement reports stay scoped to the selected job and source decisions have
   ]);
   assert.match(detail, /ExecutionPanel jobs=\{executionJobs\}/);
   assert.match(execution, /data\.access\.filter\(item => movementIds\.has\(item\.movement_id\)\)/);
-  assert.match(execution, /data\.reports\.filter\(report => accessIds\.has\(report\.access_id\)\)/);
+  assert.match(execution, /api\/operations\/execution\?movementId=/);
+  assert.match(execution, /loadedMovementId===movementId\?data.reports/);
+  const executionApi=await readFile(new URL("../api/operations/execution/route.ts",operationsRoot),"utf8");
+  assert.match(executionApi,/historyQuery\(url,"execution_reports",movementId\)/);
   assert.doesNotMatch(sources, /window\.prompt/);
   assert.match(sources, /Review or correction reason/);
   assert.match(sources, /Reason for revocation/);

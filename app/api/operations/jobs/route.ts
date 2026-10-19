@@ -5,7 +5,7 @@ import { createSupabaseAdminClient } from "../../../../lib/supabase/admin";
 import { getStaffMembership } from "../../../../lib/supabase/auth";
 import { readLimitedJson } from "../../../../lib/enquiries/read-limited-json";
 import { OPERATIONS_JOB_SELECT, OPEN_JOB_STATUSES, JobListQueryError, parseJobListQuery } from "../../../../lib/operations/job-list-query";
-import { handleSubmission } from "../../../../lib/operations/submissions";
+import { handleSubmission, submissionKey } from "../../../../lib/operations/submissions";
 
 const SAFE_ERROR = "The job could not be saved. Check the information and try again.";
 
@@ -60,18 +60,18 @@ export async function PATCH(request: Request) {
   if (unsafeRequest(request)) return NextResponse.json({ error: SAFE_ERROR }, { status: 403 });
   const identity = await actor();
   if (!identity) return NextResponse.json({ error: "Staff access is required." }, { status: 403 });
+  const key=submissionKey(request);
+  if(!key)return NextResponse.json({error:"A submission identifier is required."},{status:400});
   const body = await readLimitedJson(request, 32_768);
   if (!body.ok) return NextResponse.json({ error: SAFE_ERROR }, { status: body.reason === "too_large" ? 413 : 400 });
   try {
     const command = parseJobCommand(body.value);
     const admin = createSupabaseAdminClient();
-    const { data, error } = await admin.rpc("command_operations_job", {
-      actor_membership_id: identity.membership.id, job_id: command.jobId,
-      expected_version: command.expectedVersion, command_name: command.action,
-      evidence_reference: command.evidenceReference ?? null,
+    const {data,error}=await admin.rpc("submit_workspace_command",{
+      p_actor:identity.membership.id,p_submission_id:key,p_kind:"job",p_input:command,
     });
     if (error) throw error;
-    return NextResponse.json({ job: data });
+    return NextResponse.json(data);
   } catch (error) {
     const status = error instanceof DomainError ? 400 : 409;
     return NextResponse.json({ error: error instanceof DomainError ? error.message : "The record changed or the command is not allowed. Reload and try again." }, { status });

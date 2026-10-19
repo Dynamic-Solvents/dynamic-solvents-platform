@@ -1,46 +1,32 @@
 "use client";
-
-import { useRef, useState } from "react";
-
-import { ArrowRight, Clock, Truck } from "@phosphor-icons/react";
+import {useEffect,useRef,useState} from "react";
+import Link from "next/link";
+import {ArrowRight,CheckCircle,MapPin,Package,Phone,Truck,Warning,WifiSlash} from "@phosphor-icons/react";
+import {nextDriverStop,operationsContactHref,reportDestination,type DriverStop} from "../../lib/operations/driver-view";
 import styles from "./assignments.module.css";
-
-type Assignment = { id: string; reference: string; vehicle: string; assigneeType: string; expiresAt: string };
-
-export function AssignmentList({ assignments }: { assignments: Assignment[] }) {
-  const [message, setMessage] = useState("");
-  const [busy, setBusy] = useState<string | null>(null);
-  const opening = useRef(false);
-  async function open(id: string) {
-    if (opening.current) return;
-    opening.current = true;
-    setBusy(id);
-    setMessage("");
-    try {
-      const response = await fetch("/api/operations/external-access/select", {
-        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ accessId: id }),
-      });
-      if (!response.ok) throw new Error("This assignment is no longer available. Refresh the page or contact operations.");
-      // The driver workspace is a separate static app with its own service worker.
-      window.location.replace("/driver/");
-    } catch (error) { setMessage(error instanceof Error ? error.message : "Could not open the assignment."); }
-    finally { opening.current = false; setBusy(null); }
-  }
-  return <>
-    {message && <p role="alert" className={styles.assignmentError}>{message}</p>}
-    {assignments.length === 0 ? <div className={styles.emptyAssignments}>
-      <Truck size={30} aria-hidden="true" /><h2>No current assignments</h2>
-      <p>No current movements are assigned to this account. Your operations team will confirm when work is ready.</p>
-      <button type="button" onClick={() => window.location.reload()}>Check assignments again</button>
-    </div> : <ul className={styles.assignmentList} aria-label="Current assignments">{assignments.map(a => <li key={a.id} className={styles.assignmentCard}>
-      <div className={styles.assignmentIcon}><Truck size={25} aria-hidden="true" /></div>
-      <div className={styles.assignmentBody}><div className={styles.assignmentHeading}><strong>{a.reference}</strong><span className={styles.assignmentRole}>{a.assigneeType === "driver" ? "Driver" : a.assigneeType === "subcontractor" ? "Subcontractor" : a.assigneeType}</span></div>
-        <p className={styles.vehicle}>{a.vehicle ? `Vehicle ${a.vehicle}` : "Vehicle not recorded"}</p>
-        <p className={styles.availability}><Clock size={15} aria-hidden="true" /><span>Available until <time dateTime={a.expiresAt}>{new Date(a.expiresAt).toLocaleString()}</time></span></p>
-      </div>
-      <button type="button" className={styles.openAssignment} onClick={() => open(a.id)} disabled={busy !== null} aria-label={`${busy === a.id ? "Opening" : "Open movement"} ${a.reference}`}>
-        {busy === a.id ? "Opening…" : "Open movement"}<ArrowRight size={17} aria-hidden="true" />
-      </button>
-    </li>)}</ul>}
-  </>;
+type Assignment={id:string;reference:string;vehicle:string;assigneeType:string;expiresAt:string};
+export type AssignmentTask={grantId:string;reference:string;movementStatus:string;instructions:string;operationsContact:string;cargoSummary:string;cargoItems:{name:string;quantity:number;unit:string}[];handoverQuantities?:{stopId:string;name:string;unit:string;expected:number}[];handlingInstructions?:{reeferEnabled?:boolean;setpointC?:number;toleranceC?:number;checkIntervalMinutes?:number;instructions?:string};stops:DriverStop[];reports:{id:string;kind:string;review:string;scan:string;hasProof:boolean;observedAt:string}[]};
+export function AssignmentList({assignments,initialTask}:{assignments:Assignment[];initialTask?:AssignmentTask}){
+ const [selection,setSelection]=useState(""),[snapshot,setSnapshot]=useState<{id:string;task:AssignmentTask}|null>(initialTask?{id:initialTask.grantId,task:initialTask}:null),[error,setError]=useState(""),[attempt,setAttempt]=useState(0),[opening,setOpening]=useState(false),[offline,setOffline]=useState(false);const openingRef=useRef(false);
+ const selected=assignments.find(item=>item.id===selection)??assignments[0],task=snapshot?.id===selected?.id?snapshot.task:null;
+ useEffect(()=>{const update=()=>setOffline(!navigator.onLine);const timer=window.setTimeout(update,0);window.addEventListener("online",update);window.addEventListener("offline",update);return()=>{window.clearTimeout(timer);window.removeEventListener("online",update);window.removeEventListener("offline",update);};},[]);
+ useEffect(()=>{if(!selected)return;const controller=new AbortController();fetch("/api/assignments/"+selected.id,{cache:"no-store",signal:controller.signal}).then(async response=>{const body=await response.json() as AssignmentTask & {error?:string};if(!response.ok)throw new Error(body.error??"Assignment unavailable");if(!controller.signal.aborted){setSnapshot({id:selected.id,task:body});setError("");}}).catch(()=>{if(!controller.signal.aborted){setSnapshot(null);setError("Assignment details are unavailable. Reconnect and retry, or contact operations.");}});return()=>controller.abort();},[selected,attempt]);
+ async function open(kind="acknowledge",stopId?:string){if(!selected||openingRef.current)return;openingRef.current=true;setOpening(true);setError("");try{const response=await fetch("/api/operations/external-access/select",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accessId:selected.id})});if(!response.ok)throw new Error();
+ // Report capture is a separate static application with its own offline service worker.
+ window.location.assign(reportDestination(kind,stopId,selected.id));
+ }catch{setError("This assignment could not be opened. Reconnect and retry, or contact operations.");}finally{openingRef.current=false;setOpening(false);}}
+ const next=task?nextDriverStop(task.stops):null,contact=operationsContactHref(task?.operationsContact??"");
+ const handover=task?.handoverQuantities?.filter(item=>item.stopId===next?.id)??[];
+ if(!assignments.length)return <div className={styles.emptyAssignments}><Truck size={30} aria-hidden="true"/><h2>No current assignments</h2><p>Operations will confirm when work is assigned to this account.</p><button type="button" onClick={()=>window.location.reload()}>Check assignments again</button><Link href="/assignments/submissions">Review device submission queue</Link></div>;
+ return <>{offline&&<div className={styles.offlineNotice} role="status"><WifiSlash aria-hidden="true"/><div><strong>You are offline</strong><p>Reconnect to open another assignment. Reports already saved in the installed task app remain on this device.</p><Link href="/driver/">Open saved task and submission queue</Link></div></div>}
+ <div className={styles.assignmentWorkspace}><aside className={styles.workList} aria-label="Current work"><h2>Current work</h2><ul>{assignments.map(item=><li key={item.id}><button className={styles.chooseAssignment} type="button" aria-pressed={selected?.id===item.id} onClick={()=>setSelection(item.id)}><strong>{item.reference}</strong><span>{item.vehicle?"Vehicle "+item.vehicle:"Vehicle not recorded"}</span><small>Access until {new Date(item.expiresAt).toLocaleString("en-ZA",{timeZone:"Africa/Johannesburg"})} SAST</small><ArrowRight aria-hidden="true"/></button></li>)}</ul></aside>
+ <section className={styles.selectedAssignment} aria-label="Selected assignment" aria-busy={!task&&!error}><header><div><h2>{selected.reference}</h2><p>{task?.cargoSummary??"Assigned movement"}</p></div>{task&&<span className={styles.assignmentRole}>{task.movementStatus.replaceAll("_"," ")}</span>}</header>{error?<div className={styles.assignmentError} role="alert"><p>{error}</p><button type="button" onClick={()=>setAttempt(n=>n+1)}>Retry assignment</button></div>:!task?<p role="status">Loading current assignment…</p>:<>
+ <section className={styles.nextStop}><p>Next stop</p><h3>{next?.name??"All stops confirmed complete"}</h3>{next&&<><p>{next.address}</p><p>Report arrival before unloading. Operations reviews reports and proof before confirming progress.</p></>}</section>
+ <ol className={styles.stopTimeline}>{task.stops.map((stop,index)=><li key={stop.id} data-complete={stop.progressStatus==="completed"}><span className={styles.stopNumber}>{stop.progressStatus==="completed"?<CheckCircle aria-label="Confirmed complete"/>:index+1}</span><div><strong>{stop.name}</strong><p>{stop.address}</p><small>{stop.progressStatus==="completed"?"Confirmed by operations":stop.progressStatus==="arrived"?"Arrival confirmed by operations":"Awaiting operational confirmation"}</small></div></li>)}</ol>
+ <div className={styles.handover}><section><Package aria-hidden="true"/><div><p>Handover quantities</p>{handover.length?<ul>{handover.map((item,index)=><li key={index}><strong>{item.expected} {item.unit} expected</strong> · {item.name}</li>)}</ul>:<p>Confirm quantities with operations.</p>}</div></section><section><Phone aria-hidden="true"/><div><p>Operations contact</p><strong>{task.operationsContact||"Use your agreed contact route"}</strong>{contact&&<a href={contact}>Contact operations</a>}</div></section></div>
+ {task.handlingInstructions?.reeferEnabled&&<section><h3>Reviewed reefer instructions</h3><p>{task.handlingInstructions.setpointC===undefined||task.handlingInstructions.setpointC===null?"Confirm the setpoint with operations.":"Setpoint: "+task.handlingInstructions.setpointC+" °C"}{task.handlingInstructions.toleranceC!==undefined&&task.handlingInstructions.toleranceC!==null?" · tolerance "+task.handlingInstructions.toleranceC+" °C":""}{task.handlingInstructions.checkIntervalMinutes?" · check every "+task.handlingInstructions.checkIntervalMinutes+" minutes":""}</p><p>{task.handlingInstructions.instructions}</p></section>}
+ <details className={styles.instructions}><summary>Assigned instructions</summary><p style={{whiteSpace:"pre-wrap"}}>{task.instructions||"No additional assigned instructions."}</p></details>
+ <div className={styles.reportActions}><button type="button" disabled={opening||offline||!next} onClick={()=>void open("arrived",next?.id)}><MapPin aria-hidden="true"/>{opening?"Opening report…":"Report arrival"}</button><button type="button" disabled={opening||offline} onClick={()=>void open("problem")}><Warning aria-hidden="true"/>Report a problem</button></div><p className={styles.reviewNote}>These actions open report capture. A submitted report does not confirm a stop or complete a shipment.</p>
+ <section className={styles.reports}><h3>Reports &amp; proof</h3>{task.reports.length?<ul>{task.reports.map(report=><li key={report.id}><strong>{report.kind.replaceAll("_"," ")}</strong><span>{report.review.replaceAll("_"," ")}</span><small>{new Date(report.observedAt).toLocaleString("en-ZA",{timeZone:"Africa/Johannesburg"})} SAST</small><span>{report.hasProof?"Proof "+report.scan:"No proof attached"}</span></li>)}</ul>:<p>No reports received for this assignment.</p>}<p>Operations verifies delivery reports and proof.</p></section>
+ </>}<Link className={styles.submissionLink} href="/assignments/submissions">Submission queue <ArrowRight aria-hidden="true"/></Link></section></div></>;
 }

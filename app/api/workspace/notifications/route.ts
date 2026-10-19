@@ -10,6 +10,13 @@ export async function GET(request:Request) {
  const scope=await notificationScope(kind);if(!scope)return Response.json({error:"Workspace access required."},{status:403,headers});
  const result=await createSupabaseAdminClient().rpc("read_workspace_notifications",{...scope,p_before:before,p_before_key:beforeKey,p_unread:unread==="true"});
  if(result.error)return Response.json({error:"Notifications are temporarily unavailable."},{status:503,headers});
+ if(query.get("mode")==="summary"){
+  const unread=Number((result.data as {unreadCount?:unknown})?.unreadCount);if(!Number.isSafeInteger(unread)||unread<0)return Response.json({error:"Counts unavailable."},{status:503,headers});
+  const critical=kind==="staff"?await createSupabaseAdminClient().from("alerts").select("id",{count:"exact",head:true}).eq("organization_id",scope.p_org).eq("severity","critical").eq("status","open").is("acknowledged_at",null):{count:0,error:null};
+  const operational=kind==="staff"?await createSupabaseAdminClient().from("operations_incidents").select("id",{count:"exact",head:true}).eq("organization_id",scope.p_org).eq("status","open"):{count:0,error:null};
+  if(critical.error||operational.error)return Response.json({error:"Counts unavailable."},{status:503,headers});
+  return Response.json({unread,critical:(critical.count??0)+(operational.count??0)},{headers});
+ }
  return Response.json(result.data,{headers});
 }
 export async function PATCH(request:Request) {

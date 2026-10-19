@@ -16,7 +16,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const inviteError = params.error === "invite" || params.error === "link";
   const recoveryError = params.error === "recovery";
   const sessionError = params.error === "session";
-  const next = safeWorkspaceReturnPath(params.next);
+  const next = typeof params.next === "string" ? safeWorkspaceReturnPath(params.next) : "";
 
   return <AuthPageShell variant="login" title="Welcome back" intro="Sign in to your Dynamic Solvents workspace.">
         {denied && <p className={styles.pageAlert} role="alert">Your account does not have access to this workspace. Contact your Dynamic Solvents administrator.</p>}

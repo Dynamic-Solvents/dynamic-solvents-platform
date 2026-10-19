@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const CLIENT_PAGE_SIZES = [25, 50, 100] as const;
-export type ClientListQuery = Readonly<{ search: string; page: number; pageSize: typeof CLIENT_PAGE_SIZES[number] }>;
+export type ClientListQuery = Readonly<{ search: string; page: number; pageSize: typeof CLIENT_PAGE_SIZES[number]; status?: "active" | "all" }>;
 export type ClientSearchParams = Record<string, string | string[] | undefined>;
 export class ClientListQueryError extends Error {}
 
@@ -9,13 +9,13 @@ export class ClientListQueryError extends Error {}
 export function parseClientListQuery(source: URLSearchParams | ClientSearchParams): ClientListQuery {
   const params = source instanceof URLSearchParams ? source : new URLSearchParams();
   if (!(source instanceof URLSearchParams)) {
-    for (const key of ["q", "page", "pageSize"]) {
+    for (const key of ["q", "page", "pageSize", "status"]) {
       const value = source[key];
       if (Array.isArray(value)) for (const item of value) params.append(key, item);
       else if (value !== undefined) params.set(key, value);
     }
   }
-  for (const key of ["q", "page", "pageSize"]) {
+  for (const key of ["q", "page", "pageSize", "status"]) {
     if (params.getAll(key).length > 1) throw new ClientListQueryError("Use one search and page selection at a time.");
   }
   const search = (params.get("q") ?? "").trim();
@@ -29,7 +29,9 @@ export function parseClientListQuery(source: URLSearchParams | ClientSearchParam
   const rawSize = params.get("pageSize") ?? "25";
   const pageSize = /^\d{2,3}$/.test(rawSize) ? Number(rawSize) : NaN;
   if (!(CLIENT_PAGE_SIZES as readonly number[]).includes(pageSize)) throw new ClientListQueryError("Show 25, 50 or 100 records per page.");
-  return Object.freeze({ search, page, pageSize: pageSize as ClientListQuery["pageSize"] });
+  const status=params.get("status")??"all";
+  if(status!=="active"&&status!=="all") throw new ClientListQueryError("Choose Active or All shipments.");
+  return Object.freeze({ ...(status==="active"?{status: status as "active"}:{}), search, page, pageSize: pageSize as ClientListQuery["pageSize"] });
 }
 
 export function clientListRange(query: ClientListQuery): [number, number] {
@@ -39,6 +41,7 @@ export function clientListRange(query: ClientListQuery): [number, number] {
 export function clientListHref(path: "/client" | "/client/bookings" | "/client/documents", query: ClientListQuery, page: number): string {
   const params = new URLSearchParams();
   if (query.search) params.set("q", query.search);
+  if(query.status&&query.status!=="all")params.set("status",query.status);
   params.set("page", String(page));
   params.set("pageSize", String(query.pageSize));
   return `${path}?${params}`;
@@ -58,11 +61,12 @@ type CompanyScope = { operatorId: string; clientId: string };
 export function clientShipmentListQuery(client: SupabaseClient, scope: CompanyScope, query: ClientListQuery) {
   let records = client.from("operations_jobs").select("id,job_number,customer_reference,service_type,direction,status,created_at", { count: "exact" })
     .eq("organization_id", scope.operatorId).eq("client_organization_id", scope.clientId).neq("status", "draft");
+  if(query.status==="active") records=records.not("status","in","(completed,closed,cancelled)");
   if (query.search) records = records.or(clientShipmentSearch(query.search));
   return records.order("created_at", { ascending: false }).order("id", { ascending: false }).range(...clientListRange(query));
 }
 export function clientBookingListQuery(client: SupabaseClient, scope: CompanyScope, query: ClientListQuery) {
-  let records = client.from("client_requests").select("id,reference,details,status,job_id,created_at,client_message", { count: "exact" })
+  let records = client.from("client_requests").select("id,reference,details,status,job_id,created_at,client_message,information_requested", { count: "exact" })
     .eq("operator_organization_id", scope.operatorId).eq("client_organization_id", scope.clientId);
   if (query.search) records = records.ilike("reference", `%${query.search}%`);
   return records.order("created_at", { ascending: false }).order("id", { ascending: false }).range(...clientListRange(query));

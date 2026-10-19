@@ -53,7 +53,7 @@ export async function requireStaffMembership(returnPath = "/operations"): Promis
   if (requiresStaffMfa(identity.membership.role)) {
     const { data, error } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
     if (error || !hasStaffAccess(identity.membership.role, data?.currentLevel))
-      redirect(`/account-security?next=${encodeURIComponent(safeReturnPath)}`);
+      redirect(`/account-security?next=${encodeURIComponent(safeReturnPath)}&intent=signin`);
   }
   return identity;
 }

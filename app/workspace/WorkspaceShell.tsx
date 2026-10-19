@@ -1,4 +1,5 @@
 "use client";
+import { CommandIdentityContext } from "../../lib/operations/command-context";
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -29,6 +30,7 @@ import { workspaceNavigation, workspaceHome, workspaceLinkActive } from "../../l
 import { profileInitials, profileRoleLabel } from "../../lib/profile/validation";
 import type { WorkspaceIdentity } from "../../lib/profile/server";
 import styles from "./workspace.module.css";
+import { WorkspaceSearch,WorkspaceAttention } from "./WorkspaceSearch";
 import { SubmissionNavigationGuard } from "./SubmissionNavigationGuard";
 
 const SIDEBAR_KEY = "dynamic-solvents-sidebar-hidden";
@@ -207,7 +209,7 @@ export function WorkspaceShell({ identity, children }: { identity: WorkspaceIden
         <span className={styles.avatar}>{profileInitials(identity.fullName)}</span>
         <div><strong>{identity.fullName}</strong><small>{profileRoleLabel(identity.role)}</small></div>
       </div>
-      <form action="/api/auth/logout" method="post" className={styles.signout}><button type="submit" aria-label="Sign out"><SignOut aria-hidden="true" /><span>Sign out</span></button></form>
+      <div className={styles.signout}><Link href="/logout" aria-label="Sign out"><SignOut aria-hidden="true" /><span>Sign out</span></Link></div>
     </>;
   }
 
@@ -226,12 +228,12 @@ export function WorkspaceShell({ identity, children }: { identity: WorkspaceIden
           <Link href={homeHref} className={styles.mobileBrand} aria-label="Dynamic Solvents workspace home"><Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="" /></Link>
         </div>
         <span className={styles.pageLabel}>{pathname.startsWith("/notifications/") ? "Notifications" : currentLink?.text ?? "Workspace"}</span>
-        <div className={styles.topbarActions}>
+        <WorkspaceSearch workspace={identity.kind}/><div className={styles.topbarActions}><WorkspaceAttention workspace={identity.kind}/>
           <Link href={`/notifications/${identity.kind}`} className={styles.iconButton} aria-label="Notifications"><Bell aria-hidden="true" /></Link>
           <Link href="/settings" className={styles.avatar} aria-label={`Account settings for ${identity.fullName}`}>{profileInitials(identity.fullName)}</Link>
         </div>
       </header>
-      {children}
+      <CommandIdentityContext.Provider value={identity.organizationId?{userId:identity.userId,organizationId:identity.organizationId}:null}>{children}</CommandIdentityContext.Provider>
     </div>
     <SubmissionNavigationGuard />
     {drawerMounted && <div className={styles.backdrop} data-open={drawerOpen} onMouseDown={event => { if (event.target === event.currentTarget) closeDrawer(); }}>

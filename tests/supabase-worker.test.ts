@@ -51,7 +51,7 @@ function fakeClient(claims: Record<string, unknown[] | Error | boolean>) {
     from: () => ({ select: () => ({ eq: () => ({ eq: () => ({ maybeSingle: async () => ({ data: membership, error: null }) }) }) }) }),
     auth: { admin: { getUserById: async () => ({ data: { user: { email: "staff@example.test" } }, error: null }) } },
   };
-  return { client: client as unknown as WorkerClient, calls, deactivate: () => { membership = { ...membership, is_active: false }; } };
+  return { client: client as unknown as WorkerClient, calls, deactivate: () => { membership = { ...membership, is_active: false }; }, role: (role: string) => { membership = { ...membership, role }; } };
 }
 
 test("client invitation delivery keeps a stable provider key and gives confirmed users plain sign-in", async () => {
@@ -179,4 +179,13 @@ test("enquiry reminder resolves its current owner before sending", async () => {
   const rejected = await processNotifications(client, (async () => { sends++; return Response.json({}); }) as typeof fetch, config);
   assert.equal(rejected.reminder.failed, 1);
   assert.equal(sends, 0);
+});
+
+ test("general worker accepts canonical Directors and rejects retired roles",async()=>{
+ for(const role of ["director","director_manager","portal_admin","staff"]){
+ const ops={id,lease_token:token,organization_id:id,recipient_membership_id:id,idempotency_key:"role-regression"};
+ const f=fakeClient({claim_operations_notifications:[ops]});f.role(role);let sends=0;
+ const result=await processNotifications(f.client,(async()=>{sends++;return Response.json({id:"accepted"});}) as typeof fetch,config);
+ assert.equal(sends,role==="director"?1:0);assert.equal(result.operations.accepted,role==="director"?1:0);
+ }
 });

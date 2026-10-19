@@ -30,11 +30,11 @@ export function parseDriverReport(raw: unknown) {
   if (kind === "reefer_check" && (typeof temperature !== "number" || !Number.isFinite(temperature) || temperature < -100 || temperature > 200 || !["C", "F"].includes(String(unit)))) throw new Error("Enter a temperature and select Celsius or Fahrenheit.");
   return { id: uuid(v.id), grantId: uuid(v.grantId), kind, occurredAt: new Date(v.occurredAt).toISOString(), note, stopId, temperature, unit };
 }
-export function parseAssignment(raw: unknown) {
+export function parseAssignment(raw: unknown, deferTimeWindowToDatabase=false) {
   const v = record(raw);
   const expiresAt = boundedText(v.expiresAt, 40);
   const expiry = Date.parse(expiresAt);
-  if (!Number.isFinite(expiry) || expiry <= Date.now() || expiry > Date.now() + 7 * 86400000) throw new Error("Access must expire within seven days.");
+  if (!Number.isFinite(expiry) || (!deferTimeWindowToDatabase && (expiry <= Date.now() || expiry > Date.now() + 7 * 86400000))) throw new Error("Access must expire within seven days.");
   if (!Number.isInteger(v.expectedVersion) || Number(v.expectedVersion) < 1) throw new Error("Reload the current job version.");
   if (!["driver", "subcontractor"].includes(String(v.assigneeType))) throw new Error("Choose driver or subcontractor.");
   return { movementId: uuid(v.movementId), expectedVersion: Number(v.expectedVersion), assigneeType: String(v.assigneeType), assigneeName: boundedText(v.assigneeName, 160), driverMembershipId: v.assigneeType === "driver" ? uuid(v.driverMembershipId) : null, vehicleReference: boundedText(v.vehicleReference, 80), instructions: boundedText(v.instructions ?? "", 2000, false), operationsContact: boundedText(v.operationsContact, 200), expiresAt: new Date(expiry).toISOString() };

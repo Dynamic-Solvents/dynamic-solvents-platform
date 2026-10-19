@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./operations.module.css";
 
+import { useSubmission } from "../../lib/operations/use-submission";
+import { SubmissionRecovery } from "./SubmissionRecovery";
+
 type StaffRole = "administrator" | "director" | "coordinator";
 type Staff = { id: string; email: string; displayName: string; role: string; active: boolean; status: string };
 const roleOptions: { value: StaffRole; label: string }[] = [
@@ -13,6 +16,7 @@ const roleOptions: { value: StaffRole; label: string }[] = [
 ];
 
 export function StaffAccessPanel() {
+  const submission=useSubmission({scope:"staff-access-management",endpoint:"/api/staff/access",method:"PATCH"});
   const [members, setMembers] = useState<Staff[]>([]);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -21,9 +25,7 @@ export function StaffAccessPanel() {
   const [loadError, setLoadError] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [needsReload, setNeedsReload] = useState(false);
-  const confirmedRequest = useRef(false);
   const mutationLock = useRef(false);
-  const pendingRequest = useRef<{ key: string; id: string } | null>(null);
   const load = useCallback(async () => {
     try {
       const response = await fetch("/api/staff/access", { cache: "no-store" });
@@ -32,7 +34,6 @@ export function StaffAccessPanel() {
       if (!response.ok) throw new Error(body.error ?? "Staff access could not be loaded.");
       if (!Array.isArray(body.members)) throw new Error("Staff access could not be loaded.");
       setMembers(body.members); setNeedsMfa(false); setLoadError(""); setLoaded(true); setNeedsReload(false);
-      if (confirmedRequest.current) { pendingRequest.current = null; confirmedRequest.current = false; }
     } catch (cause) { setLoadError(cause instanceof Error ? cause.message : "Staff access could not be loaded."); }
   }, []);
   useEffect(() => {
@@ -49,35 +50,16 @@ export function StaffAccessPanel() {
     return () => { active = false; };
   }, []);
 
-  async function grant(email: string, role: string) {
-    if (mutationLock.current || needsReload || !loaded || loadError) return;
-    mutationLock.current = true; setBusy(true); setMessage(""); setError("");
-    try {
-      const key = `${email.trim().toLowerCase()}|${role}`;
-      if (pendingRequest.current && pendingRequest.current.key !== key) throw new Error("The previous invitation may have been saved. Retry its original email and role before starting another invitation.");
-      pendingRequest.current ??= { key, id: crypto.randomUUID() };
-      const response = await fetch("/api/staff/invitations", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, role, requestId: pendingRequest.current.id }) });
-      const body = await response.json() as { error?: string; status?: string; deliveryStatus?: string };
-      if (!response.ok) {
-        if ([400, 403, 413].includes(response.status)) pendingRequest.current = null;
-        throw new Error(body.error ?? "Access could not be granted.");
-      }
-      confirmedRequest.current = true; setNeedsReload(true);
-      setMessage(body.status === "active" ? "Access granted. Notification queued." : "Invitation queued. Access begins after password setup.");
-      await load();
-    } catch (cause) { setError(cause instanceof Error ? cause.message : "Access could not be granted."); }
-    finally { mutationLock.current = false; setBusy(false); }
-  }
-
   async function change(member: Staff, action: "role" | "revoke", role?: string) {
     if (action === "revoke" && !window.confirm(`Revoke DS workspace access for ${member.email || member.displayName}?`)) return;
     if (mutationLock.current || needsReload || !loaded || loadError) return;
     mutationLock.current = true; setBusy(true); setMessage(""); setError("");
     try {
-      const response = await fetch("/api/staff/access", { method: "PATCH", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ action, membershipId: member.id, ...(role ? { role } : {}) }) });
+      const intent=submission.prepare({action,membershipId:member.id,...(role?{role}:{})});
+      const response = await fetch("/api/staff/access", { method: "PATCH", headers: { "content-type": "application/json", "Idempotency-Key":intent.key },body:intent.body });
       const body = await response.json() as { error?: string };
       if (!response.ok) throw new Error(body.error ?? "Access could not be changed.");
+      submission.reset();
       setNeedsReload(true);
       setMessage(action === "revoke" ? "DS workspace access revoked." : "Role updated.");
       await load();
@@ -89,11 +71,7 @@ export function StaffAccessPanel() {
     <div className={styles.sectionTitle}><div><p className={styles.kicker}>Portal administration</p><h2>Staff access</h2></div>
       <button type="button" onClick={() => void load()}>Refresh</button></div>
     {needsMfa ? <p>Verify your administrator sign-in to manage access. <Link href="/account-security">Verify authenticator</Link></p> : <>
-      <form className={styles.staffGrant} onSubmit={(event) => { event.preventDefault(); const form = new FormData(event.currentTarget); void grant(String(form.get("email")), String(form.get("role"))); }}>
-        <label>Email <input name="email" type="email" required maxLength={254} /></label>
-        <label>Role <select name="role" defaultValue="coordinator">{roleOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
-        <button type="submit" disabled={busy || needsReload || !loaded || Boolean(loadError)}>Grant access</button>
-      </form>
+      <p><Link href="/operations/people">Invite or re-invite users in People &amp; access</Link></p>
       <div className={styles.staffList}>
         {loaded && !loadError && members.length === 0 && <p>No staff access records yet.</p>}
         {members.map((member) => <article key={member.id}>
@@ -106,19 +84,11 @@ export function StaffAccessPanel() {
               <button type="submit" disabled={busy || needsReload || !loaded || Boolean(loadError)}>Save role</button>
             </form>
             <button type="button" disabled={busy || needsReload || !loaded || Boolean(loadError)} onClick={() => void change(member, "revoke")}>Revoke</button>
-          </div> : <form className={styles.staffActions} onSubmit={(event) => {
-            event.preventDefault(); const form = new FormData(event.currentTarget);
-            void grant(member.email, String(form.get("role")));
-          }}>
-            <label>Role <select name="role" defaultValue={member.role === "staff" || member.role === "portal_admin" ? "" : member.role} required>
-              {(member.role === "staff" || member.role === "portal_admin") && <option value="">Select modern role</option>}
-              {roleOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
-            <button type="submit" disabled={busy || needsReload || !loaded || Boolean(loadError) || !member.email}>
-              {member.status === "pending" || member.status === "expired" ? "Resend invitation" : "Grant again"}</button>
-          </form>}
+          </div> : <p><Link href="/operations/people">Review invitations or grant access again in People &amp; access</Link></p>}
         </article>)}
       </div>
     </>}
+    <SubmissionRecovery submission={submission} onRecovered={()=>{void load();setMessage("Original staff access change confirmed.");}}/>
     {!loaded && !loadError && !needsMfa && <p role="status">Loading staff access…</p>}
     {loadError && <p role="alert">{loadError} Retry Refresh to check current access before another change.</p>}
     {message && <p role="status">{message}</p>}{error && <p role="alert">{error}</p>}

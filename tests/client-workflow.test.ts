@@ -68,11 +68,14 @@ test("invitation receipts confirm queued delivery separately from active or pend
     assert.equal(isClientMutationReceipt("invitation", value), false);
 });
 
-test("legacy organization and revoke actions require their explicit result before clearing an attempt", () => {
-  assert.equal(isClientMutationReceipt("organization", { client: { id: organizationId, display_name: "Client A" } }), true);
+test("organization and revoke actions require matching durable resource receipts before clearing an attempt", () => {
+  assert.equal(isClientMutationReceipt("organization", { id:organizationId,replayed:false,client: { id: organizationId, display_name: "Client A" } }), true);
   assert.equal(isClientMutationReceipt("organization", { client: {} }), false);
-  assert.equal(isClientMutationReceipt("revocation", { revoked: true }), true);
+  assert.equal(isClientMutationReceipt("revocation", { revoked: true,id:organizationId,replayed:true }), true);
   assert.equal(isClientMutationReceipt("revocation", {}), false);
+  assert.equal(isClientMutationReceipt("revocation", {revoked:true}), false);
+  assert.equal(isClientMutationReceipt("organization", {client:{id:organizationId,display_name:"Client A"}}), false);
+  assert.equal(isClientMutationReceipt("organization", {id:otherId,replayed:true,client:{id:organizationId,display_name:"Client A"}}), false);
 });
 
 test("client request receipts require the durable replay marker and a named valid request", () => {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { UsersThree } from "@phosphor-icons/react";
 import { clientMemberAccessLabel, clientStatusLabel } from "../../lib/operations/client-workflow";
+import { SubmissionRecovery } from "./SubmissionRecovery";
 import { ClientHandoverPanel } from "./ClientHandoverPanel";
 import { useClientMutation, useClientWorkflow } from "./client-workflow-state";
 import styles from "./client-workflow.module.css";
@@ -11,7 +12,7 @@ import styles from "./client-workflow.module.css";
 type Job = { id: string; job_number: string; status: string };
 export function ClientOperationsPanel({ jobs, canManageClientAccounts, canViewDirectorOverview }: { jobs: Job[]; canManageClientAccounts: boolean; canViewDirectorOverview: boolean }) {
   const workflow = useClientWorkflow();
-  const mutation = useClientMutation(workflow.load);
+  const mutation = useClientMutation(workflow.load,"client-accounts");
   const [clientId, setClientId] = useState("");
   const [memberId, setMemberId] = useState("");
   const [revokeConfirmed, setRevokeConfirmed] = useState(false);
@@ -28,17 +29,7 @@ export function ClientOperationsPanel({ jobs, canManageClientAccounts, canViewDi
     setReviewedAccess(false);
     const form = event.currentTarget;
     const name = String(new FormData(form).get("name") ?? "").trim();
-    const saved = await mutation.run("/api/operations/client/organizations", { action: "create", name }, "Client organization created.", false, "organization");
-    if (saved) form.reset();
-  }
-  async function invite(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setReviewedAccess(false);
-    if (!client) return;
-    const form = event.currentTarget;
-    const values = new FormData(form);
-    const saved = await mutation.run("/api/operations/client/invitations", { clientId: client.id, email: String(values.get("email") ?? "").trim().toLowerCase(), role: String(values.get("role") ?? "viewer") },
-      "Invitation queued. The client access list will show its current status.", true, "invitation");
+    const saved = await mutation.run("/api/operations/client/organizations", { action: "create", name }, "Client organization created.", true, "organization");
     if (saved) form.reset();
   }
   async function revoke(event: FormEvent<HTMLFormElement>) {
@@ -46,13 +37,14 @@ export function ClientOperationsPanel({ jobs, canManageClientAccounts, canViewDi
     setReviewedAccess(false);
     if (!member || !revokeConfirmed) return;
     const saved = await mutation.run("/api/operations/client/organizations", { action: "revoke_member", membershipId: member.id },
-      "Client member access revoked.", false, "revocation");
+      "Client member access revoked.", true, "revocation");
     if (saved) { setMemberId(""); setRevokeConfirmed(false); }
   }
 
   return <div className={styles.adminGrid} style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
     <section className={styles.panel} aria-labelledby="client-requests-admin-title">
       <div className={styles.heading}><div><p className={styles.kicker}>Client workflow</p><h2 id="client-requests-admin-title">Requests and client access</h2></div><UsersThree className={styles.headingIcon} aria-hidden="true" /></div>
+      {mutation.submissions.map((submission,index)=><SubmissionRecovery key={index} submission={submission} onRecovered={()=>{void mutation.recovered();}}/>)}
       <p>Operations accepts each request and approves every update and file shared with a client.</p>
       {workflow.loading && <p role="status" className={styles.notice}>Loading client requests and access…</p>}
       {workflow.error && <div className={styles.error} role="alert"><p>{workflow.error}</p><button className={styles.secondary} type="button" disabled={workflow.loading || mutation.pending} onClick={() => void workflow.load()}>Retry loading clients</button></div>}
@@ -67,7 +59,7 @@ export function ClientOperationsPanel({ jobs, canManageClientAccounts, canViewDi
           <form className={styles.form} onSubmit={createClient}><h3>Create a client organization</h3><fieldset disabled={locked}><label>Organization name<input name="name" minLength={2} maxLength={160} required autoComplete="organization" /></label><button className={styles.primary} type="submit">{mutation.pending ? "Saving…" : "Create client"}</button></fieldset></form>
           <div className={styles.form}><h3>Manage a client’s access</h3><label className={styles.field}>Client organization<select value={clientId} onChange={event => { setClientId(event.target.value); setMemberId(""); setRevokeConfirmed(false); }} disabled={mutation.locked || workflow.loading}><option value="">Choose a client</option>{data.clients.map(item => <option key={item.id} value={item.id}>{item.display_name}</option>)}</select></label>
             {client && <>
-              <form className={styles.form} onSubmit={invite}><h3>Invite a member</h3><fieldset disabled={locked}><label>Email address<input name="email" type="email" required maxLength={254} autoComplete="email" /></label><label>Client role<select name="role"><option value="viewer">Client</option></select></label><p className={styles.hint}>The invitation goes to this address for {client.display_name}.</p><button className={styles.primary} type="submit">{mutation.pending ? "Queuing…" : "Queue invitation"}</button></fieldset></form>
+              <p><Link className={styles.link} href="/operations/people">Invite Client users in People &amp; access</Link></p>
               <section className={styles.shareList}><h3>Pending invitations</h3>{invitations.length ? <ul>{invitations.map(item => <li key={item.id}><div><strong>{item.canonical_email}</strong><small>{"Client"} · {clientStatusLabel(item.status)} · expires {new Date(item.expires_at).toLocaleDateString("en-ZA")}</small></div></li>)}</ul> : <p className={styles.empty}>No pending invitations in this view.</p>}</section>
               <section className={styles.shareList}><h3>Members &amp; access</h3>{members.length ? <><ul>{members.map(item => <li key={item.id}><div><strong>{item.display_name}</strong><small>{"Client"} · {clientMemberAccessLabel(item.access_status)}</small></div></li>)}</ul><form className={styles.form} onSubmit={revoke}><fieldset disabled={locked}><label>Member to revoke<select required value={memberId} onChange={event => { setMemberId(event.target.value); setRevokeConfirmed(false); }}><option value="">Choose a member</option>{members.map(item => <option key={item.id} value={item.id}>{item.display_name} · {clientMemberAccessLabel(item.access_status)}</option>)}</select></label>{member && <label className={styles.check}><input type="checkbox" required checked={revokeConfirmed} onChange={event => setRevokeConfirmed(event.target.checked)} />Remove {member.display_name}’s access to {client.display_name}, including any pending invitation.</label>}<button className={styles.danger} type="submit" disabled={!member || !revokeConfirmed}>{mutation.pending ? "Saving…" : "Confirm revoke access"}</button></fieldset></form></> : <p className={styles.empty}>No current memberships in this view.</p>}</section>
             </>}

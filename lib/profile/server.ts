@@ -12,6 +12,7 @@ export type WorkspaceIdentity = {
   phone: string;
   role: string;
   organization: string;
+  organizationId?: string;
   capabilities: WorkspaceCapabilities;
 };
 
@@ -60,6 +61,7 @@ export async function getWorkspaceIdentity(preferred?: "staff" | "client" | "dri
     phone: profile.data?.phone_e164 ?? staffContact.data?.phone_e164 ?? driver?.phone_e164 ?? "",
     role: staff?.membership.role ?? (driver ? "driver" : "client"),
     organization: organizationName,
+    organizationId:orgId??client?.operatorId,
     capabilities: workspaceCapabilities(staff ? "staff" : driver ? "driver" : "client", staff?.membership.role ?? driver?.role ?? client!.role, assuranceLevel),
   };
 }

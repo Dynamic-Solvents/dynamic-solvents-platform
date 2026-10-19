@@ -5,6 +5,7 @@ import { getClientScope } from "../../../lib/operations/client-portal";
 import { clientStatusLabel } from "../../../lib/operations/client-workflow";
 import { CLIENT_PAGE_SIZES, parseClientListQuery, clientBookingListQuery, clientListPages, clientListHref, type ClientSearchParams } from "../../../lib/operations/client-list-query";
 import { ClientRequestForm } from "../request-form";
+import { BookingThreadDisclosure } from "./BookingThread";
 import { ClientRetry } from "../ClientRetry";
 import styles from "../../workspace/role-pages.module.css";
 export const dynamic = "force-dynamic";
@@ -29,7 +30,7 @@ export default async function BookingRequestsPage({ searchParams }: { searchPara
       </form>
       {requests.error ? <div role="alert">Requests are temporarily unavailable.<ClientRetry /></div> : <>
         {jobs.error && <p role="alert">Shipment links are temporarily unavailable. Your booking history is still shown.<ClientRetry /></p>}
-        <ul className={styles.list}>{(requests.data ?? []).map(request => <li key={request.id}><strong>{request.reference}</strong>{request.client_message&&<p>{request.client_message}</p>} <span className={styles.status}>{clientStatusLabel(request.status)}</span><small>{new Date(request.created_at).toLocaleDateString("en-ZA", { timeZone: "Africa/Johannesburg" })}</small>{request.job_id && visible.has(request.job_id) && <Link href={`/client/jobs/${request.job_id}`}>Open accepted shipment</Link>}</li>)}</ul>
+        <ul className={styles.list}>{(requests.data ?? []).map(request => <li key={request.id}><strong>{request.reference}</strong>{request.client_message&&<p>{request.client_message}</p>} <span className={styles.status}>{request.information_requested?"Information requested":clientStatusLabel(request.status)}</span><small>{new Date(request.created_at).toLocaleDateString("en-ZA", { timeZone: "Africa/Johannesburg" })}</small>{request.job_id && visible.has(request.job_id) && <Link href={`/client/jobs/${request.job_id}`}>Open accepted shipment</Link>}<BookingThreadDisclosure bookingId={request.id} workspace="client" informationRequested={request.information_requested}/></li>)}</ul>
         {!requests.data?.length && <p className={styles.empty}>{query.search ? "No requests match this search on this page." : total ? "There are no requests on this page. Return to an earlier page." : "No booking requests yet."}</p>}
         <nav className={styles.actions} aria-label="Booking request pages"><span role="status">{total} matching requests · Page {query.page} of {pages}</span>
           {query.page > 1 && <Link className={styles.secondary} href={clientListHref("/client/bookings", query, Math.min(query.page - 1, pages))}>Previous</Link>}

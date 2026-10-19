@@ -34,7 +34,7 @@ export function NotificationInbox({workspace}:{workspace:NotificationKind}) {
    if(!response.ok||body.key!==item.key||typeof body.readAt!=="string"||!Number.isFinite(Date.parse(body.readAt)))throw new Error("Read status could not be confirmed. Retry this item; repeating it is safe.");
    if(!mounted.current)return;
    setItems(previous=>filter?previous.filter(existing=>existing.key!==item.key):previous.map(existing=>existing.key===item.key?{...existing,readAt:body.readAt as string}:existing));
-   setUnread(previous=>Math.max(0,previous-1));setNotice("Marked as read. No operational action was taken.");
+   window.dispatchEvent(new Event("workspace-inbox-changed"));setUnread(previous=>Math.max(0,previous-1));setNotice("Marked as read. No operational action was taken.");
   }catch(error){if(mounted.current)setError(error instanceof Error?error.message:"Read status could not be confirmed. Retry the same item.");}
   finally{locked.current=false;if(mounted.current)setMarking(null);}
  }

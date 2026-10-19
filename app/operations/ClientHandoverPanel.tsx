@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { CheckCircle, FileText, ShareNetwork, ShieldCheck } from "@phosphor-icons/react";
 import { availableClientRequests, clientStatusLabel, type ClientJobOption } from "../../lib/operations/client-workflow";
+import { SubmissionRecovery } from "./SubmissionRecovery";
 import { useClientMutation, useClientWorkflow } from "./client-workflow-state";
 import styles from "./client-workflow.module.css";
 
@@ -12,7 +13,7 @@ export function ClientHandoverPanel({ jobId, jobs = [], onChanged }: { jobId?: s
   const [chosenId, setChosenId] = useState("");
   const selectedId = jobId || chosenId || choices[0]?.id;
   const workflow = useClientWorkflow(selectedId);
-  const mutation = useClientMutation(async () => { await workflow.load(); await onChanged?.(); });
+  const mutation = useClientMutation(async () => { await workflow.load(); await onChanged?.(); },`client-handover:${jobId??"overview"}`);
   const [clientId, setClientId] = useState("");
   const [requestId, setRequestId] = useState("");
   const [documentId, setDocumentId] = useState("");
@@ -61,6 +62,7 @@ export function ClientHandoverPanel({ jobId, jobs = [], onChanged }: { jobId?: s
 
   return <section className={styles.panel} aria-labelledby="client-handover-title">
     <div className={styles.heading}><div><p className={styles.kicker}>Client handover</p><h2 id="client-handover-title">Approved updates and files</h2></div><ShieldCheck aria-hidden="true" className={styles.headingIcon} /></div>
+    {mutation.submissions.map((submission,index)=><SubmissionRecovery key={index} submission={submission} onRecovered={()=>{void mutation.recovered();}}/>)}
     {!jobId && <label className={styles.field}>Accepted job<select value={selectedId ?? ""} onChange={event => { setChosenId(event.target.value); setClientId(""); setRequestId(""); setDocumentId(""); setDisplayName(""); setConfirmation(null); }} disabled={mutation.locked}><option value="">Choose a job</option>{choices.map(job => <option key={job.id} value={job.id}>{job.job_number} · {clientStatusLabel(job.status)}</option>)}</select></label>}
     {workflow.loading && <p role="status" className={styles.notice}>Loading client handover…</p>}
     {workflow.error && <div className={styles.error} role="alert"><p>{workflow.error}</p><button className={styles.secondary} type="button" disabled={workflow.loading || mutation.pending} onClick={() => void workflow.load()}>Retry loading</button></div>}

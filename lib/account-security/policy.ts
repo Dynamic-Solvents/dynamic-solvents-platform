@@ -21,7 +21,7 @@ export function parseNewEmail(value: FormDataEntryValue | null, currentEmail: st
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
 }
 
-const ALLOWED_RETURN_PATHS = new Set(["/operations", "/operations/overview", "/operations/people", "/operations/administration", "/operations/approvals", "/operations/outsourcing", "/operations/partners", "/operations/director", "/operations/fleet", "/operations/tools", "/operations/sources", "/operations/notifications", "/notifications/staff", "/notifications/client", "/notifications/driver", "/operations/enquiries", "/operations/enquiries/triage", "/client", "/client/bookings", "/client/documents", "/settings", "/assignments", "/assignments/submissions", "/driver"]);
+const ALLOWED_RETURN_PATHS = new Set(["/operations/intake", "/operations/careers", "/assignments/manage", "/operations", "/operations/overview", "/operations/people", "/operations/administration", "/operations/approvals", "/operations/outsourcing", "/operations/partners", "/operations/director", "/operations/fleet", "/operations/tools", "/operations/sources", "/operations/notifications", "/notifications/staff", "/notifications/client", "/notifications/driver", "/operations/enquiries", "/operations/enquiries/triage", "/client", "/client/bookings", "/client/documents", "/settings", "/assignments", "/assignments/submissions", "/driver"]);
 const OPERATIONS_JOB_PATH = /^\/operations\/jobs\/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 const CLIENT_JOB_PATH = /^\/client\/jobs\/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;

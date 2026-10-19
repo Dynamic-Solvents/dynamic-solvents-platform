@@ -3,7 +3,7 @@ import { parseCreateJobInput } from "../operations/job-input";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const ACTIONS = new Set(["assign", "note", "progress", "await_customer", "close", "convert", "reopen"]);
 
-export function parseEnquiryCommand(raw: unknown) {
+export function parseEnquiryCommand(raw: unknown, deferFollowupWindowToDatabase=false) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("Invalid enquiry command.");
   const value = raw as Record<string, unknown>;
   if (typeof value.enquiryId !== "string" || !UUID.test(value.enquiryId) ||
@@ -14,7 +14,7 @@ export function parseEnquiryCommand(raw: unknown) {
     throw new Error("A note is required, up to 4,000 characters.");
   const followup = typeof value.followupAt === "string" ? new Date(value.followupAt) : null;
   if (["assign", "progress", "await_customer", "reopen"].includes(value.action) &&
-    (!followup || Number.isNaN(followup.getTime()) || followup.getTime() <= Date.now()))
+    (!followup || Number.isNaN(followup.getTime()) || (!deferFollowupWindowToDatabase && followup.getTime() <= Date.now())))
     throw new Error("Choose a future follow-up time.");
   if (["assign", "reopen"].includes(value.action) && (typeof value.assigneeId !== "string" || !UUID.test(value.assigneeId)))
     throw new Error("Choose a staff assignee.");

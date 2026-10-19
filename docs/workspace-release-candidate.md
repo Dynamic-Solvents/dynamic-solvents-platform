@@ -1,4 +1,6 @@
-# Dynamic Solvents — release candidate for owner review
+# Dynamic Solvents — historical version 27 release review
+
+> Superseded on 18 October 2026. Published baseline is version 28 (`f09a5169ebb07898744c62764d3a326eac89c978`). Current local candidate and open release gates are recorded in [workspace-completion-review.md](workspace-completion-review.md) and [workspace-requirements.json](workspace-requirements.json). Counts and authorisation statements below describe the historical candidate only.
 
 Prepared for owner review; timezone Africa/Johannesburg. Authorization is pending. No source commit/push, hosted migration, runtime secret change, worker activation, email send or publication was performed.
 

@@ -10,7 +10,7 @@ const emailQueues = [
   { name: "career_email", table: "career_email_outbox", time: "created_at" },
   { name: "operations_email", table: "notification_outbox", time: "created_at" },
 ];
-const documentTimes = { driver_scans: "received_at", career_scans: "submitted_at", operations_scans: "created_at", source_reports: "created_at" };
+const documentTimes = { instruction_drafts: "created_at", driver_scans: "received_at", career_scans: "submitted_at", operations_scans: "created_at", source_reports: "created_at" };
 
 export async function monitorQueues(baseUrl, key, now = Date.now(), fetcher = fetch) {
   const cutoff = new Date(now - 2 * 60 * 60 * 1000).toISOString();
@@ -31,6 +31,13 @@ export async function monitorQueues(baseUrl, key, now = Date.now(), fetcher = fe
   const clientInvitationStale = await countRows(baseUrl, key, "client_invitation_delivery", { delivery_status: "in.(queued,failed,processing)", available_at: `lt.${cutoff}` }, fetcher);
   const clientInvitationDeadLetters = await countRows(baseUrl, key, "client_invitation_delivery", { delivery_status: "eq.dead_letter" }, fetcher);
   rows.push({ queue: "client_invitation_email", stale: clientInvitationStale, deadLetters: clientInvitationDeadLetters });
+  const privateHealth=await fetcher(new URL("/rest/v1/rpc/workspace_delivery_health",baseUrl),{
+    method:"POST",headers:{apikey:key,Authorization:`Bearer ${key}`,"Content-Type":"application/json"},body:"{}",signal:AbortSignal.timeout(15_000),
+  });
+  if(!privateHealth.ok)throw new Error("Private queue health unavailable.");
+  const health=await privateHealth.json();
+  if(!Array.isArray(health.rows)||health.rows.length!==2||health.rows.some(row=>!["workspace_update_email","outsourcing_email"].includes(row.queue)||!Number.isSafeInteger(row.stale)||row.stale<0||!Number.isSafeInteger(row.deadLetters)||row.deadLetters<0))throw new Error("Private queue health invalid.");
+  rows.push(...health.rows);
   return { rows, unhealthy: rows.some((row) => row.stale > 0 || row.deadLetters > 0) };
 }
 

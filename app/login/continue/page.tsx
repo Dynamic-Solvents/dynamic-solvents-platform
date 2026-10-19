@@ -3,7 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getClientScope } from "../../../lib/operations/client-portal";
 import { getPreMfaStaffMembership } from "../../../lib/supabase/auth";
-import { requiresStaffMfa, safeWorkspaceReturnPath } from "../../../lib/account-security/policy";
+import { requiresStaffMfa } from "../../../lib/account-security/policy";
+import { workspaceDestination } from "../../../lib/profile/destination";
 import { createSupabaseServerClient } from "../../../lib/supabase/server";
 import { createSupabaseAdminClient } from "../../../lib/supabase/admin";
 import { AuthPageShell } from "../AuthPageShell";
@@ -16,21 +17,22 @@ export default async function ContinuePage({ searchParams }: { searchParams: Pro
   const { data: { user } } = await client.auth.getUser();
   if (!user) redirect("/login");
   const params = await searchParams;
-  const next = safeWorkspaceReturnPath(params.next);
-  const preferClient = next.startsWith("/client");
-  if (preferClient && await getClientScope()) redirect(next);
+  const requested = params.next;
+  const preferClient = typeof requested === "string" && (requested.startsWith("/client") || requested === "/notifications/client");
+  if (preferClient && await getClientScope()) redirect(workspaceDestination("client", "client", requested));
   const staff = await getPreMfaStaffMembership();
   if (staff) {
+    const next = workspaceDestination("staff", staff.membership.role, requested);
     if (requiresStaffMfa(staff.membership.role)) {
       const { data, error } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
       if (error || data?.currentLevel !== "aal2") redirect(`/account-security?next=${encodeURIComponent(next)}&intent=signin`);
     }
-    redirect(next.startsWith("/operations") || next.startsWith("/settings") ? next : "/operations");
+    redirect(next);
   }
-  if (await getClientScope()) redirect(next.startsWith("/client") || next.startsWith("/settings") ? next : "/client");
+  if (await getClientScope()) redirect(workspaceDestination("client", "client", requested));
   const external = await createSupabaseAdminClient().from("organization_memberships").select("id")
     .eq("user_id", user.id).eq("is_active", true).eq("role", "driver").limit(1);
-  if (!external.error && external.data?.length) redirect(next.startsWith("/assignments") || next === "/driver" || next.startsWith("/settings") ? next : "/assignments");
+  if (!external.error && external.data?.length) redirect(workspaceDestination("driver", "driver", requested));
 
   return <AuthPageShell title="Access is being checked." intro="Your account is ready, but there is no active workspace assignment for this email yet.">
     <div className={styles.accountEmail}><span>Signed in as</span><strong>{user.email}</strong></div>

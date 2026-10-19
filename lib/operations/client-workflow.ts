@@ -64,9 +64,9 @@ export function isClientMutationReceipt(kind: "publication" | "invitation" | "or
   if (result.error) return false;
   if (kind === "publication") return typeof result.id === "string" && UUID.test(result.id) && typeof result.replayed === "boolean";
   if (kind === "invitation") return result.invited === true && typeof result.id === "string" && UUID.test(result.id) && ["active", "pending"].includes(String(result.status)) && result.deliveryStatus === "queued" && typeof result.replayed === "boolean";
-  if (kind === "revocation") return result.revoked === true;
+  if (kind === "revocation") return result.revoked === true && typeof result.id === "string" && UUID.test(result.id) && typeof result.replayed === "boolean";
   const client = result.client && typeof result.client === "object" ? result.client as Record<string, unknown> : null;
-  return Boolean(client && typeof client.id === "string" && UUID.test(client.id) && typeof client.display_name === "string");
+  return Boolean(typeof result.id === "string" && UUID.test(result.id) && typeof result.replayed === "boolean" && client && result.id === client.id && typeof client.id === "string" && UUID.test(client.id) && typeof client.display_name === "string");
 }
 
 export function isClientRequestReceipt(value: unknown): value is { request: { id: string; reference: string; status: string }; replayed: boolean } {

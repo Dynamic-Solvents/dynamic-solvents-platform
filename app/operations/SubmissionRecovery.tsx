@@ -1,0 +1,11 @@
+"use client";
+import { confirmedCommandResult } from "../../lib/operations/submission-recovery";
+import { useEffect,useState } from "react";
+import type { useSubmission } from "../../lib/operations/use-submission";
+export function SubmissionRecovery({submission,onRecovered}:{submission:ReturnType<typeof useSubmission>;onRecovered:(result:Record<string,unknown>)=>void}){
+ const [pending,setPending]=useState(false),[error,setError]=useState(""),[busy,setBusy]=useState(false);
+ // Read after hydration; a saved command is never sent automatically.
+ useEffect(()=>{const timer=window.setTimeout(()=>{try{setPending(!!submission.recover());}catch(e){setPending(true);setError(e instanceof Error?e.message:"Stored submission unavailable.");}},0);return()=>window.clearTimeout(timer);},[submission]);
+ async function retry(){setBusy(true);try{const intent=submission.recover();if(!intent)throw new Error("Original submission unavailable. Review the current record.");const response=await fetch(intent.endpoint,{method:intent.method,headers:{"Content-Type":"application/json","Idempotency-Key":intent.key},body:intent.body});const result=await response.json() as {error?:string};if(!response.ok)throw new Error(result.error??"Original submission could not be confirmed.");if(!confirmedCommandResult(result))throw new Error("The response did not confirm the original command. Its retry is still saved.");submission.reset();setPending(false);setError("");onRecovered(result);}catch(e){setError(e instanceof Error?e.message:"Connection failed. The original submission is retained.");}finally{setBusy(false);}}
+ return pending?<aside role="status"><p>An earlier submission may have been saved. Retry its original details or review the current record before starting again.</p><button type="button" disabled={busy} onClick={()=>void retry()}>Retry original submission</button><button type="button" disabled={busy} onClick={()=>{if(window.confirm("Have you checked the current record? Discarding this retry does not undo a saved change and starting again could duplicate it.")){submission.discard();setPending(false);setError("");}}}>Discard after reviewing current record</button>{error&&<p role="alert">{error}</p>}</aside>:null;
+}

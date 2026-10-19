@@ -25,8 +25,9 @@ export async function login(_state: AuthActionState, formData: FormData): Promis
   const { error } = await client.auth.signInWithPassword({ email, password });
   if (error) return { message: "The email or password is incorrect, or the account is unavailable." };
 
-  const next = safeWorkspaceReturnPath(formData.get("next"));
-  redirect(`/login/continue?next=${encodeURIComponent(next)}`);
+  const requested = formData.get("next");
+  const next = typeof requested === "string" && requested ? safeWorkspaceReturnPath(requested) : null;
+  redirect(next ? `/login/continue?next=${encodeURIComponent(next)}` : "/login/continue");
 }
 
 export async function requestPasswordReset(_state: AuthActionState, formData: FormData): Promise<AuthActionState> {

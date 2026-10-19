@@ -1,6 +1,10 @@
 "use client";
 
+import { IncidentPanel } from "../IncidentPanel";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+
+import { useSubmission } from "../../../lib/operations/use-submission";
+import { SubmissionRecovery } from "../SubmissionRecovery";
 
 type Alert = { id: string; title: string; status: string; acknowledgement_due_at: string | null; escalation_level: number };
 type Failure = { id: string; alert_id: string; status: string; attempt_count: number; last_error: string | null };
@@ -11,6 +15,9 @@ type WorkspaceEmail={counts:Record<string,number>|null;review:{id:string;kind:st
 type NotificationResult = { alerts?: Alert[]; outbox?: Failure[]; issues?: Issue[]; roster?: Duty[]; members?: Member[]; workspaceEmail?:WorkspaceEmail; error?: string };
 
 export function NotificationsPanel({ canManageDutySchedule }: { canManageDutySchedule: boolean }) {
+  const ackSubmission=useSubmission({scope:"legacy-alert-ack",endpoint:"/api/operations/notifications",method:"PATCH"});
+  const dutySubmission=useSubmission({scope:"director-duty",endpoint:"/api/operations/notifications",method:"POST"});
+  const absenceSubmission=useSubmission({scope:"staff-absence",endpoint:"/api/operations/notifications",method:"POST"});
   const [workspaceEmail,setWorkspaceEmail]=useState<WorkspaceEmail|null>(null);
   const [alerts, setAlerts] = useState<Alert[]>([]);
   const [outbox, setOutbox] = useState<Failure[]>([]);
@@ -49,10 +56,12 @@ export function NotificationsPanel({ canManageDutySchedule }: { canManageDutySch
     setPending(id);
     setMessage("");
     try {
-      const response = await fetch("/api/operations/notifications", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ alertId: id }) });
+      const intent=ackSubmission.prepare({alertId:id});
+      const response = await fetch("/api/operations/notifications", { method: "PATCH", headers: { "content-type": "application/json", "Idempotency-Key":intent.key }, body:intent.body });
       const result = await response.json().catch(() => ({})) as { error?: string };
       if (!response.ok) throw new Error(result.error ?? "Acknowledgement failed. Retry when ready.");
       await load();
+      ackSubmission.reset();
       setMessage("Alert acknowledged in the portal.");
     } catch (error) {
       setMessage(error instanceof TypeError ? "Connection failed. The alert was not confirmed; retry when ready."
@@ -76,10 +85,12 @@ export function NotificationsPanel({ canManageDutySchedule }: { canManageDutySch
     setPending(action);
     setMessage("");
     try {
-      const response = await fetch("/api/operations/notifications", { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ action, memberId: values.get("memberId"), startsAt: start.toISOString(), endsAt: end.toISOString() }) });
+      const submission=action==="duty"?dutySubmission:absenceSubmission;
+      const intent=submission.prepare({action,memberId:values.get("memberId"),startsAt:start.toISOString(),endsAt:end.toISOString()});
+      const response = await fetch("/api/operations/notifications", { method: "POST", headers: { "content-type": "application/json", "Idempotency-Key":intent.key },body:intent.body });
       const result = await response.json().catch(() => ({})) as { error?: string };
       if (!response.ok) throw new Error(result.error ?? "Schedule failed. Your entries are still here; retry when ready.");
+      submission.reset();
       form.reset();
       await load();
       setMessage(action === "duty" ? "Director duty period saved." : "Staff absence saved.");
@@ -91,10 +102,13 @@ export function NotificationsPanel({ canManageDutySchedule }: { canManageDutySch
     }
   }
 
-  if (loading) return <p role="status">Loading notifications…</p>;
-  if (loadError) return <div role="alert"><p>{loadError}</p><button type="button" onClick={() => void load()}>Retry loading notifications</button></div>;
+  const recovery=<><SubmissionRecovery submission={ackSubmission} onRecovered={()=>{void load();setMessage("Original acknowledgement confirmed.");}}/>{canManageDutySchedule&&<><SubmissionRecovery submission={dutySubmission} onRecovered={()=>{void load();setMessage("Original duty period confirmed.");}}/><SubmissionRecovery submission={absenceSubmission} onRecovered={()=>{void load();setMessage("Original absence confirmed.");}}/></>}</>;
+  if (loading) return <div>{recovery}<p role="status">Loading notifications…</p></div>;
+  if (loadError) return <div role="alert">{recovery}<p>{loadError}</p><button type="button" onClick={() => void load()}>Retry loading notifications</button></div>;
 
   return <div aria-busy={Boolean(pending)}>
+    <IncidentPanel/>
+    {recovery}
     {message && <p role="status" aria-live="polite">{message}</p>}
     <section><h2>Open and recent alerts</h2>{alerts.length === 0 ? <p>No critical alerts.</p> : alerts.map((alert) => <article className="career-admin-card" key={alert.id}><h3>{alert.title}</h3><p>{alert.status.replaceAll("_", " ")} · acknowledgement due {alert.acknowledgement_due_at ? new Date(alert.acknowledgement_due_at).toLocaleString("en-ZA") : "not set"} · escalation level {alert.escalation_level}</p>{alert.status === "open" && <button type="button" onClick={() => void acknowledge(alert.id)} disabled={Boolean(pending)}>{pending === alert.id ? "Saving…" : "Acknowledge"}</button>}</article>)}</section>
     {workspaceEmail&&<section><h2>Workspace email delivery</h2><p>{workspaceEmail.counts?.pending??0} queued · {workspaceEmail.counts?.processing??0} processing · {workspaceEmail.counts?.sent??0} accepted by email provider · {workspaceEmail.counts?.cancelled??0} cancelled · {workspaceEmail.counts?.review??0} requiring review.</p><p>Provider acceptance is separate from inbox delivery and staff acknowledgement.</p>{workspaceEmail.review.length>0&&<><p>Reconcile these outcomes with the email provider before any reissue. Automatic retries have stopped.</p><ul>{workspaceEmail.review.map(item=><li key={item.id}>{item.kind.replaceAll("_"," ")} · {item.attempt_count} attempts · Delivery {item.id}</li>)}</ul></>}</section>}

@@ -56,7 +56,7 @@ export function OperationsTools({ capabilities }: { capabilities: WorkspaceCapab
         <button type="submit" className={queueStyles.filterButton} disabled={loading}>Find jobs</button>
         <p role="status">Showing {jobs.length} of {total} matching jobs (maximum {PAGE_SIZE}). Search to find a specific older record.</p>
       </form>
-      <section id="driver-execution"><ExecutionPanel jobs={jobs} members={members} onChanged={async () => { setLoading(true); setAttempt((value) => value + 1); }} /></section>
+      <section id="driver-execution"><ExecutionPanel jobs={jobs} members={members} onChanged={async () => { setAttempt((value) => value + 1); }} /></section>
       <OperationsDocumentsPanel jobs={jobs.map(({ id, job_number }) => ({ id, job_number }))} />
       <div id="client-accounts"><ClientOperationsPanel jobs={jobs} canManageClientAccounts={capabilities.canManageClientAccounts} canViewDirectorOverview={capabilities.canViewDirectorOverview} /></div>
       {capabilities.canManageStaffAccounts && <StaffAccessPanel />}

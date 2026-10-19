@@ -7,6 +7,7 @@ export const documentQueues = [
   { name: "driver_scans", table: "driver_reports", filters: { scan_status: "eq.quarantined", proof_path: "not.is.null" } },
   { name: "career_scans", table: "career_applications", filters: { scan_status: "eq.quarantined" } },
   { name: "operations_scans", table: "source_documents", filters: { source: "eq.upload", scan_status: "eq.quarantined", idempotency_key: "like.operations:*" } },
+  { name: "instruction_drafts", table: "operations_instruction_drafts", filters: { status: "eq.awaiting_scan" } },
   { name: "source_reports", table: "source_report_imports", filters: { status: "eq.quarantined" } },
 ];
 

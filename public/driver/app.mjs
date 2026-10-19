@@ -1,9 +1,12 @@
+import { reportIntent } from "./report-intent.mjs";
 import {allReports,saveReport,getTask,saveTask,clearDevice} from "./store.mjs";
+import {clearForLogout,finishLogout} from "./logout.mjs";
 import {flushReports} from "./outbox.mjs";
 const el=(id)=>document.getElementById(id);
 let task=null, syncing=false, installPrompt=null, storageReady=true, savedCopy=false;
 let token=location.hash.slice(1);
-const openSubmissions=new URLSearchParams(location.search).get("view")==="submissions";
+const requestedQuery=location.search;
+const openSubmissions=new URLSearchParams(requestedQuery).get("view")==="submissions";
 history.replaceState(null,"",location.pathname);
 const say=(message)=>{el("status").textContent=message;el("status").dataset.tone=!storageReady ? "critical" : (!navigator.onLine || /offline|reconnect|not connect/i.test(message)) ? "warning" : "info";};
 function updateStopOptions(){
@@ -16,6 +19,16 @@ function updateStopOptions(){
   if([...el("stop").options].some(option=>option.value===selected))el("stop").value=selected;
   renderStopFocus();
 }
+let requestedActionApplied=false;
+function handoffMatches(){const expected=new URLSearchParams(requestedQuery).get("assignment");return !expected||expected===task?.grantId;}
+function applyRequestedReport(){
+ if(requestedActionApplied||!task)return;
+ if(!handoffMatches()){el("save").disabled=true;say("This saved task differs from the assignment you opened. Reconnect before reporting.");return;}requestedActionApplied=true;
+ const intent=reportIntent(requestedQuery,task);if(!intent)return;
+ el("kind").value=intent.kind;el("kind").dispatchEvent(new Event("change"));
+ if(intent.stopId)el("stop").value=intent.stopId;
+ renderStopFocus();
+}
 function renderStopFocus() {
   const stops=task?.stops||[];
   const reportedStop=!el("stop-field").hidden && stops.find(stop=>stop.id===el("stop").value);
@@ -25,6 +38,8 @@ function renderStopFocus() {
   el("next-stop-label").textContent=reportedStop ? "Reporting at this stop" : authoritative ? "Next stop" : "First assigned stop";
   el("next-stop-name").textContent=focused?.name||(authoritative ? "All stops confirmed complete" : "No stops recorded");
   el("next-stop-address").textContent=focused?.address||"";
+  const allocations=(task?.handoverQuantities||[]).filter(item=>item.stopId===focused?.id);
+  if(task)el("cargo").textContent=[task.cargoSummary||"",...allocations.map(item=>item.expected+" "+item.unit+" expected at this stop · "+item.name)].filter(Boolean).join(" · ");
   el("next-stop-note").textContent=reportedStop ? "Check the stop before saving your report. Operations reviews all reports." : authoritative ? "Stop progress is confirmed by operations. Your reports remain subject to review." : "Follow the instructions from operations. Stop completion is not available in this saved task.";
 }
 const storageFailure=(error)=>["QuotaExceededError","SecurityError","InvalidStateError","NotReadableError"].includes(error?.name);
@@ -49,8 +64,11 @@ function renderTask() {
   el("task").hidden=!task;
   if(!task) return;
   el("reference").textContent=task.reference;
+  queueMicrotask(applyRequestedReport);
   el("summary").textContent=`${task.assignee} · ${task.vehicle} · ${task.movementStatus}`;
-  el("instructions").textContent=task.instructions || "No additional instructions recorded.";
+  const handling=task.handlingInstructions;
+  const reefer=handling?.reeferEnabled ? ["Reviewed reefer instructions:",handling.setpointC===null||handling.setpointC===undefined?"Confirm setpoint with operations.":"Setpoint "+handling.setpointC+" °C",handling.toleranceC===null||handling.toleranceC===undefined?"":"Tolerance "+handling.toleranceC+" °C",handling.checkIntervalMinutes?"Check every "+handling.checkIntervalMinutes+" minutes":"",handling.instructions||""].filter(Boolean).join(" · "):"";
+  el("instructions").textContent=[task.instructions||"No additional instructions recorded.",reefer].filter(Boolean).join("\n");
   el("contact").textContent=task.operationsContact;
   el("expiry").textContent=`Access expires ${new Date(task.expiresAt).toLocaleString()}`;
   const offline=!navigator.onLine||savedCopy;
@@ -95,8 +113,8 @@ async function refresh() {
   try {
     if(localStorage.getItem("ds-driver-logout")) {
       await clearDevice();
-      const r=await api("session",{method:"DELETE"});if(!r.ok) throw new Error();
-      localStorage.removeItem("ds-driver-logout");
+      await finishLogout();
+      location.replace("/login");return;
     }
     const response=await api("task");
     if(response.ok) {savedCopy=false;task=response;await saveTask(task);el("access").hidden=true;renderTask();say("Assignment loaded. Reports are reviewed by operations.");await sync();}
@@ -119,7 +137,7 @@ el("activate").addEventListener("click",async()=>{
 el("kind").addEventListener("change",()=>{const kind=el("kind").value;el("stop-field").hidden=!['arrived','collected','completion'].includes(kind);el("stop").required=!el("stop-field").hidden;updateStopOptions();el("temperature-fields").hidden=kind!=="reefer_check";el("temperature").required=kind==="reefer_check";el("note").required=kind==="problem";el("proof").required=kind==="completion";renderStopFocus();});
 el("stop").addEventListener("change",renderStopFocus);
 el("report").addEventListener("submit",async(event)=>{
-  event.preventDefault();if(!task)return;el("save").disabled=true;el("logout").disabled=true;
+  event.preventDefault();if(!task)return;if(!handoffMatches()){say("Reconnect to load the assignment you opened before reporting.");return;}el("save").disabled=true;el("logout").disabled=true;
   try {
     const rows=await allReports();if(rows.filter(r=>r.state!=="synced").length>=50)throw new Error("Sync or export the existing pending reports before adding more.");
     const file=el("proof").files[0];let proof=null;
@@ -134,12 +152,12 @@ el("report").addEventListener("submit",async(event)=>{
 el("sync").addEventListener("click",()=>refresh().catch(()=>say("Retry failed. Your saved reports remain on this device.")));
 el("export").addEventListener("click",async()=>{const rows=(await allReports()).filter(r=>r.state!=="synced");const url=URL.createObjectURL(new Blob([JSON.stringify({exportedAt:new Date().toISOString(),reports:rows},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="pending-driver-reports.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);say("Export contains private reports. Share it only with operations using your agreed secure channel.");});
 el("logout").addEventListener("click",async()=>{
-  if(!confirm("Clear all saved tasks and reports on this device? Export unsent reports first."))return;
-  try {localStorage.setItem("ds-driver-logout","1");} catch {stopOfflineCapture();}
-  try {await clearDevice();} catch {task=null;token="";renderTask();say("Logout is pending: reports may remain in device storage. Keep this device secure, reconnect to retry, and call operations to revoke access if clearing still fails. Do not clear browser data.");return;}
-  task=null;token="";renderTask();await renderQueue();
-  try{const r=await api("session",{method:"DELETE"});if(!r.ok)throw new Error();try{localStorage.removeItem("ds-driver-logout");}catch{}say("Logged out. Local reports and tasks cleared. Ask operations for a new link when needed.");}
-  catch{say("Local data cleared. Reconnect to finish revoking this session.");}
+ // This static offline app has no Next.js router.
+ // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+ if(navigator.onLine){location.assign("/logout");return;}
+ if(!confirm("You are offline. Export unsent reports first. Clear saved tasks/reports now and finish signing out on reconnect?"))return;
+ try{await clearForLogout();task=null;token="";renderTask();await renderQueue();say("Local data cleared. Reconnect to finish signing out of your account.");}
+ catch{task=null;renderTask();say("Sign-out is incomplete. Keep this device secure and retry when connected.");}
 });
 window.addEventListener("online",()=>{void refresh();});window.addEventListener("offline",()=>{renderTask();say("Offline. Reports will be saved on this device.");});
 window.addEventListener("storage",(event)=>{if(event.key==="ds-driver-logout" && event.newValue==="1"){task=null;token="";renderTask();say("Logout started in another tab. Local data and server access may still need clearing. Keep this device secure.");}});

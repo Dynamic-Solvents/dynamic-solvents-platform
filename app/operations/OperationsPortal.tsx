@@ -1,4 +1,6 @@
 "use client";
+import { SubmissionRecovery } from "./SubmissionRecovery";
+import { ActionBoard } from "./ActionBoard";
 import { CargoFields,cargoFieldsValue } from "./CargoFields";
 
 import Link from "next/link";
@@ -81,6 +83,8 @@ export function OperationsPortal({ identity, initialFilters }: Props) {
       </button>
     </header>
 
+    <ActionBoard />
+
     <div hidden={!showCreate}><CreateJobForm members={members} onCreated={id => { setShowCreate(false); router.push(`/operations/jobs/${id}?returnTo=${encodeURIComponent(`/operations${query ? `?${query}` : ""}`)}`); }} /></div>
 
     <div className={queueStyles.workColumns}><section aria-labelledby="queue-title" className={queueStyles.queue}>
@@ -132,7 +136,7 @@ export function OperationsPortal({ identity, initialFilters }: Props) {
             </>}
     </section><aside className={queueStyles.context} aria-label="Shipment context">
       {selectedJob ? <><header><h2>{selectedJob.job_number}</h2><span className={queueStyles.status} data-status={selectedJob.status}>{STATUS_LABELS[selectedJob.status]}</span></header><p>{selectedJob.client_name}</p><dl><div><dt>Primary owner</dt><dd>{ownerName(selectedJob.primary_owner_membership_id)}</dd></div><div><dt>Backup</dt><dd>{ownerName(selectedJob.backup_owner_membership_id)}</dd></div></dl><h3>Next action</h3><p>{nextJobAction(selectedJob)}</p><Link className={queueStyles.primaryButton} href={`/operations/jobs/${selectedJob.id}?returnTo=${encodeURIComponent(`/operations${query ? `?${query}` : ""}`)}`}>Open shipment</Link></> : <><h2>Shipment context</h2><p>{loading ? "Loading shipment details…" : "Select a shipment when work is available."}</p></>}
-      <div className={queueStyles.supportLinks}><h3>Operational tools</h3><Link href="/operations/sources">Sources &amp; evidence</Link><Link href="/operations/tools">Execution &amp; client updates</Link><Link href="/operations/outsourcing">Outsourcing proposals</Link></div>
+      <div className={queueStyles.supportLinks}><h3>Operational tools</h3><Link href="/operations/intake">Instruction intake</Link><Link href="/operations/enquiries">Bookings &amp; enquiries</Link><Link href="/operations/sources">Sources &amp; evidence</Link><Link href="/operations/fleet">Fleet availability</Link><Link href="/operations/notifications">Critical alerts &amp; duty cover</Link>{identity.capabilities.canManageCareers&&<Link href="/operations/careers">Careers administration</Link>}<Link href="/operations/tools">Execution &amp; client updates</Link><Link href="/operations/outsourcing">Outsourcing proposals</Link></div>
     </aside></div>
   </main></WorkspaceShell>;
 }
@@ -140,7 +144,7 @@ export function OperationsPortal({ identity, initialFilters }: Props) {
 function CreateJobForm({ members, onCreated }: { members: Member[]; onCreated: (id: string) => void }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
-  const submission = useSubmission();
+  const submission = useSubmission({scope:"create-job",endpoint:"/api/operations/jobs",method:"POST"});
   const original=useRef<Record<string,unknown>|null>(null),lock=useRef(false);
   const [uncertain,setUncertain]=useState(false);
   async function perform(payload:Record<string,unknown>){
@@ -162,7 +166,7 @@ function CreateJobForm({ members, onCreated }: { members: Member[]; onCreated: (
         stops: [{ type: "pickup", name: form.get("pickupName"), address: form.get("pickupAddress") }, { type: "delivery", name: form.get("deliveryName"), address: form.get("deliveryAddress") }],
       });}
 
-  return <section className={styles.sectionBlock} aria-labelledby="create-job-title"><div className={styles.sectionTitle}><div><p className={styles.kicker}>Confirmed instruction</p><h2 id="create-job-title">Create job</h2></div></div>
+  return <section className={styles.sectionBlock} aria-labelledby="create-job-title"><SubmissionRecovery submission={submission} onRecovered={()=>window.location.reload()}/><div className={styles.sectionTitle}><div><p className={styles.kicker}>Confirmed instruction</p><h2 id="create-job-title">Create job</h2></div></div>
     <form className={styles.jobForm} onSubmit={submit}><fieldset aria-label="Job details" disabled={pending||uncertain} style={{display:"contents"}}>
       <label>Client name<input name="clientName" required maxLength={160} /></label><label>Customer reference<input name="customerReference" maxLength={160} /></label>
       <label>Service<select name="serviceType"><option value="containerised">Containerised</option><option value="bulk">Bulk</option><option value="reefer">Reefer</option><option value="general_road">General road</option></select></label>

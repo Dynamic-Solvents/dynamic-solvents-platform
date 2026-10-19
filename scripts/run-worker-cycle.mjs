@@ -7,6 +7,7 @@ export const jobs = [
   { name: "driver_scans", script: "scan-driver-evidence.mjs", timeout: 240_000 },
   { name: "career_scans", script: "scan-career-cvs.mjs", timeout: 240_000 },
   { name: "operations_scans", script: "scan-operations-documents.mjs", timeout: 240_000 },
+  { name: "instruction_drafts", script: "process-instructions.mjs", timeout: 240_000, tsx: true },
   { name: "source_reports", script: "process-source-reports.mjs", timeout: 420_000, tsx: true },
 ];
 

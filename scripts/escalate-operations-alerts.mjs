@@ -9,5 +9,7 @@ if (process.argv.includes("--help")) {
   const client = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data, error } = await client.rpc("escalate_due_critical_alerts", { p_limit: 20 });
   if (error) throw new Error("Critical escalation failed.");
-  console.log(JSON.stringify({ processed: data }));
+  const incidents=await client.rpc("escalate_operational_incidents",{p_limit:20});
+  if(incidents.error)throw new Error("Operational incident escalation failed.");
+  console.log(JSON.stringify({ processed: data,operationalIncidents:incidents.data }));
 }

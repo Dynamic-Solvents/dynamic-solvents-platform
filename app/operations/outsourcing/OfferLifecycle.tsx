@@ -1,4 +1,5 @@
 "use client";
+import { SubmissionRecovery } from "../SubmissionRecovery";
 import Link from "next/link";
 import { FormEvent,useEffect,useRef,useState } from "react";
 import { useSubmission } from "../../../lib/operations/use-submission";
@@ -12,7 +13,7 @@ const expiryDefault=(hours:number)=>new Date(Date.now()+(hours+2)*3600000).toISO
 const offerLabel=(offer:Offer,now:number)=>offer.revoked_at?"Revoked":offer.status!=="accepted"&&Date.parse(offer.expires_at)<=now?"Expired":({queued:"Queued for email",sent:"Awaiting partner response",accepted:"Partner accepted",declined:"Partner declined"}[offer.status]??offer.status);
 export function OfferLifecycle({proposalId,revision,proposalStatus,role}:{proposalId:string;revision:number;proposalStatus:string;role:string}) {
  const [data,setData]=useState<Context|null>(null),[error,setError]=useState(""),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[attempt,setAttempt]=useState(0),[offerExpiry,setOfferExpiry]=useState(""),[executionExpiry,setExecutionExpiry]=useState(""),[revokeConfirmed,setRevokeConfirmed]=useState(false);
- const lock=useRef(false),submission=useSubmission(),pendingPayload=useRef<Record<string,unknown>|null>(null);
+ const lock=useRef(false),submission=useSubmission({scope:`offer:${proposalId}`,endpoint:"/api/operations/outsourcing/offers",method:"POST"}),pendingPayload=useRef<Record<string,unknown>|null>(null);
  const [needsConfirmation,setNeedsConfirmation]=useState(false);
  const [snapshotTime,setSnapshotTime]=useState(0);
  useEffect(()=>{const timer=window.setInterval(()=>setSnapshotTime(Date.now()),30000);return()=>window.clearInterval(timer);},[]);
@@ -47,7 +48,7 @@ export function OfferLifecycle({proposalId,revision,proposalStatus,role}:{propos
   const form=new FormData(event.currentTarget);
   void command({action:"issue_execution",id:activeOffer.id,expectedVersion:data.expectedVersion,expiresAt:executionExpiry+":00+02:00",vehicleReference:form.get("vehicle"),operationsContact:form.get("contact"),instructions:form.get("instructions")});
  }
- return <section aria-labelledby="offer-lifecycle-heading" style={{marginTop:28,paddingTop:24,borderTop:"1px solid #dfe7f1"}}>
+ return <section aria-labelledby="offer-lifecycle-heading" style={{marginTop:28,paddingTop:24,borderTop:"1px solid #dfe7f1"}}><SubmissionRecovery submission={submission} onRecovered={()=>setAttempt(n=>n+1)}/>
   <h3 id="offer-lifecycle-heading">Partner appointment</h3><p>Director approval, partner acceptance and dispatch readiness are separate checks.</p>
   {error&&<p role="alert" className={styles.notice}>{error}</p>}{needsConfirmation&&<div className={styles.notice} role="status"><p>The previous request may have been saved. Retry its original details to confirm the outcome; refreshing records does not submit it again.</p><button className={styles.secondary} type="button" disabled={busy} onClick={()=>{if(pendingPayload.current)void command(pendingPayload.current);}}>Retry original submission</button></div>}{message&&<p role="status" className={styles.notice}>{message}</p>}
   <button type="button" className={styles.secondary} onClick={()=>setAttempt(value=>value+1)} disabled={busy}>Refresh appointment</button>

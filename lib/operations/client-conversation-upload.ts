@@ -1,0 +1,4 @@
+export type AttachmentIntent={key:string;version:number;sha:string;name:string;size:number;mime:string};
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+export function attachmentIntent(value:unknown):AttachmentIntent|null{const v=value as AttachmentIntent;if(!v||!uuid.test(v.key)||!Number.isSafeInteger(v.version)||v.version<1||!/^[a-f0-9]{64}$/.test(v.sha)||typeof v.name!=="string"||!v.name||v.name.length>160||!Number.isSafeInteger(v.size)||v.size<8||v.size>5*1024*1024||!["application/pdf","image/jpeg","image/png"].includes(v.mime))return null;return {key:v.key,version:v.version,sha:v.sha,name:v.name,size:v.size,mime:v.mime};}
+export function matchesAttachment(intent:AttachmentIntent,file:{name:string;size:number;type:string},sha:string){return intent.sha===sha&&intent.name===file.name&&intent.size===file.size&&intent.mime===file.type;}
