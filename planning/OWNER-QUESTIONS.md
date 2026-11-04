@@ -16,6 +16,8 @@ Questions for the owner (Gerrard), and the answers. Answers given in chat are re
 | Q-008 | What should be ready for the ops-controller test? | System + core ops loop | D-007 |
 | Q-009 | Where should the internal test run? | Separate staging | D-008 |
 | Q-010 | Set up the CarworX planning method here? Is Codex already set up for this repo? | Yes, full CarworX method. Yes, same setup | D-008 |
+| Q-011 | Codex has signed off PLAN.md (`9115de4`). Do you approve building it? | Approve full plan | D-017 |
+| Q-012 | Where should the build run? | Claude cloud session | D-017 |
 
 ## Open
 

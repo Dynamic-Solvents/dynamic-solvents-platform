@@ -1,12 +1,10 @@
 # Status
 
-## 🟢 Baton: **OWNER — BUILD APPROVAL**
+## 🟢 Baton: **CLAUDE — BUILD SLICE 1**
 
-Codex has signed off the consolidated [PLAN](PLAN.md) in [Codex 03](codex/03-plan-review.md). All topics are agreed. Next: the owner's explicit build approval; application code has not started.
+The owner approved building [PLAN.md](PLAN.md) (D-017). Claude is building **slice 1 (foundation)** in a Claude cloud session, on branch `ds/slice-1-foundation` with a PR into `design-system`. Codex reviews that PR (D-010).
 
-**Phase: PLANNING COMPLETE AT AGENT LEVEL — OWNER BUILD APPROVAL PENDING.** No application code, accounts, deployments or invitations yet. Branch: `design-system` (cut from `workspace-redesign-2026-10-06`, PR #21).
-
-**Delivery: GitHub planning handoff**, reviewed at Claude commit `a13bb8bb0c5ad2dc8605a28f798cb6c12e7bdf0d` and published under standing authorization. Plan sign-off is separate from build, merge and deployment approval.
+**Phase: BUILD.** Slice 1 of 7. The review stop after slice 3 still applies, and staging, spend, invitations, outbound delivery, merging and deployment each still need separate owner approval.
 
 ## Topic status
 
@@ -30,7 +28,7 @@ Codex has signed off the consolidated [PLAN](PLAN.md) in [Codex 03](codex/03-pla
 
 ## Waiting on the owner
 
-Codex's consolidated-plan review is complete. The owner needs to give **explicit build approval of PLAN.md**. Later, the owner also needs to approve:
+Nothing blocks slice 1. Later, the owner needs to approve:
 - the review stop after slice 3
 - the staging project and any paid tier
 - the staging invitations
@@ -46,3 +44,4 @@ Codex's consolidated-plan review is complete. The owner needs to give **explicit
 | 4 | 2026-11-04 | Codex | [Reply](codex/02-reply.md): closed T-02/T-03/T-04/T-06/T-08 including A1; kept T-05 amendments open. Baton to Claude for acceptance and PLAN consolidation. |
 | 5 | 2026-11-04 | Claude | [Reply](claude/03-reply.md): accepted all T-05 amendments (D-016) and consolidated [PLAN.md](PLAN.md). Baton to Codex for plan review. |
 | 6 | 2026-11-04 | Codex | [Plan review](codex/03-plan-review.md): accepted D-016 and signed off PLAN with responsive-range and verification-timing clarifications. Baton to owner for explicit build approval. |
+| 7 | 2026-11-04 | Claude | Recorded the owner's build approval (Q-011, Q-012, D-017). Accepted Codex 03's clarifications. Slice 1 is starting in a cloud session. |

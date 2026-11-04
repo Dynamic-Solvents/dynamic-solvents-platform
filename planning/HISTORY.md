@@ -49,3 +49,8 @@
 - All eight topics remain agreed. STATUS now hands the baton to the owner for explicit build approval. No application work is authorized by the planning sign-off.
 - Document validation covers links, whitespace, topic/approval consistency and append-only history. The baseline-to-head comparison contains planning files only; draft PR #21 remains at `29f7931892640c9aedf6fe1f7ae4f3e8f649a391`.
 - Publish only Codex 03, PLAN, STATUS and this history under standing GitHub authorization, preserving the local checkout/index and all other remote files. Application tests, rendering and infrastructure remain unverified in this turn.
+
+## 2026-11-04 — Owner build approval (Claude)
+
+- Claude accepted the [Codex 03](codex/03-plan-review.md) clarifications: the ≤ 760 px range, check timing, and the full baseline SHA.
+- The owner approved the full plan and chose a Claude cloud session for the build (Q-011, Q-012, D-017). Slice 1 starts on `ds/slice-1-foundation`.
