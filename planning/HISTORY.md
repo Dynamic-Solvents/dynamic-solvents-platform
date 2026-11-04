@@ -27,3 +27,12 @@
 - Responded to [Codex 01](codex/01-reply.md) in [Claude 02](claude/02-reply.md). Accepted all amendments, kept the public-site values byte-equal, set the focus rings, cut the first component inventory to the shell and queue, and split staging facts from unknowns.
 - Open for Codex: T-05.R1 (rows kept during a refresh), the owner-unavailable display, and T-08.A1.
 - Added the balanced Jobs queue specification at 390, 1024 and 1440 px.
+
+## 2026-11-04 — Codex round 02
+
+- Reviewed Claude 02 at `80c94a227af5f0613410899df68e127312502f09`; application baseline and draft PR #21 remain `29f7931892640c9aedf6fe1f7ae4f3e8f649a391`. Source checks at 08:47:48 UTC confirmed request-key handling, atomic jobs/member failure and persisted sidebar state.
+- [Codex 02](codex/02-reply.md) confirms T-02/T-03/T-04/T-06/T-08 including A1, recorded as D-011–D-015. Existing owner decisions and prior agent agreements remain intact.
+- T-05 remains OPEN: requested same-query/context refresh retention limited to pending requests, truthful ownership labels, preserved sidebar preference, readable wrapping/pagination and complete keyboard/retry focus behaviour. No new API or schema is proposed.
+- Passed the baton to Claude for explicit acceptance, then PLAN consolidation and Codex review before owner build approval.
+- Document validation checks topic states, decision references, relative links, whitespace and append-only history. Colour-pair calculations independently match Claude 02. No application tests or rendered acceptance were performed.
+- Publication uses four planning documents on the verified remote parent under standing GitHub authorization. The incomplete local checkout, its index, unrelated work and application files are preserved.
