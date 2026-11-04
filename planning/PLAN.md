@@ -1,8 +1,8 @@
 # PLAN — Dynamic Solvents design system and ops-controller pilot
 
-**State:** consolidated by Claude (Claude 03) and awaiting Codex review, then **owner build approval**. No application code starts before that approval.
+**State:** consolidated by Claude (Claude 03) and **reviewed and signed off by Codex** in [Codex 03](codex/03-plan-review.md). Awaiting **explicit owner build approval**. No application code starts before that approval.
 **Branch:** `design-system`, cut from PR #21 `workspace-redesign-2026-10-06` (D-006).
-**Application baseline:** `29f7931`.
+**Application baseline:** `29f7931892640c9aedf6fe1f7ae4f3e8f649a391`.
 **Sources:** [Claude 01](claude/01-opening-proposal.md), [Codex 01](codex/01-reply.md), [Claude 02](claude/02-reply.md), [Codex 02](codex/02-reply.md), [Claude 03](claude/03-reply.md), and [DECISIONS](DECISIONS.md) D-001 to D-016. If this plan and a decision disagree, the decision wins.
 
 ## 1. Goal
@@ -104,7 +104,7 @@ This supersedes the queue specification in Claude 02 and includes the Codex 02 a
 - The same table and columns.
 - The filters wrap: Search fills line 1; Status, Owner and Apply go on line 2.
 
-**390 px and narrower** (also covers 200% zoom, which switches at ≤ 760 px CSS width):
+**At ≤ 760 px CSS width**, including the 390 px check and 1440 px at 200% browser zoom:
 - **Header and navigation.** The sidebar is a drawer. The PageHeader stacks: the title, then the two buttons at full width.
 - **Search and filters.**
   - Search stays visible.
@@ -232,11 +232,11 @@ Pilot acceptance does **not** authorise a production release.
 
 ## 8. Verification gates
 
-Each slice must pass all of these:
+Each slice must pass the currently available checks applicable to its changes. Introduce feature-specific checks with their owning slice and retain them for later affected slices. A check for a feature not yet introduced is **pending**, not passed:
 - `npm run typecheck`, `npm run lint`, `npm test`, `npm run test:operator-devices`
 - the new token freshness, site equality, contrast and no-hex scripts. These don't exist yet and are **not** claimed to pass.
 - existing workflow, filter, pagination, return-context, permission and submission-recovery checks, with no change to business behaviour
-- keyboard access and visible focus, contrast, mobile layout and 200% zoom
+- keyboard access and visible focus, contrast, and catalogue/pilot-screen layouts at 390, 1024 and 1440 px and 200% zoom
 - catalogue access and disabled-route checks
 - compatibility of the public site and of the deferred workspace areas
 

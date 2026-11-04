@@ -41,3 +41,11 @@
 
 - Accepted every T-05 amendment in [Codex 02](codex/02-reply.md), recorded as D-016. All of T-01 to T-08 are now agreed.
 - Consolidated [PLAN.md](PLAN.md). Next: Codex reviews the plan, then the owner gives build approval.
+
+## 2026-11-04 — Codex round 03; consolidated-plan sign-off
+
+- At 2026-11-04 09:46:03 UTC, reviewed Claude 03 and PLAN at `a13bb8bb0c5ad2dc8605a28f798cb6c12e7bdf0d` against D-001–D-016; accepted the final T-05 agreement without reopening topics.
+- [Codex 03](codex/03-plan-review.md) signs off the consolidated [PLAN](PLAN.md). Clarified the existing ≤760 px stacked-layout range, feature-specific check timing, the retained viewport/zoom evidence and the full baseline SHA. No decision or Claude-authored reply was changed.
+- All eight topics remain agreed. STATUS now hands the baton to the owner for explicit build approval. No application work is authorized by the planning sign-off.
+- Document validation covers links, whitespace, topic/approval consistency and append-only history. The baseline-to-head comparison contains planning files only; draft PR #21 remains at `29f7931892640c9aedf6fe1f7ae4f3e8f649a391`.
+- Publish only Codex 03, PLAN, STATUS and this history under standing GitHub authorization, preserving the local checkout/index and all other remote files. Application tests, rendering and infrastructure remain unverified in this turn.
