@@ -1,0 +1,40 @@
+{
+  "$description": "Frozen copy of every --ps-* declaration in app/public-site.css at the application baseline. The site-equality check compares tokens.json and the live stylesheet against this file. Do not edit it to make a check pass; a deliberate public-site change needs its own decision.",
+  "source": "app/public-site.css",
+  "commit": "29f7931892640c9aedf6fe1f7ae4f3e8f649a391",
+  "rootSelector": ".public-site",
+  "root": [
+    ["--ps-navy", "#143650"],
+    ["--ps-action", "#2870A3"],
+    ["--ps-sky", "#54ACFF"],
+    ["--ps-ivory", "#F6F5F0"],
+    ["--ps-ink", "#143650"],
+    ["--ps-body", "#405667"],
+    ["--ps-muted", "#596A78"],
+    ["--ps-rule", "#DCE3E8"],
+    ["--ps-gutter", "80px"]
+  ],
+  "all": [
+    ["--ps-navy", "#143650"],
+    ["--ps-action", "#2870A3"],
+    ["--ps-sky", "#54ACFF"],
+    ["--ps-ivory", "#F6F5F0"],
+    ["--ps-ink", "#143650"],
+    ["--ps-body", "#405667"],
+    ["--ps-muted", "#596A78"],
+    ["--ps-rule", "#DCE3E8"],
+    ["--ps-gutter", "80px"],
+    ["--ps-gutter", "32px"],
+    ["--ps-gutter", "20px"],
+    ["--ps-header-size", "88px"],
+    ["--ps-body", "#405667"],
+    ["--ps-gutter", "80px"],
+    ["--ps-gutter", "32px"],
+    ["--ps-header-size", "72px"],
+    ["--ps-gutter", "20px"],
+    ["--ps-gutter", "16px"],
+    ["--ps-header-size", "88px"],
+    ["--ps-nav-ease", "cubic-bezier(.22,1,.36,1)"],
+    ["--ps-header-size", "72px"]
+  ]
+}

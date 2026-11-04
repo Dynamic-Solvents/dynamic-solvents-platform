@@ -1,0 +1,260 @@
+/* GENERATED FILE. Do not edit.
+ * Source: planning/design/brand/tokens.json (version 1.0.0)
+ * Build:  npm run tokens:build   Check: npm run check:tokens
+ * Scope:  .ds-workspace only. No route applies this class until slice 3 (PLAN.md).
+ * Font:   "Inter Tight" is the variable face declared in app/body-font.css.
+ */
+
+.ds-workspace {
+  /* Colour roles */
+  --ds-color-ink: #143650;
+  --ds-color-action: #2870A3;
+  --ds-color-sky: #54ACFF;
+  --ds-color-canvas: #F7F9FB;
+  --ds-color-surface: #FFFFFF;
+  --ds-color-line: #E3E8ED;
+  --ds-color-body: #405667;
+  --ds-color-muted: #596A78;
+  --ds-color-nav-bg: #122233;
+  --ds-color-nav-text: #B9C7D4;
+  --ds-color-nav-active: #1E4A72;
+  --ds-color-ivory: #F6F5F0;
+  --ds-color-inverse: #FFFFFF;
+  --ds-color-action-hover: #1E5B86;
+  --ds-color-action-active: #174C70;
+  --ds-color-control-line: #7A8996;
+  --ds-color-wash: #F2F5F8;
+  --ds-color-selected: #EDF6FD;
+  --ds-color-nav-hover: #1A3550;
+  --ds-color-disabled-bg: #EDF0F2;
+  --ds-color-err-text: var(--ds-status-err-fg);
+  --ds-color-disabled-fg: var(--ds-color-muted);
+
+  /* Status pairs (text badge; colour is never the only signal) */
+  --ds-status-ok-fg: #155A3A;
+  --ds-status-ok-bg: #E5F5ED;
+  --ds-status-warn-fg: #694707;
+  --ds-status-warn-bg: #FFF3CE;
+  --ds-status-err-fg: #812F28;
+  --ds-status-err-bg: #FFF0EE;
+  --ds-status-neutral-fg: var(--ds-color-body);
+  --ds-status-neutral-bg: var(--ds-color-wash);
+
+  /* Focus */
+  --ds-focus-width: 2px;
+  --ds-focus-light-color: var(--ds-color-action);
+  --ds-focus-light-offset: 2px;
+  --ds-focus-nav-color: var(--ds-color-inverse);
+  --ds-focus-nav-offset: -4px;
+
+  /* States (rest, hover, active, selected, focus, disabled, invalid, pending) */
+  --ds-state-button-primary-rest-bg: var(--ds-color-action);
+  --ds-state-button-primary-rest-fg: var(--ds-color-inverse);
+  --ds-state-button-primary-rest-border: var(--ds-color-action);
+  --ds-state-button-primary-hover-bg: var(--ds-color-action-hover);
+  --ds-state-button-primary-hover-fg: var(--ds-color-inverse);
+  --ds-state-button-primary-hover-border: var(--ds-color-action-hover);
+  --ds-state-button-primary-active-bg: var(--ds-color-action-active);
+  --ds-state-button-primary-active-fg: var(--ds-color-inverse);
+  --ds-state-button-primary-active-border: var(--ds-color-action-active);
+  --ds-state-button-primary-focus-ring: var(--ds-focus-light-color);
+  --ds-state-button-primary-disabled-bg: var(--ds-color-disabled-bg);
+  --ds-state-button-primary-disabled-fg: var(--ds-color-disabled-fg);
+  --ds-state-button-primary-disabled-border: var(--ds-color-disabled-bg);
+  --ds-state-button-primary-pending-bg: var(--ds-color-action);
+  --ds-state-button-primary-pending-fg: var(--ds-color-inverse);
+  --ds-state-button-primary-pending-border: var(--ds-color-action);
+  --ds-state-button-secondary-rest-bg: var(--ds-color-surface);
+  --ds-state-button-secondary-rest-fg: var(--ds-color-ink);
+  --ds-state-button-secondary-rest-border: var(--ds-color-control-line);
+  --ds-state-button-secondary-hover-bg: var(--ds-color-wash);
+  --ds-state-button-secondary-hover-fg: var(--ds-color-ink);
+  --ds-state-button-secondary-hover-border: var(--ds-color-action);
+  --ds-state-button-secondary-active-bg: var(--ds-color-selected);
+  --ds-state-button-secondary-active-fg: var(--ds-color-ink);
+  --ds-state-button-secondary-active-border: var(--ds-color-action-active);
+  --ds-state-button-secondary-focus-ring: var(--ds-focus-light-color);
+  --ds-state-button-secondary-disabled-bg: var(--ds-color-disabled-bg);
+  --ds-state-button-secondary-disabled-fg: var(--ds-color-disabled-fg);
+  --ds-state-button-secondary-disabled-border: var(--ds-color-line);
+  --ds-state-button-secondary-pending-bg: var(--ds-color-surface);
+  --ds-state-button-secondary-pending-fg: var(--ds-color-ink);
+  --ds-state-button-secondary-pending-border: var(--ds-color-control-line);
+  --ds-state-field-rest-bg: var(--ds-color-surface);
+  --ds-state-field-rest-fg: var(--ds-color-ink);
+  --ds-state-field-rest-border: var(--ds-color-control-line);
+  --ds-state-field-hover-bg: var(--ds-color-surface);
+  --ds-state-field-hover-fg: var(--ds-color-ink);
+  --ds-state-field-hover-border: var(--ds-color-body);
+  --ds-state-field-selected-bg: var(--ds-color-surface);
+  --ds-state-field-selected-fg: var(--ds-color-ink);
+  --ds-state-field-selected-indicator: var(--ds-color-action);
+  --ds-state-field-focus-ring: var(--ds-focus-light-color);
+  --ds-state-field-disabled-bg: var(--ds-color-disabled-bg);
+  --ds-state-field-disabled-fg: var(--ds-color-disabled-fg);
+  --ds-state-field-disabled-border: var(--ds-color-line);
+  --ds-state-field-invalid-bg: var(--ds-color-surface);
+  --ds-state-field-invalid-fg: var(--ds-color-err-text);
+  --ds-state-field-invalid-border: var(--ds-color-err-text);
+  --ds-state-tab-rest-bg: var(--ds-color-surface);
+  --ds-state-tab-rest-fg: var(--ds-color-body);
+  --ds-state-tab-hover-bg: var(--ds-color-wash);
+  --ds-state-tab-hover-fg: var(--ds-color-ink);
+  --ds-state-tab-active-bg: var(--ds-color-selected);
+  --ds-state-tab-active-fg: var(--ds-color-ink);
+  --ds-state-tab-selected-bg: var(--ds-color-surface);
+  --ds-state-tab-selected-fg: var(--ds-color-ink);
+  --ds-state-tab-selected-indicator: var(--ds-color-action);
+  --ds-state-tab-focus-ring: var(--ds-focus-light-color);
+  --ds-state-nav-item-rest-bg: var(--ds-color-nav-bg);
+  --ds-state-nav-item-rest-fg: var(--ds-color-nav-text);
+  --ds-state-nav-item-hover-bg: var(--ds-color-nav-hover);
+  --ds-state-nav-item-hover-fg: var(--ds-color-inverse);
+  --ds-state-nav-item-active-bg: var(--ds-color-nav-active);
+  --ds-state-nav-item-active-fg: var(--ds-color-inverse);
+  --ds-state-nav-item-selected-bg: var(--ds-color-nav-active);
+  --ds-state-nav-item-selected-fg: var(--ds-color-inverse);
+  --ds-state-nav-item-selected-indicator: var(--ds-color-sky);
+  --ds-state-nav-item-focus-ring: var(--ds-focus-nav-color);
+  --ds-state-link-rest-bg: var(--ds-color-surface);
+  --ds-state-link-rest-fg: var(--ds-color-action);
+  --ds-state-link-hover-bg: var(--ds-color-surface);
+  --ds-state-link-hover-fg: var(--ds-color-action-hover);
+  --ds-state-link-active-bg: var(--ds-color-surface);
+  --ds-state-link-active-fg: var(--ds-color-action-active);
+  --ds-state-link-focus-ring: var(--ds-focus-light-color);
+  --ds-state-link-disabled-bg: var(--ds-color-surface);
+  --ds-state-link-disabled-fg: var(--ds-color-disabled-fg);
+  --ds-state-row-rest-bg: var(--ds-color-surface);
+  --ds-state-row-rest-fg: var(--ds-color-body);
+  --ds-state-row-rest-border: var(--ds-color-line);
+  --ds-state-row-pending-bg: var(--ds-color-surface);
+  --ds-state-row-pending-fg: var(--ds-color-body);
+  --ds-state-row-pending-border: var(--ds-color-line);
+
+  /* Space (4 px scale) and sizes */
+  --ds-space-0: 0;
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 20px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+  --ds-space-10: 40px;
+  --ds-space-12: 48px;
+  --ds-space-16: 64px;
+  --ds-size-touch: 44px;
+  --ds-size-row-min: 56px;
+  --ds-size-content-max: 1200px;
+
+  /* Radius and shadow */
+  --ds-radius-none: 0;
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 8px;
+  --ds-radius-pill: 999px;
+  --ds-shadow-none: none;
+  --ds-shadow-raised: 0 1px 2px 0 rgb(18 34 51 / 0.06);
+  --ds-shadow-overlay: 0 8px 24px 0 rgb(18 34 51 / 0.16);
+
+  /* Font and type scale */
+  --ds-font-family: "Inter Tight", Arial, "Helvetica Neue", sans-serif;
+  --ds-font-features: "kern" 1, "liga" 1;
+  --ds-font-numeric: lining-nums tabular-nums;
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
+  --ds-font-weight-bold: 700;
+  --ds-type-title-size: 26px;
+  --ds-type-title-line: 32px;
+  --ds-type-title-weight: 600;
+  --ds-type-title-tracking: -0.02em;
+  --ds-type-section-size: 18px;
+  --ds-type-section-line: 24px;
+  --ds-type-section-weight: 600;
+  --ds-type-section-tracking: -0.01em;
+  --ds-type-record-size: 15px;
+  --ds-type-record-line: 21px;
+  --ds-type-record-weight: 600;
+  --ds-type-record-tracking: 0;
+  --ds-type-body-size: 14px;
+  --ds-type-body-line: 21px;
+  --ds-type-body-weight: 400;
+  --ds-type-body-tracking: 0;
+  --ds-type-dense-size: 14px;
+  --ds-type-dense-line: 20px;
+  --ds-type-dense-weight: 400;
+  --ds-type-dense-tracking: 0;
+  --ds-type-label-size: 13px;
+  --ds-type-label-line: 18px;
+  --ds-type-label-weight: 500;
+  --ds-type-label-tracking: 0;
+  --ds-type-button-size: 14px;
+  --ds-type-button-line: 20px;
+  --ds-type-button-weight: 600;
+  --ds-type-button-tracking: 0;
+  --ds-type-meta-size: 12px;
+  --ds-type-meta-line: 17px;
+  --ds-type-meta-weight: 400;
+  --ds-type-meta-tracking: 0;
+  --ds-type-column-size: 12px;
+  --ds-type-column-line: 16px;
+  --ds-type-column-weight: 600;
+  --ds-type-column-tracking: 0.01em;
+  --ds-type-badge-size: 12px;
+  --ds-type-badge-line: 16px;
+  --ds-type-badge-weight: 500;
+  --ds-type-badge-tracking: 0;
+  --ds-type-count-size: 22px;
+  --ds-type-count-line: 28px;
+  --ds-type-count-weight: 600;
+  --ds-type-count-tracking: -0.01em;
+  --ds-type-input-size: 14px;
+  --ds-type-input-line: 20px;
+  --ds-type-input-weight: 400;
+  --ds-type-input-tracking: 0;
+}
+
+@media (max-width: 760px) {
+  .ds-workspace {
+    --ds-type-title-size: 24px;
+    --ds-type-title-line: 30px;
+    --ds-type-body-size: 15px;
+    --ds-type-body-line: 22px;
+    --ds-type-count-size: 20px;
+    --ds-type-count-line: 26px;
+    --ds-type-input-size: 16px;
+    --ds-type-input-line: 24px;
+  }
+}
+
+.ds-workspace {
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-type-body-size);
+  line-height: var(--ds-type-body-line);
+  font-kerning: normal;
+  font-feature-settings: var(--ds-font-features);
+}
+
+.ds-workspace :where(button, input, select, textarea) {
+  font-family: inherit;
+  font-feature-settings: inherit;
+}
+
+/* Tabular numerals for references, money and times. */
+.ds-workspace :where(time, data, .ds-num) {
+  font-variant-numeric: var(--ds-font-numeric);
+}
+
+/* Focus on light surfaces: 2 px action outline, 2 px outside. */
+.ds-workspace :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-focus-light-color);
+  outline-offset: var(--ds-focus-light-offset);
+}
+
+/* Focus on navy: 2 px white ring, inset 2 px. */
+.ds-workspace [data-ds-tone="nav"] :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--ds-focus-nav-color);
+  outline-offset: var(--ds-focus-nav-offset);
+}
