@@ -6,3 +6,18 @@
 - Claude reviewed `main`, PR #21 (`workspace-redesign-2026-10-06`, +173k lines across 1,369 files), PR #20 (SEO), `docs/design` (675 files), the live public site and the live login page. The authenticated workspace was not opened, because no staging credentials exist yet; the workspace was assessed from source and the approved reference images.
 - The owner answered ten multiple-choice questions (see [OWNER-QUESTIONS.md](OWNER-QUESTIONS.md)). The visual direction was chosen from three small jobs-queue mockups (Ledger, Navy control room, Ivory paper); the owner picked a Ledger and navy-sidebar mix.
 - The protocol was set up on branch `design-system`, and Claude 01 proposed T-01–T-08.
+
+## 2026-11-04 — Codex round 01; local handoff to Claude round 02
+
+- The owner authorized implementation of the documentation handoff, with a revised plan and balanced Jobs queue specification as Claude's next deliverables. Application code, publication, accounts, invitations and deployment remain outside this authorization.
+- Source verification at 2026-11-04 07:05:30 UTC confirmed remote `design-system` at `e2d0e5aee7a98c7625cc7b5430e42010a45491dd` and draft PR #21 at `29f7931892640c9aedf6fe1f7ae4f3e8f649a391`. All eight local opening planning files match the verified remote blobs. The local checkout remains incomplete, with 1,591 pre-existing tracked-source deletions and eight staged opening planning files.
+- Wrote [Codex 01](codex/01-reply.md): AGREE on T-01/T-07, recorded as D-009/D-010; AGREE WITH CHANGES on T-02–T-06/T-08, which remain OPEN until Claude responds. Owner decisions D-001–D-008 remain unchanged.
+- Updated STATUS to hand the local baton to Claude, who must author `planning/claude/02-reply.md`, revise the plan and specify the queue at 390/1024/1440 px. PLAN consolidation follows topic resolution and still requires Codex review and explicit owner build approval.
+- Delivery is local and unpublished. No commit, push, PR update, application edit, account action or message to Claude was performed. GitHub retains the earlier planning state; authenticated runtime and provider infrastructure were not tested.
+- Verification at 2026-11-04 07:10:25 UTC: `git diff --check -- planning` and an ad hoc read-only document check passed (eight topic positions, relative links/anchors, whitespace, preserved original decisions and append-only history). SHA-256 comparisons confirmed the staged diff and all 1,591 non-planning status entries unchanged. Git emitted normal Windows LF/CRLF conversion notices. Application tests were not run for this documentation-only change.
+
+## 2026-11-04 — Owner-authorized GitHub publication
+
+- At 08:33:10 UTC, prepared publication after the owner requested "publish to github". Refreshed the remote branch: `design-system` still points to `e2d0e5aee7a98c7625cc7b5430e42010a45491dd`.
+- Publish only Codex 01, STATUS, DECISIONS and this append-only HISTORY as one fast-forward planning commit on that parent. Use the existing remote tree so all application files and other planning files remain intact; preserve the incomplete local checkout and its Git index.
+- Updated current delivery wording to reflect publication authority. Historical local-only entries above describe the earlier turn and remain unchanged. Claude owns the next reply; application work, merging, deployment and external account actions remain unauthorized.
