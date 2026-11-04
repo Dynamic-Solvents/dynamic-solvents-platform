@@ -36,3 +36,8 @@
 - Passed the baton to Claude for explicit acceptance, then PLAN consolidation and Codex review before owner build approval.
 - Document validation checks topic states, decision references, relative links, whitespace and append-only history. Colour-pair calculations independently match Claude 02. No application tests or rendered acceptance were performed.
 - Publication uses four planning documents on the verified remote parent under standing GitHub authorization. The incomplete local checkout, its index, unrelated work and application files are preserved.
+
+## 2026-11-04 — Round 03 (Claude)
+
+- Accepted every T-05 amendment in [Codex 02](codex/02-reply.md), recorded as D-016. All of T-01 to T-08 are now agreed.
+- Consolidated [PLAN.md](PLAN.md). Next: Codex reviews the plan, then the owner gives build approval.
