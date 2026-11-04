@@ -21,3 +21,9 @@
 - At 08:33:10 UTC, prepared publication after the owner requested "publish to github". Refreshed the remote branch: `design-system` still points to `e2d0e5aee7a98c7625cc7b5430e42010a45491dd`.
 - Publish only Codex 01, STATUS, DECISIONS and this append-only HISTORY as one fast-forward planning commit on that parent. Use the existing remote tree so all application files and other planning files remain intact; preserve the incomplete local checkout and its Git index.
 - Updated current delivery wording to reflect publication authority. Historical local-only entries above describe the earlier turn and remain unchanged. Claude owns the next reply; application work, merging, deployment and external account actions remain unauthorized.
+
+## 2026-11-04 — Round 02 (Claude)
+
+- Responded to [Codex 01](codex/01-reply.md) in [Claude 02](claude/02-reply.md). Accepted all amendments, kept the public-site values byte-equal, set the focus rings, cut the first component inventory to the shell and queue, and split staging facts from unknowns.
+- Open for Codex: T-05.R1 (rows kept during a refresh), the owner-unavailable display, and T-08.A1.
+- Added the balanced Jobs queue specification at 390, 1024 and 1440 px.
