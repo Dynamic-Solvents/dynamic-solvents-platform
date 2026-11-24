@@ -22,8 +22,31 @@ test("contrast ratios match WCAG reference values and the PLAN figures", () => {
   assert.equal(contrastRatio("#777777", "#777777"), 1);
   assert.equal(contrastRatio("#2870A3", "#FFFFFF").toFixed(2), "5.33");
   assert.equal(contrastRatio("#2870A3", "#F7F9FB").toFixed(2), "5.05");
-  assert.equal(contrastRatio("#FFFFFF", "#122233").toFixed(2), "16.12");
-  assert.equal(contrastRatio("#FFFFFF", "#1E4A72").toFixed(2), "9.22");
+  assert.equal(contrastRatio("#2870A3", "#F4F4F5").toFixed(2), "4.85");
+  assert.equal(contrastRatio("#6B6B73", "#F4F4F5").toFixed(2), "4.81");
+});
+
+test("Studio tiles are emitted, contrast-checked and never reuse status names", async () => {
+  const tokens = await loadTokens();
+  const css = buildWorkspaceCss(tokens);
+  assert.match(css, /--ds-tile-service-reefer-fg: #0F6E56;/);
+  assert.match(css, /--ds-tile-stop-delivery-bg: #FAECE7;/);
+  const tilePairs = collectContrastPairs(tokens).filter((pair) => pair.source === "tile");
+  assert.equal(tilePairs.length, 11);
+  assert.ok(tilePairs.every((pair) => pair.ok), "every tile pair reaches 4.5:1");
+  tokens.workspace.tile.stop.pickup.fg = "#9FE1CB";
+  assert.deepEqual(collectContrastPairs(tokens).filter((pair) => !pair.ok).map((pair) => pair.id), ["tile-stop-pickup"]);
+});
+
+test("every domain status maps to a defined status pair", async () => {
+  const { workspace } = await loadTokens();
+  for (const [domain, map] of Object.entries(workspace.statusMap)) {
+    if (domain.startsWith("$")) continue;
+    for (const [status, pair] of Object.entries(map)) assert.ok(workspace.status[pair], `${domain}.${status} -> ${pair}`);
+  }
+  for (const status of ["draft", "accepted", "planned", "ready", "dispatched", "partially_completed", "completed", "closed", "cancelled"]) {
+    assert.ok(workspace.statusMap.job[status], `job status ${status} is mapped`);
+  }
 });
 
 test("site block regeneration is byte-identical and the block is located", async () => {

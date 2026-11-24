@@ -108,6 +108,16 @@ export function workspaceDeclarations(tokens) {
     add(`status-${name}-bg`, v(pair.bg));
   }
 
+  section("Type tiles (service and stop type; never status)");
+  for (const [group, entries] of Object.entries(ws.tile ?? {})) {
+    if (isMeta(group)) continue;
+    for (const [name, pair] of Object.entries(entries)) {
+      if (isMeta(name)) continue;
+      add(`tile-${group}-${name}-fg`, v(pair.fg));
+      add(`tile-${group}-${name}-bg`, v(pair.bg));
+    }
+  }
+
   section("Focus");
   add("focus-width", ws.focus.width);
   for (const tone of ["light", "nav"]) {
@@ -161,6 +171,7 @@ export function buildWorkspaceCss(tokens) {
  * Source: ${TOKENS_PATH} (version ${tokens.version})
  * Build:  npm run tokens:build   Check: npm run check:tokens
  * Scope:  ${sel} only. No route applies this class until slice 3 (PLAN.md).
+ * Look:   Studio (D-018 to D-027). Light mode only; override this group for a dark theme.
  * Font:   "Inter Tight" is the variable face declared in app/body-font.css.
  */
 
@@ -191,13 +202,20 @@ ${sel} :where(time, data, .ds-num) {
   font-variant-numeric: var(${p}font-numeric);
 }
 
+/* Read-only journey canvas dot grid (D-023). */
+${sel} .ds-canvas {
+  background-color: var(${p}color-surface);
+  background-image: radial-gradient(var(${p}color-canvas-dot) 1px, transparent 1px);
+  background-size: var(${p}size-canvas-dot-gap) var(${p}size-canvas-dot-gap);
+}
+
 /* Focus on light surfaces: 2 px action outline, 2 px outside. */
 ${sel} ${focusable}:focus-visible {
   outline: var(${p}focus-width) solid var(${p}focus-light-color);
   outline-offset: var(${p}focus-light-offset);
 }
 
-/* Focus on navy: 2 px white ring, inset 2 px. */
+/* Sidebar items sit flush: the same action ring, inset 2 px. */
 ${sel} [data-ds-tone="nav"] ${focusable}:focus-visible {
   outline-color: var(${p}focus-nav-color);
   outline-offset: var(${p}focus-nav-offset);
@@ -219,12 +237,18 @@ export function contrastRatio(a, b) {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
-/** Every declared pair: explicit list, every state fg/bg and every status pair. */
+/** Every declared pair: explicit list, every status and tile pair, and every state fg/bg. */
 export function collectContrastPairs(tokens) {
   const ws = tokens.workspace;
   const pairs = tokens.contrast.pairs.map((pair) => ({ ...pair, source: "declared" }));
   for (const [name, pair] of Object.entries(ws.status)) {
     if (!isMeta(name)) pairs.push({ id: `status-${name}`, kind: "text", fg: pair.fg, bg: pair.bg, source: "status" });
+  }
+  for (const [group, entries] of Object.entries(ws.tile ?? {})) {
+    if (isMeta(group)) continue;
+    for (const [name, pair] of Object.entries(entries)) {
+      if (!isMeta(name)) pairs.push({ id: `tile-${group}-${name}`, kind: "text", fg: pair.fg, bg: pair.bg, source: "tile" });
+    }
   }
   for (const [role, states] of Object.entries(ws.state)) {
     if (isMeta(role)) continue;
