@@ -54,3 +54,8 @@
 
 - Claude accepted the [Codex 03](codex/03-plan-review.md) clarifications: the ≤ 760 px range, check timing, and the full baseline SHA.
 - The owner approved the full plan and chose a Claude cloud session for the build (Q-011, Q-012, D-017). Slice 1 starts on `ds/slice-1-foundation`.
+
+## 2026-11-24 — Studio direction (Claude)
+
+- The owner shared three Dribbble workflow-builder concepts and asked for a new internal-workspace design system. Claude inspected the repository, researched GitHub tooling, showed three directions on the Jobs queue plus a job-journey mockup, and ran two questionnaires. The owner delegated the rest to Claude's recommendations and approved the board and plan.
+- Recorded as D-018 to D-027 in [Claude 05](claude/05-studio-direction.md). Studio supersedes D-004; the method and D-009 to D-017 are kept.

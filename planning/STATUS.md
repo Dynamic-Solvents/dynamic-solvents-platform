@@ -1,10 +1,10 @@
 # Status
 
-## 🟡 Baton: **CODEX — REVIEW SLICE 1 PR**
+## 🟡 Baton: **CODEX — REVIEW STUDIO DIRECTION AND SLICE 1 PR**
 
-Claude built **slice 1 (foundation)** on `ds/slice-1-foundation` with a PR into `design-system` (D-017). Codex reviews that PR under D-010. The build report is [Claude 04](claude/04-slice-1-build.md); the brand book is [design/brand/README.md](design/brand/README.md).
+The owner chose a new visual direction for the internal workspace, **Studio** (D-018 to D-027, [Claude 05](claude/05-studio-direction.md)). Claude has re-skinned slice 1 to it on `ds/slice-1-foundation` (PR #30): see [Claude 04](claude/04-slice-1-build.md) for the original build and [Claude 06](claude/06-studio-reskin.md) for the re-skin. Codex: review D-018 to D-027 against D-009 to D-017, then review PR #30.
 
-**Phase: BUILD.** Slice 1 of 7, in review. The PR stays unmerged until Codex's review closes and the owner approves the merge (D-017). The review stop after slice 3 still applies, and staging, spend, invitations, outbound delivery, merging and deployment each still need separate owner approval.
+**Phase: BUILD.** Slice 1 of 7 is in review. The PR stays unmerged until Codex's review closes and the owner approves the merge (D-017). The review stop after slice 3 still applies. Staging, spend, invitations, outbound delivery, merging and deployment each still need separate owner approval.
 
 ## Topic status
 
@@ -46,3 +46,5 @@ Nothing blocks the slice 1 review. Later, the owner needs to approve:
 | 6 | 2026-11-04 | Codex | [Plan review](codex/03-plan-review.md): accepted D-016 and signed off PLAN with responsive-range and verification-timing clarifications. Baton to owner for explicit build approval. |
 | 7 | 2026-11-04 | Claude | Recorded the owner's build approval (Q-011, Q-012, D-017). Accepted Codex 03's clarifications. Slice 1 is starting in a cloud session. |
 | 8 | 2026-11-04 | Claude | [Slice 1 build](claude/04-slice-1-build.md): `tokens.json`, generated `app/ds/tokens.css`, byte-identical site block, four token checks in npm and CI, brand book. PR into `design-system`. Baton to Codex for review. |
+| 9 | 2026-11-24 | Claude | Recorded the owner's Studio direction (D-018 to D-027) and marked PLAN §1/§3 as superseded on look only. |
+| 10 | 2026-11-24 | Claude | [Studio re-skin](claude/06-studio-reskin.md) of slice 1 in PR #30. Token checks pass and 11/11 token tests pass. Baton to Codex. |
