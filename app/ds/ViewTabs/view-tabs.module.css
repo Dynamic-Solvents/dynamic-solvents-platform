@@ -1,0 +1,38 @@
+.tabs {
+  display: inline-flex;
+  gap: var(--ds-space-1);
+  padding: 3px;
+  border: 1px solid var(--ds-color-line);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-height: 30px;
+  padding: 0 var(--ds-space-3);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-state-tab-rest-fg);
+  font-size: var(--ds-type-label-size);
+  font-weight: var(--ds-font-weight-medium);
+  text-decoration: none;
+}
+.tab:hover { background: var(--ds-state-tab-hover-bg); color: var(--ds-state-tab-hover-fg); }
+.tab:active { background: var(--ds-state-tab-active-bg); }
+.tab[aria-current="page"] {
+  background: var(--ds-state-tab-selected-bg);
+  color: var(--ds-state-tab-selected-fg);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.count {
+  font-variant-numeric: var(--ds-font-numeric);
+  color: var(--ds-color-muted);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+@media (max-width: 760px) {
+  .tab { min-height: var(--ds-size-touch); }
+}

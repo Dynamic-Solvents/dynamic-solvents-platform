@@ -1,0 +1,67 @@
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-width: 0;
+}
+
+.tile,
+.tag {
+  --tile-fg: var(--ds-tile-stop-other-fg);
+  --tile-bg: var(--ds-tile-stop-other-bg);
+}
+
+.tile {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--tile-bg);
+  color: var(--tile-fg);
+}
+.sm .tile { width: 22px; height: 22px; }
+
+.label {
+  min-width: 0;
+  color: var(--ds-color-body);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px var(--ds-space-2);
+  border-radius: var(--ds-radius-sm);
+  background: var(--tile-bg);
+  color: var(--tile-fg);
+  font-size: var(--ds-type-badge-size);
+  line-height: var(--ds-type-badge-line);
+  font-weight: var(--ds-type-badge-weight);
+  white-space: nowrap;
+}
+
+.tag:not([data-kind]) {
+  --tile-fg: var(--ds-status-neutral-fg);
+  --tile-bg: var(--ds-status-neutral-bg);
+}
+
+[data-kind="service"][data-type="containerised"] { --tile-fg: var(--ds-tile-service-containerised-fg); --tile-bg: var(--ds-tile-service-containerised-bg); }
+[data-kind="service"][data-type="bulk"] { --tile-fg: var(--ds-tile-service-bulk-fg); --tile-bg: var(--ds-tile-service-bulk-bg); }
+[data-kind="service"][data-type="reefer"] { --tile-fg: var(--ds-tile-service-reefer-fg); --tile-bg: var(--ds-tile-service-reefer-bg); }
+[data-kind="service"][data-type="general_road"] { --tile-fg: var(--ds-tile-service-general_road-fg); --tile-bg: var(--ds-tile-service-general_road-bg); }
+[data-kind="stop"][data-type="pickup"] { --tile-fg: var(--ds-tile-stop-pickup-fg); --tile-bg: var(--ds-tile-stop-pickup-bg); }
+[data-kind="stop"][data-type="delivery"] { --tile-fg: var(--ds-tile-stop-delivery-fg); --tile-bg: var(--ds-tile-stop-delivery-bg); }
+[data-kind="stop"][data-type="terminal"] { --tile-fg: var(--ds-tile-stop-terminal-fg); --tile-bg: var(--ds-tile-stop-terminal-bg); }
+[data-kind="stop"][data-type="depot"] { --tile-fg: var(--ds-tile-stop-depot-fg); --tile-bg: var(--ds-tile-stop-depot-bg); }
+[data-kind="stop"][data-type="customer"] { --tile-fg: var(--ds-tile-stop-customer-fg); --tile-bg: var(--ds-tile-stop-customer-bg); }
+[data-kind="stop"][data-type="border"] { --tile-fg: var(--ds-tile-stop-border-fg); --tile-bg: var(--ds-tile-stop-border-bg); }

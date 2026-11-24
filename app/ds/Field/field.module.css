@@ -1,0 +1,85 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.wide { grid-column: 1 / -1; }
+
+.label {
+  color: var(--ds-color-ink);
+  font-size: var(--ds-type-label-size);
+  line-height: var(--ds-type-label-line);
+  font-weight: var(--ds-type-label-weight);
+  padding: 0;
+}
+
+.control {
+  width: 100%;
+  min-height: 36px;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  background: var(--ds-state-field-rest-bg);
+  color: var(--ds-state-field-rest-fg);
+  border: 1px solid var(--ds-state-field-rest-border);
+  border-radius: var(--ds-radius-md);
+  font-size: var(--ds-type-input-size);
+  line-height: var(--ds-type-input-line);
+}
+.control:hover { border-color: var(--ds-state-field-hover-border); }
+.control:disabled {
+  background: var(--ds-state-field-disabled-bg);
+  color: var(--ds-state-field-disabled-fg);
+  border-color: var(--ds-state-field-disabled-border);
+}
+.control[aria-invalid="true"] { border-color: var(--ds-state-field-invalid-border); }
+.control::placeholder { color: var(--ds-color-muted); }
+
+.area { min-height: 96px; resize: vertical; }
+
+.selectWrap { display: block; }
+
+.hint {
+  color: var(--ds-color-muted);
+  font-size: var(--ds-type-meta-size);
+  line-height: var(--ds-type-meta-line);
+}
+
+.error {
+  color: var(--ds-color-err-text);
+  font-size: var(--ds-type-meta-size);
+  line-height: var(--ds-type-meta-line);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.group { gap: var(--ds-space-2); }
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2) var(--ds-space-5);
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  color: var(--ds-color-body);
+  min-height: 32px;
+}
+.option input { width: 16px; height: 16px; accent-color: var(--ds-state-field-selected-indicator); }
+
+@media (max-width: 760px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .control { min-height: var(--ds-size-touch); }
+  .option { min-height: var(--ds-size-touch); }
+}

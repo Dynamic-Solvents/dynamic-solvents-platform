@@ -1,0 +1,76 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  min-height: 36px;
+  padding: 0 var(--ds-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-md);
+  font-size: var(--ds-type-button-size);
+  line-height: var(--ds-type-button-line);
+  font-weight: var(--ds-type-button-weight);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.sm {
+  min-height: 30px;
+  padding: 0 var(--ds-space-3);
+  font-size: var(--ds-type-label-size);
+}
+
+.icon {
+  display: inline-flex;
+  font-size: 16px;
+}
+
+.primary {
+  background: var(--ds-state-button-primary-rest-bg);
+  color: var(--ds-state-button-primary-rest-fg);
+  border-color: var(--ds-state-button-primary-rest-border);
+}
+.primary:hover { background: var(--ds-state-button-primary-hover-bg); border-color: var(--ds-state-button-primary-hover-border); }
+.primary:active { background: var(--ds-state-button-primary-active-bg); border-color: var(--ds-state-button-primary-active-border); }
+
+.secondary {
+  background: var(--ds-state-button-secondary-rest-bg);
+  color: var(--ds-state-button-secondary-rest-fg);
+  border-color: var(--ds-state-button-secondary-rest-border);
+}
+.secondary:hover { background: var(--ds-state-button-secondary-hover-bg); border-color: var(--ds-state-button-secondary-hover-border); }
+.secondary:active { background: var(--ds-state-button-secondary-active-bg); }
+
+.ghost {
+  background: transparent;
+  color: var(--ds-color-body);
+}
+.ghost:hover { background: var(--ds-color-wash); color: var(--ds-color-ink); }
+.ghost:active { background: var(--ds-color-nav-hover); }
+
+.danger {
+  background: var(--ds-status-err-bg);
+  color: var(--ds-status-err-fg);
+  border-color: var(--ds-status-err-bg);
+}
+.danger:hover { border-color: var(--ds-status-err-fg); }
+
+.button:disabled {
+  background: var(--ds-state-button-primary-disabled-bg);
+  color: var(--ds-state-button-primary-disabled-fg);
+  border-color: var(--ds-state-button-secondary-disabled-border);
+  cursor: not-allowed;
+}
+
+.button[data-pending] {
+  cursor: progress;
+}
+
+@media (max-width: 760px) {
+  .button { min-height: var(--ds-size-touch); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}

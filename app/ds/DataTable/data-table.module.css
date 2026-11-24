@@ -1,0 +1,73 @@
+.region { min-width: 0; }
+
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: var(--ds-type-dense-size);
+  line-height: var(--ds-type-dense-line);
+  color: var(--ds-state-row-rest-fg);
+}
+
+.caption {
+  text-align: start;
+  padding: 0 0 var(--ds-space-2);
+  color: var(--ds-color-ink);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.table th {
+  padding: var(--ds-space-2) var(--ds-space-4);
+  background: var(--ds-color-frame);
+  color: var(--ds-color-muted);
+  font-size: var(--ds-type-column-size);
+  line-height: var(--ds-type-column-line);
+  font-weight: var(--ds-type-column-weight);
+  letter-spacing: var(--ds-type-column-tracking);
+  text-align: start;
+}
+
+.table td {
+  padding: var(--ds-space-3) var(--ds-space-4);
+  min-height: var(--ds-size-row-min);
+  border-top: 1px solid var(--ds-state-row-rest-border);
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.table [data-align="end"] { text-align: end; }
+
+@media (max-width: 760px) {
+  .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+  .table thead, .table colgroup { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table tr {
+    padding: var(--ds-space-3) var(--ds-space-4);
+    border-top: 1px solid var(--ds-state-row-rest-border);
+  }
+  .table td {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: var(--ds-space-2);
+    padding: var(--ds-space-1) 0;
+    border: 0;
+    min-height: 0;
+  }
+  .table td::before {
+    content: attr(data-label);
+    color: var(--ds-color-muted);
+    font-size: var(--ds-type-meta-size);
+    line-height: var(--ds-type-dense-line);
+  }
+  .table td[data-label=""] { grid-template-columns: minmax(0, 1fr); }
+  .table td[data-label=""]::before { display: none; }
+  .table [data-align="end"] { text-align: start; }
+}

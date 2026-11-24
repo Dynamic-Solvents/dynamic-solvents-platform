@@ -1,0 +1,31 @@
+.pill {
+  --pill-fg: var(--ds-status-neutral-fg);
+  --pill-bg: var(--ds-status-neutral-bg);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 2px var(--ds-space-2);
+  border-radius: var(--ds-radius-pill);
+  background: var(--pill-bg);
+  color: var(--pill-fg);
+  font-size: var(--ds-type-badge-size);
+  line-height: var(--ds-type-badge-line);
+  font-weight: var(--ds-type-badge-weight);
+  white-space: nowrap;
+}
+
+.dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--ds-radius-pill);
+  background: currentColor;
+}
+
+.pill[data-tone="accepted"] { --pill-fg: var(--ds-status-accepted-fg); --pill-bg: var(--ds-status-accepted-bg); }
+.pill[data-tone="warn"] { --pill-fg: var(--ds-status-warn-fg); --pill-bg: var(--ds-status-warn-bg); }
+.pill[data-tone="info"] { --pill-fg: var(--ds-status-info-fg); --pill-bg: var(--ds-status-info-bg); }
+.pill[data-tone="progress"] { --pill-fg: var(--ds-status-progress-fg); --pill-bg: var(--ds-status-progress-bg); }
+.pill[data-tone="ok"] { --pill-fg: var(--ds-status-ok-fg); --pill-bg: var(--ds-status-ok-bg); }
+.pill[data-tone="err"] { --pill-fg: var(--ds-status-err-fg); --pill-bg: var(--ds-status-err-bg); }

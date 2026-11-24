@@ -1,0 +1,26 @@
+.pagination {
+  display: inline-grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  gap: var(--ds-space-4);
+  font-size: var(--ds-type-label-size);
+}
+
+.position {
+  color: var(--ds-color-muted);
+  font-variant-numeric: var(--ds-font-numeric);
+}
+
+@media (max-width: 760px) {
+  .pagination {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .prev, .next {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--ds-size-touch);
+  }
+  .next { justify-self: end; }
+}

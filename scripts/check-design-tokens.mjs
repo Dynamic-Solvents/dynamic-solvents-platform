@@ -10,7 +10,7 @@ import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildOutputs } from "./build-tokens.mjs";
 import {
-  DS_DIR, SITE_BASELINE_PATH, SITE_CSS_PATH, WORKSPACE_CSS_PATH,
+  SITE_BASELINE_PATH, SITE_CSS_PATH, STATUS_MAP_PATH, TOKEN_ONLY_DIRS, WORKSPACE_CSS_PATH,
   allSiteDeclarations, collectContrastPairs, findRawColours, readSiteBlock, siteDeclarations, stateCoverageProblems,
 } from "./design-tokens-lib.mjs";
 
@@ -28,13 +28,15 @@ function diffPairs(label, actual, expected) {
 }
 
 export async function checkFresh() {
-  const { workspaceCss, siteCss, siteCssBefore } = await buildOutputs();
-  let current = null;
-  try { current = await readFile(at(WORKSPACE_CSS_PATH), "utf8"); } catch { /* missing */ }
+  const { workspaceCss, statusMapTs, siteCss, siteCssBefore } = await buildOutputs();
   const problems = [];
-  if (current !== workspaceCss) problems.push(`${WORKSPACE_CSS_PATH} is ${current === null ? "missing" : "stale"}; run npm run tokens:build`);
+  for (const [path, expected] of [[WORKSPACE_CSS_PATH, workspaceCss], [STATUS_MAP_PATH, statusMapTs]]) {
+    let current = null;
+    try { current = await readFile(at(path), "utf8"); } catch { /* missing */ }
+    if (current !== expected) problems.push(`${path} is ${current === null ? "missing" : "stale"}; run npm run tokens:build`);
+  }
   if (siteCss !== siteCssBefore) problems.push(`${SITE_CSS_PATH} site block differs from tokens.json; run npm run tokens:build`);
-  return { name: "fresh", problems, info: [`compared ${WORKSPACE_CSS_PATH} and the ${SITE_CSS_PATH} site block with a fresh build from tokens.json`] };
+  return { name: "fresh", problems, info: [`compared ${WORKSPACE_CSS_PATH}, ${STATUS_MAP_PATH} and the ${SITE_CSS_PATH} site block with a fresh build from tokens.json`] };
 }
 
 export async function checkSite() {
@@ -67,12 +69,15 @@ async function listFiles(dir) {
 
 export async function checkNoHex() {
   const generated = at(WORKSPACE_CSS_PATH);
-  const files = (await listFiles(at(DS_DIR))).filter((file) => file !== generated);
+  const files = [];
+  for (const dir of TOKEN_ONLY_DIRS) {
+    try { files.push(...(await listFiles(at(dir))).filter((file) => file !== generated)); } catch { /* folder not created yet */ }
+  }
   const problems = [];
   for (const file of files) {
     for (const hit of findRawColours(await readFile(file, "utf8"))) problems.push(`${relative(root, file)}:${hit.line} raw colour ${hit.match}`);
   }
-  return { name: "nohex", problems, info: [`scanned ${files.length} file(s) in ${DS_DIR}; ${WORKSPACE_CSS_PATH} is generated and covered by the fresh check`] };
+  return { name: "nohex", problems, info: [`scanned ${files.length} file(s) in ${TOKEN_ONLY_DIRS.join(" and ")}; ${WORKSPACE_CSS_PATH} is generated and covered by the fresh check`] };
 }
 
 const CHECKS = { fresh: checkFresh, site: checkSite, contrast: checkContrast, nohex: checkNoHex };

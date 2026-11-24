@@ -7,6 +7,9 @@ export const SITE_BASELINE_PATH = "planning/design/brand/site-baseline.json";
 export const WORKSPACE_CSS_PATH = "app/ds/tokens.css";
 export const SITE_CSS_PATH = "app/public-site.css";
 export const DS_DIR = "app/ds";
+export const STATUS_MAP_PATH = "app/ds/status-map.ts";
+/** Folders whose source must use tokens only (no raw colours). */
+export const TOKEN_ONLY_DIRS = ["app/ds", "app/design"];
 
 export const STATES = ["rest", "hover", "active", "selected", "focus", "disabled", "invalid", "pending"];
 const COLOR_PROPS = ["bg", "fg", "border", "indicator"];
@@ -219,6 +222,40 @@ ${sel} ${focusable}:focus-visible {
 ${sel} [data-ds-tone="nav"] ${focusable}:focus-visible {
   outline-color: var(${p}focus-nav-color);
   outline-offset: var(${p}focus-nav-offset);
+}
+`;
+}
+
+/** Typed domain-status → status-pair map for components (D-021). Labels never live here. */
+export function buildStatusMapTs(tokens) {
+  const ws = tokens.workspace;
+  const tones = Object.keys(ws.status).filter((name) => !isMeta(name));
+  const domains = Object.entries(ws.statusMap).filter(([name]) => !isMeta(name));
+  for (const [domain, map] of domains) {
+    for (const [status, tone] of Object.entries(map)) {
+      if (!tones.includes(tone)) throw new Error(`statusMap.${domain}.${status} uses unknown status pair "${tone}"`);
+    }
+  }
+  const body = domains
+    .map(([domain, map]) => `  ${domain}: {\n${Object.entries(map).map(([status, tone]) => `    ${status}: "${tone}",`).join("\n")}\n  },`)
+    .join("\n");
+  return `// GENERATED FILE. Do not edit.
+// Source: ${TOKENS_PATH} (workspace.statusMap, version ${tokens.version})
+// Build:  npm run tokens:build   Check: npm run check:tokens
+
+export const STATUS_TONES = [${tones.map((tone) => `"${tone}"`).join(", ")}] as const;
+export type StatusTone = (typeof STATUS_TONES)[number];
+
+export const STATUS_MAP = {
+${body}
+} as const satisfies Record<string, Record<string, StatusTone>>;
+
+export type StatusDomain = keyof typeof STATUS_MAP;
+
+/** The pill tone for a domain status. Unknown statuses fall back to neutral and still show their raw label. */
+export function statusTone(domain: StatusDomain, status: string): StatusTone {
+  const map: Record<string, StatusTone> = STATUS_MAP[domain];
+  return map[status] ?? "neutral";
 }
 `;
 }
