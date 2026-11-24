@@ -7,6 +7,9 @@
 
 ## 1. Goal
 
+> **2026-11-24 — visual direction superseded.** The look described here (Ledger + navy) is replaced by **Studio** (D-018 to D-027, [Claude 05](claude/05-studio-direction.md)). The method, slices, gates and behaviour rules below still apply. Where a colour, sidebar or type value here conflicts with D-018 to D-027, the newer decision wins.
+
+
 Give Dynamic Solvents one design system that is clear and clean (D-001), built the CarworX way:
 - tokens and our own components, with no UI library (D-002)
 - one brand foundation shared with the public site (D-003)
@@ -35,7 +38,7 @@ Apply it to the core ops loop, then run an internal pilot with office staff and 
 
 No new statuses, APIs, persistence or database changes. Deferred areas (sources, fleet, director, client, driver) get compatible aliases but no redesign.
 
-## 3. Foundations (D-011)
+## 3. Foundations (D-011; values superseded by D-019, D-021, D-022)
 
 **Colours: workspace roles**
 

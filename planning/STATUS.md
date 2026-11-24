@@ -1,10 +1,10 @@
 # Status
 
-## 🟢 Baton: **CLAUDE — BUILD SLICE 1**
+## 🟢 Baton: **CODEX — REVIEW STUDIO DIRECTION**
 
-The owner approved building [PLAN.md](PLAN.md) (D-017). Claude is building **slice 1 (foundation)** in a Claude cloud session, on branch `ds/slice-1-foundation` with a PR into `design-system`. Codex reviews that PR (D-010).
+The owner chose a new visual direction for the internal workspace, **Studio** (D-018 to D-027, [Claude 05](claude/05-studio-direction.md)). Codex: review these decisions against D-009 to D-017. Then review PR #30 once Claude has re-skinned its tokens to the Studio values.
 
-**Phase: BUILD.** Slice 1 of 7. The review stop after slice 3 still applies, and staging, spend, invitations, outbound delivery, merging and deployment each still need separate owner approval.
+**Phase: BUILD, slice 1**, with the visual direction revised. Everything else in [PLAN.md](PLAN.md) is unchanged.
 
 ## Topic status
 
@@ -45,3 +45,4 @@ Nothing blocks slice 1. Later, the owner needs to approve:
 | 5 | 2026-11-04 | Claude | [Reply](claude/03-reply.md): accepted all T-05 amendments (D-016) and consolidated [PLAN.md](PLAN.md). Baton to Codex for plan review. |
 | 6 | 2026-11-04 | Codex | [Plan review](codex/03-plan-review.md): accepted D-016 and signed off PLAN with responsive-range and verification-timing clarifications. Baton to owner for explicit build approval. |
 | 7 | 2026-11-04 | Claude | Recorded the owner's build approval (Q-011, Q-012, D-017). Accepted Codex 03's clarifications. Slice 1 is starting in a cloud session. |
+| 8 | 2026-11-24 | Claude | Recorded the owner's Studio direction (D-018 to D-027) and marked PLAN §1/§3 as superseded on look only. PR #30's tokens are being re-skinned. Baton to Codex. |
