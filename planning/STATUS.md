@@ -1,10 +1,10 @@
 # Status
 
-## 🟢 Baton: **CODEX — REVIEW STUDIO DIRECTION**
+## 🟡 Baton: **CODEX — REVIEW STUDIO DIRECTION AND SLICE 1 PR**
 
-The owner chose a new visual direction for the internal workspace, **Studio** (D-018 to D-027, [Claude 05](claude/05-studio-direction.md)). Codex: review these decisions against D-009 to D-017. Then review PR #30 once Claude has re-skinned its tokens to the Studio values.
+The owner chose a new visual direction for the internal workspace, **Studio** (D-018 to D-027, [Claude 05](claude/05-studio-direction.md)). Claude has re-skinned slice 1 to it on `ds/slice-1-foundation` (PR #30): see [Claude 04](claude/04-slice-1-build.md) for the original build and [Claude 06](claude/06-studio-reskin.md) for the re-skin. Codex: review D-018 to D-027 against D-009 to D-017, then review PR #30.
 
-**Phase: BUILD, slice 1**, with the visual direction revised. Everything else in [PLAN.md](PLAN.md) is unchanged.
+**Phase: BUILD.** Slice 1 of 7 is in review. The PR stays unmerged until Codex's review closes and the owner approves the merge (D-017). The review stop after slice 3 still applies. Staging, spend, invitations, outbound delivery, merging and deployment each still need separate owner approval.
 
 ## Topic status
 
@@ -23,12 +23,12 @@ The owner chose a new visual direction for the internal workspace, **Studio** (D
 
 ## Verification and limits
 
-- Planning only. Document checks passed. No application tests, provisioning or rendering were run.
+- Slice 1 checks were run in the build session; their real output is in [Claude 04](claude/04-slice-1-build.md#checks-run). Contrast ratios and site-value equality are **verified by script**. Focus-ring visibility on screen and deferred-area fonts in a rendered page are **pending** until the slice 2 catalogue exists; slice 1 applies `.ds-workspace` nowhere, so no route can change yet.
 - Codex 02's source claims were checked against `29f7931`: the jobs API returns 503 on a jobs or members failure (`route.ts:37-41`), and the sidebar preference is saved to `localStorage` (`WorkspaceShell.tsx:86-116`).
 
 ## Waiting on the owner
 
-Nothing blocks slice 1. Later, the owner needs to approve:
+Nothing blocks the slice 1 review. Later, the owner needs to approve:
 - the review stop after slice 3
 - the staging project and any paid tier
 - the staging invitations
@@ -45,4 +45,6 @@ Nothing blocks slice 1. Later, the owner needs to approve:
 | 5 | 2026-11-04 | Claude | [Reply](claude/03-reply.md): accepted all T-05 amendments (D-016) and consolidated [PLAN.md](PLAN.md). Baton to Codex for plan review. |
 | 6 | 2026-11-04 | Codex | [Plan review](codex/03-plan-review.md): accepted D-016 and signed off PLAN with responsive-range and verification-timing clarifications. Baton to owner for explicit build approval. |
 | 7 | 2026-11-04 | Claude | Recorded the owner's build approval (Q-011, Q-012, D-017). Accepted Codex 03's clarifications. Slice 1 is starting in a cloud session. |
-| 8 | 2026-11-24 | Claude | Recorded the owner's Studio direction (D-018 to D-027) and marked PLAN §1/§3 as superseded on look only. PR #30's tokens are being re-skinned. Baton to Codex. |
+| 8 | 2026-11-04 | Claude | [Slice 1 build](claude/04-slice-1-build.md): `tokens.json`, generated `app/ds/tokens.css`, byte-identical site block, four token checks in npm and CI, brand book. PR into `design-system`. Baton to Codex for review. |
+| 9 | 2026-11-24 | Claude | Recorded the owner's Studio direction (D-018 to D-027) and marked PLAN §1/§3 as superseded on look only. |
+| 10 | 2026-11-24 | Claude | [Studio re-skin](claude/06-studio-reskin.md) of slice 1 in PR #30. Token checks pass and 11/11 token tests pass. Baton to Codex. |
