@@ -13,6 +13,14 @@ const jobId = "22222222-2222-4222-8222-222222222222";
 const documentId = "33333333-3333-4333-8333-333333333333";
 const otherClientId = "44444444-4444-4444-8444-444444444444";
 
+// Diagnostics for the 390 px no-horizontal-scroll requirement (planning/PLAN.md §4): names the elements wider than the viewport.
+async function horizontalOverflow(page: Page) {
+  return JSON.stringify(await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth,
+    elements: [...document.querySelectorAll("body *")].filter(element => element.getBoundingClientRect().right > innerWidth + 0.5).map(element => ({
+      tag: element.tagName, className: String((element as HTMLElement).className ?? ""), right: Math.round(element.getBoundingClientRect().right),
+      width: Math.round(element.getBoundingClientRect().width), text: (element.textContent ?? "").trim().slice(0, 60) })).slice(-12) })));
+}
+
 test("client requests and handovers confirm durable receipts, retain frozen retries and respect client scope", async () => {
   const output = await mkdtemp(join(tmpdir(), "ds-client-workflow-browser-"));
   const browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ?? (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined) });
@@ -77,7 +85,7 @@ test("client requests and handovers confirm durable receipts, retain frozen retr
     await page.getByText("Request submitted for operations review.").waitFor();
     assert.notEqual(requestAttempts[3].key, requestAttempts[2].key);
     assert.notEqual(requestAttempts[4].key, requestAttempts[3].key, "only explicit editing after known rejection creates a new key");
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, await horizontalOverflow(page));
     await page.close();
 
     const handover = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -123,7 +131,7 @@ test("client requests and handovers confirm durable receipts, retain frozen retr
     await handover.getByRole("button", { name: "Retry loading", exact: true }).click();
     await handover.waitForFunction(() => [...document.querySelectorAll("label")].find(label => label.textContent?.startsWith("Client file name"))?.querySelector("input")?.disabled === false);
     assert.equal(await handover.getByLabel("Client file name").isEnabled(), true);
-    assert.equal(await handover.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    assert.equal(await handover.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, await horizontalOverflow(handover));
     await handover.close();
 
     const settings = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -163,8 +171,7 @@ test("client requests and handovers confirm durable receipts, retain frozen retr
     assert.equal(await settings.evaluate(key => localStorage.getItem(key), preferenceKey), "true");
     await mount(settings, "?view=settings&section=preferences");
     assert.equal(await settings.getByLabel("Collapsed — show icons").isChecked(), true);
-    assert.equal(await settings.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true,
-      JSON.stringify(await settings.evaluate(() => [...document.querySelectorAll("*")].filter(element => element.getBoundingClientRect().right > innerWidth).map(element => ({ tag: element.tagName, className: element.className, right: element.getBoundingClientRect().right })).slice(0, 12))));
+    assert.equal(await settings.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, await horizontalOverflow(settings));
     await settings.close();
   } finally { await browser.close(); await rm(output, { recursive: true, force: true }); }
 });
