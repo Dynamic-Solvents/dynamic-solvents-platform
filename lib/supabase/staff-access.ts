@@ -1,4 +1,4 @@
-import { ASSIGNABLE_STAFF_ROLES, type AssignableStaffRole } from "../domain/roles";
+import { isStaffRole, type AssignableStaffRole } from "../domain/roles";
 
 export type StaffRole = AssignableStaffRole;
 export type StaffAction =
@@ -8,7 +8,7 @@ export type StaffAction =
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export function canChangeStaffRole(role: unknown): role is StaffRole {
-  return ASSIGNABLE_STAFF_ROLES.some((candidate) => candidate === role);
+  return isStaffRole(role);
 }
 
 export function parseStaffAction(value: unknown): StaffAction | null {

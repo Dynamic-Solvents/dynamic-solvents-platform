@@ -1,3 +1,4 @@
+import { isPortalAdminRole } from "../../../lib/supabase/admin-access";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createSupabaseAdminClient } from "../../../lib/supabase/admin";
@@ -9,7 +10,7 @@ function reportTime() { return Date.now(); }
 
 export default async function DirectorPage() {
   const actor = await requireStaffMembership();
-  if (!["administrator","director_manager","portal_admin"].includes(actor.membership.role)) redirect("/operations");
+  if (!isPortalAdminRole(actor.membership.role)) redirect("/operations");
   const admin = createSupabaseAdminClient(); const org = actor.membership.organization_id;
   const [jobs, movements, access, reports, absences, fleet] = await Promise.all([
     admin.from("operations_jobs").select("id,job_number,status").eq("organization_id", org).limit(1000),

@@ -104,7 +104,7 @@ async function currentMemberEmail(client: WorkerClient, item: Item): Promise<str
   if (!validId(item.recipient_membership_id) || !validId(item.organization_id)) throw new Error("invalid claim");
   const membership = await client.from("organization_memberships").select("user_id,is_active,role")
     .eq("id", item.recipient_membership_id).eq("organization_id", item.organization_id).maybeSingle();
-  const allowedRoles = ["administrator", "portal_admin", "director_manager", "operations_controller", "coordinator", "staff"];
+  const allowedRoles = ["admin", "director", "ops_controller", "staff"];
   if (membership.error || !membership.data?.is_active || !validId(membership.data.user_id) ||
       !allowedRoles.includes(membership.data.role)) throw new Error("recipient unavailable");
   const user = await client.auth.admin.getUserById(membership.data.user_id);

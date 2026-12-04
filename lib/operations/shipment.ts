@@ -22,7 +22,7 @@ const readinessCommon = [
   "escalationPolicyId",
 ] as const;
 
-const managerialRoles: readonly UserRole[] = ["administrator", "director_manager"];
+const managerialRoles: readonly UserRole[] = ["admin", "director"];
 
 export interface CreateShipmentInput {
   readonly id: string;

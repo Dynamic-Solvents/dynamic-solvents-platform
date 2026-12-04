@@ -32,7 +32,7 @@ create temp table wp0a_fixture (
  client_a uuid default gen_random_uuid(), client_b uuid default gen_random_uuid(),
  job_a uuid default gen_random_uuid(), job_b uuid default gen_random_uuid(),
  doc_a uuid default gen_random_uuid(), doc_b uuid default gen_random_uuid(),
- share_a uuid, share_b uuid
+ share_a uuid, share_b uuid, share_c uuid
 );
 insert into wp0a_fixture default values;
 grant select, update on wp0a_fixture to authenticated;
@@ -49,8 +49,9 @@ select backup,org,backup_user,'staff'::public.portal_role,'Synthetic backup' fro
 insert into public.client_organizations(id,operator_organization_id,display_name)
 select client_a,org,'Synthetic client A' from wp0a_fixture union all
 select client_b,org,'Synthetic client B' from wp0a_fixture;
-insert into public.client_memberships(operator_organization_id,client_organization_id,user_id)
-select org,client_a,user_a from wp0a_fixture union all select org,client_b,user_b from wp0a_fixture;
+insert into public.client_memberships(operator_organization_id,client_organization_id,user_id,role)
+select org,client_a,user_a,'client_admin'::public.client_membership_role from wp0a_fixture union all
+select org,client_b,user_b,'client_viewer'::public.client_membership_role from wp0a_fixture;
 insert into public.operations_jobs(id,organization_id,job_number,client_name,service_type,direction,status,
   cargo_summary,primary_owner_membership_id,backup_owner_membership_id,client_organization_id)
 select job_a,org,'WP0A-A','Synthetic A','bulk','domestic','accepted','Synthetic cargo',staff,backup,client_a from wp0a_fixture union all
@@ -63,6 +64,9 @@ select doc_b,org,'upload'::public.document_source,'verified'::public.document_st
   'clean'::public.document_scan_status,'wp0a-b','wp0a/b','synthetic-b.pdf','application/pdf',1,repeat('b',64),now(),staff,now() from wp0a_fixture;
 insert into public.operations_job_documents(organization_id,job_id,document_id,linked_by)
 select org,job_a,doc_a,staff from wp0a_fixture union all select org,job_b,doc_b,staff from wp0a_fixture;
+
+insert into public.operations_job_documents(organization_id,job_id,document_id,linked_by)
+select org,job_b,doc_a,staff from wp0a_fixture;
 
 set local role authenticated;
 select set_config('request.jwt.claim.sub',staff_user::text,true) from wp0a_fixture;
@@ -91,6 +95,9 @@ end $$;
 
 select set_config('request.jwt.claim.sub',staff_user::text,true) from wp0a_fixture;
 select public.command_client_publication(staff,'revoke_share',jsonb_build_object('jobId',job_a,'shareId',share_a)) from wp0a_fixture;
+update wp0a_fixture set share_c=public.command_client_publication(staff,'share',
+  jsonb_build_object('jobId',job_b,'documentId',doc_a,'displayName','Synthetic second share'));
+select public.command_client_publication(staff,'link_job',jsonb_build_object('jobId',job_b,'clientId',client_a)) from wp0a_fixture;
 select public.command_client_publication(staff,'link_job',jsonb_build_object('jobId',job_b,'clientId',client_a)) from wp0a_fixture;
 select set_config('request.jwt.claim.sub',user_a::text,true) from wp0a_fixture;
 do $$ begin
@@ -116,6 +123,14 @@ do $$ begin
         and a.entity_id=f.share_a and a.event_type='client.revoke_share') <> 1 then
     raise exception 'Missing share/revoke audit evidence';
   end if;
+  if (select array_agg(a.entity_id order by a.entity_id)
+      from public.audit_events a cross join wp0a_fixture f
+      where a.event_type='client.revoke_share_on_relink' and a.actor_membership_id=f.staff
+        and a.before_state->>'client_organization_id'=f.client_b::text
+        and a.after_state->>'relinked_to_client_organization_id'=f.client_a::text
+        and a.after_state->>'revoked_at' is not null)
+     is distinct from (select array(select id from unnest(array[share_b,share_c]) id order by id) from wp0a_fixture)
+  then raise exception 'Relink did not write exactly one audit row per revoked share'; end if;
 end $$;
 `;
 

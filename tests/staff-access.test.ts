@@ -13,5 +13,6 @@ test("staff access commands reject unsupported roles and malformed targets", () 
 
 test("legacy roles cannot be changed through the staff access screen", () => {
   assert.equal(canChangeStaffRole("administrator"), false);
-  assert.equal(canChangeStaffRole("portal_admin"), true);
+  assert.equal(canChangeStaffRole("portal_admin"), false);
+  assert.equal(canChangeStaffRole("admin"), true);
 });

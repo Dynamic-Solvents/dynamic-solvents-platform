@@ -107,7 +107,7 @@ begin
   values (org_id, 'Ready Contract', 'ready-contract-' || replace(org_id::text, '-', ''));
   insert into public.organization_memberships (id, organization_id, user_id, role, display_name)
   values
-    (actor_id, org_id, actor_user_id, 'operations_controller', 'Actor'),
+    (actor_id, org_id, actor_user_id, 'ops_controller', 'Actor'),
     (primary_id, org_id, primary_user_id, 'coordinator', 'Primary'),
     (backup_id, org_id, backup_user_id, 'coordinator', 'Backup');
   insert into public.source_documents (

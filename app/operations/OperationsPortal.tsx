@@ -9,7 +9,7 @@ import styles from "./operations.module.css";
 import { ExecutionPanel } from "./ExecutionPanel";
 import { OperationsDocumentsPanel } from "./OperationsDocumentsPanel";
 import { ClientOperationsPanel } from "./ClientOperationsPanel";
-import { StaffAccessPanel } from "./StaffAccessPanel";
+import { isPortalAdminRole } from "../../lib/supabase/admin-access";
 
 type Props = { displayName: string; email: string; role: string };
 type Member = { id: string; display_name: string; role: string };
@@ -23,7 +23,7 @@ const NEXT_ACTION: Record<string, { action: string; label: string }> = {
 };
 
 export function OperationsPortal({ displayName, email, role }: Props) {
-  const isAdmin = ["administrator", "portal_admin", "director_manager"].includes(role);
+  const isAdmin = isPortalAdminRole(role);
   const [jobs, setJobs] = useState<Job[]>([]); const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true); const [message, setMessage] = useState(""); const [showCreate, setShowCreate] = useState(false);
   const load = useCallback(async () => {
@@ -63,13 +63,13 @@ export function OperationsPortal({ displayName, email, role }: Props) {
     await load();
   }
   return <main className={styles.appShell}>
-    <aside className={styles.sidebar}><Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" /><nav aria-label="Operations navigation"><span>Action board</span><Link href="/operations/sources">Source reports</Link><Link href="/operations/fleet">Fleet visibility</Link><Link href="/operations/notifications">Critical alerts</Link>{canReadEnquiryInbox(role) && <Link href="/operations/enquiries">Enquiry inbox</Link>}{isAdmin && <Link href="/operations/careers">Careers administration</Link>}{isAdmin && <a href="#staff-access">Staff access</a>}</nav><div className={styles.sidebarStatus}><span><i /> Secure session</span><small>Staff access verified</small></div><form action="/api/auth/logout" method="post"><button className={styles.exitButton} type="submit"><SignOut /> Logout</button></form></aside>
+    <aside className={styles.sidebar}><Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" /><nav aria-label="Operations navigation"><span>Action board</span><Link href="/operations/sources">Source reports</Link><Link href="/operations/fleet">Fleet visibility</Link><Link href="/operations/notifications">Critical alerts</Link>{canReadEnquiryInbox(role) && <Link href="/operations/enquiries">Enquiry inbox</Link>}{isAdmin && <Link href="/operations/careers">Careers administration</Link>}{role === "admin" && <Link href="/operations/people">People &amp; access</Link>}</nav><div className={styles.sidebarStatus}><span><i /> Secure session</span><small>Staff access verified</small></div><form action="/api/auth/logout" method="post"><button className={styles.exitButton} type="submit"><SignOut /> Logout</button></form></aside>
     <section className={styles.workspace}><header className={styles.topbar}><div><p>Private operations</p><strong>Action board</strong></div><div className={styles.topActions}><span className={styles.roleSelect}><UserCircle /> {displayName}</span></div></header>
       <div className={styles.content}><section className={styles.pageHeading}><div><p className={styles.kicker}>Operational control</p><h1>Jobs and movements</h1><p>Signed in as {email}. Changes are recorded against your staff identity.</p></div><button className={styles.newButton} type="button" onClick={() => setShowCreate((value) => !value)}><Plus /> New job</button></section>
         {showCreate && <CreateJobForm members={members} onCreated={async () => { setShowCreate(false); await load(); }} />}{message && <p className={styles.statusMessage} role="status">{message}</p>}
         <section className={styles.sectionBlock}><div className={styles.sectionTitle}><div><p className={styles.kicker}>Live records</p><h2>Operations queue</h2></div><button type="button" onClick={() => void load()}><ArrowClockwise /> Refresh</button></div>
           {loading ? <p>Loading jobs…</p> : jobs.length === 0 ? <div className={styles.reviewNotice}><ShieldCheck /><div><strong>No active jobs</strong><p>Create the first job from a confirmed client instruction.</p></div></div> : <div className={styles.jobGrid}>{jobs.map((job) => <JobCard key={job.id} job={job} members={members} onCommand={() => void command(job)} onMovementCommand={(movement, action) => void movementCommand(job, movement, action)} onChanged={load} />)}</div>}
-        </section><OperationsDocumentsPanel jobs={jobs}/><ExecutionPanel jobs={jobs} members={members} onChanged={load}/><ClientOperationsPanel jobs={jobs} isDirector={isAdmin}/>{isAdmin && <StaffAccessPanel />}<p><Link href="/">Return to the public website</Link></p>
+        </section><OperationsDocumentsPanel jobs={jobs}/><ExecutionPanel jobs={jobs} members={members} onChanged={load}/><ClientOperationsPanel jobs={jobs} isDirector={isAdmin}/><p><Link href="/">Return to the public website</Link></p>
       </div></section>
   </main>;
 }

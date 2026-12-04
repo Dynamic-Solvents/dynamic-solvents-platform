@@ -1,10 +1,11 @@
+import { isPortalAdminRole } from "../../../../lib/supabase/admin-access";
 import { NextResponse } from "next/server";
 import { createSupabaseAdminClient } from "../../../../lib/supabase/admin";
 import { getStaffMembership } from "../../../../lib/supabase/auth";
 
 export async function GET() {
   const actor = await getStaffMembership();
-  if (!actor || !["administrator","director_manager","portal_admin"].includes(actor.membership.role))
+  if (!actor || !isPortalAdminRole(actor.membership.role))
     return NextResponse.json({ error: "Director access required." }, { status: 403 });
   const admin = createSupabaseAdminClient();
   const org = actor.membership.organization_id;

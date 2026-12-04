@@ -39,10 +39,10 @@ test("staff invitations are administrator-only, generic, MFA-protected, and audi
     readFile(new URL("app/api/staff/invitations/route.ts", root), "utf8"),
     readFile(new URL("lib/supabase/auth.ts", root), "utf8"),
     readFile(new URL("lib/supabase/admin-access.ts", root), "utf8"),
-    readFile(new URL("supabase/migrations/20260923030000_staff_access_management.sql", root), "utf8"),
+    readFile(new URL("supabase/migrations/20261204181900_d034_portal_roles.sql", root), "utf8"),
   ]);
 
-  assert.match(route, /requirePortalAdmin/);
+  assert.match(route, /requirePeopleAdmin/);
   assert.match(route, /headers\.get\(["']origin["']\)/);
   assert.match(route, /generateLink/);
   assert.match(route, /grant_staff_membership/);

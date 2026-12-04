@@ -21,17 +21,17 @@ test("post-auth redirects are limited to canonical allowlisted same-origin paths
 });
 
 test("staff invitation authorization requires an allowed administrator role and AAL2", () => {
-  assert.equal(canInviteStaff("portal_admin", "aal2"), true);
-  assert.equal(canInviteStaff("administrator", "aal2"), true);
-  assert.equal(canInviteStaff("portal_admin", "aal1"), false);
+  assert.equal(canInviteStaff("admin", "aal2"), true);
+  assert.equal(canInviteStaff("director", "aal2"), false);
+  assert.equal(canInviteStaff("admin", "aal1"), false);
   assert.equal(canInviteStaff("staff", "aal2"), false);
   assert.equal(canInviteStaff("driver", "aal2"), false);
 });
 
 test("invitation input is normalised and constrained to staff roles", () => {
-  assert.deepEqual(parseInvitation({ email: " Admin@Example.COM ", role: "portal_admin" }), {
+  assert.deepEqual(parseInvitation({ email: " Admin@Example.COM ", role: "admin" }), {
     email: "admin@example.com",
-    role: "portal_admin",
+    role: "admin",
   });
   assert.deepEqual(parseInvitation({ email: "staff@example.com", role: "staff" }), {
     email: "staff@example.com",

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { SHIPMENT_STATUSES } from "../lib/domain/generated";
-import { CLIENT_ROLES, D034_ROLE_DISPLAY_NAMES, LEGACY_PORTAL_ROLE_MAP, LEGACY_SHIPMENT_STATUS_MAP, ROLE_DISPLAY_NAMES, STAFF_ROLES } from "../lib/domain/roles";
+import { CLIENT_ROLES, D034_ROLE_DISPLAY_NAMES, ROLE_DISPLAY_NAMES, STAFF_ROLES } from "../lib/domain/roles";
 import { privateBody, privateJson, rpcFailure } from "../lib/operations/driver-http";
 import { parseAddMovement, parseMovementAction } from "../lib/operations/movement-input";
 import { createShipment, transitionShipment } from "../lib/operations/shipment";
@@ -11,23 +11,15 @@ import { parseStaffAction } from "../lib/supabase/staff-access";
 const uuid = "10000000-0000-4000-8000-000000000001";
 const at = "2026-01-01T12:00:00.000Z";
 
-test("every persisted role is labelled and legacy aliases resolve to real values", () => {
+test("every persisted role is canonical and labelled", () => {
   assert.deepEqual(Object.keys(ROLE_DISPLAY_NAMES).sort(), [...STAFF_ROLES, ...CLIENT_ROLES].sort());
   assert.ok(Object.values(ROLE_DISPLAY_NAMES).every((label) => label.trim().length > 0));
   assert.deepEqual(STAFF_ROLES.filter((role) => CLIENT_ROLES.some((clientRole) => String(clientRole) === role)), []);
   assert.deepEqual(Object.values(D034_ROLE_DISPLAY_NAMES), [
     "Admin", "Director", "Ops controller", "Staff", "Driver", "Client admin", "Client viewer",
   ]);
-  assert.equal(ROLE_DISPLAY_NAMES.administrator, "Admin");
-  assert.equal(ROLE_DISPLAY_NAMES.portal_admin, "Admin");
-  assert.equal(ROLE_DISPLAY_NAMES.director_manager, "Director");
-  assert.equal(ROLE_DISPLAY_NAMES.operations_controller, "Ops controller");
-  assert.equal(ROLE_DISPLAY_NAMES.coordinator, "Staff");
-  assert.equal(ROLE_DISPLAY_NAMES.driver, "Driver");
-  assert.equal(ROLE_DISPLAY_NAMES.client_admin, "Client admin");
-  assert.equal(ROLE_DISPLAY_NAMES.viewer, "Client viewer");
-  assert.ok(Object.values(LEGACY_PORTAL_ROLE_MAP).every((value) => STAFF_ROLES.includes(value)));
-  assert.ok(Object.values(LEGACY_SHIPMENT_STATUS_MAP).every((value) => SHIPMENT_STATUSES.includes(value)));
+  assert.deepEqual(STAFF_ROLES, ["admin","director","ops_controller","staff","driver"]);
+  assert.deepEqual(CLIENT_ROLES, ["client_admin","client_viewer"]);
 });
 
 test("shipment transitions use persisted order and cannot restart a cancelled shipment", () => {
@@ -41,12 +33,12 @@ test("shipment transitions use persisted order and cannot restart a cancelled sh
   assert.throws(() => transitionShipment({ ...created, status: "cancelled" }, "received", context), /Cannot move/);
 });
 
-test("generated role types do not widen current invite or staff-change permissions", () => {
+test("generated role types separate invitation and staff-change permissions", () => {
   assert.deepEqual(parseInvitation({ email: " Test@Example.invalid ", role: "staff" }), { email: "test@example.invalid", role: "staff" });
   assert.equal(parseInvitation({ email: "test@example.invalid", role: "client_admin" }), null);
   assert.equal(parseInvitation({ email: "test@example.invalid", role: "administrator" }), null);
-  assert.deepEqual(parseStaffAction({ action: "role", membershipId: uuid, role: "portal_admin" }), {
-    action: "role", membershipId: uuid, role: "portal_admin",
+  assert.deepEqual(parseStaffAction({ action: "role", membershipId: uuid, role: "admin" }), {
+    action: "role", membershipId: uuid, role: "admin",
   });
   assert.equal(parseStaffAction({ action: "role", membershipId: uuid, role: "director_manager" }), null);
   assert.equal(parseStaffAction({ action: "role", membershipId: uuid, role: "staff", extra: true }), null);
