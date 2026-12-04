@@ -26,7 +26,12 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nPortrait recomposition of the coastal-mountain highway hero: complete white truck with plain cab door, lower third, travelling toward camera-right; mountains low on horizon; top 55 % pale dawn sky for headline. All wheels in frame and on road.\n\nCompose the original at 9:16. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Checked full vehicle, grounded wheels, plain cab and quiet top half. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Cab door intentionally unbranded for genuine logo composition by Claude after approval. Delivery pixels are resized from the native generator output; not native resolution."
+      "notes": "Checked full vehicle, grounded wheels, plain cab and quiet top half. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Genuine Dynamic Solvents logo from public/dynamic-solvents-logo.png composited as a perspective-matched decal on the cab door only. Container remains unbranded. Delivery pixels are resized from the native generator output; not native resolution.",
+      "branding": {
+        "source": "public/dynamic-solvents-logo.png",
+        "placement": "cab door only",
+        "method": "perspective composite after generation"
+      }
     },
     {
       "id": "HOME-03",
