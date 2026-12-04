@@ -129,6 +129,11 @@ begin
       execute format('select count(*) from %s where id=$1',probe.table_name) into visible_count using probe.fixture_id;
       if visible_count <> (case when probe.in_tenant and (own_jobs or (a.role='driver' and probe.driver_read)) then 1 else 0 end)
         then raise exception '% visibility on % for role % differs from policy',probe.fixture_id,probe.table_name,a.role; end if;
+      begin
+        execute format('update %s set id=id where id=$1',probe.table_name) using probe.fixture_id;
+        get diagnostics visible_count=row_count;
+        if visible_count <> 0 then raise exception '% had direct write access on %',a.role,probe.table_name; end if;
+      exception when insufficient_privilege then null; end;
     end loop;
     if (select count(*) from public.operations_jobs where job_number like 'WP2-%') <> (case when own_jobs then 2 else 0 end)
       then raise exception '% internal jobs boundary failed',a.role; end if;
