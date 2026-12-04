@@ -70,7 +70,7 @@ Standing rules in every prompt (keep them in the paste):
 | 0c `app/ds` Tideline tokens and components (AR-06) | Codex | 0b | **prompt ready** |
 | 1 Public site restyle | Codex | 0c | **prompt ready** |
 | 2 Roles migration + People & access | Codex | 0b | outline |
-| 3 Model consolidation (AR-01, AR-04) | Codex | 0b | outline |
+| 3 Model consolidation (AR-01, AR-04) | Codex | 2 | **prompt ready** |
 | 4 Staff shell + Today, Intake, Jobs, Deadlines | Codex | 0c, 3 | outline |
 | 5 Dispatch + driver page | Codex | 4 | outline |
 | 6 Enquiries + 5-minute scheduler (AR-02) | Codex | 2, 4 | outline |
@@ -242,6 +242,75 @@ EXECUTE IN THIS ORDER:
 ACCEPTANCE: lint, test, build; copy snapshot identical; screenshots of every page in the PR.
 OUT OF SCOPE: wording changes, new pages, operations or client portal, any API or database code.
 HANDOFF: branch build/wp-1-public-restyle, draft PR from the template plus "Board check".
+```
+
+### WP-3 (Codex): one job model and one driver token system
+
+```
+You are the builder for the Dynamic Solvents platform (vinext = Next 16 / React 19 on Cloudflare
+Workers, TypeScript, Supabase Postgres). WP-0a, WP-0b, WP-0c, WP-1 and WP-2 are merged.
+Run WP-3 only after WP-2 is merged, so the role names are final.
+
+AUTHORITY, read in order:
+1. docs/architecture/ARCHITECTURE.md (AR-01, AR-04, invariants 3, 6, 7)
+2. docs/architecture/BUILD-HARNESS.md section 5 (package map)
+3. supabase/migrations: every file that mentions shipments, shipment_client_access, work_orders,
+   mark_shipment_ready, driver_access_tokens, driver_assignment_tokens or movement_access
+If they conflict, ARCHITECTURE.md wins. If you need a decision it does not give, stop and write QUESTION: in the PR.
+
+GOAL: operations_jobs -> operations_movements -> operations_stops is the only domain model (AR-01).
+movement_access is the only driver token system (AR-04). The shipments* tables are frozen, then dropped.
+Nothing a user can see changes in this package.
+
+CURRENT STATE (verified on main):
+- app code does not read shipments or the two old driver token tables directly. They are used only by
+  database functions, migrations and tests.
+- movement_access is used through the redeem_movement_access and issue_movement_access RPCs.
+- lib/operations/operations-data.ts exports an in-memory fixture array named "shipments". It is demo
+  data, not the table. Rename it to avoid confusion and leave its behaviour alone.
+
+FILE MAP (change nothing else):
+- supabase/migrations/<timestamp>_freeze_shipments.sql  (new, PR 1)
+- supabase/migrations/<timestamp>_drop_legacy_driver_tokens.sql  (new, PR 2)
+- supabase/migrations/<timestamp>_drop_shipments.sql  (new, PR 3, only after a release with PR 1 and no writes)
+- lib/operations/operations-data.ts  (rename the fixture export only)
+- tests/model-consolidation.test.ts  (new)
+- tests/driver-database.test.ts, tests/phase6-operations.test.ts  (update references only)
+- docs/architecture/ARCHITECTURE.md  (status line: AR-01 and AR-04 implemented, with the PR numbers)
+
+EXECUTE IN THIS ORDER (three PRs, one at a time):
+PR 1, read paths and freeze:
+ 1. List every function, view, policy and trigger that reads or writes shipments*, work_orders,
+    shipment_client_access, driver_access_tokens or driver_assignment_tokens. Put the list in the PR body.
+ 2. Any capability still living only on shipment rows (readiness, client access) must exist on
+    operations_jobs or operations_movements first. Copy it with a backfill migration, idempotent.
+ 3. Revoke insert, update and delete on every shipments* table from all client roles. Replace
+    mark_shipment_ready with a wrapper that calls the jobs command and writes audit_events.
+ 4. Test: the wrapper and the jobs command give the same readiness result for the same inputs.
+PR 2, driver tokens:
+ 5. Confirm nothing reads driver_access_tokens or driver_assignment_tokens (grep and a query against the
+    local database). Then drop both tables in a migration that fails if any row exists in them, and
+    write the row count into the PR body.
+PR 3, drop shipments (only when PR 1 has been live with no shipment writes):
+ 6. Drop shipments* tables and their functions, in dependency order, behind a check that they hold no rows.
+    Include the rollback SQL in the PR body (restore from the frozen snapshot, not from memory).
+
+INVARIANTS:
+- 3: a movement cannot reach driver_dispatched until readiness facts are met. Test it on the jobs path.
+- 6: clients keep reading only projections after the drops.
+- 7: every command that changes readiness or access writes audit_events.
+
+ACCEPTANCE (every PR): npm run lint, npm test, npm run test:coverage (80% gate), npm run build, and the
+db-reset CI job green. The db-reset job must include a test that the frozen tables reject writes.
+
+OUT OF SCOPE: any screen (Today, Intake, Jobs, Deadlines and the rest), the client portal, the driver
+page's UI, the scheduler (WP-6), roles (WP-2 is done), public site.
+
+SAFETY: never connect to production. Synthetic names only. Never commit secrets or real data.
+
+HANDOFF: branches build/wp-3a-read-paths, build/wp-3b-driver-tokens, build/wp-3c-drop-shipments; one draft
+PR each, from .github/pull_request_template.md, with a "Model map" section listing what moved where, and a
+"Rollback" line for each migration.
 ```
 
 ---
