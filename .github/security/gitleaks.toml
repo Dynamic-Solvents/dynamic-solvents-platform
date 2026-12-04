@@ -1,0 +1,20 @@
+[extend]
+useDefault = true
+
+# Narrow false positives only: a UUID in an explicitly named idempotency field
+# is an enquiry deduplication reference, not an authentication credential.
+[[allowlists]]
+description = "QA and test idempotency UUIDs, not access credentials"
+condition = "AND"
+paths = ['''^(?:docs/release/qa-public-email-activation-2026-10-04/(?:SCHEDULED-SUBMISSION|FINAL-VALIDATION|LIVE-SUBMISSIONS)\.json|tests/enquiries\.test\.ts)$''']
+regexTarget = "match"
+regexes = ['''^idempotencyKey"?\s*:\s*"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"$''']
+
+# The worker hashes the inbound credential before comparison. This constant
+# is only the SHA-256 verifier, not the bearer credential.
+[[allowlists]]
+description = "Exactly the named SHA-256 verifier in the scheduler config"
+condition = "AND"
+paths = ['''^supabase/functions/process-public-enquiry-notifications/scheduler-config\.ts$''']
+regexTarget = "match"
+regexes = ['''^SCHEDULER_TOKEN_DIGEST\s*=\s*"[0-9a-f]{64}"$''']

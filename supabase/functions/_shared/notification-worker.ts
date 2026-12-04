@@ -55,6 +55,14 @@ function validId(value: unknown): value is string {
   return typeof value === "string" && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(value);
 }
 
+// This worker is bundled independently from the web app. Encode all dynamic
+// text and quoted HTML attributes before passing the message to the provider.
+function escapedHtml(fragments: TemplateStringsArray, ...values: string[]): string {
+  const entities: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return fragments.reduce((html, fragment, i) => html +
+    (i === 0 ? "" : values[i - 1].replace(/[&<>"']/g, (char) => entities[char])) + fragment, "");
+}
+
 function messageFor(queue: Queue, item: Item, portal: string, recipient?: string) {
   if (queue === "customer") {
     if (!validId(item.enquiry_id) || typeof item.recipient !== "string" || item.recipient.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.recipient) || !["contact", "quote"].includes(String(item.kind))) throw new Error("invalid claim");
@@ -64,7 +72,7 @@ function messageFor(queue: Queue, item: Item, portal: string, recipient?: string
       : "Our team will review your message and contact you.";
     const reference = String(item.enquiry_id);
     const text = `${heading}.\n\nReference: ${reference}\n\n${detail}\n\nFor assistance, reply to this email or contact info@dynamicsolvents.co.za.\n\nDynamic Solvents (Pty) Ltd.`;
-    const html = `<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>${heading}</title></head><body style="margin:0;background:#f6f5f0;color:#143650;font-family:Arial,sans-serif"><table role="presentation" width="100%"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="100%" style="max-width:560px;background:white"><tr><td style="padding:28px"><img src="https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site/dynamic-solvents-logo.png" width="100" alt="Dynamic Solvents"><h1 style="font-size:24px;line-height:1.3">${heading}</h1><p style="line-height:1.6">${detail}</p><p style="line-height:1.6;overflow-wrap:anywhere">Reference: ${reference}</p><p style="line-height:1.6">For assistance, reply to this email or contact <a href="mailto:info@dynamicsolvents.co.za" style="color:#143650">info@dynamicsolvents.co.za</a>.</p><p>Dynamic Solvents (Pty) Ltd.</p></td></tr></table></td></tr></table></body></html>`;
+    const html = escapedHtml`<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>${heading}</title></head><body style="margin:0;background:#f6f5f0;color:#143650;font-family:Arial,sans-serif"><table role="presentation" width="100%"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="100%" style="max-width:560px;background:white"><tr><td style="padding:28px"><img src="https://dynamic-solvents-logistics.gerrardlewu.chatgpt.site/dynamic-solvents-logo.png" width="100" alt="Dynamic Solvents"><h1 style="font-size:24px;line-height:1.3">${heading}</h1><p style="line-height:1.6">${detail}</p><p style="line-height:1.6;overflow-wrap:anywhere">Reference: ${reference}</p><p style="line-height:1.6">For assistance, reply to this email or contact <a href="mailto:info@dynamicsolvents.co.za" style="color:#143650">info@dynamicsolvents.co.za</a>.</p><p>Dynamic Solvents (Pty) Ltd.</p></td></tr></table></td></tr></table></body></html>`;
     return { to: [item.recipient], subject: heading, text, html, key: `customer-enquiry-${reference}` };
   }
   if (queue === "invitation") {

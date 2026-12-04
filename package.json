@@ -25,7 +25,7 @@
     "escalate:operations-alerts": "node scripts/escalate-operations-alerts.mjs",
     "test:production-smoke": "playwright test --config playwright.config.mjs",
     "test:operator-devices": "playwright test --config playwright.operator.config.mjs",
-    "test:domain": "node --import tsx --test tests/operations-domain.test.ts tests/operations-job.test.ts tests/external-events.test.ts tests/outbox.test.ts tests/auth-validation.test.ts tests/enquiries.test.ts tests/enquiry-worker.test.ts tests/enquiry-email.test.mjs tests/enquiry-access.test.ts tests/client-projection.test.ts tests/domain-types.test.ts",
+    "test:domain": "node --import tsx --test tests/operations-domain.test.ts tests/operations-job.test.ts tests/external-events.test.ts tests/outbox.test.ts tests/auth-validation.test.ts tests/enquiries.test.ts tests/enquiry-worker.test.ts tests/enquiry-email.test.mjs tests/enquiry-access.test.ts tests/client-projection.test.ts tests/domain-types.test.ts tests/security-boundaries.test.ts",
     "test:ui": "node --test tests/operations-ui.test.mjs tests/operations-phase-one-contract.test.mjs tests/public-refinements.test.mjs tests/portal-access-contract.test.mjs tests/transnet-automation-contract.test.mjs tests/auth-contract.test.mjs tests/enquiry-contract.test.mjs tests/media-assets.test.mjs",
     "test:rendered": "npm run build && node --test tests/rendered-html.test.mjs",
     "test:coverage": "c8 --all --extension .ts --include=lib/operations/**/*.ts --check-coverage --lines 80 --functions 80 --branches 80 --statements 80 --reporter=text node --import tsx --test tests/operations-domain.test.ts tests/external-events.test.ts tests/outbox.test.ts tests/operations-job.test.ts tests/bounded-form.test.ts tests/driver-input.test.ts tests/client-projection.test.ts tests/phase6-client-boundaries.test.ts tests/domain-types.test.ts",
@@ -42,9 +42,9 @@
     "@supabase/supabase-js": "^2.116.0",
     "drizzle-orm": "0.45.2",
     "gsap": "^3.13.0",
-    "next": "16.3.4",
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "next": "16.4.6",
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.54.7",
@@ -60,14 +60,15 @@
     "c8": "12.0.0",
     "drizzle-kit": "0.31.10",
     "eslint": "9.39.4",
-    "eslint-config-next": "16.3.4",
-    "react-server-dom-webpack": "19.2.8",
+    "eslint-config-next": "16.4.6",
+    "react-server-dom-webpack": "19.2.9",
     "tailwindcss": "4.2.1",
     "tsx": "4.23.13",
     "typescript": "5.9.3",
     "vinext": "0.0.50",
-    "vite": "8.2.2",
-    "wrangler": "^4.131.0"
+    "vite": "8.2.6",
+    "wrangler": "^4.131.0",
+    "zod": "4.6.7"
   },
   "overrides": {
     "vinext": {
@@ -75,6 +76,15 @@
     },
     "@esbuild-kit/core-utils": {
       "esbuild": "0.25.12"
+    },
+    "brace-expansion@1": "1.1.21",
+    "brace-expansion@5": "5.0.12",
+    "cross-spawn@7": "7.1.2",
+    "source-map-js": "1.2.4",
+    "ws@8": "8.23.1",
+    "miniflare": {
+      "sharp": "0.35.5",
+      "undici": "7.30.2"
     }
   },
   "type": "module"
