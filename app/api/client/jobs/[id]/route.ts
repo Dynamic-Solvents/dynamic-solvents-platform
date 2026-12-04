@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createSupabaseAdminClient } from "../../../../../lib/supabase/admin";
+import { createSupabaseServerClient } from "../../../../../lib/supabase/server";
 import { getClientScope, validUuid } from "../../../../../lib/operations/client-portal";
 
 export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
@@ -8,6 +9,7 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
   const { id } = await context.params;
   if (!validUuid(id)) return NextResponse.json({ error: "Not found." }, { status: 404 });
   const admin = createSupabaseAdminClient();
+  const client = await createSupabaseServerClient();
   const { data: job, error } = await admin.from("operations_jobs")
     .select("id,job_number,customer_reference,service_type,direction,status,created_at")
     .eq("id", id).eq("organization_id", scope.operatorId).eq("client_organization_id", scope.clientId)
@@ -18,9 +20,9 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
     admin.from("client_job_updates").select("id,label,occurred_at,confirmed_eta_at,created_at")
       .eq("operator_organization_id", scope.operatorId).eq("client_organization_id", scope.clientId)
       .eq("job_id", id).order("created_at"),
-    admin.from("client_document_shares").select("id,display_name,shared_at")
+    client.from("client_document_share_projection").select("id,display_name,shared_at")
       .eq("operator_organization_id", scope.operatorId).eq("client_organization_id", scope.clientId)
-      .eq("job_id", id).is("revoked_at", null).order("shared_at"),
+      .eq("job_id", id).order("shared_at"),
   ]);
   if (updates.error || shares.error) return NextResponse.json({ error: "Job data is unavailable." }, { status: 503 });
   return NextResponse.json({ job: { id: job.id, reference: job.job_number, customerReference: job.customer_reference,
