@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "./site-image";
+import Image, { Picture, type PictureAsset } from "./site-image";
+import { Hero } from "./ds/marketing/Hero";
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { EnquiryForm } from "./enquiry-form";
@@ -138,19 +139,17 @@ export function SiteFooter() {
   );
 }
 
-export function PageHero({ eyebrow, title, body, action = true }: { eyebrow: string; title: string; body: string; action?: boolean }) {
-  return (
-    <section className="page-hero">
-      <div className="shell page-hero-inner">
-        <div>
-          <p className="eyebrow">{eyebrow}</p>
-          <h1>{title}</h1>
-          <p className="page-hero-copy">{body}</p>
-        </div>
-        {action && <Link className="button button-primary" href="/request-a-quote">Start an enquiry</Link>}
-      </div>
-    </section>
-  );
+export function PageHero({ eyebrow, title, body, action = true, asset, mobile }: {
+  eyebrow: string; title: string; body: string; action?: boolean; asset?: PictureAsset; mobile?: PictureAsset;
+}) {
+  const titleId = useId();
+  const lastSpace = title.lastIndexOf(" ");
+  return <Hero labelledBy={titleId} media={asset ? <Picture asset={asset} mobile={mobile} hero /> : undefined}>
+    <p className="eyebrow">{eyebrow}</p>
+    <h1 id={titleId}>{lastSpace > 0 ? <>{title.slice(0, lastSpace + 1)}<em>{title.slice(lastSpace + 1)}</em></> : title}</h1>
+    <p className="td-page-intro">{body}</p>
+    {action && <Link className="button button-primary" href="/request-a-quote">Start an enquiry</Link>}
+  </Hero>;
 }
 
 export const capabilities = [

@@ -24,7 +24,6 @@ export function Picture({ asset, mobile, hero = false }: {
     </>}
     <source srcSet={`${asset.path}.avif`} width={asset.width} height={asset.height} type="image/avif" />
     {/* Preserve the direct static asset URL on both Cloudflare and Sites. */}
-    {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src={`${asset.path}.webp`} alt={asset.alt} width={asset.width} height={asset.height} decoding="async"
       loading={hero ? "eager" : "lazy"} fetchPriority={hero ? "high" : undefined} />
   </picture>;

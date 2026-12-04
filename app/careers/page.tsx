@@ -1,3 +1,6 @@
+import { Picture } from "../site-image";
+import { media } from "../ds/marketing/media";
+import { PageTemplate } from "../ds/marketing/PageTemplate";
 import Link from "next/link";
 import { ArrowRight, PageHero, SiteFooter, SiteHeader } from "../site-components";
 import { careersAdmin } from "../../lib/careers/server";
@@ -11,5 +14,5 @@ export default async function CareersPage() {
     if (result.error) throw result.error;
     vacancies = result.data ?? [];
   } catch { unavailable = true; }
-  return <><SiteHeader/><main><PageHero eyebrow="Careers" title="Move Southern Africa with us." body="We value safety-minded, accountable people who understand that every handover matters." action={false}/><section className="empty-state shell section-pad"><span>Careers at Dynamic Solvents</span>{unavailable ? <><h2>Vacancies are temporarily unavailable.</h2><p>Please try again shortly.</p></> : vacancies.length === 0 ? <><h2>No public vacancies are listed right now.</h2><p>Check back for future opportunities.</p><Link className="button button-primary" href="/contact">Contact the team <ArrowRight/></Link></> : <><h2>Current opportunities</h2><div className="career-list">{vacancies.map((vacancy) => <article key={vacancy.id}><p>{vacancy.location} · {vacancy.employment_type}</p><h3>{vacancy.title}</h3>{vacancy.closing_date && <p>Applications close {vacancy.closing_date}</p>}<Link className="text-link" href={`/careers/${vacancy.id}`}>View vacancy <ArrowRight/></Link></article>)}</div></>}</section></main><SiteFooter/></>;
+  return <PageTemplate><SiteHeader/><main><PageHero asset={media["CAR-01"]} mobile={media["CAR-01-portrait"]} eyebrow="Careers" title="Move Southern Africa with us." body="We value safety-minded, accountable people who understand that every handover matters." action={false}/><section className="empty-state shell section-pad"><div className="td-careers-photo"><Picture asset={media["CAR-02"]} /></div><span>Careers at Dynamic Solvents</span>{unavailable ? <><h2>Vacancies are temporarily unavailable.</h2><p>Please try again shortly.</p></> : vacancies.length === 0 ? <><h2>No public vacancies are listed right now.</h2><p>Check back for future opportunities.</p><Link className="button button-primary" href="/contact">Contact the team <ArrowRight/></Link></> : <><h2>Current opportunities</h2><div className="career-list">{vacancies.map((vacancy) => <article key={vacancy.id}><p>{vacancy.location} · {vacancy.employment_type}</p><h3>{vacancy.title}</h3>{vacancy.closing_date && <p>Applications close {vacancy.closing_date}</p>}<Link className="text-link" href={`/careers/${vacancy.id}`}>View vacancy <ArrowRight/></Link></article>)}</div></>}</section></main><SiteFooter/></PageTemplate>;
 }
