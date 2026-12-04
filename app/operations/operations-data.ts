@@ -16,7 +16,7 @@ export type Shipment = {
   source: string;
 };
 
-export const shipments: Shipment[] = [
+export const demoShipments: Shipment[] = [
   {
     id: "DEMO-2408",
     container: "DSDU 482019 7",
