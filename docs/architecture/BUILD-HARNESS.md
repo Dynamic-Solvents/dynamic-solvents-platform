@@ -227,7 +227,8 @@ FILE MAP:
 
 EXECUTE IN THIS ORDER:
 1. Baseline: run the build, screenshot every public page at 1440 and 390 wide, save the copy snapshot.
-2. Build the marketing components from the boards.
+2. Build the marketing components from the boards. Public calls to action are black pill buttons
+   (D-032): add a `pill` variant to the ds Button rather than restyling the workspace buttons.
 3. Home page first; post a screenshot next to CHome.jpg in the PR, then do the rest.
 4. Images: <picture> with AVIF then WebP from public/media/v2, explicit width and height,
    lazy below the fold, eager plus fetchpriority=high for the hero only. Alt text from the brief.
