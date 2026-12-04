@@ -172,7 +172,7 @@ test("job document share command audits changes and only projects current own-cl
     "../supabase/migrations/20261204135746_consolidate_client_document_shares.sql", import.meta.url), "utf8");
   const run = spawnSync("psql", ["-X", "-v", "ON_ERROR_STOP=1", local], {
     input: [scenario, legacyFixtures, migration, migration, legacyAssertions].join("\n"), encoding: "utf8", timeout: 30_000,
-    env: { PATH: process.env.PATH, PGCONNECT_TIMEOUT: "5" },
+    env: { NODE_ENV: "test", PATH: process.env.PATH, PGCONNECT_TIMEOUT: "5" },
   });
   assert.ifError(run.error);
   assert.equal(run.status, 0, run.stderr);
