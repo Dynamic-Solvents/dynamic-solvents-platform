@@ -1,27 +1,29 @@
 import type { Metadata } from "next";
-import { SiteFooter, SiteHeader } from "../site-components";
 import { LoginForm } from "../staff-login/LoginForm";
+import { AuthPageShell } from "./AuthPageShell";
+import styles from "./login.module.css";
+import { safeWorkspaceReturnPath } from "../../lib/account-security/policy";
 
 export const metadata: Metadata = {
-  title: "Login",
-  description: "Secure login for authorised Dynamic Solvents staff.",
+  title: "Sign in",
+  description: "Sign in to the private Dynamic Solvents workspace for staff and invited clients.",
   robots: { index: false, follow: false },
 };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams;
   const denied = params.error === "unauthorised";
+  const inviteError = params.error === "invite" || params.error === "link";
   const recoveryError = params.error === "recovery";
-  const next = typeof params.next === "string" && params.next.startsWith("/") && !params.next.startsWith("//")
-    ? params.next
-    : "/operations";
+  const sessionError = params.error === "session";
+  const next = safeWorkspaceReturnPath(params.next);
 
-  return <><SiteHeader /><main><section className="shell section-pad empty-state">
-    <p className="eyebrow">Private operations portal</p>
-    <h1>Login</h1>
-    <p>Authorised staff and invited clients can sign in with their email and password.</p>
-    {denied && <p role="alert">Your account does not have active staff access. Contact a portal administrator.</p>}
-    {recoveryError && <p role="alert">The recovery link is invalid or expired. Request a new password recovery email.</p>}
-    <LoginForm next={next} />
-  </section></main><SiteFooter /></>;
+  return <AuthPageShell title="Welcome back." intro="Sign in with the email and password linked to your invitation.">
+        {denied && <p className={styles.pageAlert} role="alert">Your account does not have access to this workspace. Contact your Dynamic Solvents administrator.</p>}
+        {inviteError && <p className={styles.pageAlert} role="alert">This email link is invalid or expired. Sign in if your account is set up, request a new password reset link, or ask your administrator for a new invitation.</p>}
+        {recoveryError && <p className={styles.pageAlert} role="alert">This recovery link is invalid or expired. Request a new password reset link below.</p>}
+        {sessionError && <p className={styles.pageAlert} role="alert">Your browser could not keep the sign-in session. Use a normal browser window with cookies allowed, then request a fresh email recovery link below.</p>}
+        <LoginForm next={next} />
+        <p className={styles.accessNote}>New to the workspace? Ask your Dynamic Solvents contact for an invitation.</p>
+  </AuthPageShell>;
 }

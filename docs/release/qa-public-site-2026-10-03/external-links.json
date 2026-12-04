@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://drive.google.com/file/d/1K3IZPls4PVwFxZejKd3itLHNHa8EHQLq/view",
+    "error": "HTTP Error 401: Unauthorized"
+  },
+  {
+    "url": "https://inforegulator.org.za/contact-us/",
+    "status": 200,
+    "finalURL": "https://inforegulator.org.za/contact-us/",
+    "type": "text/html; charset=UTF-8"
+  },
+  {
+    "url": "https://inforegulator.org.za/paia/",
+    "status": 200,
+    "finalURL": "https://inforegulator.org.za/paia/",
+    "type": "text/html; charset=UTF-8"
+  },
+  {
+    "url": "https://inforegulator.org.za/popia/",
+    "status": 200,
+    "finalURL": "https://inforegulator.org.za/popia/",
+    "type": "text/html; charset=UTF-8"
+  },
+  {
+    "url": "https://inforegulator.org.za/wp-content/uploads/2020/07/InfoRegSA-PAIA-Form02-Reg7.pdf",
+    "status": 200,
+    "finalURL": "https://inforegulator.org.za/wp-content/uploads/2020/07/InfoRegSA-PAIA-Form02-Reg7.pdf",
+    "type": "application/pdf"
+  },
+  {
+    "url": "https://inforegulator.org.za/wp-content/uploads/2020/07/InfoRegSA-PAIA-Form05-Reg10-1.pdf",
+    "status": 200,
+    "finalURL": "https://inforegulator.org.za/wp-content/uploads/2020/07/InfoRegSA-PAIA-Form05-Reg10-1.pdf",
+    "type": "application/pdf"
+  },
+  {
+    "url": "https://inforegulator.org.za/wp-content/uploads/2020/07/PAIA-Guide-English_20210905.pdf",
+    "status": 200,
+    "finalURL": "https://inforegulator.org.za/wp-content/uploads/2020/07/PAIA-Guide-English_20210905.pdf",
+    "type": "application/pdf"
+  }
+]

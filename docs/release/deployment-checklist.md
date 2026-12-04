@@ -2,7 +2,7 @@
 
 ## Release readiness
 
-- [ ] Resolve the remaining full dependency-audit blockers: two high-severity `image-size` advisories through Vinext and four moderate `esbuild` advisories through Drizzle Kit. Current automated fixes are breaking changes and require a dedicated upgrade/verification branch; runtime dependencies currently audit clean.
+- [x] The local `npm audit --audit-level=high` check reported zero vulnerabilities on 24 September 2026. Repeat it against the release lockfile before publication.
 - [ ] Upgrade the GitHub organisation plan or approve an equivalent protected-review control for the private repository. GitHub currently rejects the requested private-repository branch ruleset with HTTP 403; do not make the repository public as a workaround.
 - [ ] Dynamic Solvents has approved factual copy, legal pages, contact details, services, claims, imagery, and logo use.
 - [ ] Privacy notice, website terms, cookie notice/consent behaviour, PAIA manual or access link, POPIA contact details, and accessibility statement have legal approval.
@@ -12,17 +12,17 @@
 
 ## Portal readiness
 
-- [ ] Invitation-only passwordless access, privileged-role TOTP MFA, session revocation and staff/client offboarding are verified.
+- [ ] Invitation-only email and password setup, email-authenticated recovery, privileged-role TOTP MFA, session revocation and staff/client/external offboarding are verified on the deployed version.
 - [ ] Every role is tested against allowed and denied actions; clients see only their organisation's safe projection and drivers see only active assigned jobs.
 - [ ] Readiness cannot be confirmed without source evidence, deadline, timezone, primary/backup owner, pickup task, and escalation policy.
-- [ ] Fifteen-minute acknowledgement escalation is exercised end to end through in-app, email, and WhatsApp sandbox channels.
+- [ ] Fifteen-minute acknowledgement escalation is exercised through the implemented in-app and email paths. Keep WhatsApp unavailable until its provider, permission, delivery and recovery paths are separately approved.
 - [ ] Notification failures, untriaged inbox items, missing owners, unknown deadlines, stalled workers, and provider outages surface as actionable exceptions.
 - [ ] Duplicate emails/uploads, malicious or oversized uploads, OCR uncertainty, manual overrides, evidence-required closure, and audit-event immutability are tested.
 - [ ] Backup restoration meets the approved RPO/RTO in a timed staging exercise.
 
 ## Staging and production
 
-- [ ] Apply database migrations and storage policies in staging; record forward and rollback commands.
+- [ ] Replay the ordered migration chain, including the separate subcontractor enum migration, and verify storage policies in isolated staging. Record forward and rollback commands.
 - [ ] Run smoke tests with synthetic import and export shipments, including deadline breach and escalation scenarios.
 - [ ] Confirm production domain, TLS, DNS, CSP/security headers, rate limits, authorised origins, short-lived file URLs, monitoring, and alert ownership.
 - [ ] Take a pre-release backup and confirm the previous application artifact remains deployable.

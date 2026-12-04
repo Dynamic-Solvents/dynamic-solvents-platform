@@ -1,0 +1,7 @@
+[functions.process-notifications]
+# This function performs its own dedicated shared-secret check before privileged work.
+verify_jwt = false
+
+[functions.process-access-invitations]
+# A separate Vault token is checked before any privileged query or provider request.
+verify_jwt = false

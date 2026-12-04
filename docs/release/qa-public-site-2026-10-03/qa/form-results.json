@@ -1,0 +1,78 @@
+{
+  "scope": "Browser-local intercepted API replies only; no real submissions",
+  "records": [
+    {
+      "kind": "contact",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": [
+        "validation",
+        "associated-error",
+        "error-link-focus",
+        "retained-values",
+        "idempotency",
+        "honeypot",
+        "strict-success",
+        "success-reset",
+        "mobile-stacking"
+      ]
+    },
+    {
+      "kind": "quote",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": [
+        "validation",
+        "associated-error",
+        "error-link-focus",
+        "retained-values",
+        "idempotency",
+        "honeypot",
+        "strict-success",
+        "success-reset",
+        "mobile-stacking"
+      ]
+    },
+    {
+      "kind": "contact",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "checks": [
+        "validation",
+        "associated-error",
+        "error-link-focus",
+        "retained-values",
+        "idempotency",
+        "honeypot",
+        "strict-success",
+        "success-reset",
+        "mobile-stacking"
+      ]
+    },
+    {
+      "kind": "quote",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "checks": [
+        "validation",
+        "associated-error",
+        "error-link-focus",
+        "retained-values",
+        "idempotency",
+        "honeypot",
+        "strict-success",
+        "success-reset",
+        "mobile-stacking"
+      ]
+    }
+  ],
+  "errors": []
+}

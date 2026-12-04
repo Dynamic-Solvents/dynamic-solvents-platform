@@ -1,0 +1,375 @@
+{
+  "date": "2026-10-02",
+  "note": "No search excerpt establishes DS credentials. Searches stopped after low-credit feedback. Selected sources were inspected using Firecrawl scrape.",
+  "searches": [
+    {
+      "query": "site:sars.gov.za customs bonded road carrier remover goods bond importer exporter registration transit",
+      "date": "2026-10-02",
+      "method": "Firecrawl web search",
+      "searchId": "01a0fcc8-a0cd-7078-905e-530214546ede",
+      "results": [
+        {
+          "url": "https://www.sars.gov.za/customs-and-excise/registration-licensing-and-accreditation/remover-of-goods/",
+          "title": "Remover of Goods | South African Revenue Service"
+        },
+        {
+          "url": "https://www.sars.gov.za/wp-content/uploads/Ops/Policies/SC-TR-01-05-Removal-of-Goods-External-Policy.pdf",
+          "title": "[PDF] customs external policy removal of goods | sars"
+        },
+        {
+          "url": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/transit/",
+          "title": "Transit | South African Revenue Service"
+        },
+        {
+          "url": "https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Customs-G006-FAQs-for-all-land-borders-May-2012-External-Guide.pdf",
+          "title": "[PDF] Registration at land borders | SARS"
+        },
+        {
+          "url": "https://www.sars.gov.za/customs-and-excise/goods-declaration/",
+          "title": "Goods Declaration | South African Revenue Service"
+        },
+        {
+          "url": "https://www.sars.gov.za/wp-content/uploads/Ops/Policies/SC-CF-55-Goods-Declaration-External-Policy.pdf",
+          "title": "[PDF] SC-CF-55 – Goods Declaration – External Policy | SARS"
+        },
+        {
+          "url": "https://www.sars.gov.za/wp-content/uploads/Ops/Policies/SC-CF-19-Registration-Licensing-and-Accreditation-External-Policy.pdf",
+          "title": "[PDF] SC-CF-19 – Registration Licensing and Accreditation - External Policy"
+        }
+      ],
+      "use": "Discovery only; relied-on passages are separately scraped and saved in sources/."
+    },
+    {
+      "query": "site:gov.za National Road Traffic Regulations dangerous goods 273 280",
+      "date": "2026-10-02",
+      "method": "Firecrawl web search",
+      "searchId": "01a0fcc8-a065-70fa-bc3b-ebed220b81ea",
+      "results": [
+        {
+          "url": "http://www.kzntransport.gov.za/reading_room/acts/national/NRTA%20Regs%20Part%201.pdf",
+          "title": "[PDF] REGULATIONS GNR.225 of 17 March 2000: National Road Traffic ..."
+        },
+        {
+          "url": "https://www.gov.za/sites/default/files/gcis_document/201409/gg31242nn753pg146-166.pdf",
+          "title": "[PDF] Regulations"
+        },
+        {
+          "url": "https://www.gov.za/sites/default/files/gcis_document/201409/gg31183nn701pg2-160.pdf",
+          "title": "[PDF] Administrative Adjudication of Road Traffic Offences Act: Regulations"
+        },
+        {
+          "url": "https://www.gov.za/sites/default/files/gcis_document/201409/33560860g.pdf",
+          "title": "[PDF] National Road Traffic Law Enforcement Code (NRTLEC): Draft"
+        },
+        {
+          "url": "https://lg.treasury.gov.za/supportingdocs/KZN285/KZN285_Annual%20Report%20Draft_2025_Y_20250831T213837Z_rfs.pdf",
+          "title": "[PDF] Annual Report"
+        }
+      ],
+      "use": "Discovery only; relied-on passages are separately scraped and saved in sources/."
+    },
+    {
+      "query": "site:unece.org CTU Code cargo securing reefer temperature refrigerated containers",
+      "date": "2026-10-02",
+      "method": "Firecrawl web search",
+      "searchId": "01a0fcc8-a00b-7509-9d5a-55363bb0dda9",
+      "results": [
+        {
+          "url": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf",
+          "title": "[PDF] IMO/ILO/UNECE CTU Code"
+        },
+        {
+          "url": "https://unece.org/sites/default/files/2025-11/ECE-TRANS-WP.24-CTU-2025-07E.pdf",
+          "title": "[PDF] Economic and Social Council Distr.: General - UNECE"
+        },
+        {
+          "url": "https://unece.org/sites/default/files/2025-12/ECE-TRANS-WP.24-CTU-2025-05E.pdf",
+          "title": "[PDF] General - UNECE"
+        },
+        {
+          "url": "https://unece.org/DAM/trans/doc/2012/wp24/Informal-document-EG-GPC-No03-2012.pdf",
+          "title": "[PDF] Code of Practice for Packing of Cargo Transport Units (CTUs) - UNECE"
+        },
+        {
+          "url": "https://unece.org/DAM/trans/doc/2012/wp24/Informal-document-EG-GPC-No20-2012.pdf",
+          "title": "[PDF] Comments on the second draft of the CTU Code - UNECE"
+        }
+      ],
+      "use": "Discovery only; relied-on passages are separately scraped and saved in sources/."
+    },
+    {
+      "query": "site:sars.gov.za customs importers exporters responsibilities invoice packing list bill of lading",
+      "date": "2026-10-02",
+      "method": "Firecrawl web search",
+      "searchId": "01a0fcca-2ad5-766e-b0f5-2a8f89746370",
+      "results": [
+        {
+          "url": "https://www.sars.gov.za/wp-content/uploads/Ops/Policies/SC-CF-55-Goods-Declaration-External-Policy.pdf",
+          "title": "[PDF] SC-CF-55 – Goods Declaration – External Policy | SARS"
+        },
+        {
+          "url": "https://www.sars.gov.za/wp-content/uploads/Ops/Policies/SC-CF-55-A01-Completion-of-Goods-Declarations-External-Annexure.pdf",
+          "title": "[PDF] SC-CF-55-A01 – Completion of Goods Declarations – External Annexure"
+        },
+        {
+          "url": "https://www.sars.gov.za/customs-and-excise/import-export-and-transit/imports/",
+          "title": "Imports | South African Revenue Service"
+        },
+        {
+          "url": "https://www.sars.gov.za/wp-content/uploads/Ops/Policies/SC-CF-55-A10-List-of-Acquittal-and-Proof-of-Export-Requirements-External-Annexure.pdf",
+          "title": "[PDF] SC-CF-55-A10 - List of Acquittal and Proof of Export Requirements - SARS"
+        }
+      ],
+      "use": "Discovery only; relied-on passages are separately scraped and saved in sources/."
+    },
+    {
+      "query": "site:transport.gov.za dangerous goods regulations SANS 10231 10232 transport road",
+      "date": "2026-10-02",
+      "method": "Firecrawl web search",
+      "searchId": "01a0fcca-2abc-73f9-8840-353e4f591f80",
+      "results": [
+        {
+          "url": "https://www.transport.gov.za/wp-content/uploads/2023/02/DOT-DG-REGULATION.pdf",
+          "title": "[PDF] SA National Dangerous Goods Awareness Day"
+        }
+      ],
+      "use": "Discovery only; relied-on passages are separately scraped and saved in sources/."
+    },
+    {
+      "query": "site:unece.org CTU Code informative material IM8 perishable cargo temperature pre-cooled",
+      "date": "2026-10-02",
+      "method": "Firecrawl web search",
+      "searchId": "01a0fcca-2b3b-7562-8aac-a96659b1268d",
+      "results": [
+        {
+          "url": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf",
+          "title": "[PDF] IMO/ILO/UNECE CTU Code"
+        },
+        {
+          "url": "https://wiki.unece.org/display/TransportSustainableCTUCode/1.4%09How+to+use+the+CTU+Code",
+          "title": "1.4 How to use the CTU Code - Transport - UNECE Wiki"
+        },
+        {
+          "url": "https://unece.org/DAM/trans/doc/2014/wp24/Informal-document-EG-GPC-No20-2013-Informative_Material.pdf",
+          "title": "[PDF] Informal document EG GPC No. 20 (2013) - UNECE"
+        },
+        {
+          "url": "https://wiki.unece.org/spaces/TransportSustainableCTUCode/pages/23101786/Cargo+Transport+Units+CTU+Code",
+          "title": "Cargo Transport Units (CTU) Code - UNECE Wiki"
+        }
+      ],
+      "use": "Discovery only; relied-on passages are separately scraped and saved in sources/."
+    },
+    {
+      "query": "site:cbrta.co.za cross border road freight permit requirements",
+      "date": "2026-10-02",
+      "method": "Firecrawl web search",
+      "searchId": "01a0fcca-2ad1-74ed-91f8-727d2b777342",
+      "results": [
+        {
+          "url": "https://www.cbrta.co.za/permits",
+          "title": "Permits – C-BRTA - The Cross-Border Road Transport Agency"
+        },
+        {
+          "url": "https://www.cbrta.co.za/",
+          "title": "The Cross-Border Road Transport Agency"
+        },
+        {
+          "url": "https://www.cbrta.co.za/permits/permit-application-forms",
+          "title": "Cross-Easy Permit Application System – C-BRTA"
+        },
+        {
+          "url": "https://www.cbrta.co.za/permits/ocas",
+          "title": "OCAS – C-BRTA - The Cross-Border Road Transport Agency"
+        }
+      ],
+      "use": "Discovery only; relied-on passages are separately scraped and saved in sources/."
+    },
+    {
+      "query": "site:imo.org verification gross mass packed container shipper responsibility",
+      "date": "2026-10-02",
+      "method": "Firecrawl web search",
+      "searchId": "01a0fcca-2b00-76cd-8bd1-a5ad625db515",
+      "results": [
+        {
+          "url": "https://www.imo.org/en/OurWork/Safety/Pages/Verification-of-the-gross-mass.aspx",
+          "title": "Verification of the gross mass of a packed container"
+        },
+        {
+          "url": "https://wwwcdn.imo.org/localresources/en/OurWork/Safety/Documents/MSC.1%20Circ.1475.pdf",
+          "title": "[PDF] MSC.1/Circ.1475 9 June 2014 GUIDELINES REGARDING THE ..."
+        },
+        {
+          "url": "https://www.imo.org/en/MediaCentre/HotTopics/Pages/container-default.aspx",
+          "title": "Safe transport of containers"
+        },
+        {
+          "url": "https://www.imo.org/en/MediaCentre/PressBriefings/Pages/New-ship-safety-rule-to-prevent-loss-of-containers-enters-into-force.aspx",
+          "title": "New ship safety rule to prevent loss of containers enters into force"
+        }
+      ],
+      "use": "Discovery only; relied-on passages are separately scraped and saved in sources/."
+    },
+    {
+      "query": "site:gov.za abnormal load road freight dimensions permit",
+      "date": "2026-10-02",
+      "method": "Firecrawl web search",
+      "searchId": "01a0fcca-2b1f-732d-97aa-1ad94bc678e8",
+      "results": [
+        {
+          "url": "https://www.transport.gov.za/wp-content/uploads/2023/02/TRH11_AdministrativeGuidelines-1stEdition2010_Final_.pdf",
+          "title": "[PDF] TRH11_AdministrativeGuidelines ..."
+        },
+        {
+          "url": "https://cmbinary.gauteng.gov.za/Media?path=transport/Documents/Roads%20and%20Transport%20Publications/TRH11%20Dimensional%20and%20mass%20limitations%20for%20abnormal%20load%20vehicles-8%20Edition%202009.pdf&Item=9&Type=Services&Location=/transport",
+          "title": "[PDF] TRH 11 DIMENSIONAL AND MASS LIMITATIONS AND OTHER ..."
+        },
+        {
+          "url": "https://www.westerncape.gov.za/mobility/service/permits-abnormal-loads-and-vehicles",
+          "title": "Permits for abnormal loads and vehicles | Western Cape Government"
+        },
+        {
+          "url": "https://www.gov.za/news/media-statements/western-cape-transport-approves-abnormal-load-application-transportation-37",
+          "title": "Western Cape Transport approves abnormal load application for ..."
+        }
+      ],
+      "use": "Discovery only; relied-on passages are separately scraped and saved in sources/."
+    },
+    {
+      "query": "site:unece.org \"Transport of perishable cargo\" \"pre\"",
+      "date": "2026-10-02",
+      "method": "Firecrawl web search",
+      "searchId": "01a0fccb-dc6c-736f-97c2-560784b5ec2c",
+      "results": [
+        {
+          "url": "https://www.unece.org/fileadmin/DAM/trans/doc/2014/wp24/CTU_Code_January_2014.pdf",
+          "title": "[PDF] IMO/ILO/UNECE CTU Code"
+        },
+        {
+          "url": "https://unece.org/sites/default/files/2021-09/Informal%20meeting_CTU_code_agenda_2021_second%20meeting.pdf",
+          "title": "United Nations - UNECE"
+        },
+        {
+          "url": "https://unece.org/ru/search_content_unece?keyword=ab%20forestpolicies&page=177",
+          "title": "Search results for ab forestpolicies | UNECE"
+        }
+      ],
+      "use": "Discovery only; relied-on passages are separately scraped and saved in sources/."
+    },
+    {
+      "query": "site:maersk.com reefer cargo pre cooling temperature airflow humidity ventilation",
+      "date": "2026-10-02",
+      "method": "Firecrawl web search",
+      "searchId": "01a0fccb-dc6c-70bc-b123-824ddb41fd72",
+      "results": [
+        {
+          "url": "https://www.maersk.com/logistics-explained/transportation-and-freight/2025/03/06/reefer-containers",
+          "title": "Keeping it cool: An overview of reefer containers - Maersk"
+        },
+        {
+          "url": "https://www.maersk.com/support/glossaries/shipping-terms",
+          "title": "Glossary of shipping terms | Website guide & support - Maersk"
+        }
+      ],
+      "use": "Discovery only; relied-on passages are separately scraped and saved in sources/."
+    },
+    {
+      "query": "site:gov.za \"273A\" \"10231\"",
+      "date": "2026-10-02",
+      "method": "Firecrawl web search",
+      "searchId": "01a0fccb-dc2b-71b4-92cf-ce722955f7fd",
+      "results": [
+        {
+          "url": "https://www.ndmc.gov.za/uploads/photos/Fire%20Indaba%202026/4ca7f6d0-5bee-4ec5-8c2e-bb64061c345d.pdf",
+          "title": "[PDF] Transportation of dangerous goods by road"
+        },
+        {
+          "url": "https://www.gov.za/sites/default/files/gcis_document/201411/38142rg10303gon846.pdf",
+          "title": "[PDF] National Road Traffic Act: Regulations: Amendment"
+        },
+        {
+          "url": "https://www.labour.gov.za/DocumentCenter/Publications/Occupational%20Health%20and%20Safety/MHI%20Conference%202024%20-%20Presentations/Transport%20of%20dangerous%20goods%20by%20road_%20National%20Raods%20Traffic%20Act%20Regulations%20and%20SANS%20Codes%20Driver%20and%20vehicle%20requirements.pdf",
+          "title": "[PDF] DRIVER AND VEHICLE REQUIREMENTS"
+        }
+      ],
+      "use": "Discovery only; relied-on passages are separately scraped and saved in sources/."
+    },
+    {
+      "query": "site:unece.org transport dangerous goods model regulations UN number proper shipping name packing group documentation 5.4.1",
+      "date": "2026-10-02",
+      "method": "Firecrawl web search",
+      "searchId": "01a0fccb-dcab-7785-831e-fad10c6bfccc",
+      "results": [
+        {
+          "url": "https://unece.org/DAM/trans/doc/1999/ac10c3/UN-SCETDG-17-inf05.pdf",
+          "title": "[PDF] UN/SCETDG/17/INF.5 - UNECE"
+        },
+        {
+          "url": "https://unece.org/sites/default/files/2021-09/ST-SG-AC10-1r22e_Vol2_WEB_0.pdf",
+          "title": "[PDF] United Nations Recommendations on the Transport of Dangerous Goods ..."
+        },
+        {
+          "url": "https://unece.org/DAM/trans/danger/publi/unrec/rev16/Track%20changes/track_07E_Part5.pdf",
+          "title": "[PDF] PART 5 CONSIGNMENT PROCEDURES - UNECE"
+        }
+      ],
+      "use": "Discovery only; relied-on passages are separately scraped and saved in sources/."
+    },
+    {
+      "query": "site:unece.org \"Rev.24\" \"Model Regulations\" \"Volume II\"",
+      "date": "2026-10-02",
+      "method": "Firecrawl web search",
+      "searchId": "01a0fccc-39a1-7643-974d-23e73aa7596d",
+      "results": [
+        {
+          "url": "https://unece.org/transport/dangerous-goods/un-model-regulations-rev-23",
+          "title": "UN Model Regulations Rev. 23 (2023) - UNECE"
+        },
+        {
+          "url": "https://unece.org/sites/default/files/2025-09/ST_SG_AC10_1_Rev24e_Vol%20I_1.pdf",
+          "title": "[PDF] ST_SG_AC10_1_Rev24e_Vol I_1.pdf - UNECE"
+        },
+        {
+          "url": "https://unece.org/transport/dangerous-goods/un-model-regulations-rev-22",
+          "title": "UN Model Regulations Rev. 22 (2021) - UNECE"
+        }
+      ],
+      "use": "Discovery only; relied-on passages are separately scraped and saved in sources/."
+    },
+    {
+      "query": "site:maersk.com \"reefer\" \"pre-cooled\"",
+      "date": "2026-10-02",
+      "method": "Firecrawl web search",
+      "searchId": "01a0fccc-3a25-701f-83a7-ceb1f22059d9",
+      "results": [
+        {
+          "url": "https://www.maersk.com/local-information/asia-pacific/indonesia/export",
+          "title": "Indonesia Exports | Maersk"
+        }
+      ],
+      "use": "Discovery only; relied-on passages are separately scraped and saved in sources/."
+    },
+    {
+      "query": "site:unece.org \"5.4.1.4.1\" \"proper shipping name\" \"2025\"",
+      "date": "2026-10-02",
+      "method": "Firecrawl web search",
+      "searchId": "01a0fccc-39e9-755a-b734-2494e891b4e9",
+      "results": [
+        {
+          "url": "https://unece.org/sites/default/files/2025-09/ST_SG_AC10_1_Rev24e_Vol_II_1.pdf",
+          "title": "[PDF] TRANSPORT OF DANGEROUS GOODS - UNECE"
+        },
+        {
+          "url": "https://unece.org/DAM/trans/doc/2003/wp15ac1/TRANS-WP15-AC1-2003-BE-inf06a1e.pdf",
+          "title": "Basis for discussion. Comparison between regulations Working ..."
+        },
+        {
+          "url": "https://unece.org/DAM/trans/danger/publi/unrec/rev18/English/Rev18_Volume1_Part3andApp.pdf",
+          "title": "[PDF] PART 3 DANGEROUS GOODS LIST, SPECIAL PROVISIONS ... - UNECE"
+        }
+      ],
+      "use": "Discovery only; relied-on passages are separately scraped and saved in sources/."
+    }
+  ]
+}
+

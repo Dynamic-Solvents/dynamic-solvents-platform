@@ -1,0 +1,395 @@
+{
+ "source": "research/LEGAL-RESEARCH.md",
+ "status": "Expanded legal layout/copy review; unresolved facts remain explicit; current legal documents stay verbatim",
+ "drafts": [
+  {
+   "document": "privacy",
+   "sections": [
+    {
+     "title": "1. Who handles your information",
+     "paragraphs": [
+      "Dynamic Solvents (Pty) Ltd, registration number 2021/480980/07, is responsible for the personal information it decides to collect and use. Our general contact details are info@dynamicsolvents.co.za and 021 873 9008. Our privacy contact is [approved monitored privacy/Information Officer contact], and our address for this notice is [approved full legal/contact address]."
+     ],
+     "reviewNotes": [
+      "verify responsible-party/operator roles for company operations and customer-supplied records. Do not publish a placeholder or assume the general mailbox is the officer contact. No completed registration claim."
+     ]
+    },
+    {
+     "title": "2. Information we collect and its sources",
+     "paragraphs": [
+      "For contact enquiries, we collect your name, email address, optional company name, enquiry type and message. For quote requests, we also collect the business and phone details, cargo description, collection and delivery addresses, preferred dates and handling information you provide.\n\nWhen you apply for an advertised vacancy, we collect your name, email address, phone number, CV and any optional cover note. We keep application receipt, review-stage and security-check records. Please include only information relevant to your application and avoid unnecessary identity documents, banking, health or other sensitive details.\n\nAuthorised services process account and membership details, access/security records and the operational information needed for the service. The driver feature also stores assignment details and pending reports on the device so it can work offline. The [cookie policy](/legal/cookies) describes that storage.\n\nWe receive most form information from you. Where you supply another person’s details, provide only what is needed and make sure you have authority to share them. [Describe verified other sources, such as authorised business contacts or references, if actually used.] Our hosting and security services may also process request/device information. Enquiry security checks use a hashed network identifier, submission reference and fingerprint to prevent abuse and duplicates."
+     ],
+     "reviewNotes": [
+      "distinguish hosting logs from the route’s stored HMAC, and list actual further sources. Do not advertise routine identity/criminal/reference checks that do not exist."
+     ]
+    },
+    {
+     "title": "3. Why we use it and the applicable grounds",
+     "paragraphs": [
+      "We use enquiry and quote details to assess and respond to the request. We use application details to review suitability for the named vacancy and contact you about that application. Account and technical information supports requested secure access, service operation, abuse prevention and applicable record-keeping.\n\nWe process information on the lawful grounds applicable to the activity, including [approved activity-by-activity grounds: specific consent; necessary steps towards or performance of a contract; legal obligations; or necessary legitimate interests]. Where we rely on consent, you may withdraw it. Withdrawal does not make earlier lawful processing unlawful or prevent processing that has a separate lawful ground.\n\nA form submission is not cargo acceptance, a booking, a confirmed price or an employment offer. We do not use the existing enquiry or application choice as permission for unrelated marketing or future vacancies."
+     ],
+     "reviewNotes": [
+      "select/justify grounds in a processing register first. Do not publish the bracket as a list of interchangeable justifications. Current checked input is required by the API; any later choice of acknowledgment rather than consent needs its own approved behavior/copy change."
+     ]
+    },
+    {
+     "title": "4. Required and optional information",
+     "paragraphs": [
+      "Submitting an enquiry or application is voluntary. Fields marked required are needed to handle that request or application; if you leave them out, the form cannot be submitted or we may be unable to assess or respond to it. Fields marked optional may be left blank. We do not require you to subscribe to marketing to contact us or apply for a vacancy. [Identify a particular law only where it actually requires the collection.] "
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "5. Who receives it and our service providers",
+     "paragraphs": [
+      "Access is limited to people who need the information for the relevant enquiry, application or authorised service. Technology providers support hosting, authentication, protected databases/file storage and transactional email. [Insert the approved providers, their role and the information they receive.] Where providers act on our behalf, they must process authorised information confidentially under appropriate written agreements.\n\nEnquiry notices sent to our team use a reference and a link to the protected inbox rather than the full form contents. Application acknowledgment messages are sent to the email address you provide. We may disclose information where legally required or where necessary to establish, exercise or defend a legal right. [Confirm any other recipients and the no-sale statement before approval.]"
+     ],
+     "reviewNotes": [
+      "Supabase and Resend are implemented integration names, not a confirmed production operator approval list. Recruitment CVs also leave database storage for the trusted scanning machine. Confirm administrator access and backups. Do not let the “third-party links” terms disclaim the company’s operator obligations."
+     ]
+    },
+    {
+     "title": "6. Information processed outside South Africa",
+     "paragraphs": [
+      "[Identify verified provider/recipient countries or regions, purposes and information involved.] Where information is sent to a foreign recipient, the company must establish an applicable POPIA section 72 condition and the protection afforded, including relevant onward-transfer safeguards. [Describe the actual approved protection rather than claiming every country or vendor is compliant.]"
+     ],
+     "reviewNotes": [
+      "this is deliberately unresolved. Hosting region alone does not settle support access, subprocessors, email, backups or scanner location. Do not claim all data stays in South Africa."
+     ]
+    },
+    {
+     "title": "7. Safeguards",
+     "paragraphs": [
+      "Access controls, private storage and security checks are used to reduce unauthorised access. [Describe the safeguards verified in the operating environment, including recruitment upload restrictions and scanning where active.] No internet service can promise complete security. If a security compromise meets POPIA’s notification requirements, the company must notify the Regulator and affected people as required by law."
+     ],
+     "reviewNotes": [
+      "do not replace this with “bank-level encryption”, “certified secure”, “fully POPIA compliant” or a 72-hour notification promise. The technical implementation is not an audit result."
+     ]
+    },
+    {
+     "title": "8. How long information is kept",
+     "paragraphs": [
+      "Information is kept for the purpose for which it was collected and for other lawful retention needs, such as applicable legislation, a contract or a legal dispute. Application decision records must also allow a reasonable opportunity to request access where no specific period is prescribed. When information is no longer lawfully needed, it must be deleted, destroyed or de-identified, subject to lawful restrictions or holds.\n\n[Insert approved durations or precise criteria for enquiries, rejected/withdrawn and successful applications, CV files and scan records, notifications, account/security records, driver-device data and backups.]"
+     ],
+     "reviewNotes": [
+      "no 6-month, 12-month, 2-year or 5-year catch-all period is supplied. No automated purge is visible for enquiries/CVs; the one-hour abuse window and temporary scanner cleanup are not database retention limits. Do not promise scheduled deletion until it is operating."
+     ]
+    },
+    {
+     "title": "9. Your rights and how to make a request",
+     "paragraphs": [
+      "You may ask whether we hold personal information about you, request a record or description of it, ask for inaccurate or unlawfully held information to be corrected or deleted, object where POPIA permits, and withdraw consent where processing relies on it. These rights have legal qualifications; some records may need to be retained for a lawful reason. We may ask for proportionate proof of identity or authority.\n\nContact [approved privacy route]. Confirmation of whether we hold your personal information, objections and correction/deletion requests are free of charge. Where a lawful prescribed charge applies to copies or descriptions, we will explain it before proceeding. You may use an accessible request that supplies the necessary information; the official [POPIA forms and guidance](https://inforegulator.org.za/popia/) can help. Do not send identity documents unless requested through an agreed private channel. For access to other company records under PAIA, use [PAIA access and manual](/legal/paia)."
+     ],
+     "reviewNotes": [
+      "email, SMS/WhatsApp and telephone handling require a monitored routing/recording process. Do not insist on only one PDF form for POPIA objection/correction rights."
+     ]
+    },
+    {
+     "title": "10. Concerns and complaints",
+     "paragraphs": [
+      "You are welcome to raise a concern with [approved contact]. You may also complain to South Africa’s Information Regulator through its [official complaint channels](https://inforegulator.org.za/contact-us/); you do not have to obtain our permission. The current POPIA complaint email is POPIAComplaints@inforegulator.org.za. General Regulator enquiries: enquiries@inforegulator.org.za, 010 023 5200 or 0800 017 160."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "11. Updates and linked notices",
+     "paragraphs": [
+      "We will identify the effective date of an approved update and explain material changes where needed. Read the [POPIA notice](/legal/popia), [cookie policy](/legal/cookies) and [PAIA guidance](/legal/paia) for the related details. An updated notice does not turn a previous acknowledgment into consent for a new unrelated purpose."
+     ],
+     "reviewNotes": []
+    }
+   ],
+   "file": "prototype/pages/legal-proposal-privacy.html",
+   "status": "Internal draft review only; no app/publication replacement approved"
+  },
+  {
+   "document": "popia",
+   "sections": [
+    {
+     "title": "1. Responsible party and contact",
+     "paragraphs": [
+      "Dynamic Solvents (Pty) Ltd, registration 2021/480980/07, determines the purposes and means of processing information for [confirmed activities]. Address: [approved full address]. Information Officer/privacy contact: [confirmed designation, registered officer and monitored contact]. General assistance is available at info@dynamicsolvents.co.za or 021 873 9008."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "2. Information and purposes",
+     "paragraphs": [
+      "We process enquiry and quote details to respond to requests; applicant contact details and CVs to assess the named vacancy; and account, operational and security information for authorised services. Required fields are needed for the relevant request; optional fields can be left blank. The [privacy policy](/legal/privacy) explains sources, lawful grounds, recipients, foreign transfers and retention. Submitting a form does not confirm cargo acceptance or employment."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "3. Operators, transfers and safeguards",
+     "paragraphs": [
+      "[Summarise the confirmed operators, countries/regions and actual safeguards consistently with the privacy policy.] Providers acting on our behalf must work under appropriate written arrangements. Neither a provider integration nor this notice is a claim of independent compliance certification."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "4. Access, correction, deletion, objection and consent",
+     "paragraphs": [
+      "Ask whether we hold your personal information, request access to it, ask for correction/deletion on the grounds POPIA provides, object where applicable, or withdraw consent. Contact [approved route] and identify the information or processing concerned. We may need proportionate identity/authority verification. Confirmation, objections and correction/deletion requests are free; copies may carry a lawful prescribed fee explained in advance. Requests may use reasonably accessible means with the necessary particulars. [Official POPIA request forms](https://inforegulator.org.za/popia/) provide useful templates. For other records, see [PAIA](/legal/paia)."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "5. Complaints to the Regulator",
+     "paragraphs": [
+      "You can contact the company about a privacy concern and may also complain directly to the [Information Regulator](https://inforegulator.org.za/contact-us/). POPIA complaints: POPIAComplaints@inforegulator.org.za. General enquiries: enquiries@inforegulator.org.za; 010 023 5200 / 0800 017 160. The Regulator currently lists its address as Woodmead North Office Park, 54 Maxwell Drive, Woodmead, Johannesburg, 2191. Follow the Regulator’s current complaint form and instructions."
+     ],
+     "reviewNotes": [
+      "do not make contacting the company first a mandatory POPIA complaint prerequisite. This is distinct from PAIA’s request/decision and applicable appeal sequence."
+     ]
+    }
+   ],
+   "file": "prototype/pages/legal-proposal-popia.html",
+   "status": "Internal draft review only; no app/publication replacement approved"
+  },
+  {
+   "document": "terms",
+   "sections": [
+    {
+     "title": "1. Company and scope",
+     "paragraphs": [
+      "This website is operated by Dynamic Solvents (Pty) Ltd, registration 2021/480980/07. General contact: info@dynamicsolvents.co.za; 021 873 9008. [Approved physical and legal-service address.] These terms explain use of the public website. A confirmed transport service is governed by its accepted quotation and applicable reviewed transport agreement."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "2. Permitted use and restricted areas",
+     "paragraphs": [
+      "Use the website lawfully to obtain information and contact the company. Do not interfere with security, seek unauthorised access, impersonate someone, or submit unlawful or unnecessary personal information. Protected staff, client and driver areas are available only to authorised users under their assigned access arrangements."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "3. Website material and illustrative imagery",
+     "paragraphs": [
+      "Website text and visuals explain the company’s service direction. [Confirm rights before stating ownership/licensing and permitted reuse.] Clearly identified illustrative imagery should not be treated as evidence of a particular employee, vehicle, shipment or certification. Do not reproduce protected material beyond permitted use without the rights holder’s permission."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "4. Enquiries, quote requests and service acceptance",
+     "paragraphs": [
+      "Sending an enquiry or receiving an automated acknowledgment does not create a transport booking, accepted quotation, guaranteed price, cargo acceptance or delivery commitment. The company must assess the cargo, route, required equipment, handling and regulatory requirements. Rates, dates and service scope require written confirmation and the applicable transport agreement."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "5. Accuracy and availability",
+     "paragraphs": [
+      "We aim to keep information useful and current, but general website information may change and is not a shipment-specific instruction. The site may be unavailable for maintenance, security or circumstances affecting its operation. Confirm material service details with the company before relying on them for a shipment."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "6. External services and links",
+     "paragraphs": [
+      "External links, including WhatsApp and the hosted company profile, take you to services with their own terms and privacy practices. Review their notices when you use them. The company remains responsible for its own processing and its obligations concerning providers acting on its behalf."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "7. Privacy and browser storage",
+     "paragraphs": [
+      "The [privacy policy](/legal/privacy), [POPIA notice](/legal/popia) and [cookie policy](/legal/cookies) explain information processing and essential storage. A cookie-notice acknowledgment is not acceptance of transport liability or permission for unrelated marketing."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "8. Mandatory rights and website liability",
+     "paragraphs": [
+      "Nothing in these terms removes rights or remedies that applicable law does not permit the company to exclude. [Legal reviewer to approve any specifically defined website liability provisions and conspicuous notice/assent needed where applicable.]"
+     ],
+     "reviewNotes": [
+      "do not add blanket “use at your own risk”, unlimited user indemnities, exclusion of all negligence, a cargo liability cap or “no liability under any circumstances”. If CPA applies, s49 notices and s51 limits require substantive review, not merely a small-print link."
+     ]
+    },
+    {
+     "title": "9. Law, concerns and disputes",
+     "paragraphs": [
+      "[Proposed for legal review: South African law applies, subject to mandatory rights and the jurisdiction/remedies law requires.] Raise website concerns at info@dynamicsolvents.co.za. [Approve dispute route and court/arbitration wording only after review; do not require a foreign forum or invent compulsory arbitration.]"
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "10. Review status and updates",
+     "paragraphs": [
+      "These website terms are a draft for company and legal review. The effective date and any approved changes will be stated when final terms are issued. No draft service-liability provision is incorporated into an enquiry submission by this page."
+     ],
+     "reviewNotes": []
+    }
+   ],
+   "file": "prototype/pages/legal-proposal-terms.html",
+   "status": "Internal draft review only; no app/publication replacement approved"
+  },
+  {
+   "document": "cookies",
+   "sections": [
+    {
+     "title": "1. Essential-only operation",
+     "paragraphs": [
+      "This public website does not use optional analytics or advertising cookies. Essential cookies support secure sign-in when you use an authorised area. The requested driver service uses essential browser storage for assignments and reports when connectivity is limited. [Add the notice-choice record only after it is implemented.] These functions are not permission for unrelated tracking."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "2. Technologies, names and duration",
+     "paragraphs": [
+      "Publish an accessible table based on the verified deployment inventory: Supabase authentication/PKCE cookies, driver session cookie, driver IndexedDB, revocation/probe localStorage, driver shell cache, and the implemented notice-choice record. For each: purpose, trigger, information, first/third-party status, duration/clearing and consequence of blocking. The code inventory above is the draft source; do not publish a pretend cookie scan."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "3. Driver and shared-device storage",
+     "paragraphs": [
+      "The driver feature keeps assignment details, queued report information and unsent proof on the device for offline use. Successful sync removes the locally queued proof, while report metadata can remain until the device is cleared. Use the driver logout/clear function when finished, particularly on a shared device, and preserve unsent evidence through the approved export process before clearing. Browser settings can also remove local storage, which may remove unsent reports. [State the approved retention/clear behavior once verified.]"
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "4. Accept and Decline",
+     "paragraphs": [
+      "Accept acknowledges the essential-storage notice. Decline records refusal of optional technologies. Both choices keep this site essential-only; neither changes your account settings or authorises future analytics or advertising. Essential sign-in and requested driver functions remain available when you use them. Select **Cookie preferences** in the footer to reopen this notice and change its acknowledgment/refusal state."
+     ],
+     "reviewNotes": [
+      "proposed footer/storage behavior is not yet implemented. No fake optional switches. Refusal must not erase or revoke an unrelated authenticated service session."
+     ]
+    },
+    {
+     "title": "5. Browser controls and external destinations",
+     "paragraphs": [
+      "Your browser can block or remove cookies and stored site data. Blocking authentication or clearing driver data can affect requested sign-in or offline reports. The public enquiry forms do not need a tracking cookie. Links to WhatsApp or Google Drive open another service, whose own notices apply there; those links are not embedded analytics or advertising on this site."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "6. Changes and contact",
+     "paragraphs": [
+      "A new optional technology would need a fresh review and updated notice before it could be activated. Previous Accept does not grant permission for it. For a storage/privacy question, contact [approved privacy contact] or use the [privacy policy](/legal/privacy)."
+     ],
+     "reviewNotes": []
+    }
+   ],
+   "file": "prototype/pages/legal-proposal-cookies.html",
+   "status": "Internal draft review only; no app/publication replacement approved"
+  },
+  {
+   "document": "accessibility",
+   "sections": [
+    {
+     "title": "1. Our approach",
+     "paragraphs": [
+      "We aim to make public information and forms usable with keyboards, readable labels and focus indicators, responsive text and zoom, sufficient contrast, and reduced-motion preferences. Important information and form status must remain understandable without animation."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "2. Target and review scope",
+     "paragraphs": [
+      "The public website targets WCAG 2.2 Level AA. This is a design and testing target. It is not a certification or a claim that every page and external document has independently demonstrated conformance. Last documented assessment: [actual date, scope and method]. [List known limitations from the current audit, including third-party documents where appropriate.]"
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "3. Report a barrier or request another format",
+     "paragraphs": [
+      "Email info@dynamicsolvents.co.za or call 021 873 9008. Describe the page and the barrier; include your browser or assistive technology if useful. Please avoid unnecessary sensitive information. We will [confirmed acknowledgment/investigation process] and, where reasonably possible, help you obtain the information or complete the enquiry another way."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "4. Ongoing improvement",
+     "paragraphs": [
+      "Accessibility is reviewed as content and features change. [Confirm the responsible owner and review process.] Current legal drafts and downloads must also be readable and reachable by keyboard; a PDF link should have an accessible HTML explanation and assistance route."
+     ],
+     "reviewNotes": [
+      "do not invent response deadlines, independent certifications, a perfect audit result or a legal obligation specifically to certify WCAG 2.2. Apply the cookie-popup dialog review to this page too."
+     ]
+    }
+   ],
+   "file": "prototype/pages/legal-proposal-accessibility.html",
+   "status": "Internal draft review only; no app/publication replacement approved"
+  },
+  {
+   "document": "paia",
+   "sections": [
+    {
+     "title": "1. Purpose and the approved manual",
+     "paragraphs": [
+      "The Promotion of Access to Information Act allows requests for company records where the Act’s requirements are met. For a private body, access generally requires that the record is needed to exercise or protect a right and is not subject to a lawful refusal ground. The company’s [approved PAIA manual, version/date] explains the records held and how to request them. [Accessible HTML manual and PDF download, file size/date, to be supplied.] "
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "2. Head of the body and Information Officer contact",
+     "paragraphs": [
+      "Company: Dynamic Solvents (Pty) Ltd, registration 2021/480980/07. Head/Information Officer: [confirmed role/name/designation/registration as applicable]. Postal address: [approved]. Street/principal business address: [approved]. Phone: [confirmed]. Fax: [confirmed number or approved “not applicable” if no fax]. Email for requests: [monitored address]. Deputy contact: [only if designated]. General assistance: info@dynamicsolvents.co.za; 021 873 9008."
+     ],
+     "reviewNotes": [
+      "these are actual s51 contact/availability inputs, not decorative directory text. Do not publish the private roster’s address without authorised resolution, or claim “Cape Town” supplies the missing address."
+     ]
+    },
+    {
+     "title": "3. How to use PAIA and available records",
+     "paragraphs": [
+      "The Regulator’s [Guide on how to use PAIA](https://inforegulator.org.za/wp-content/uploads/2020/07/PAIA-Guide-English_20210905.pdf) explains the Act and available assistance; versions in other languages are linked from the [official PAIA page](https://inforegulator.org.za/paia/). [List approved records available without formal request.] Other listed records may require a formal request and are not automatically public."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "4. Record subjects and categories in the manual",
+     "paragraphs": [
+      "[Confirm the real records held under each subject and the other applicable legislation through which records are available.] Candidate headings from this product are company/governance; finance/tax; customer enquiries/quotes/contracts; operational instructions and cargo records; employment/recruitment; account/membership/access/security/audit records; notifications and vendor agreements. Their existence in a template does not prove the company keeps them. No one may infer access entitlement from the category list alone."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "5. Personal-information section in the manual",
+     "paragraphs": [
+      "[Supply purposes; data-subject and information categories; recipient categories; planned foreign flows; and a general safeguards description, matching the approved privacy policy.] Distinguish applicants, employees/drivers, customers and operational contacts. Include provider/scanner/notification processing and retention criteria where needed to explain the actual system. The manual’s general security description must not expose access secrets or a detailed attack map."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "6. Making a formal request",
+     "paragraphs": [
+      "Use the current official [PAIA Form 2 — request for access to record (Regulation 7)](https://inforegulator.org.za/wp-content/uploads/2020/07/InfoRegSA-PAIA-Form02-Reg7.pdf), directed to [approved head/Information Officer email/postal route]. Identify yourself, the record, the right to exercise or protect and why the record is needed, your preferred form of access, contact details and any authority to act for someone else. [Confirmed assistance route.] Do not send identity documents until the company requests proportionate verification through an agreed private channel."
+     ],
+     "reviewNotes": [
+      "PAIA Form 2 is not the POPIA correction/deletion Form 2. Do not use the old template’s “Form C” wording. The request process must accommodate disability/assistance as law requires and use a current prescribed form with substantially corresponding content."
+     ]
+    },
+    {
+     "title": "7. Fees, decision and extensions",
+     "paragraphs": [
+      "Prescribed request/access fees may apply; the company must explain applicable charges and any deposit through the prescribed process. We will assess the request as soon as reasonably possible and generally notify a decision within 30 days of receiving it or the required particulars, subject to the Act’s third-party procedure. A lawful extension may add up to 30 days and must be explained by notice. Access may be refused or limited only on applicable lawful grounds, such as protected third-party information, confidentiality or legal privilege, and the decision must explain the relevant basis and challenge route."
+     ],
+     "reviewNotes": [
+      "link the current prescribed fees/official outcome **Form3** from the [Regulator hub](https://inforegulator.org.za/paia/) and complete the fee notice workflow before publication. Do not invent company fees, quote an old R50/private fee schedule from an outdated template, charge for free POPIA objection/correction requests, or promise every record within 30 days."
+     ]
+    },
+    {
+     "title": "8. No response, refusal and remedies",
+     "paragraphs": [
+      "Failure to issue the decision within the applicable period is a deemed refusal under PAIA. You may use the applicable Regulator complaint or court process. For this private company there is no PAIA public-body internal appeal. The current [PAIA complaint Form5](https://inforegulator.org.za/wp-content/uploads/2020/07/InfoRegSA-PAIA-Form05-Reg10-1.pdf) and [official instructions](https://inforegulator.org.za/paia/) explain the generally applicable 180-day complaint period and any condonation route. PAIA complaints: PAIAComplaints@inforegulator.org.za; current contact information is on the [Regulator contact page](https://inforegulator.org.za/contact-us/)."
+     ],
+     "reviewNotes": []
+    },
+    {
+     "title": "9. Availability and updates",
+     "paragraphs": [
+      "The approved manual will be available on this website and at [actual principal place of business] for public inspection during [confirmed normal hours]. Copies will be available on request, subject to a reasonable lawful reproduction amount where applicable, and to the Information Regulator on request. The head of the company must update the manual regularly; the version and revision date will be visible."
+     ],
+     "reviewNotes": [
+      "do not invent an office where the public can inspect it or equate this with automatic regulator lodging. Add the manual owner’s update/record-request logs to the operational checklist, not as a false public completion claim."
+     ]
+    }
+   ],
+   "file": "prototype/pages/legal-proposal-paia.html",
+   "status": "Internal draft review only; no app/publication replacement approved"
+  }
+ ]
+}

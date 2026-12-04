@@ -5,7 +5,10 @@ test("operator retains offline proof and replays it once after reconnecting", as
   const task = { grantId: "11111111-1111-4111-8111-111111111111", reference: "DS-TEST",
     assignee: "Pilot operator", vehicle: "TEST-1", movementStatus: "dispatched",
     instructions: "Synthetic task", operationsContact: "Call operations", expiresAt: new Date(Date.now() + 86400000).toISOString(),
-    stops: [{ id: "22222222-2222-4222-8222-222222222222", name: "Depot", address: "Synthetic address" }], reports: [] };
+    stops: [
+      { id: "22222222-2222-4222-8222-222222222222", type: "pickup", name: "Depot", address: "Synthetic address" },
+      { id: "33333333-3333-4333-8333-333333333333", type: "delivery", name: "Customer", address: "Synthetic destination" },
+    ], reports: [] };
   // Keep the network boundary synthetic while exercising the real page, service
   // worker shell and IndexedDB on each browser engine.
   await page.addInitScript(({ task }) => {

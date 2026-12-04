@@ -48,6 +48,4 @@ next-env.d.ts
 /qa-*.png
 /.playwright-cli/
 /output/
-
-# local Supabase CLI state
 /supabase/.temp/

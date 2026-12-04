@@ -2,6 +2,9 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createSupabaseAdminClient } from "../../../lib/supabase/admin";
 import { requireStaffMembership } from "../../../lib/supabase/auth";
+import { getWorkspaceIdentity } from "../../../lib/profile/server";
+import { WorkspaceShell } from "../../workspace/WorkspaceShell";
+import styles from "./director.module.css";
 
 export const metadata = { title: "Director overview | Dynamic Solvents", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -10,6 +13,8 @@ function reportTime() { return Date.now(); }
 export default async function DirectorPage() {
   const actor = await requireStaffMembership();
   if (!["administrator","director_manager","portal_admin"].includes(actor.membership.role)) redirect("/operations");
+  const identity = await getWorkspaceIdentity("staff");
+  if (!identity) redirect("/login?error=unauthorised");
   const admin = createSupabaseAdminClient(); const org = actor.membership.organization_id;
   const [jobs, movements, access, reports, absences, fleet] = await Promise.all([
     admin.from("operations_jobs").select("id,job_number,status").eq("organization_id", org).limit(1000),
@@ -28,18 +33,20 @@ export default async function DirectorPage() {
   const gaps = (movements.data ?? []).filter((movement) => movement.status === "completed" &&
     !(access.data ?? []).some((grant) => grant.movement_id === movement.id && verified.has(grant.id)));
   const limited = (jobs.data?.length ?? 0) === 1000 || (movements.data?.length ?? 0) === 2000 || (reports.data?.length ?? 0) === 2000 || (fleet.data?.length ?? 0) === 500;
-  const ref = (jobId: string) => jobs.data?.find((job) => job.id === jobId)?.job_number ?? "Job";
-  return <main style={{ maxWidth: 1100, margin: "3rem auto", padding: "1.5rem", fontFamily: "sans-serif" }}>
-    <Link href="/operations">← Operations</Link><h1>Director overview</h1>
+  const jobRecord = (jobId: string) => jobs.data?.find((job) => job.id === jobId);
+  return <WorkspaceShell identity={identity}><main className={styles.page}>
+    <header className={styles.header}><p className={styles.eyebrow}>Leadership</p><h1>Director overview</h1><p>Operational counts from records currently available to this organization.</p></header>
     {error ? <p role="alert">Reporting data is unavailable.</p> : <>
-      {limited && <p role="alert">The report reached its row limit. Counts may be incomplete.</p>}
-      <section><h2>Open work · {open.length} of {jobs.data?.length ?? 0} loaded jobs</h2><ul>{open.map((job) => <li key={job.id}><Link href="/operations">{job.job_number}</Link> · {job.status}</li>)}</ul></section>
-      <section><h2>Capacity</h2><p>{active.length} ready or dispatched movements; {new Set(active.map((m) => m.vehicle_reference).filter(Boolean)).size} vehicles assigned of {fleet.data?.length ?? 0} active registered vehicles.</p>
-        <p>{new Set((absences.data ?? []).filter((a) => !a.revoked_at && Date.parse(a.starts_at) <= now && Date.parse(a.ends_at) > now).map((a) => a.driver_membership_id)).size} drivers currently absent. Physical vehicle availability has not been independently verified.</p></section>
-      <section><h2>Subcontracting · {current.filter((g) => g.assignee_type === "subcontractor").length} active grants</h2><ul>{current.filter((g) => g.assignee_type === "subcontractor").map((g) => <li key={g.id}>Movement {g.movement_id}</li>)}</ul></section>
-      <section><h2>Evidence gaps · {gaps.length} of {(movements.data ?? []).filter((m) => m.status === "completed").length} completed movements</h2><ul>{gaps.map((m) => <li key={m.id}><Link href="/operations">{ref(m.job_id)}</Link> · movement {m.id}</li>)}</ul></section>
-      <section><h2>Overdue work and service timeliness</h2><p>Insufficient data: committed movement dates are not recorded. Denominator: 0 dated movements; {open.length} open jobs have no comparable commitment.</p></section>
-      <section><h2>Estimated cost exposure</h2><p>Insufficient data: verified rates and time rules are unavailable. No monetary estimate is reported.</p></section>
+      {limited && <p className={styles.alert} role="status">A reporting query reached its row limit. Counts may be incomplete; use the Operations queue for record-level review.</p>}
+      <div className={styles.grid}>
+        <section className={styles.panel}><h2>Open work · {open.length} of {jobs.data?.length ?? 0} loaded jobs</h2><ul>{open.map((job) => <li key={job.id}><Link href={`/operations/jobs/${job.id}`}>{job.job_number}</Link> · {job.status.replaceAll("_", " ")}</li>)}</ul></section>
+        <section className={styles.panel}><h2>Capacity</h2><p><span className={styles.count}>{active.length}</span> ready or dispatched movements; <span className={styles.count}>{new Set(active.map((m) => m.vehicle_reference).filter(Boolean)).size}</span> vehicles assigned of {fleet.data?.length ?? 0} active registered vehicles.</p>
+          <p>{new Set((absences.data ?? []).filter((a) => !a.revoked_at && Date.parse(a.starts_at) <= now && Date.parse(a.ends_at) > now).map((a) => a.driver_membership_id)).size} drivers currently absent. Physical vehicle availability has not been independently verified.</p></section>
+        <section className={styles.panel}><h2>Subcontracting · {current.filter((g) => g.assignee_type === "subcontractor").length} active grants</h2><ul>{current.filter((g) => g.assignee_type === "subcontractor").map((g) => <li key={g.id}>Active movement assignment</li>)}</ul></section>
+        <section className={styles.panel}><h2>Evidence gaps · {gaps.length} of {(movements.data ?? []).filter((m) => m.status === "completed").length} completed movements</h2><ul>{gaps.map((movement) => { const job = jobRecord(movement.job_id); return <li key={movement.id}>{job ? <Link href={`/operations/jobs/${job.id}`}>{job.job_number} · review completion evidence</Link> : "Job details unavailable"}</li>; })}</ul>{gaps.length === 0 && <p>No evidence gaps in the loaded records.</p>}</section>
+        <section className={styles.panel}><h2>Overdue work and service timeliness</h2><p>Committed movement dates are not recorded. No dated denominator is available; {open.length} loaded open jobs have no comparable commitment.</p></section>
+        <section className={styles.panel}><h2>Estimated cost exposure</h2><p>Verified rates and time rules are unavailable. No monetary estimate is reported.</p></section>
+      </div>
     </>}
-  </main>;
+  </main></WorkspaceShell>;
 }

@@ -1,6 +1,8 @@
-"use client";
+import { PublicPage } from "../public-site/PublicPage";
+import { pageData, publicMetadata } from "../public-site/content";
 
-import Link from "next/link";
-import { ArrowRight, FileText, PageHero, SiteFooter, SiteHeader } from "../site-components";
+export const metadata = publicMetadata("profile");
 
-export default function ProfilePage(){return <><SiteHeader/><main><PageHero eyebrow="Company profile & documents" title="Information for procurement review." body="Review our approved company overview and contact the team for movement-specific supporting information."/><section className="shell section-pad document-grid"><article><FileText/><h2>Company profile</h2><p>Dynamic Solvents (Pty) Ltd, registration number 2021/480980/07, was established in 2021 and provides road-freight services across sub-Saharan Africa.</p><a className="button button-secondary" href="https://drive.google.com/file/d/1K3IZPls4PVwFxZejKd3itLHNHa8EHQLq/view" target="_blank" rel="noreferrer">View company profile <ArrowRight/></a></article><article><FileText/><h2>Transport capability</h2><p>Services include general break-bulk and consolidation cargo, containers, reefers, dangerous goods and bonded goods. The fleet includes flat-deck trailers, skeletal triaxles and heavy-duty trucks.</p><Link className="button button-secondary" href="/services">Explore services <ArrowRight/></Link></article><article><FileText/><h2>Visibility and safety</h2><p>Company vehicles are fitted with a tracking system monitored around the clock. Cargo acceptance and supporting documents remain subject to movement-specific review.</p><Link className="button button-secondary" href="/safety-compliance">Review our approach <ArrowRight/></Link></article></section></main><SiteFooter/></>}
+export default function ProfilePage() {
+  return <PublicPage page={pageData("profile")} />;
+}

@@ -1,0 +1,73 @@
+{
+  "retrievedAt": "2026-10-02",
+  "url": "https://x.com/charliejhills/status/2104859117471105244?s=20",
+  "tool": "mcp__codex_apps__firecrawl_firecrawl_interact",
+  "session": "01a0fcc9-df7e-7119-bcb9-c282670542ed",
+  "method": "Native browser screenshots of paused and seeked embedded video; no media download.",
+  "viewport": {
+    "width": 1100,
+    "height": 950
+  },
+  "frames": [
+    {
+      "requestedTime": 0,
+      "inspectedState": {
+        "currentTime": 0.001,
+        "duration": 9,
+        "readyState": 4,
+        "rect": {
+          "height": 507.5,
+          "width": 406,
+          "x": 50.5,
+          "y": 221
+        }
+      },
+      "file": "charlie-frame-0s.jpg"
+    },
+    {
+      "requestedTime": 2,
+      "inspectedState": {
+        "currentTime": 2.001,
+        "duration": 9,
+        "readyState": 4,
+        "rect": {
+          "height": 507.5,
+          "width": 406,
+          "x": 50.5,
+          "y": 221
+        }
+      },
+      "file": "charlie-frame-2s.jpg"
+    },
+    {
+      "requestedTime": 4.5,
+      "inspectedState": {
+        "currentTime": 4.501,
+        "duration": 9,
+        "readyState": 4,
+        "rect": {
+          "height": 507.5,
+          "width": 406,
+          "x": 50.5,
+          "y": 221
+        }
+      },
+      "file": "charlie-frame-4-5s.jpg"
+    },
+    {
+      "requestedTime": 8.8,
+      "inspectedState": {
+        "currentTime": 8.801,
+        "duration": 9,
+        "readyState": 4,
+        "rect": {
+          "height": 507.5,
+          "width": 406,
+          "x": 50.5,
+          "y": 221
+        }
+      },
+      "file": "charlie-frame-8-8s.jpg"
+    }
+  ]
+}

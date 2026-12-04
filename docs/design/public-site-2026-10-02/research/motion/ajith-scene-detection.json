@@ -1,0 +1,11 @@
+{
+  "method": "FFmpeg select gt(scene,0.25), pixel difference candidates; not proof of a semantic scene cut",
+  "candidateTimesSeconds": [
+    1.9,
+    5.633333,
+    7.5,
+    9.383333,
+    11.25,
+    13.15
+  ]
+}

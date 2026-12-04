@@ -1,0 +1,18 @@
+{
+  "archive": "/workspace/dynamic-solvents-sites-release/outputs/dynamic-solvents-public-release-2026-10-03-hosting-cookie.tar",
+  "sha256": "35e7c346bf9ee599d74066e51d9270eaebad849a8e0d26c949cbb9de6591df25",
+  "bytes": 41256960,
+  "files": 487,
+  "roots": [
+    ".openai",
+    "dist"
+  ],
+  "workerEntry": "dist/server/index.js",
+  "credentialFindings": 0,
+  "excluded": [
+    "source",
+    "design/reference packs",
+    "environment files",
+    "local .wrangler preview state"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "date": "2026-10-02",
+  "status": "selected-direction-prior-artifacts-ready-revised-plan-pending",
+  "displayOrderSource": "Generated-image results visibly displayed in this chat, one each, sequentially. Not inferred from file order.",
+  "selectedOption": 3,
+  "records": [
+    {
+      "displayedOption": 1,
+      "name": "Connected Handoffs",
+      "file": "screens/connected-handoffs.png",
+      "actualSize": [
+        1586,
+        992
+      ],
+      "requestedSize": [
+        1440,
+        900
+      ],
+      "sha256": "b9455e854d6d28128b19d7e8684621161c2b6bcad48e4bec50a076d70e6a2c65",
+      "status": "unselected-concept",
+      "target": "Home cargo-planning chapter; one primary viewport",
+      "approved": false
+    },
+    {
+      "displayedOption": 2,
+      "name": "Cargo to Brief",
+      "file": "screens/cargo-to-brief.png",
+      "actualSize": [
+        1586,
+        992
+      ],
+      "requestedSize": [
+        1440,
+        900
+      ],
+      "sha256": "08aedba62dd674e409502f53de3aecf03d6354c4a51862ae7c4af1510549ba99",
+      "status": "unselected-concept",
+      "target": "Home cargo-planning chapter; one primary viewport",
+      "approved": false
+    },
+    {
+      "displayedOption": 3,
+      "name": "Regional Chapters",
+      "file": "screens/regional-chapters.png",
+      "actualSize": [
+        1586,
+        992
+      ],
+      "requestedSize": [
+        1440,
+        900
+      ],
+      "sha256": "a0960fecb9663b67bf20d4b623c0299f2453dac8debe5fe804304b64bba9313b",
+      "status": "selected-direction",
+      "target": "Home cargo-planning chapter; one primary viewport",
+      "approved": true
+    }
+  ],
+  "notes": [
+    "Concepts are visual hierarchy and graphic-direction references, not full-site approval or production bitmaps.",
+    "Generated lettering, colour shifts and enlarged brand marks must be reconciled with genuine logo and source typography/content.",
+    "Regional Chapters includes an unbranded truck-outline substitution: selected refinement must use the specified ribbed parcel instead, or apply genuine DS mark if a truck is deliberately retained.",
+    "User selected3; refined ribbed parcel is saved. No repeated direction selection.",
+    "Complete prior-variant rendered route/state/film references exist; latest natural-height/no-Replay/text-menu motion correction is written only and awaiting plan finalization."
+  ],
+  "supersededOrFailed": [
+    "The initial Connected Handoffs call rejected six reference paths before generating any image. Successful retry used five inspected paths."
+  ],
+  "selectedAtUTC": "2026-10-02T18:27:38.124199+00:00",
+  "selectionEvidence": "User message: 3",
+  "approvalScope": "Home cargo-planning hierarchy and linework direction; complete route/state review remains pending.",
+  "selectedRefinement": {
+    "file": "screens/regional-chapters-refined.png",
+    "original": "/workspace/generated_images/exec-d9cf752e-bafc-4b45-b750-e8d3837c74e3.png",
+    "actualSize": [
+      1586,
+      992
+    ],
+    "requestedSize": [
+      1440,
+      900
+    ],
+    "sha256": "5f975c8815ef809be924f65cc65dd67e2a652467807c7c9e7b0f483971d76ff4",
+    "displayed": true,
+    "status": "refined-selected-direction-for-complete-review",
+    "notes": "Ribbed parcel replaces truck. Genuine bitmap logo and measured standalone artifact take precedence over generated header/logo/type details."
+  },
+  "updatedAtUTC": "2026-10-02T20:14:26.087796+00:00",
+  "currentPlanRevisionRef": "PLAN-REVISION.md"
+}

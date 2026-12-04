@@ -12,7 +12,8 @@ export async function GET() {
   const org = actor.membership.organization_id;
   const [members, invitations] = await Promise.all([
     admin.from("organization_memberships").select("id,user_id,display_name,role,is_active,created_at")
-      .eq("organization_id", org).in("role", ["staff", "portal_admin"]).order("created_at", { ascending: false }).limit(500),
+      .eq("organization_id", org).in("role", ["administrator", "director_manager", "operations_controller", "coordinator", "staff", "portal_admin"])
+      .order("created_at", { ascending: false }).limit(500),
     admin.from("staff_invitations").select("invited_user_id,canonical_email,status,expires_at")
       .eq("organization_id", org).limit(500),
   ]);

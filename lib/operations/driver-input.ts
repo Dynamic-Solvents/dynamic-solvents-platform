@@ -21,7 +21,10 @@ export function parseDriverReport(raw: unknown) {
   if (!DRIVER_KINDS.includes(kind)) throw new Error("Choose a supported progress action.");
   if (typeof v.occurredAt !== "string" || !/T.*(Z|[+-]\d\d:\d\d)$/.test(v.occurredAt) || !Number.isFinite(Date.parse(v.occurredAt)) || Date.parse(v.occurredAt) > Date.now() + 300000) throw new Error("A valid observation time is required.");
   const note = boundedText(v.note ?? "", 1000, kind === "problem");
-  const stopId = ["arrived", "collected"].includes(kind) ? uuid(v.stopId) : null;
+  // Older queued completion reports lack a stop ID. The stop command may bind
+  // one only when the movement has exactly one delivery stop.
+  const stopId = ["arrived", "collected"].includes(kind) ? uuid(v.stopId) :
+    kind === "completion" && v.stopId ? uuid(v.stopId) : null;
   const temperature = kind === "reefer_check" ? v.temperature : null;
   const unit = kind === "reefer_check" ? v.unit : null;
   if (kind === "reefer_check" && (typeof temperature !== "number" || !Number.isFinite(temperature) || temperature < -100 || temperature > 200 || !["C", "F"].includes(String(unit)))) throw new Error("Enter a temperature and select Celsius or Fahrenheit.");

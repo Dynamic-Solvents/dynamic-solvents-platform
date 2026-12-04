@@ -9,13 +9,14 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { parseAssignedUnitsPages } from "../lib/phase4/report.ts";
 
 if (process.argv.includes("--help")) {
-  console.log("Process up to 10 quarantined source reports. Requires Supabase service credentials, absolute CLAMSCAN_PATH and PDF_PYTHON_PATH with pdfplumber. Reports remain staged for staff review.");
+  console.log("Process up to 2 quarantined source reports. Requires Supabase service credentials, absolute CLAMSCAN_PATH and PDF_PYTHON_PATH with pdfplumber. Reports remain staged for staff review.");
 } else {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const scanner = process.env.CLAMSCAN_PATH, python = process.env.PDF_PYTHON_PATH;
   if (!url || !key || !scanner || !python || !isAbsolute(scanner) || !isAbsolute(python)) throw new Error("Source worker configuration missing.");
   const client = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
-  const { data, error } = await client.from("source_report_imports").select("id,sha256,storage_path").eq("status", "quarantined").order("created_at").limit(10);
+  const limit = Math.min(2, Math.max(1, Number(process.env.SOURCE_REPORT_BATCH_LIMIT) || 2));
+  const { data, error } = await client.from("source_report_imports").select("id,sha256,storage_path").eq("status", "quarantined").order("created_at").limit(limit);
   if (error) throw new Error("Could not read source report queue.");
   let processed = 0, failed = 0;
   const extractor = join(dirname(fileURLToPath(import.meta.url)), "extract-report-pages.py");

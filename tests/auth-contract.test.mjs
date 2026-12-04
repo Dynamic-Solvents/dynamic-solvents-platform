@@ -12,12 +12,13 @@ test("login uses password auth and does not expose public registration", async (
   ]);
 
   assert.match(form, /type=["']email["']/i);
-  assert.match(form, /type=["']password["']/i);
+  assert.match(form, /type=\{showPassword \? ["']text["'] : ["']password["']\}/i);
+  assert.match(form, /aria-label=\{showPassword \? ["']Hide password["'] : ["']Show password["']\}/i);
   assert.match(actions, /signInWithPassword/);
   assert.match(actions, /resetPasswordForEmail/);
   assert.match(actions, /updateUser\(\{ password \}\)/);
-  assert.match(actions, /auth\/callback/);
-  assert.match(actions, /next=\/login\/reset/);
+  assert.match(actions, /flowType: "implicit"/);
+  assert.match(actions, /redirectTo: new URL\("\/login", siteUrl\)/);
   assert.doesNotMatch(`${page}\n${actions}`, /signUp\s*\(/);
 });
 
@@ -30,23 +31,25 @@ test("operations checks the user and active membership on the server", async () 
   assert.match(page, /requireStaffMembership/);
   assert.doesNotMatch(page, /operations-data/);
   assert.doesNotMatch(page, /identityConfigured/);
-  assert.match(auth, /\/login\?next=\/operations/);
+  assert.match(auth, /account-security\?next=\$\{encodeURIComponent\(safeReturnPath\)\}/);
   assert.match(auth, /\/login\?error=unauthorised/);
+  assert.match(auth, /if \(!user\) redirect\(`\/login\?next=/);
+  assert.match(auth, /findPreMfaStaffMembership\(client, user\.id/);
 });
 
-test("staff invitations are administrator-only, generic, MFA-protected, and audited", async () => {
-  const [route, auth, adminAccess, migration] = await Promise.all([
+test("staff invitations use the verified administrator gate and reserved generation command", async () => {
+  const [route, auth, adminAccess] = await Promise.all([
     readFile(new URL("app/api/staff/invitations/route.ts", root), "utf8"),
     readFile(new URL("lib/supabase/auth.ts", root), "utf8"),
     readFile(new URL("lib/supabase/admin-access.ts", root), "utf8"),
-    readFile(new URL("supabase/migrations/20260923030000_staff_access_management.sql", root), "utf8"),
   ]);
 
   assert.match(route, /requirePortalAdmin/);
   assert.match(route, /headers\.get\(["']origin["']\)/);
   assert.match(route, /generateLink/);
-  assert.match(route, /grant_staff_membership/);
-  assert.match(migration, /staff_access_granted/);
+  assert.match(route, /reserve_invitation_generation/);
+  assert.match(route, /finalize_staff_invitation_generation/);
+  assert.match(route, /p_request_id: requestId/);
   assert.match(route, /We could not create that invitation/);
   assert.doesNotMatch(route, /SUPABASE_SERVICE_ROLE_KEY[^\n]+NEXT_PUBLIC/);
   assert.match(auth, /getAuthenticatorAssuranceLevel/);

@@ -2,10 +2,13 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { readLimitedJson } from "../enquiries/read-limited-json";
 import { DRIVER_COOKIE, sha256, validSecret } from "./driver-input";
+import { selectedExternalAccountHash } from "../external-access/server";
 export function privateJson(data: unknown, status = 200) {
   return NextResponse.json(data, { status, headers: { "cache-control": "private, no-store", "referrer-policy": "no-referrer", "x-content-type-options": "nosniff" } });
 }
 export async function driverSessionHash() {
+  const account = await selectedExternalAccountHash();
+  if (account) return account;
   const value = (await cookies()).get(DRIVER_COOKIE)?.value;
   return validSecret(value) ? sha256(value) : null;
 }

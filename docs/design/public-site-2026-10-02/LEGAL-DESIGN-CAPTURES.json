@@ -1,0 +1,139 @@
+{
+  "status": "Expanded legal drafts captured for review only",
+  "records": [
+    {
+      "name": "privacy",
+      "view": "desktop",
+      "file": "screens/routes/legal-proposal-privacy-desktop.png",
+      "width": 1440,
+      "hero": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "popia",
+      "view": "desktop",
+      "file": "screens/routes/legal-proposal-popia-desktop.png",
+      "width": 1440,
+      "hero": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "terms",
+      "view": "desktop",
+      "file": "screens/routes/legal-proposal-terms-desktop.png",
+      "width": 1440,
+      "hero": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "cookies",
+      "view": "desktop",
+      "file": "screens/routes/legal-proposal-cookies-desktop.png",
+      "width": 1440,
+      "hero": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "accessibility",
+      "view": "desktop",
+      "file": "screens/routes/legal-proposal-accessibility-desktop.png",
+      "width": 1440,
+      "hero": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "paia",
+      "view": "desktop",
+      "file": "screens/routes/legal-proposal-paia-desktop.png",
+      "width": 1440,
+      "hero": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "privacy",
+      "view": "mobile",
+      "file": "screens/routes/legal-proposal-privacy-mobile.png",
+      "width": 390,
+      "hero": 844,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "popia",
+      "view": "mobile",
+      "file": "screens/routes/legal-proposal-popia-mobile.png",
+      "width": 390,
+      "hero": 844,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "terms",
+      "view": "mobile",
+      "file": "screens/routes/legal-proposal-terms-mobile.png",
+      "width": 390,
+      "hero": 844,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "cookies",
+      "view": "mobile",
+      "file": "screens/routes/legal-proposal-cookies-mobile.png",
+      "width": 390,
+      "hero": 844,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "accessibility",
+      "view": "mobile",
+      "file": "screens/routes/legal-proposal-accessibility-mobile.png",
+      "width": 390,
+      "hero": 844,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "paia",
+      "view": "mobile",
+      "file": "screens/routes/legal-proposal-paia-mobile.png",
+      "width": 390,
+      "hero": 844,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ],
+  "latestRevisionRef": "PLAN-REVISION.md",
+  "revisionApplicability": "Prior-variant evidence retained unchanged. Not recaptured or verified for the latest content-sized/no-Replay/entry/menu motion revision."
+}
