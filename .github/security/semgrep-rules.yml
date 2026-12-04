@@ -1,0 +1,11 @@
+rules:
+  - id: ds-no-browser-exposed-secrets
+    languages: [generic]
+    severity: ERROR
+    message: Do not bind a sensitive value to a browser-exposed environment variable.
+    pattern-regex: '\b(?:NEXT_PUBLIC_|VITE_|PUBLIC_)[A-Z0-9_]*(?:SERVICE_ROLE|SECRET|PASSWORD|PRIVATE_KEY|ACCESS_TOKEN|API_TOKEN|RESEND_API_KEY)[A-Z0-9_]*\b'
+  - id: ds-no-privileged-supabase-in-client-component
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Client components must not import the privileged Supabase client.
+    pattern-regex: '(?ms)^\s*["'']use client["''];?.*?\bfrom\s*["''][^"'']*supabase/admin["'']'

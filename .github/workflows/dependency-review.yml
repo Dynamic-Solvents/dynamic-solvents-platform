@@ -1,23 +1,38 @@
-name: Dependency Review
+name: Dependency policy
 
 on:
   pull_request:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
-  dependency-review:
-    name: Review dependency changes
+  dependency-policy:
+    name: Verify locked dependencies and advisories
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Check out repository
+      - name: Check out repository without persisting credentials
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-
-      - name: Block vulnerable dependency changes
-        uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4.9.0
         with:
-          fail-on-severity: high
-          comment-summary-in-pr: always
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22.13.0
+          cache: npm
+
+      - name: Verify lockfile policy and its negative controls
+        run: |
+          node --test tests/dependency-lock-policy.test.mjs
+          node scripts/verify-dependency-lock.mjs
+
+      - name: Validate lock resolution without package scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Block high or critical advisories in the full lockfile
+        run: npm audit --audit-level=high
