@@ -19,10 +19,8 @@ export default async function PeoplePage() {
   const verified = await requirePeopleAdmin();
   if (!verified || verified.membership.id !== identity.membership.id)
     return <main className={styles.page}><StateBlock state="error" title="Verify your sign-in" description="Use your authenticator before managing staff access." /><Link href="/login/mfa">Verify authenticator</Link></main>;
-  try {
-    const snapshot = await loadPeople(verified);
-    return <PeopleScreen {...snapshot} />;
-  } catch {
+  const snapshot = await loadPeople(verified).catch(() => null);
+  if (!snapshot)
     return <main className={styles.page}><StateBlock state="error" title="People could not be loaded" description="No changes were made." /><Link href="/operations/people">Try again</Link></main>;
-  }
+  return <PeopleScreen {...snapshot} />;
 }

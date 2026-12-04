@@ -9,6 +9,13 @@ import { actionLabel, type AccessEvent, type PeopleMember, type PeopleSnapshot }
 import styles from "./styles";
 
 const timeFormat = new Intl.DateTimeFormat("en-ZA", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Johannesburg" });
+const accessSummary = {
+  admin: "Manage staff access and review access history.",
+  director: "Review operations and escalations. The People & access screen is Admin-only.",
+  ops_controller: "Coordinate operations and sign off readiness.",
+  staff: "Handle day-to-day jobs, intake and enquiries.",
+  driver: "Open assigned work with a one-time job link.",
+} as const;
 const statusOrder = { Expired: 0, Invited: 1, Revoked: 2, Active: 3 } as const;
 
 function EventTime({ event }: { event?: AccessEvent }) {
@@ -86,6 +93,7 @@ export function PeopleScreen({ members, recent }: PeopleSnapshot) {
         <div ref={detail} tabIndex={-1} className={styles.detail} aria-label="Selected member">
           {selected ? <DetailPanel title={selected.name} reference={selected.email || undefined}>
             <p><Pill>{ROLE_DISPLAY_NAMES[selected.role]}</Pill> <span className={styles.status} data-state={selected.status}>{selected.status}</span></p>
+            <p>{accessSummary[selected.role]}</p>
             <h3>Last recorded action</h3><p className={styles.event}><EventTime event={selected.lastAction}/></p>
             {selected.status === "Active" && <form key={`${selected.id}:${selected.role}`} className={styles.form}
               onSubmit={event => {

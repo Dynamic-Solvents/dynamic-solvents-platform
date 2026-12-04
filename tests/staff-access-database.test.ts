@@ -108,6 +108,18 @@ begin
      raise exception 'Non-manager changed a role';
    exception when insufficient_privilege then null; end;
  end loop;
+ foreach candidate in array array[d,s] loop
+   begin
+     perform public.command_operations_movement(candidate,gen_random_uuid(),1,1,'mark_ready');
+     raise exception 'Non-authorized role reached readiness sign-off';
+   exception when insufficient_privilege then null; end;
+ end loop;
+ foreach candidate in array array[a,o] loop
+   begin
+     perform public.command_operations_movement(candidate,gen_random_uuid(),1,1,'mark_ready');
+     raise exception 'Random movement found';
+   exception when no_data_found then null; end;
+ end loop;
  begin
    perform public.command_change_staff_role(d,s,'admin');
    raise exception 'Director assigned Admin';

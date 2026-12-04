@@ -32,4 +32,6 @@
   .wp2-people-table { padding: .5rem; }
   .wp2-people-table th, .wp2-people-table td { padding: .25rem; }
   .wp2-people-member { padding: .25rem; }
+  .wp2-people-table .ds-pill { padding-inline: .3rem; overflow-wrap: normal; }
+  .wp2-people-table th:nth-child(2) { width: 26%; }
 }

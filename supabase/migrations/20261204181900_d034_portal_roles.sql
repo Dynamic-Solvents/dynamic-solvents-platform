@@ -780,6 +780,49 @@ $definition$;
 
   GRANT EXECUTE ON FUNCTION public.command_revoke_staff_access(uuid,uuid) TO service_role;
 
+  -- AR-05: readiness sign-off is narrower than dispatch and report access.
+  EXECUTE $definition$
+create or replace function public.command_operations_movement(p_actor uuid,p_movement uuid,p_expected_movement_version integer,p_expected_job_version integer,p_command text)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare a public.organization_memberships; m public.operations_movements; j public.operations_jobs; next_status text;
+begin
+ a:=private.phase6_staff(p_actor);
+ if p_command='mark_ready' and a.role not in ('admin','ops_controller')
+   then raise exception 'Admin or Ops controller readiness sign-off required' using errcode='42501'; end if;
+ select * into m from public.operations_movements where id=p_movement and organization_id=a.organization_id;
+ if not found then raise exception 'Movement unavailable' using errcode='P0002'; end if;
+ select * into j from public.operations_jobs where id=m.job_id for update;
+ select * into m from public.operations_movements where id=p_movement for update;
+ if j.version<>p_expected_job_version or m.version<>p_expected_movement_version then raise exception 'Version conflict' using errcode='40001'; end if;
+ if j.status in ('draft','closed','cancelled') then raise exception 'Job cannot progress' using errcode='23514'; end if;
+ next_status:=case when p_command='mark_ready' and m.status='planned' then 'ready'
+   when p_command='dispatch' and m.status='ready' then 'dispatched'
+   when p_command='complete' and m.status='dispatched' then 'completed'
+   when p_command='cancel' and m.status in ('planned','ready','dispatched') then 'cancelled' else null end;
+ if next_status is null then raise exception 'Movement command not allowed' using errcode='23514'; end if;
+ if next_status='ready' and not private.phase6_requirements_met(m,j) then raise exception 'Readiness requirements missing' using errcode='23514'; end if;
+ if next_status='dispatched' and not exists(select 1 from public.movement_access x where x.movement_id=m.id and x.revoked_at is null and x.expires_at>now())
+   then raise exception 'Current assignment required' using errcode='23514'; end if;
+ if next_status='completed' and not exists(select 1 from public.driver_reports r join public.movement_access x on x.id=r.access_id
+   where x.movement_id=m.id and r.kind='completion' and r.review_status='verified' and r.scan_status='clean')
+   then raise exception 'Reviewed completion proof required' using errcode='23514'; end if;
+ update public.operations_movements set status=next_status,version=version+1 where id=m.id returning * into m;
+ if next_status='cancelled' then update public.movement_access set revoked_at=now(),session_hash=null where movement_id=m.id and revoked_at is null; end if;
+ update public.operations_jobs set status=case
+   when not exists(select 1 from public.operations_movements where job_id=j.id and status<>'cancelled') then 'cancelled'
+   when not exists(select 1 from public.operations_movements where job_id=j.id and status not in ('completed','cancelled'))
+     and exists(select 1 from public.operations_movements where job_id=j.id and status='completed') then 'completed'
+   when exists(select 1 from public.operations_movements where job_id=j.id and status='completed') then 'partially_completed'
+   when exists(select 1 from public.operations_movements where job_id=j.id and status='dispatched') then 'dispatched'
+   when not exists(select 1 from public.operations_movements where job_id=j.id and status not in ('ready','cancelled')) then 'ready'
+   else 'planned' end,version=version+1 where id=j.id;
+ insert into public.audit_events(organization_id,actor_user_id,actor_membership_id,event_type,entity_type,entity_id,before_state,after_state)
+ values(a.organization_id,a.user_id,a.id,'operations_movement.'||p_command,'operations_movement',m.id,
+   jsonb_build_object('status',case p_command when 'mark_ready' then 'planned' when 'dispatch' then 'ready' when 'complete' then 'dispatched' else null end,'version',p_expected_movement_version),to_jsonb(m));
+ return to_jsonb(m);
+end $$;
+$definition$;
+
   CREATE POLICY audit_privileged_read ON public.audit_events AS PERMISSIVE FOR SELECT TO authenticated
 USING (private.has_org_role(organization_id, ARRAY['admin'::public.portal_role]));
 
