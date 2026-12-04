@@ -1,3 +1,5 @@
+import { media } from "../../ds/marketing/media";
+import { PageTemplate } from "../../ds/marketing/PageTemplate";
 import { notFound } from "next/navigation";
 import { PageHero, SiteFooter, SiteHeader } from "../../site-components";
 
@@ -49,5 +51,5 @@ export default async function LegalPage({ params }: { params: Promise<{ document
   const { document } = await params;
   const page = documents[document];
   if (!page) notFound();
-  return <><SiteHeader /><main><PageHero eyebrow="Legal & governance — draft" title={page.title} body={page.intro} action={false} /><section className="shell section-pad legal-copy"><p role="note">Draft for company and legal review. Information Officer registration, retention periods, approved operators, the PAIA manual and final legal wording remain approval gates.</p>{page.sections.map(([heading, body]) => <section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}</section></main><SiteFooter /></>;
+  return <PageTemplate><SiteHeader /><main><PageHero asset={media["RES-01"]} mobile={media["RES-01-portrait"]} eyebrow="Legal & governance — draft" title={page.title} body={page.intro} action={false} /><section className="shell section-pad legal-copy"><p role="note">Draft for company and legal review. Information Officer registration, retention periods, approved operators, the PAIA manual and final legal wording remain approval gates.</p>{page.sections.map(([heading, body]) => <section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}</section></main><SiteFooter /></PageTemplate>;
 }

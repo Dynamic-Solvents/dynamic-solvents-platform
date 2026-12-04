@@ -144,7 +144,7 @@ test("blocks invalid lifecycle jumps", () => {
 });
 
 test("requires evidence for closure unless a manager records an override reason", () => {
-  const delivered = { ...readyShipment(), status: "delivered_or_returned" as const };
+  const delivered = { ...readyShipment(), status: "delivered_returned" as const };
 
   assert.throws(
     () => transitionShipment(delivered, "closed", {
@@ -157,7 +157,7 @@ test("requires evidence for closure unless a manager records an override reason"
 
   const closed = transitionShipment(delivered, "closed", {
     actorId: "manager-1",
-    actorRole: "manager",
+    actorRole: "director_manager",
     managerOverrideReason: "Terminal system unavailable; gate-out verified by controller.",
     occurredAt: "2026-08-05T08:00:00.000Z",
   });

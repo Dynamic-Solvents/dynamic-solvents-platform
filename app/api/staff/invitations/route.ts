@@ -3,6 +3,8 @@ import { createSupabaseAdminClient } from "../../../../lib/supabase/admin";
 import { requirePortalAdmin } from "../../../../lib/supabase/auth";
 import { parseInvitation } from "../../../../lib/supabase/auth-input";
 
+import { escapedHtml, trustedMailOrigin } from "../../../../lib/security/html";
+
 const GENERIC_ERROR = "We could not create that invitation. Check the details or try again later.";
 const headers = { "Cache-Control": "private, no-store" };
 
@@ -22,6 +24,8 @@ export async function POST(request: Request) {
     const apiKey = process.env.EMAIL_PROVIDER_API_KEY;
     const from = process.env.EMAIL_FROM;
     if (!apiKey || !from) return NextResponse.json({ error: "Invitation email is not configured.", requestId }, { status: 503, headers });
+    const localMail = process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test";
+    const mailOrigin = trustedMailOrigin(process.env.NEXT_PUBLIC_SITE_URL, new URL(request.url).origin, localMail);
     let existingUser: { id: string; email_confirmed_at?: string | null } | undefined;
     let exhausted = true;
     for (let page = 1; page <= 20; page++) {
@@ -31,7 +35,6 @@ export async function POST(request: Request) {
       if (existingUser || data.users.length < 1000) { exhausted = false; break; }
     }
     if (exhausted) throw new Error("Auth user lookup limit reached");
-    const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? new URL(request.url).origin).replace(/\/$/, "");
     const previous = await admin.from("staff_invitations").select("status,invited_user_id")
       .eq("organization_id", actor.membership.organization_id).eq("canonical_email", input.email).maybeSingle();
     if (previous.error) throw previous.error;
@@ -58,11 +61,13 @@ export async function POST(request: Request) {
     });
     if (grantError) throw grantError;
     if (!confirmed && tokenHash) {
-      const safeLink = `${siteUrl}/auth/confirm?token_hash=${encodeURIComponent(tokenHash)}&type=${linkType}`;
+      const safeLink = new URL("/auth/confirm", mailOrigin);
+      safeLink.searchParams.set("token_hash", tokenHash);
+      safeLink.searchParams.set("type", linkType);
       const sent = await fetch("https://api.resend.com/emails", {
         method: "POST", headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json", "Idempotency-Key": requestId },
         body: JSON.stringify({ from, to: [input.email], subject: "Your Dynamic Solvents workspace invitation",
-          html: `<p>You have been invited to the Dynamic Solvents workspace.</p><p><a href="${safeLink}">Accept invitation</a></p><p>This link expires soon. Contact your administrator if you need a new one.</p>` }),
+          html: escapedHtml`<p>You have been invited to the Dynamic Solvents workspace.</p><p><a href="${safeLink.href}">Accept invitation</a></p><p>This link expires soon. Contact your administrator if you need a new one.</p>` }),
       });
       if (!sent.ok) throw new Error(`Invitation email failed: ${sent.status}`);
     } else if (confirmed) {
@@ -70,7 +75,7 @@ export async function POST(request: Request) {
         const sent = await fetch("https://api.resend.com/emails", {
           method: "POST", headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json", "Idempotency-Key": requestId },
           body: JSON.stringify({ from, to: [input.email], subject: "Your Dynamic Solvents workspace access",
-            html: `<p>You have been granted access to the Dynamic Solvents workspace.</p><p><a href="${siteUrl}/login">Sign in with your existing account</a></p>` }),
+            html: escapedHtml`<p>You have been granted access to the Dynamic Solvents workspace.</p><p><a href="${new URL("/login", mailOrigin).href}">Sign in with your existing account</a></p>` }),
         });
         if (!sent.ok) throw new Error(`Access notification failed: ${sent.status}`);
       } catch {
@@ -79,8 +84,8 @@ export async function POST(request: Request) {
     }
     return NextResponse.json({ ok: true, status: confirmed ? "active" : "pending" }, { headers });
   } catch (error) {
-    console.error("Staff invitation failed", { requestId, error });
     const conflict = typeof error === "object" && error !== null && "code" in error && error.code === "23505";
+    console.error("Staff invitation failed", { requestId, conflict });
     return NextResponse.json({ error: GENERIC_ERROR, requestId }, { status: conflict ? 409 : 503, headers });
   }
 }

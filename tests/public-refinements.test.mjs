@@ -67,15 +67,14 @@ test("public styling retains a blue base, deep-ink text, mobile layout, and redu
   assert.match(css, /body\s*\{[^}]*color:\s*var\(--ink\)/i);
   assert.match(css, /@media\s*\(max-width:\s*(?:900|560)px\)/i);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/i);
-  assert.match(motion, /gsap\.matchMedia\(\)/);
-  assert.match(motion, /prefers-reduced-motion:\s*no-preference/);
-  assert.match(motion, /min-width:\s*901px/);
-  assert.match(motion, /mediaContext\.conditions\?\.motion/);
-  assert.match(motion, /mediaContext\.conditions\.desktop/);
-  assert.match(motion, /active\s*=\s*false/);
-  assert.match(motion, /revertMedia\?\.\(\)/);
-  assert.match(motion, /console\.warn\("\[Dynamic Solvents\] Motion effects unavailable in development\."\)/);
-  assert.doesNotMatch(motion, /\.catch\(\(\)\s*=>\s*undefined\)/);
+  assert.doesNotMatch(motion, /gsap|useEffect|ScrollTrigger/);
+  for (const effect of ["td-entrance", "td-wipe", "td-zoom", "td-lift"]) {
+    assert.ok(motion.includes(effect));
+    assert.ok(css.includes(effect));
+  }
+  assert.match(css, /var\(--ds-ease\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*animation:none!important/);
+
 });
 
 test("home story uses original cargo-first language", async () => {
@@ -176,42 +175,32 @@ test("public copy does not promote unverified industries, fleet formats, or docu
   assert.match(publicCopy, /subject to cargo, route and operational review/i);
 });
 
-test("homepage hero follows the selected regional-road concept and retains the real logo", async () => {
+test("homepage follows the selected Tideline concept and retains approved logo and cargo copy", async () => {
   const [home, shared, css] = await Promise.all([
     readAppFile("page.tsx"),
     readAppFile("site-components.tsx"),
     readAppFile("globals.css"),
   ]);
 
-  assert.match(home, /className="editorial-hero regional-hero"/);
-  assert.match(home, /hero-regional-road-branded-v4\.avif/);
-  assert.match(home, /hero-regional-road-branded-v4\.webp/);
-  assert.match(home, /Freight that<br\s*\/>moves industry<i>\./);
-  assert.match(home, /<SiteHeader overlayForHomeHero\s*\/>/);
+  assert.match(home, /<Hero labelledBy="home-hero-title"/);
+  assert.match(home, /hero-regional-road-branded-v4/);
+  assert.match(home, /HOME-02-9x16/);
+  assert.match(home, /Freight that<br\s*\/><em>moves industry<i>\./);
+  assert.match(home, /<PhotoBand/);
+  assert.match(home, /<PhotoStrip/);
+  assert.match(home, /<Bento/);
   assert.match(home, /story-truck-branded-v3/);
-  assert.match(home, /name="vessel-overhead" sizes="\(max-width: 900px\) 50vw, 34vw"/);
-  assert.match(home, /name="story-truck-branded-v3" sizes="\(max-width: 900px\) 50vw, 34vw"/);
-  assert.match(css, /\.regional-hero/);
-  assert.match(css, /\.site-header-home-overlay/);
-  assert.match(css, /\.regional-hero \.hero-title h1\{[^}]*font-family:"Archivo",Arial[^}]*font-weight:800[^}]*text-transform:uppercase/s);
-  assert.match(css, /\.story-grid\{grid-template-columns:minmax\(0,1\.1fr\) minmax\(0,1fr\) minmax\(0,1fr\);align-items:start\}/);
-  assert.match(css, /\.story-grid\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
-  assert.match(css, /\.story-grid \.story-small,\.story-grid \.story-tall\{[^}]*aspect-ratio:4\/3/);
+  assert.match(home, /vessel-overhead/);
+  assert.match(css, /\.td-hero-copy[^}]*var\(--ds-brand\)/);
+  assert.match(css, /\.tideline \.site-header[^}]*var\(--ds-radius-hero\)/);
   assert.match(shared, /src="\/dynamic-solvents-logo\.png"/);
-  assert.match(shared, /site-header-home-overlay/);
 
   const mediaCatalog = JSON.parse(await readFile(new URL("../docs/media/generated-assets.json", import.meta.url), "utf8"));
   for (const name of ["hero-regional-road-branded-v4", "story-truck-branded-v3"]) {
     const asset = mediaCatalog.assets.find((entry) => entry.name === name);
     assert.match(asset?.brief ?? "", /genuine Dynamic Solvents logo is composited on the truck cab (?:side|door) only; container remains unbranded/);
   }
-
-  for (const untouchedSection of [
-    /Your cargo\.<br\/>Our starting point\./,
-    /className="services-showcase shell"/,
-    /className="milestone-section shell"/,
-    /className="cape-band"/,
-  ]) {
-    assert.match(home, untouchedSection);
+  for (const retained of [/Your cargo\.<br\/>Our starting point\./, /td-home-services shell/, /milestone-section shell/, /className="cape-band"/]) {
+    assert.match(home, retained);
   }
 });

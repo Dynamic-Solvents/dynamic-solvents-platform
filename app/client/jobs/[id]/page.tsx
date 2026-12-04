@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createSupabaseAdminClient } from "../../../../lib/supabase/admin";
+import { createSupabaseServerClient } from "../../../../lib/supabase/server";
 import { getClientScope, validUuid } from "../../../../lib/operations/client-portal";
 
 export const dynamic = "force-dynamic";
@@ -10,14 +11,15 @@ export default async function ClientJobPage({ params }: { params: Promise<{ id: 
   const { id } = await params;
   if (!validUuid(id)) notFound();
   const admin = createSupabaseAdminClient();
+  const client = await createSupabaseServerClient();
   const { data: job } = await admin.from("operations_jobs").select("id,job_number,status,direction,service_type,customer_reference")
     .eq("id", id).eq("organization_id", scope.operatorId).eq("client_organization_id", scope.clientId).neq("status", "draft").maybeSingle();
   if (!job) notFound();
   const [updates, shares] = await Promise.all([
     admin.from("client_job_updates").select("id,label,occurred_at,confirmed_eta_at,created_at")
       .eq("operator_organization_id", scope.operatorId).eq("client_organization_id", scope.clientId).eq("job_id", id).order("created_at"),
-    admin.from("client_document_shares").select("id,display_name").eq("operator_organization_id", scope.operatorId)
-      .eq("client_organization_id", scope.clientId).eq("job_id", id).is("revoked_at", null),
+    client.from("client_document_share_projection").select("id,display_name").eq("operator_organization_id", scope.operatorId)
+      .eq("client_organization_id", scope.clientId).eq("job_id", id),
   ]);
   return <main style={{ maxWidth: 900, margin: "4rem auto", padding: "1.5rem", fontFamily: "sans-serif" }}><Link href="/client">← Client portal</Link>
     <h1>{job.job_number}</h1><p>{job.direction} · {job.service_type} · {job.status}</p>

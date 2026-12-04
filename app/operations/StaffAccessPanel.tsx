@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import type { AssignableStaffRole } from "../../lib/domain/roles";
 import styles from "./operations.module.css";
 
-type Staff = { id: string; email: string; displayName: string; role: "staff" | "portal_admin"; active: boolean; status: string };
+type Staff = { id: string; email: string; displayName: string; role: AssignableStaffRole; active: boolean; status: string };
 
 export function StaffAccessPanel() {
   const [members, setMembers] = useState<Staff[]>([]);
