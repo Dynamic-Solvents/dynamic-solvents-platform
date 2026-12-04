@@ -79,3 +79,46 @@ jobs:
 
       - name: Reject high or critical vulnerabilities
         run: npm audit --audit-level=high
+
+  db-reset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22.13.0
+          cache: npm
+
+      - name: Install locked dependencies and PostgreSQL client
+        run: |
+          npm ci
+          if ! command -v psql; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql-client
+          fi
+
+      - name: Install Supabase CLI
+        uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1
+        with:
+          version: 2.76.6
+
+      - name: Start isolated local Supabase
+        run: |
+          supabase init
+          supabase start
+
+      - name: Reset the local database twice
+        run: |
+          supabase db reset --local --no-seed
+          supabase db reset --local --no-seed
+
+      - name: Verify client isolation, revocation and command audit
+        run: node --import tsx --test tests/client-document-shares.test.ts
+
+      - name: Stop local Supabase
+        if: always()
+        run: supabase stop --no-backup
