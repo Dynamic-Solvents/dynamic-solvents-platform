@@ -156,7 +156,12 @@ EXECUTE IN THIS ORDER:
 5. Test: the display map covers every enum value; statuses include collected_gate_confirmed,
    delivered_returned, cancelled.
 
-ACCEPTANCE: npm run lint, npm test, npm run build; the generated file is unchanged after regeneration.
+6. Coverage: CI currently fails the 80% line, function and branch gate (78%). Add unit tests for
+   the files you touch and for lib/ modules with the lowest coverage until all three pass 80%.
+   Do not lower the threshold or exclude files.
+
+ACCEPTANCE: npm run lint, npm test, npm run test:coverage (80% gate green), npm run build;
+the generated file is unchanged after regeneration.
 OUT OF SCOPE: migrations, RLS, UI copy.
 HANDOFF: branch build/wp-0b-domain-types, draft PR from the template.
 ```
