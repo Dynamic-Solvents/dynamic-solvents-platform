@@ -1,8 +1,9 @@
 "use client";
 
-import Image from "./site-image";
+import Image, { Picture, type PictureAsset } from "./site-image";
+import { Hero } from "./ds/marketing/Hero";
 import Link from "next/link";
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { EnquiryForm } from "./enquiry-form";
 import {
   ArrowRight,
@@ -38,12 +39,19 @@ const nav = [
 
 export function SiteHeader({ overlayForHomeHero = false }: { overlayForHomeHero?: boolean }) {
   const [open, setOpen] = useState(false);
+  const menuId = useId();
+  const menuToggle = useRef<HTMLButtonElement>(null);
 
   return (
-    <header className={`site-header${overlayForHomeHero ? " site-header-home-overlay" : ""}`}>
+    <header className={`site-header${overlayForHomeHero ? " site-header-home-overlay" : ""}`} onKeyDown={event => {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        menuToggle.current?.focus();
+      }
+    }}>
       <div className="header-inner">
         <Link href="/" className="brand" aria-label="Dynamic Solvents home">
-          <Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" priority />
+          <Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" loading="eager" />
         </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
           {nav.map(([label, href]) => (
@@ -54,12 +62,12 @@ export function SiteHeader({ overlayForHomeHero = false }: { overlayForHomeHero?
         <Link className="button button-primary header-quote" href="/request-a-quote">
           Start an enquiry
         </Link>
-        <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation">
+        <button type="button" className="menu-button" ref={menuToggle} aria-controls={open ? menuId : undefined} onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation">
           {open ? <X /> : <List />}
         </button>
       </div>
       {open && (
-        <nav className="mobile-nav" aria-label="Mobile navigation">
+        <nav id={menuId} className="mobile-nav" aria-label="Mobile navigation">
           {nav.map(([label, href]) => (
             <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
           ))}
@@ -131,19 +139,17 @@ export function SiteFooter() {
   );
 }
 
-export function PageHero({ eyebrow, title, body, action = true }: { eyebrow: string; title: string; body: string; action?: boolean }) {
-  return (
-    <section className="page-hero">
-      <div className="shell page-hero-inner">
-        <div>
-          <p className="eyebrow">{eyebrow}</p>
-          <h1>{title}</h1>
-          <p className="page-hero-copy">{body}</p>
-        </div>
-        {action && <Link className="button button-primary" href="/request-a-quote">Start an enquiry</Link>}
-      </div>
-    </section>
-  );
+export function PageHero({ eyebrow, title, body, action = true, asset, mobile }: {
+  eyebrow: string; title: string; body: string; action?: boolean; asset?: PictureAsset; mobile?: PictureAsset;
+}) {
+  const titleId = useId();
+  const lastSpace = title.lastIndexOf(" ");
+  return <Hero labelledBy={titleId} media={asset ? <Picture asset={asset} mobile={mobile} hero /> : undefined}>
+    <p className="eyebrow">{eyebrow}</p>
+    <h1 id={titleId}>{lastSpace > 0 ? <>{title.slice(0, lastSpace + 1)}<em>{title.slice(lastSpace + 1)}</em></> : title}</h1>
+    <p className="td-page-intro">{body}</p>
+    {action && <Link className="button button-primary" href="/request-a-quote">Start an enquiry</Link>}
+  </Hero>;
 }
 
 export const capabilities = [

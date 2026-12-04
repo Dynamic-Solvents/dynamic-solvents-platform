@@ -1,0 +1,100 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+
+const entities: Record<string, string> ={amp:"&",lt:"<",gt:">",quot:'"',apos:"'",nbsp:" "};
+const decode=(text: string)=>text.replace(/&(#(?:x[0-9a-f]+|[0-9]+)|[a-z]+);/gi,(raw,key)=>{
+  if(key.startsWith("#"))return String.fromCodePoint(key[1]==="x"?parseInt(key.slice(2),16):Number(key.slice(1)));
+  return entities[key]??raw;
+});
+const normalize=(text: string)=>decode(text).replace(/\s+/g," ").trim();
+const stripFragment=(html: string)=>normalize(html.replace(/<!--[\s\S]*?-->/g,"").replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi,"").replace(/<br\b[^>]*>/gi," ").replace(/<(?:[^>'"]|"[^"]*"|'[^']*')*>/g,""));
+const extract=(html: string,tag: string)=>html.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`,"i"))?.[1]??"";
+const attribute=(tag: string,name: string)=>decode(tag.match(new RegExp(`\\s${name}="([^"]*)"`,"i"))?.[1]??"");
+function copyOf(source: string) {
+  const html=source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,"");
+  const regions=["header","main","footer"].map(tag=>extract(html,tag));
+  return {
+    title: normalize(extract(html,"title")),
+    text:regions.map(stripFragment),
+    links:regions.flatMap(region=>[...region.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/gi)].map(([,a,b])=>[attribute(a,"href"),stripFragment(b)])),
+    fields:[...regions[1].matchAll(/<(?:input|select|textarea)\b[^>]*>/gi)].map(([tag])=>["name","type","placeholder","autocomplete","minlength","maxlength","accept"].map(a=>attribute(tag,a)).concat(/\srequired[\s=>]/i.test(tag)?"required":"optional")),
+  };
+}
+function fingerprint(value: unknown) {
+  return createHash("sha256").update(JSON.stringify(value)).digest("hex");
+}
+
+const active = "00000000-0000-4000-8000-000000000001";
+const vacancy = {id:active,title:"Synthetic vacancy for review",location:"Sample location",employment_type:"Sample contract",description:"Fictional role for local rendering tests.",requirements:"No real applicants or operational records.",closing_date:"2027-01-01"};
+function isolateCareerData() {
+  const values={NEXT_PUBLIC_SUPABASE_URL:"https://wp1-fixture.invalid",NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"local-test-publishable",SUPABASE_SERVICE_ROLE_KEY:"local-test-only"};
+  const previous=Object.fromEntries(Object.keys(values).map(k=>[k,process.env[k]]));
+  Object.assign(process.env,values);
+  const original=globalThis.fetch;
+  globalThis.fetch=async (input: RequestInfo | URL, init?: RequestInit) => {
+    const r=new Request(input,init);
+    const u=new URL(r.url);
+    if (r.method!=="GET" || u.origin!==values.NEXT_PUBLIC_SUPABASE_URL || u.pathname!=="/rest/v1/published_career_vacancies") throw new Error("Unexpected external request during isolated render");
+    const filter=u.searchParams.get("id");
+    return Response.json(filter===null||filter==="eq."+active?[vacancy]:[]);
+  };
+  return ()=>{
+    globalThis.fetch=original;
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  };
+}
+
+// SHA-256 of title, copy, ordered link hrefs/labels and form attributes from
+// architecture commit 9970606. Ignore only HTML presentation and whitespace.
+const baseline = {
+  "/": "b7070c99ae6119cfe110d7c57f15b0adc9dccb8bdda96fab718b5fccefc9e7bd",
+  "/about": "652d31ed373b36da63e869f393a846d5f9b2b8feeeb77d37efec9d2a2439d1a6",
+  "/services": "5aee4618a43a64aafa05b2eb82a042697e90ca63a9b1fb3465f5660bc3e93f8d",
+  "/industries": "4d98b74e95836bad1eef2866e70eec102cbc4f094e34f1e1113c08363cd5590d",
+  "/careers": "667384613b733b981a9c7cdd93a09742c712923fdcd5ffc391e1d1dd1da0c28e",
+  "/contact": "b6649c6dbf62f507fa4202ee548cda4c4d6e51bffe0a0f929e7b6b525fa195a5",
+  "/request-a-quote": "b26cbe69910e30f3dd3d02c65a8a4f280e026799d905187e368ce66094710957",
+  "/faqs": "e74b69e65a31daa7e46934ccb2514563fafca5b133009f6e92741da6fbc3d7eb",
+  "/resources": "273a1a72c73c3698223c7a86fa39540bcfbf477ea8880131ca260dd36606a7f1",
+  "/safety-compliance": "35e29ecb0c52d25c08e8164f6783c7aaaa9c5b6ee0d7ee1a163311db6763e901",
+  "/company-profile": "ff73d68cbd86212509638307c00236f1479bce20dbace9bc33f83846b6a2a5fc",
+  "/legal/privacy": "58c63c87d39d251c206b5e707f96be930ea4680d8c148fe329ffcf601be9afeb",
+  "/legal/terms": "dffb51317940a13ae9b6d13dc5aa2c63573b986676721f3f598961526ddb5c10",
+  "/legal/popia": "a6a38dc5f94ba0f3179f36dd23077b5e151b7ca4ef602e41e26e954737abfd0b",
+  "/legal/cookies": "e7dc55f59f419359d62783d2656329388d6ec36076711393841b4af48b784dac",
+  "/legal/accessibility": "bce461c696a94fd67d56beb89d9b3e7b3dd9b28bbae17aa5a920bcb38d62e54b",
+  "/legal/paia": "0b6a0e9382ab28d292e4607960b701e0d800f65156d6b982de6d725142d11820",
+  "/careers/00000000-0000-4000-8000-000000000001": "caac295bb20a8f8e4a67193b425f898068feb7ce8ef99d35dcb5d6f015566742",
+  "/careers/00000000-0000-4000-8000-000000000002": "e202ac66d951261f6924e26654755aa97470103a40eee653cc1aeb28cb64329b"
+};
+
+test("all public routes render with unchanged copy, navigation, links and field contracts", async () => {
+  const restore = isolateCareerData();
+  try {
+    // The bundle is built by test:rendered. Do not load it before installing the fixture.
+    const workerFile = new URL("../dist/server/index.js", import.meta.url).href;
+    const { default: worker } = await import(workerFile);
+    const assets = { fetch: async () => new Response("Not found", { status: 404 }) };
+    const context = { waitUntil() {}, passThroughOnException() {} };
+    for (const [path, expected] of Object.entries(baseline)) {
+      const result: Response = await worker.fetch(new Request(`https://tideline.invalid${path}`, {
+        headers: { accept: "text/html" },
+      }), { ASSETS: assets }, context);
+      assert.equal(result.status, 200, path);
+      const html = await result.text();
+      const actual = copyOf(html);
+      assert.match(html, /class="tideline"/, path);
+      assert.ok(actual.text.every(Boolean), `${path} landmarks`);
+      assert.equal(fingerprint(actual), expected, `${path} copy, navigation or form contracts changed`);
+      // Line breaks in this heading are hidden by CSS, so the words need real spaces for screen readers.
+      if (path === "/") assert.match(html, /Logistics <span>with<\/span> care/, "home heading words need real separators");
+      assert.equal((html.match(/<img[^>]*fetchpriority="high"/gi) ?? []).length, /<picture\b/.test(html) && path !== "/contact" && path !== "/request-a-quote" ? 1 : 0, `${path} hero priority`);
+    }
+  } finally {
+    restore();
+  }
+});

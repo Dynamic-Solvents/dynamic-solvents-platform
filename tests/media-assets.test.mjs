@@ -22,7 +22,7 @@ test("all public media exists in both delivery formats within size budgets", asy
 
 test("home places the commissioned media collection without provisional photographs", async () => {
   const home = await read("page.tsx");
-  for (const name of ["hero-regional-road-branded-v4", "story-truck-branded-v3", "vessel-overhead", "service-container", "service-reefer", "service-bulk", "service-coordination", "human-handover", "compliance", "cape-town", "road-freight-start"]) {
+  for (const name of ["hero-regional-road-branded-v4", "story-truck-branded-v3", "vessel-overhead", "SVC-01-3x2", "SVC-03-3x2", "SVC-02-3x2", "SVC-04-3x2", "human-handover", "compliance", "cape-town", "road-freight-start"]) {
     assert.ok(home.includes(name), `Missing placement for ${name}`);
   }
   assert.doesNotMatch(home, /hero-port-start|hero-port-mobile/);
@@ -31,11 +31,14 @@ test("home places the commissioned media collection without provisional photogra
 
 test("homepage uses optimized regional-road hero still while the remaining approved video stays gated", async () => {
   const home = await read("page.tsx");
-  assert.match(home, /hero-regional-road-branded-v4\.avif/);
-  assert.match(home, /hero-regional-road-branded-v4\.webp/);
-  assert.match(home, /alt=""/);
+  assert.match(home, /hero-regional-road-branded-v4/);
+  assert.match(home, /<Picture hero asset=/);
+  assert.match(home, /HOME-02-9x16/);
   assert.doesNotMatch(home, /hero-terminal-v1/);
-  assert.match(home, /image\/avif/);
+  const pictures = await read("site-image.tsx");
+  assert.match(pictures, /type="image\/avif"/);
+  assert.match(pictures, /type="image\/webp"/);
+  assert.match(pictures, /fetchPriority=\{hero \? "high"/);
   assert.doesNotMatch(home, /data-parallax/);
   assert.equal((home.match(/<BackgroundVideo/g) ?? []).length, 1);
   const player = await read("background-video.tsx");
@@ -45,7 +48,7 @@ test("homepage uses optimized regional-road hero still while the remaining appro
   assert.doesNotMatch(player, /\bloop[ =]/);
   const css = await read("globals.css");
   assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.match(css, /\.regional-hero \.hero-media img\{object-position:center 54%;transform:none\}/);
+  assert.match(css, /\.td-hero-photo \.td-picture img\{object-position:50% 75%\}/);
 });
 
 test("delivery videos and actual frame posters exist within web budgets", async () => {
@@ -60,7 +63,7 @@ test("delivery videos and actual frame posters exist within web budgets", async 
 });
 
 test("supporting pages reuse approved illustrative assets and social metadata", async () => {
-  assert.match(await read("about/page.tsx"), /human-handover\.webp/);
-  assert.match(await read("safety-compliance/page.tsx"), /compliance\.webp/);
+  assert.match(await read("about/page.tsx"), /story-truck-branded-v3/);
+  assert.match(await read("safety-compliance/page.tsx"), /path: "\/media\/compliance"/);
   assert.match(await read("layout.tsx"), /\/media\/social-sharing\.png/);
 });
