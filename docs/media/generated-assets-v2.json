@@ -126,8 +126,13 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nPort gate at dawn: a white truck with a plain container waits at the boom gate, a gate officer in PPE holds a clipboard beside the cab window. Barrier arm and kiosk visible, no readable signs.\n\nCompose the original at 4:5. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures. Safety-critical composition: show a stopped truck, with wheel fully behind the stop line, and a wider protected raised inspection platform level with the cab window. The gate officer stands entirely on the protected platform behind a solid steel pedestrian guardrail at the kiosk, never on asphalt, never beneath or alongside the lowered boom. Show an unmistakable two-metre paved buffer to the traffic lane and the boom lowered farther ahead of the truck, entirely spanning roadway only. Officer holds clipboard at chest level. Keep proportions natural.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Regenerated after the officer appeared inside the traffic lane. Selected frame puts officer behind raised platform guardrail. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution.",
-      "tier": "P1"
+      "notes": "Regenerated after the officer appeared inside the traffic lane. Selected frame puts officer behind raised platform guardrail. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution. Added a cab-side mark to the stopped port-gate tractor; the container and kiosk remain plain.",
+      "tier": "P1",
+      "branding": {
+        "source": "public/dynamic-solvents-logo.png",
+        "placement": "exterior cab panels only",
+        "method": "perspective, local light and paint composite"
+      }
     },
     {
       "id": "HOME-06",
@@ -712,7 +717,12 @@
       ],
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Rejected first image because the cab pointed toward the dock. Selected an aligned trailer with its rear facing the dock and the banksman on the raised protected side. Portrait prioritizes trailer rear, dock and guide. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution."
+      "notes": "Rejected first image because the cab pointed toward the dock. Selected an aligned trailer with its rear facing the dock and the banksman on the raised protected side. Portrait prioritizes trailer rear, dock and guide. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution. Added the mark on the tractor’s outer door in the wide delivery shot; the portrait is intentionally framed on the dock and banksman.",
+      "branding": {
+        "source": "public/dynamic-solvents-logo.png",
+        "placement": "exterior cab panels only",
+        "method": "perspective, local light and paint composite"
+      }
     },
     {
       "id": "IND-06",
@@ -947,7 +957,12 @@
       ],
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Four crew in protective workwear on a segregated pedestrian walkway; neutral fleet supports but does not crowd the scene. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution. Tablet 4:3 exported at 1800 × 1350 because the brief gives no 4:3 pixel width."
+      "notes": "Four crew in protective workwear on a segregated pedestrian walkway; neutral fleet supports but does not crowd the scene. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution. Tablet 4:3 exported at 1800 × 1350 because the brief gives no 4:3 pixel width. Branded the nearest visible cab, with the team, cargo and safety walkway unchanged.",
+      "branding": {
+        "source": "public/dynamic-solvents-logo.png",
+        "placement": "exterior cab panels only",
+        "method": "perspective, local light and paint composite"
+      }
     },
     {
       "id": "ABT-02",
@@ -1056,13 +1071,13 @@
         "width": 1672,
         "height": 941
       },
-      "notes": "Genuine paint-matched Dynamic Solvents mark on the two visible cab doors. Their chassis, containers and equipment remain unbranded. Portrait preserves the leading branded cab and the next tractor; the wide shot shows all three trailers. Illustrative generated scene, not a photograph of actual employees, equipment or site. Delivery pixels are resized from the native generator output. Tablet 4:3 export is 1800 × 1350.",
+      "notes": "Genuine paint-matched Dynamic Solvents mark on the two visible cab doors. Their chassis, containers and equipment remain unbranded. Portrait preserves the leading branded cab and the next tractor; the wide shot shows all three trailers. Illustrative generated scene, not a photograph of actual employees, equipment or site. Delivery pixels are resized from the native generator output. Tablet 4:3 export is 1800 × 1350. Added a matching mark to the third (reefer) tractor; all three visible fleet cabs are now branded.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
       "branding": {
         "source": "public/dynamic-solvents-logo.png",
-        "placement": "white cab door only",
-        "method": "perspective paint composite with original cab lighting"
+        "placement": "exterior cab panels only",
+        "method": "perspective, local light and paint composite"
       },
       "crops": [
         {
@@ -1140,7 +1155,7 @@
         "width": 1672,
         "height": 941
       },
-      "notes": "Regenerated to replace cap with proper hard hat; the driver boards a stopped chocked truck using the steps and handholds. Illustrative generated scene, not a photograph of actual employees, equipment or site. Delivery pixels are resized from the native generator output. Tablet 4:3 export is 1800 × 1350.",
+      "notes": "Regenerated to replace cap with proper hard hat; the driver boards a stopped chocked truck using the steps and handholds. Illustrative generated scene, not a photograph of actual employees, equipment or site. Delivery pixels are resized from the native generator output. Tablet 4:3 export is 1800 × 1350. Branded the outward-facing cab side panel, not the open door’s interior or the driver’s PPE.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
       "crops": [
@@ -1165,7 +1180,12 @@
           "avif": "public/media/v2/CAR-01-4x5.avif",
           "webp": "public/media/v2/CAR-01-4x5.webp"
         }
-      ]
+      ],
+      "branding": {
+        "source": "public/dynamic-solvents-logo.png",
+        "placement": "exterior cab panels only",
+        "method": "perspective, local light and paint composite"
+      }
     },
     {
       "id": "CAR-02",
@@ -1255,7 +1275,7 @@
         "width": 1536,
         "height": 1024
       },
-      "notes": "Single truck on plausible bridge with grounded road contact, no visible branding at distance. Illustrative generated scene, not a photograph of actual employees, equipment or site. Delivery pixels are resized from the native generator output.",
+      "notes": "Single truck on plausible bridge with grounded road contact, no visible branding at distance. Illustrative generated scene, not a photograph of actual employees, equipment or site. Delivery pixels are resized from the native generator output. Added actual-scale livery to the single moving tractor; no lettering was enlarged for the aerial viewpoint.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
       "crops": [
@@ -1273,7 +1293,12 @@
           "avif": "public/media/v2/RES-02-4x5.avif",
           "webp": "public/media/v2/RES-02-4x5.webp"
         }
-      ]
+      ],
+      "branding": {
+        "source": "public/dynamic-solvents-logo.png",
+        "placement": "exterior cab panels only",
+        "method": "perspective, local light and paint composite"
+      }
     },
     {
       "id": "RES-03",
@@ -1327,7 +1352,7 @@
         "width": 1122,
         "height": 1402
       },
-      "notes": "Narrow low-light photo with stationary trailers and empty lanes; no readable credentials or signage. Illustrative generated scene, not a photograph of actual employees, equipment or site. Delivery pixels are resized from the native generator output.",
+      "notes": "Narrow low-light photo with stationary trailers and empty lanes; no readable credentials or signage. Illustrative generated scene, not a photograph of actual employees, equipment or site. Delivery pixels are resized from the native generator output. Placed a small, light-matched mark on the nearest parked cab; distant indistinct vehicles remain neutral.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
       "crops": [
@@ -1338,7 +1363,12 @@
           "avif": "public/media/v2/AUTH-01-4x5.avif",
           "webp": "public/media/v2/AUTH-01-4x5.webp"
         }
-      ]
+      ],
+      "branding": {
+        "source": "public/dynamic-solvents-logo.png",
+        "placement": "exterior cab panels only",
+        "method": "perspective, local light and paint composite"
+      }
     }
   ],
   "tiers": [
