@@ -90,6 +90,8 @@ test("all public routes render with unchanged copy, navigation, links and field 
       assert.match(html, /class="tideline"/, path);
       assert.ok(actual.text.every(Boolean), `${path} landmarks`);
       assert.equal(fingerprint(actual), expected, `${path} copy, navigation or form contracts changed`);
+      // Line breaks in this heading are hidden by CSS, so the words need real spaces for screen readers.
+      if (path === "/") assert.match(html, /Logistics <span>with<\/span> care/, "home heading words need real separators");
       assert.equal((html.match(/<img[^>]*fetchpriority="high"/gi) ?? []).length, /<picture\b/.test(html) && path !== "/contact" && path !== "/request-a-quote" ? 1 : 0, `${path} hero priority`);
     }
   } finally {

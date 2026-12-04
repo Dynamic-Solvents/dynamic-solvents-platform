@@ -44,7 +44,7 @@ export default function Home() {
     </PhotoBand>
 
     <section className="td-home-services shell">
-      <div className="td-section-heading"><div><p className="eyebrow">Built for complexity</p><h2>Logistics<br/><span>with</span><br/>care<i>.</i></h2></div><div><p>We help shape freight plans around the cargo, timing and compliance information available for each movement.</p><Link className="text-link" href="/services">Our services <ArrowRight/></Link></div></div>
+      <div className="td-section-heading"><div><p className="eyebrow">Built for complexity</p><h2>Logistics <span>with</span> care<i>.</i></h2></div><div><p>We help shape freight plans around the cargo, timing and compliance information available for each movement.</p><Link className="text-link" href="/services">Our services <ArrowRight/></Link></div></div>
       <Bento className="td-service-bento">{services.map(([title,name,alt],index)=><Link prefetch={false} href="/services" key={title} className={`td-service-card ${tidelineMotion.lift}`} data-position={index}><Picture asset={servicePicture(name,alt)} /><strong>{title}</strong></Link>)}</Bento>
     </section>
 
