@@ -51,3 +51,6 @@ next-env.d.ts
 
 # local Supabase CLI state
 /supabase/.temp/
+
+# Local Claude Code permissions (per user, not shared)
+.claude/settings.local.json
