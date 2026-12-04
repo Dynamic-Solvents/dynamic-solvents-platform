@@ -37,6 +37,6 @@ export function verifyDependencyLock(lock) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  verifyDependencyLock(JSON.parse(readFileSync(new URL("../package-lock.json", import.meta.url), "utf8")));
+  verifyDependencyLock(JSON.parse(readFileSync(process.argv[2] ?? new URL("../package-lock.json", import.meta.url), "utf8")));
   console.log("Dependency lock policy passed.");
 }

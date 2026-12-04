@@ -24,7 +24,8 @@ export async function POST(request: Request) {
     const apiKey = process.env.EMAIL_PROVIDER_API_KEY;
     const from = process.env.EMAIL_FROM;
     if (!apiKey || !from) return NextResponse.json({ error: "Invitation email is not configured.", requestId }, { status: 503, headers });
-    const mailOrigin = trustedMailOrigin(process.env.NEXT_PUBLIC_SITE_URL, new URL(request.url).origin);
+    const localMail = process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test";
+    const mailOrigin = trustedMailOrigin(process.env.NEXT_PUBLIC_SITE_URL, new URL(request.url).origin, localMail);
     let existingUser: { id: string; email_confirmed_at?: string | null } | undefined;
     let exhausted = true;
     for (let page = 1; page <= 20; page++) {
