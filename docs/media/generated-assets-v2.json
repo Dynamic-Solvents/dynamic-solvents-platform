@@ -26,11 +26,11 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nPortrait recomposition of the coastal-mountain highway hero: complete white truck with plain cab door, lower third, travelling toward camera-right; mountains low on horizon; top 55 % pale dawn sky for headline. All wheels in frame and on road.\n\nCompose the original at 9:16. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Checked full vehicle, grounded wheels, plain cab and quiet top half. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Genuine Dynamic Solvents logo from public/dynamic-solvents-logo.png composited as a perspective-matched decal on the cab door only. Container remains unbranded. Delivery pixels are resized from the native generator output; not native resolution.",
+      "notes": "Checked full vehicle, grounded wheels, plain cab and quiet top half. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Revised livery with the genuine mark registered to the cab door plane, with cab paint showing through the pale areas and with local reflections and finish preserved. Cargo remains unbranded.",
       "branding": {
         "source": "public/dynamic-solvents-logo.png",
         "placement": "cab door only",
-        "method": "perspective composite after generation"
+        "method": "panel-registered livery, substrate knockout and scene-light modulation"
       },
       "tier": "P1"
     },
@@ -261,11 +261,11 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nTruck on a long straight Karoo road at sunrise, seen from a low side angle, flat-topped hills, empty road, motion only implied (no blur trails).\n\nCompose the original at 3:2. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Low side angle, grounded truck and muted dawn across the Karoo. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution. P1 revision: genuine Dynamic Solvents logo added to the clean side cab door. Trailer and surroundings remain unbranded.",
+      "notes": "Low side angle, grounded truck and muted dawn across the Karoo. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution. Revised livery with the genuine mark registered to the cab door plane, with cab paint showing through the pale areas and with local reflections and finish preserved. Cargo remains unbranded.",
       "branding": {
         "source": "public/dynamic-solvents-logo.png",
         "placement": "cab door only",
-        "method": "perspective composite after generation"
+        "method": "panel-registered livery, substrate knockout and scene-light modulation"
       },
       "tier": "P1"
     },
@@ -354,8 +354,13 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nWhite truck with plain grey 40-foot container leaving a container terminal lane at dawn, three-quarter front view, cranes and stacked containers behind in haze.\n\nCompose the original at 3:2. Keep all defining subjects inside the central 55% of the frame width so a central 4:5 crop still tells the complete story. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Centred truck reads both wide and tight, with terminal context and plain cab. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution.",
-      "tier": "P1"
+      "notes": "Centred truck reads both wide and tight, with terminal context and plain cab. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution. Revised livery with the genuine mark registered to the cab door plane, with cab paint showing through the pale areas and with local reflections and finish preserved. Cargo remains unbranded.",
+      "tier": "P1",
+      "branding": {
+        "source": "public/dynamic-solvents-logo.png",
+        "placement": "cab door only",
+        "method": "panel-registered livery, substrate knockout and scene-light modulation"
+      }
     },
     {
       "id": "SVC-02",
@@ -668,7 +673,12 @@
       ],
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Unbranded white tractor entering a quiet depot in blue-hour light; keep truck prominent in portrait. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution."
+      "notes": "Unbranded white tractor entering a quiet depot in blue-hour light; keep truck prominent in portrait. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution. Revised livery with the genuine mark registered to the cab door plane, with cab paint showing through the pale areas and with local reflections and finish preserved. Cargo remains unbranded.",
+      "branding": {
+        "source": "public/dynamic-solvents-logo.png",
+        "placement": "cab door only",
+        "method": "panel-registered livery, substrate knockout and scene-light modulation"
+      }
     },
     {
       "id": "IND-05",
@@ -736,7 +746,16 @@
       ],
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Two procurement staff review a schematic without visible names or branding. Portrait favours keeping both faces in frame. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution."
+      "notes": "Two procurement staff review a schematic without visible names or branding. Portrait favours keeping both faces in frame. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution. Edited the device to a silver 13-inch MacBook Air: thin rounded aluminum exterior, angled lid, integral centered Apple mark and table contact. Apple’s exterior design was referenced; no product photo was pasted in.",
+      "reference_urls": [
+        "https://www.apple.com/macbook-air/"
+      ],
+      "edit_prompt": "Edit this original 3:2 documentary photograph. Replace the entire generic thick dark laptop object on the left with a recognisable silver 13-inch Apple MacBook Air, not a logo placed on the existing object. Match the real Apple product design: uniform very thin flat silver aluminium chassis with gently rounded corners, separate thin flat display lid with fine polished edge, low flat keyboard base on the wood with a plausible small rear hinge and grounded contact shadow, silver-gray satin lid exterior facing camera. One small centered polished Apple silhouette, with the proper bite and detached leaf, embedded flush in the metal and reflecting the same light as that lid; not a sticker, white badge, glowing emblem, extra text or decal. Angle the open laptop about 105 degrees with the screen facing the two people and away from us, turn slightly so the slim base and real depth are visible. Move it a little right and farther from camera so it is proportioned as a 13-inch device, and locates its lid and emblem near x=35% of the full frame, visible in the central 4:5 crop with both faces. Its lower edge must sit flat on table. Keep the same two people, positions, original hands and natural poses, port view, map, and natural lighting; no change outside area immediately affected by laptop and its contact reflection. No words, unreadable map labeling only, no added items, no laptop cover or further marks. High-quality documentary editorial image, photo not CGI.",
+      "edit_native_dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "edit_date": "2026-12-04"
     },
     {
       "id": "SAF-01",
@@ -953,11 +972,11 @@
       ],
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Foreground cab carries the genuine Dynamic Solvents mark on its door. Trailers and more distant vehicles stay plain. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution.",
+      "notes": "Foreground cab carries the genuine Dynamic Solvents mark on its door. Trailers and more distant vehicles stay plain. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution. Revised livery with the genuine mark registered to the cab door plane, with cab paint showing through the pale areas and with local reflections and finish preserved. Cargo remains unbranded.",
       "branding": {
         "source": "public/dynamic-solvents-logo.png",
-        "placement": "foreground cab door only",
-        "method": "perspective composite after generation"
+        "placement": "cab door only",
+        "method": "panel-registered livery, substrate knockout and scene-light modulation"
       }
     },
     {
