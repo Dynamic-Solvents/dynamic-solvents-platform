@@ -1,6 +1,6 @@
 # Dynamic Solvents platform architecture (Tideline rebuild)
 
-Status: **proposed**, 4 December 2026. This document is the contract between design (Claude), the builders (ChatGPT/Codex and others) and review. Design decisions live in `docs/design/tideline/DIRECTION.md` (D-028 to D-034). Items marked **AR-xx** need the owner's approval before anyone builds on them.
+Status: **approved** by the owner on 4 December 2026 (AR-01 to AR-08). This document is the contract between design (Claude), the builders (ChatGPT/Codex and others) and review. Design decisions live in `docs/design/tideline/DIRECTION.md` (D-028 to D-034). All **AR-xx** decisions below are approved; changing one needs a new AR entry.
 
 ## 1. System map
 
@@ -25,7 +25,7 @@ Principles:
 3. **Email and SMS are outbox rows** sent by workers. A sent email is never acknowledgement. Acknowledgement is a portal action recorded by an RPC.
 4. **Time is either known or "time unknown"**, never guessed. Storage, demurrage and detention are separate `deadline_clocks`.
 
-## 2. Structural decisions needed (from the repo inventory)
+## 2. Structural decisions (approved 4 December 2026)
 
 | ID | Problem found | Recommendation | Why |
 |---|---|---|---|
@@ -36,6 +36,7 @@ Principles:
 | **AR-05** | Role names differ across the database, `lib/operations/types.ts` and `staff-access.ts`. | Apply D-034: `admin`, `director`, `ops_controller`, `staff`, `driver`, plus client `client_admin` and `client_viewer`. One TypeScript source of truth is generated from the enum. Migration: map administrator and portal_admin to admin, coordinator and staff to staff; remove finance_read_only from all RLS arrays. | Fixes audit V01 and finding A05 (enquiry reads open to driver and finance). |
 | **AR-06** | Two styling systems: `app/globals.css` (Tailwind import plus 9 variables) and the unmerged `ds/slice-1/2` branches with an older "Studio" look. | Build a **fresh `app/ds/` on main from the Tideline tokens** (DIRECTION.md), reusing the component list and structure from the ds branches but not their colours. Retire the ds branches once replaced. | The ds branches have diverged from main (about 1,400 files) and carry superseded decisions. |
 | **AR-07** | Shipment status names differ between types.ts and the database. | The database enum is the truth (`collected_gate_confirmed`, `delivered_returned`, `cancelled`). Generate the TypeScript types from it. | Same as AR-05. |
+| **AR-08** | `client_requests` stores the request as free text only, so staff re-key every client request. | Add structured fields that match the public quote form (service, origin, destination, cargo, container count and size, ready date, deadline with "time unknown" allowed), keeping free text as notes. Staff convert a request into a job through one command RPC. | The client Request screen and the staff Intake screen then share one shape, and nothing is retyped. |
 
 ## 3. Route and screen map
 
