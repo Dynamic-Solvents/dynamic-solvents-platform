@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createSupabaseAdminClient } from "../../lib/supabase/admin";
-import { isPortalAdminRole } from "../../lib/supabase/admin-access";
+import { isPortalAdminRole, PRIVILEGED_PORTAL_ROLES } from "../../lib/supabase/admin-access";
 import { safePostAuthRedirect } from "../../lib/supabase/safe-redirect";
 import { createSupabaseServerClient } from "../../lib/supabase/server";
 
@@ -27,7 +27,7 @@ export async function login(_state: AuthActionState, formData: FormData): Promis
   if (user) {
     const { data: membership } = await client.from("organization_memberships").select("role")
       .eq("user_id", user.id).eq("is_active", true)
-      .in("role", ["portal_admin", "administrator", "director_manager"]).limit(1).maybeSingle();
+      .in("role", PRIVILEGED_PORTAL_ROLES).limit(1).maybeSingle();
     if (membership && isPortalAdminRole(membership.role)) {
       const { data: assurance } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
       if (assurance?.currentLevel !== "aal2") redirect("/login/mfa");

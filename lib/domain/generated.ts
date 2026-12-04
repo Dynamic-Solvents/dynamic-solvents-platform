@@ -1,20 +1,17 @@
 // Generated from local Supabase Postgres enums by npm run gen:types. Do not edit.
 
 export const PORTAL_ROLES = [
-  "administrator",
-  "director_manager",
-  "operations_controller",
-  "coordinator",
-  "driver",
-  "finance_read_only",
-  "portal_admin",
+  "admin",
+  "director",
+  "ops_controller",
   "staff",
+  "driver",
 ] as const;
 export type PortalRole = (typeof PORTAL_ROLES)[number];
 
 export const CLIENT_MEMBERSHIP_ROLES = [
   "client_admin",
-  "viewer",
+  "client_viewer",
 ] as const;
 export type ClientMembershipRole = (typeof CLIENT_MEMBERSHIP_ROLES)[number];
 

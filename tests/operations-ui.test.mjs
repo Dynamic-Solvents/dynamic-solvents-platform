@@ -30,13 +30,13 @@ test("operations workspace exposes the phase-one job workflow", async () => {
 test("portal administrators receive staff grant and management controls", async () => {
   const [portal, panel] = await Promise.all([
     readFile(new URL("OperationsPortal.tsx", operationsRoot), "utf8"),
-    readFile(new URL("StaffAccessPanel.tsx", operationsRoot), "utf8"),
+    readFile(new URL("people/PeopleScreen.tsx", operationsRoot), "utf8"),
   ]);
-  assert.match(portal, /portal_admin/);
-  assert.match(portal, /StaffAccessPanel/);
+  assert.match(portal, /role === "admin"/);
+  assert.match(portal, /operations\/people/);
   assert.match(panel, /\/api\/staff\/invitations/);
   assert.match(panel, /\/api\/staff\/access/);
-  assert.match(panel, /Grant access/);
+  assert.match(panel, /Send invitation/);
   assert.match(panel, /Save role/);
   assert.match(panel, /Revoke/);
 });

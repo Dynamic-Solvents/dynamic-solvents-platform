@@ -1,11 +1,13 @@
 import { redirect } from "next/navigation";
-import { canInviteStaff } from "./admin-access";
+import { PORTAL_SIGN_IN_ROLES } from "../domain/roles";
+import type { PortalRole } from "../domain/generated";
+import { canInviteStaff, isPortalAdminRole } from "./admin-access";
 import { createSupabaseServerClient } from "./server";
 
 export type StaffMembership = {
   id: string;
   organization_id: string;
-  role: string;
+  role: PortalRole;
   display_name: string;
 };
 
@@ -21,7 +23,7 @@ export async function getStaffMembership(): Promise<StaffIdentity | null> {
     .select("id, organization_id, role, display_name")
     .eq("user_id", user.id)
     .eq("is_active", true)
-    .in("role", ["portal_admin", "staff", "administrator", "director_manager", "operations_controller", "coordinator"])
+    .in("role", PORTAL_SIGN_IN_ROLES)
     .limit(1)
     .maybeSingle();
   if (!membership) return null;
@@ -38,7 +40,7 @@ export async function requireStaffMembership(): Promise<StaffIdentity> {
     .select("id, organization_id, role, display_name")
     .eq("user_id", user.id)
     .eq("is_active", true)
-    .in("role", ["portal_admin", "staff", "administrator", "director_manager", "operations_controller", "coordinator"])
+    .in("role", PORTAL_SIGN_IN_ROLES)
     .limit(1)
     .maybeSingle();
   if (!membership) redirect("/login?error=unauthorised");
@@ -50,6 +52,11 @@ export async function requirePortalAdmin() {
   if (!identity) return null;
   const client = await createSupabaseServerClient();
   const { data, error } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
-  if (error || !canInviteStaff(identity.membership.role, data?.currentLevel)) return null;
+  if (error || !isPortalAdminRole(identity.membership.role) || data?.currentLevel !== "aal2") return null;
   return identity;
+}
+
+export async function requirePeopleAdmin() {
+  const identity = await requirePortalAdmin();
+  return identity && canInviteStaff(identity.membership.role, "aal2") ? identity : null;
 }

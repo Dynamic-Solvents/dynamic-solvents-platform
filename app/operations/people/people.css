@@ -1,0 +1,35 @@
+.wp2-people-page { display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: start; gap: .75rem; min-height: 100dvh; padding: .75rem; background: var(--ds-frame); color: var(--ds-ink); }
+.wp2-people-navigation, .wp2-people-content { display: grid; gap: .75rem; min-width: 0; }
+.wp2-people-navigation { background: var(--ds-white); padding: .75rem; border-radius: var(--ds-radius-panel); }
+.wp2-people-navigation :is(a,span), .wp2-people-inviteLink { display: flex; align-items: center; min-height: var(--ds-target); border-radius: var(--ds-radius-control); padding: .25rem .65rem; font-weight: 700; }
+.wp2-people-navigation a { color: var(--ds-link); }
+.wp2-people-navigation span, .wp2-people-inviteLink { color: var(--ds-navy); background: var(--ds-brand); }
+.wp2-people-content h1 { font-size: clamp(1.625rem, 3vw, 2.25rem); }
+.wp2-people-split { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: .75rem; align-items: start; }
+.wp2-people-table, .wp2-people-detail { min-width: 0; }
+.wp2-people-table .ds-table { min-width: 0; width: 100%; }
+.wp2-people-table .ds-table-scroll { padding: .2rem; }
+.wp2-people-member { text-align: left; overflow-wrap: anywhere; }
+.wp2-people-member[aria-pressed="true"] { background: var(--ds-blue-100); border-color: var(--ds-link); }
+.wp2-people-roleList, .wp2-people-history { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+.wp2-people-history { display: grid; gap: .25rem; }
+.wp2-people-history li { border-bottom: 1px solid var(--ds-line); padding: .5rem 0; }
+.wp2-people-history li > span:first-child { font-weight: 700; }
+.wp2-people-status { display: inline-block; border-radius: var(--ds-radius-pill); padding: .2rem .5rem; font-size: .8125rem; background: var(--ds-frame); color: var(--ds-navy); }
+.wp2-people-status[data-state="Active"] { background: var(--ds-completed-bg); color: var(--ds-completed-text); }
+.wp2-people-status[data-state="Invited"], .wp2-people-status[data-state="Expired"] { background: var(--ds-amber-bg); color: var(--ds-amber-text); }
+.wp2-people-event { display: grid; gap: .1rem; }
+.wp2-people-event time { color: var(--ds-meta); font-size: .8125rem; }
+.wp2-people-form { display: grid; gap: .35rem; margin-block: .85rem; }
+.wp2-people-form label { font-weight: 700; }
+.wp2-people-form select { display: block; min-height: var(--ds-target); font: inherit; border-radius: var(--ds-radius-control); border: 1px solid var(--ds-interactive-border); background: var(--ds-white); color: var(--ds-ink); padding: .4rem .6rem; }
+.wp2-people-form button { justify-self: start; margin-top: .4rem; }
+.wp2-people-revoke { padding-block: .5rem; }
+@media (max-width: 980px) { .wp2-people-split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 650px) {
+  .wp2-people-page { grid-template-columns: minmax(0, 1fr); padding: .5rem; }
+  .wp2-people-navigation { grid-template-columns: auto 1fr; }
+  .wp2-people-table { padding: .5rem; }
+  .wp2-people-table th, .wp2-people-table td { padding: .25rem; }
+  .wp2-people-member { padding: .25rem; }
+}

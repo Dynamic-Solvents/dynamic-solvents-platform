@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createSupabaseAdminClient } from "../../../../../lib/supabase/admin";
 import { requirePortalAdmin } from "../../../../../lib/supabase/auth";
+import { isClientRole } from "../../../../../lib/domain/roles";
 import { validUuid } from "../../../../../lib/operations/client-portal";
 
 export async function POST(request: Request) {
@@ -11,8 +12,8 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => null) as Record<string, unknown> | null;
   const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
   const clientId = body?.clientId;
-  const role = body?.role === "client_admin" ? "client_admin" : "viewer";
-  if (!validUuid(clientId) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254)
+  const role = body?.role ?? "client_viewer";
+  if (!isClientRole(role) || !validUuid(clientId) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254)
     return NextResponse.json({ error: "Invalid invitation details." }, { status: 400 });
   const admin = createSupabaseAdminClient();
   const { data: client } = await admin.from("client_organizations").select("id").eq("id", clientId)

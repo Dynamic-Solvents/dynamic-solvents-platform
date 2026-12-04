@@ -1,0 +1,16 @@
+export default {
+  content: "wp2-people-content",
+  detail: "wp2-people-detail",
+  event: "wp2-people-event",
+  form: "wp2-people-form",
+  history: "wp2-people-history",
+  inviteLink: "wp2-people-inviteLink",
+  member: "wp2-people-member",
+  navigation: "wp2-people-navigation",
+  page: "wp2-people-page",
+  revoke: "wp2-people-revoke",
+  roleList: "wp2-people-roleList",
+  split: "wp2-people-split",
+  status: "wp2-people-status",
+  table: "wp2-people-table",
+} as const;

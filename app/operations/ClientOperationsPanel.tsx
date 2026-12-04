@@ -50,7 +50,7 @@ export function ClientOperationsPanel({ jobs, isDirector }: { jobs: Job[]; isDir
       <label>Client <select name="clientId" required>{clients.map((client) => <option key={client.id} value={client.id}>{client.display_name}</option>)}</select></label>
       <label>Request <select name="requestId"><option value="">No request</option>{requests.filter((request) => request.status !== "accepted").map((request) => <option key={request.id} value={request.id}>{request.reference}</option>)}</select></label>
       <label>Email <input name="email" type="email" required /></label>
-      <label>Access <select name="role"><option value="viewer">Viewer</option><option value="client_admin">Client administrator</option></select></label>
+      <label>Access <select name="role"><option value="client_viewer">Viewer</option><option value="client_admin">Client administrator</option></select></label>
       <button type="submit" disabled={!clients.length}>Invite client member</button></form>}
     <form onSubmit={publish} className={styles.driverActions}><input type="hidden" name="command" value="link_job" />
       <label>Job <select name="jobId" required>{jobs.map((job) => <option key={job.id} value={job.id}>{job.job_number}</option>)}</select></label>

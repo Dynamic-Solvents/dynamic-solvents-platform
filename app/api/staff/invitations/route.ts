@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createSupabaseAdminClient } from "../../../../lib/supabase/admin";
-import { requirePortalAdmin } from "../../../../lib/supabase/auth";
+import { requirePeopleAdmin } from "../../../../lib/supabase/auth";
 import { parseInvitation } from "../../../../lib/supabase/auth-input";
 
 import { escapedHtml, trustedMailOrigin } from "../../../../lib/security/html";
@@ -13,7 +13,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: GENERIC_ERROR }, { status: 403, headers });
   if (Number(request.headers.get("content-length") ?? "0") > 4096)
     return NextResponse.json({ error: GENERIC_ERROR }, { status: 413, headers });
-  const actor = await requirePortalAdmin();
+  const actor = await requirePeopleAdmin();
   if (!actor) return NextResponse.json({ error: "Administrator verification is required." }, { status: 403, headers });
   const input = parseInvitation(await request.json().catch(() => null));
   if (!input) return NextResponse.json({ error: GENERIC_ERROR }, { status: 400, headers });
