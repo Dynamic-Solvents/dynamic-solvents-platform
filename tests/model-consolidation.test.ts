@@ -172,7 +172,7 @@ begin
 end $$;
 `;
 
-test("WP‑3A preserves readiness, deadline and audit behaviour and freezes old writes", async () => {
+test("WP-3 freezes shipment writes, preserves readiness and audit, and guards legacy token removal", async () => {
   const db = new PGlite({ extensions: { pgcrypto } });
   try {
     await db.exec(`create role anon; create role authenticated; create role service_role bypassrls;
@@ -195,6 +195,72 @@ test("WP‑3A preserves readiness, deadline and audit behaviour and freezes old 
     await db.exec(migration);
     await db.exec(verify);
     assert.equal((await db.query("select 1 from public.movement_access")).rows.length, 0);
+    const dropTokens = await readFile(
+      new URL("20261204203500_drop_legacy_driver_tokens.sql", folder), "utf8",
+    );
+    const tokenState = () => db.query(`select
+      to_regclass('public.driver_access_tokens') is not null as access_exists,
+      to_regclass('public.driver_assignment_tokens') is not null as assignment_exists,
+      to_regclass('public.movement_access') is not null as movement_exists`);
+    const bothPresent = { access_exists: true, assignment_exists: true, movement_exists: true };
+    const definitions = await db.query(`
+      select p.proname as name
+      from pg_proc p join pg_namespace ns on ns.oid=p.pronamespace
+      where p.prokind='f' and ns.nspname in ('public','private')
+        and pg_get_functiondef(p.oid) ~* '(driver_access_tokens|driver_assignment_tokens)'
+      union all
+      select viewname from pg_views
+      where definition ~* '(driver_access_tokens|driver_assignment_tokens)'
+      union all
+      select policyname from pg_policies
+      where concat_ws(' ',qual,with_check) ~* '(driver_access_tokens|driver_assignment_tokens)'
+    `);
+    assert.deepEqual(definitions.rows, []);
+    const counts = await db.query(`select
+      (select count(*)::int from public.driver_access_tokens) as access_count,
+      (select count(*)::int from public.driver_assignment_tokens) as assignment_count`);
+    assert.deepEqual(counts.rows, [{ access_count: 0, assignment_count: 0 }]);
+
+    await db.exec(`
+      create temp table token_fixture(id uuid default gen_random_uuid(), driver uuid default gen_random_uuid(),
+        contact uuid default gen_random_uuid(), assignment uuid default gen_random_uuid());
+      insert into token_fixture default values;
+      insert into auth.users(id,email) select id,'driver@example.invalid' from token_fixture;
+      insert into public.organization_memberships(id,organization_id,user_id,display_name,role)
+      select driver,org,id,'Synthetic Driver','driver' from token_fixture cross join info;
+      insert into public.driver_contacts(id,operator_organization_id,display_name,phone_e164)
+      select contact,org,'Synthetic Driver','+12025550100' from token_fixture cross join info;
+      insert into public.operational_tasks(id,organization_id,shipment_id,job_id,task_type,title,assigned_membership_id,backup_membership_id)
+      select x.id,org,shipment,job,'fixture','Synthetic task',driver,backup
+        from token_fixture x cross join info cross join f where job_no='legacy-ready';
+      insert into public.driver_assignments(id,operator_organization_id,shipment_id,task_id,driver_contact_id,expires_at)
+      select assignment,org,shipment,x.id,contact,now()+interval '1 day'
+        from token_fixture x cross join info cross join f where job_no='legacy-ready';
+    `);
+    await db.exec(`insert into public.driver_access_tokens(organization_id,task_id,driver_membership_id,token_hash,expires_at)
+      select org,id,driver,decode(repeat('ab',32),'hex'),now()+interval '1 day' from token_fixture cross join info`);
+    await assert.rejects(db.exec(dropTokens), /driver_access_tokens=1, driver_assignment_tokens=0/);
+    await db.exec("rollback");
+    assert.deepEqual((await tokenState()).rows, [bothPresent]);
+    await db.exec(`
+      delete from public.driver_access_tokens;
+      insert into public.driver_assignment_tokens(operator_organization_id,driver_assignment_id,token_hash,expires_at)
+      select org,assignment,repeat('ab',32),now()+interval '1 day' from token_fixture cross join info;
+    `);
+    await assert.rejects(db.exec(dropTokens), /driver_access_tokens=0, driver_assignment_tokens=1/);
+    await db.exec("rollback");
+    assert.deepEqual((await tokenState()).rows, [bothPresent]);
+    await db.exec("delete from public.driver_assignment_tokens");
+    await db.exec(dropTokens);
+    assert.deepEqual((await tokenState()).rows, [
+      { access_exists: false, assignment_exists: false, movement_exists: true },
+    ]);
+    assert.deepEqual((await db.query(`select
+      to_regprocedure('private.validate_driver_token_assignment()') is null as old_trigger_removed,
+      count(*)::int as live_commands from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+      where n.nspname='public' and proname in ('issue_movement_access','redeem_movement_access')`)).rows, [
+      { old_trigger_removed: true, live_commands: 2 },
+    ]);
   } finally {
     await db.close();
   }
