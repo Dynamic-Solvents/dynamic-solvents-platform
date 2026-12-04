@@ -1,3 +1,4 @@
+import { SHIPMENT_STATUSES } from "../domain/generated";
 import { DomainError } from "./errors";
 import type {
   AuditEvent,
@@ -8,18 +9,8 @@ import type {
 } from "./types";
 import { freeze, parseInstant, requireNonEmpty } from "./validation";
 
-const lifecycle: readonly ShipmentStatus[] = [
-  "received",
-  "needs_verification",
-  "planned",
-  "awaiting_prerequisites",
-  "ready_for_action",
-  "transport_booked",
-  "driver_dispatched",
-  "collected_or_gate_confirmed",
-  "delivered_or_returned",
-  "closed",
-];
+// Cancelled is a persisted terminal status, not a step in the linear workflow.
+const lifecycle: readonly ShipmentStatus[] = SHIPMENT_STATUSES.filter((status) => status !== "cancelled");
 
 const readinessCommon = [
   "verifiedReadinessSource",
@@ -31,7 +22,7 @@ const readinessCommon = [
   "escalationPolicyId",
 ] as const;
 
-const managerialRoles: readonly UserRole[] = ["administrator", "director", "manager"];
+const managerialRoles: readonly UserRole[] = ["administrator", "director_manager"];
 
 export interface CreateShipmentInput {
   readonly id: string;
@@ -102,7 +93,7 @@ export function getMissingReadinessRequirements(shipment: Shipment): readonly st
 function assertValidTransition(current: ShipmentStatus, next: ShipmentStatus): void {
   const currentIndex = lifecycle.indexOf(current);
   const nextIndex = lifecycle.indexOf(next);
-  if (nextIndex !== currentIndex + 1) {
+  if (currentIndex < 0 || nextIndex !== currentIndex + 1) {
     throw new DomainError(
       "INVALID_STATUS_TRANSITION",
       `Cannot move a shipment from ${current} to ${next}.`,

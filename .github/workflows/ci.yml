@@ -116,6 +116,11 @@ jobs:
           supabase db reset --local --no-seed
           supabase db reset --local --no-seed
 
+      - name: Regenerate database domain types and check for drift
+        run: |
+          npm run gen:types
+          git diff --exit-code -- lib/domain/generated.ts
+
       - name: Verify client isolation, revocation and command audit
         run: node --import tsx --test tests/client-document-shares.test.ts
 
