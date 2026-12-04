@@ -12,7 +12,10 @@ test("values entering HTML text or quoted attributes are encoded", () => {
 test("email links require the configured origin, with loopback allowed for development", () => {
   assert.equal(trustedMailOrigin("https://workspace.example.invalid/", "https://other.example.invalid").origin,
     "https://workspace.example.invalid");
-  assert.equal(trustedMailOrigin(undefined, "http://localhost:3000").origin, "http://localhost:3000");
+  const local = "http://localhost:3000";
+  assert.equal(trustedMailOrigin(undefined, local, true).origin, local);
+  assert.throws(() => trustedMailOrigin(undefined, local), /canonical HTTPS/);
+  assert.throws(() => trustedMailOrigin("https://localhost", "https://workspace.example.invalid", true), /canonical HTTPS/);
   for (const origin of [
     undefined, "http://workspace.example.invalid", "https://user@workspace.example.invalid",
     "https://workspace.example.invalid/path", "https://workspace.example.invalid/?arg=1",
