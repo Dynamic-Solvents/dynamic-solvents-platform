@@ -17,7 +17,6 @@ jobs:
     env:
       SEMGREP_SEND_METRICS: "off"
       SEMGREP_ENABLE_VERSION_CHECK: "0"
-      SEMGREP_SETTINGS_FILE: ${{ runner.temp }}/semgrep-local-settings.yml
       RULES_REV: a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
       GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
 
@@ -65,6 +64,7 @@ jobs:
 
       - name: Verify project-specific rule fixtures
         run: |
+          export SEMGREP_SETTINGS_FILE="$RUNNER_TEMP/semgrep-local-settings.yml"
           result="$RUNNER_TEMP/semgrep-fixtures.json"
           status=0
           "$RUNNER_TEMP/semgrep-env/bin/semgrep" scan --error --strict --metrics=off --disable-version-check \
@@ -84,6 +84,7 @@ jobs:
 
       - name: Block static security findings
         run: |
+          export SEMGREP_SETTINGS_FILE="$RUNNER_TEMP/semgrep-local-settings.yml"
           rules="$RUNNER_TEMP/semgrep-rules"
           "$RUNNER_TEMP/semgrep-env/bin/semgrep" scan --error --strict --disable-nosem \
             --metrics=off --disable-version-check \
