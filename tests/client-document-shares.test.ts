@@ -49,8 +49,9 @@ select backup,org,backup_user,'staff'::public.portal_role,'Synthetic backup' fro
 insert into public.client_organizations(id,operator_organization_id,display_name)
 select client_a,org,'Synthetic client A' from wp0a_fixture union all
 select client_b,org,'Synthetic client B' from wp0a_fixture;
-insert into public.client_memberships(operator_organization_id,client_organization_id,user_id)
-select org,client_a,user_a from wp0a_fixture union all select org,client_b,user_b from wp0a_fixture;
+insert into public.client_memberships(operator_organization_id,client_organization_id,user_id,role)
+select org,client_a,user_a,'client_admin'::public.client_membership_role from wp0a_fixture union all
+select org,client_b,user_b,'client_viewer'::public.client_membership_role from wp0a_fixture;
 insert into public.operations_jobs(id,organization_id,job_number,client_name,service_type,direction,status,
   cargo_summary,primary_owner_membership_id,backup_owner_membership_id,client_organization_id)
 select job_a,org,'WP0A-A','Synthetic A','bulk','domestic','accepted','Synthetic cargo',staff,backup,client_a from wp0a_fixture union all

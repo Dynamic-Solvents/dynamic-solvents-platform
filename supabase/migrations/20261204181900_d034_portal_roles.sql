@@ -824,7 +824,7 @@ end $$;
 $definition$;
 
   CREATE POLICY audit_privileged_read ON public.audit_events AS PERMISSIVE FOR SELECT TO authenticated
-USING (private.has_org_role(organization_id, ARRAY['admin'::public.portal_role]));
+USING ((SELECT auth.jwt()->>'aal') = 'aal2' AND private.has_org_role(organization_id, ARRAY['admin'::public.portal_role]));
 
   CREATE POLICY deadlines_operations_read ON public.deadline_clocks AS PERMISSIVE FOR SELECT TO authenticated
 USING (private.has_org_role(organization_id, ARRAY['admin'::public.portal_role, 'director'::public.portal_role, 'ops_controller'::public.portal_role, 'staff'::public.portal_role]));

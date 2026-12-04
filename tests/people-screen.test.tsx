@@ -7,7 +7,7 @@ import { actionLabel, memberStatus, type PeopleSnapshot } from "../app/operation
 
 const row = (id: string, name: string, role: PeopleSnapshot["members"][number]["role"], status: PeopleSnapshot["members"][number]["status"]) =>
   ({ id, name, email: "", role, status });
-const router = { back() {}, forward() {}, refresh() {}, push() {}, replace() {}, prefetch() {} };
+const router = { bfcacheId: "wp2-fixture", back() {}, forward() {}, refresh() {}, push() {}, replace() {}, prefetch() {} };
 
 test("People & access renders one named row, keyboard controls, and the selected member details", () => {
   const members = [row("a","A. Jacobs","admin","Active"),row("b","M. Petersen","staff","Active")];
