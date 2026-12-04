@@ -1,6 +1,6 @@
 # Dynamic Solvents platform architecture (Tideline rebuild)
 
-Status: **approved** by the owner on 4 December 2026 (AR-01 to AR-08). This document is the contract between design (Claude), the builders (ChatGPT/Codex and others) and review. Design decisions live in `docs/design/tideline/DIRECTION.md` (D-028 to D-034). All **AR-xx** decisions below are approved; changing one needs a new AR entry.
+Status: **approved** by the owner on 4 December 2026 (AR-01 to AR-08). This document is the contract between design (Claude), the builder (Codex) and review. Design decisions live in `docs/design/tideline/DIRECTION.md` (D-028 to D-034). All **AR-xx** decisions below are approved; changing one needs a new AR entry.
 
 ## 1. System map
 

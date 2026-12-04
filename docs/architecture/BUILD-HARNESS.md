@@ -7,17 +7,16 @@ Status: active, 4 December 2026. Read with `ARCHITECTURE.md` (the contract) and 
 | Role | Who | Owns | Does not |
 |---|---|---|---|
 | Architect and reviewer | Claude (Opus) | ARCHITECTURE.md, AR decisions, work-package prompts, PR review, re-prompts | Write feature code. It changes only docs and prompts. |
-| Frontend builder | ChatGPT (GPT-6.2 Sol, medium) | `app/ds`, `app/(public)`, `app/operations`, `app/client`, `app/driver` UI | Write migrations, RLS or RPCs. |
-| Backend builder | Codex | `supabase/migrations`, RPCs, RLS, `lib/domain`, workers, `scripts/`, tests for all of these | Restyle UI. |
+| Builder | Codex | Everything in code: `supabase/migrations`, RPCs, RLS, `lib/domain`, workers, `scripts/`, `app/ds`, the public site, both portals, the driver page, and the tests for all of it | Change ARCHITECTURE.md or DIRECTION.md, or make a decision the contract does not give. |
 | Helper | Claude (Sonnet) | File inventories, first-pass diff summaries, screenshot comparison against the boards | Approve anything. |
 | Owner | You | Approves AR changes, merges PRs, anything touching production, vendors or credentials | |
 
-Why this split: the frontend and backend meet at one seam (generated types plus command RPCs), so two builders can work in parallel without editing the same files. The architect reads diffs and screenshots instead of writing code, which keeps Claude's token use low.
+Why this split: one builder owns the whole stack, so the database, types and screens never drift apart and there is no hand-off between builders. Packages run one after another, each building on the last merged one. The architect reads diffs and screenshots instead of writing code, which keeps Claude's token use low.
 
 ## 2. The loop
 
 ```
-Claude writes a WP prompt  ->  you paste it into ChatGPT or Codex
+Claude writes a WP prompt  ->  you paste it into Codex
 builder opens a draft PR on build/wp-<id>  ->  Claude reviews (PR subscription)
   pass: Claude says "ready", you merge
   fail: Claude posts a numbered re-prompt block, you paste it back to the builder
@@ -68,17 +67,17 @@ Standing rules in every prompt (keep them in the paste):
 |---|---|---|---|
 | 0a Migration fix + clean reset in CI (AR-03) | Codex | none | **prompt ready** |
 | 0b Generated enums and types (AR-05 names, AR-07) | Codex | 0a | **prompt ready** |
-| 0c `app/ds` Tideline tokens and components (AR-06) | ChatGPT | none | **prompt ready** |
-| 1 Public site restyle | ChatGPT | 0c | **prompt ready** |
-| 2 Roles migration + People & access | Codex, then ChatGPT | 0b | outline |
+| 0c `app/ds` Tideline tokens and components (AR-06) | Codex | 0b | **prompt ready** |
+| 1 Public site restyle | Codex | 0c | **prompt ready** |
+| 2 Roles migration + People & access | Codex | 0b | outline |
 | 3 Model consolidation (AR-01, AR-04) | Codex | 0b | outline |
-| 4 Staff shell + Today, Intake, Jobs, Deadlines | ChatGPT (+ Codex RPCs) | 0c, 3 | outline |
-| 5 Dispatch + driver page | ChatGPT (+ Codex) | 4 | outline |
-| 6 Enquiries + 5-minute scheduler (AR-02) | Codex, then ChatGPT | 2, 4 | outline |
-| 7 Director view | ChatGPT | 6 | outline |
-| 8 Client portal (AR-08) | Codex, then ChatGPT | 3, 4 | outline |
+| 4 Staff shell + Today, Intake, Jobs, Deadlines | Codex | 0c, 3 | outline |
+| 5 Dispatch + driver page | Codex | 4 | outline |
+| 6 Enquiries + 5-minute scheduler (AR-02) | Codex | 2, 4 | outline |
+| 7 Director view | Codex | 6 | outline |
+| 8 Client portal (AR-08) | Codex | 3, 4 | outline |
 
-0a, 0c and 1 can run at the same time: they touch different files.
+Run them in this order, one PR at a time. Start the next package only after the previous PR is merged.
 
 ---
 
@@ -87,7 +86,8 @@ Standing rules in every prompt (keep them in the paste):
 ### WP-0a (Codex): fix the duplicate `client_document_shares` and prove a clean reset
 
 ```
-You are the backend builder for the Dynamic Solvents platform (vinext on Cloudflare Workers, Supabase Postgres).
+You are the builder for the Dynamic Solvents platform (vinext = Next 16 / React 19 on Cloudflare
+Workers, TypeScript, Supabase Postgres). You own the whole stack.
 
 AUTHORITY, read in order:
 1. docs/architecture/ARCHITECTURE.md (sections 1, 2 AR-03, 4)
@@ -127,7 +127,7 @@ Never commit secrets or real data. Never connect to the production project.
 ### WP-0b (Codex): one source of truth for roles and statuses
 
 ```
-You are the backend builder for the Dynamic Solvents platform.
+You are the builder for the Dynamic Solvents platform. WP-0a is merged.
 
 AUTHORITY, read in order:
 1. docs/architecture/ARCHITECTURE.md (AR-05, AR-07, section 5 lib/domain)
@@ -166,11 +166,11 @@ OUT OF SCOPE: migrations, RLS, UI copy.
 HANDOFF: branch build/wp-0b-domain-types, draft PR from the template.
 ```
 
-### WP-0c (ChatGPT): `app/ds` with the Tideline tokens
+### WP-0c (Codex): `app/ds` with the Tideline tokens
 
 ```
-You are the frontend builder for the Dynamic Solvents platform (vinext = Next 16 / React 19 on
-Cloudflare Workers, TypeScript, CSS).
+You are the builder for the Dynamic Solvents platform (vinext = Next 16 / React 19 on Cloudflare
+Workers, TypeScript, CSS). WP-0b is merged.
 
 AUTHORITY, read in order:
 1. docs/design/tideline/DIRECTION.md (tokens, type, colour, motion, D-028 to D-034)
@@ -204,10 +204,10 @@ HANDOFF: branch build/wp-0c-design-system, draft PR from .github/pull_request_te
 Never commit secrets or real data. Never deploy.
 ```
 
-### WP-1 (ChatGPT): public site restyle
+### WP-1 (Codex): public site restyle
 
 ```
-You are the frontend builder for the Dynamic Solvents platform. WP-0c (app/ds) is merged.
+You are the builder for the Dynamic Solvents platform. WP-0c (app/ds) is merged.
 
 AUTHORITY, read in order:
 1. docs/design/tideline/DIRECTION.md (D-032: public site is concept C with B elements)
@@ -247,10 +247,10 @@ HANDOFF: branch build/wp-1-public-restyle, draft PR from the template plus "Boar
 
 ## 7. Outlines for later packages (full prompts written when the previous one merges)
 
-- **WP-2 Roles.** Codex: one migration mapping administrator and portal_admin to admin, coordinator to staff, removing finance_read_only from every RLS array, regenerating types; tests per role per table. ChatGPT: People & access screen (board PortalPeople.jpg); role changes go through one RPC and are audited.
-- **WP-3 Model consolidation.** Codex: move readiness capabilities and client access onto jobs and movements, freeze shipments* (revoke writes), keep movement_access as the only driver token, drop the others after a read audit. Two PRs: read paths first, drops second.
-- **WP-4 Staff shell.** ChatGPT: sidebar plus navy strip, the shared NavStrip + Lanes + RankedList + DetailPanel pattern, then Today (PortalBC), Intake (PortalIntake), Jobs (PortalShipments) and Deadlines (CDeadlines). Codex supplies any missing read views and commands.
+- **WP-2 Roles.** One migration mapping administrator and portal_admin to admin, coordinator to staff, removing finance_read_only from every RLS array, regenerating types; tests per role per table. Then the People & access screen (board PortalPeople.jpg); role changes go through one RPC and are audited.
+- **WP-3 Model consolidation.** Move readiness capabilities and client access onto jobs and movements, freeze shipments* (revoke writes), keep movement_access as the only driver token, drop the others after a read audit. Two PRs: read paths first, drops second.
+- **WP-4 Staff shell.** Sidebar plus navy strip, the shared NavStrip + Lanes + RankedList + DetailPanel pattern, then Today (PortalBC), Intake (PortalIntake), Jobs (PortalShipments) and Deadlines (CDeadlines). Add any missing read views and commands first.
 - **WP-5 Dispatch and driver.** Board PortalDispatch and DriverJob. Dispatch stays locked until readiness is met; sign-off for admin and ops_controller only (invariant 3). The driver page is mobile-first and works offline with a queued proof of delivery.
-- **WP-6 Enquiries and scheduler.** Codex: owner, backup, stage and first_reply_due_at fields; a 5-minute Cloudflare Cron Trigger (or pg_cron) calling escalation and the outbox claimers. ChatGPT: board PortalEnquiries.
+- **WP-6 Enquiries and scheduler.** Owner, backup, stage and first_reply_due_at fields; a 5-minute Cloudflare Cron Trigger (or pg_cron) calling escalation and the outbox claimers; then the screen from board PortalEnquiries.
 - **WP-7 Director view.** Board PortalDirector: the "No owner" column, escalation timers that match the scheduler, no write actions except reassign.
-- **WP-8 Client portal.** Codex: structured client_requests (AR-08), projections only, ETA shown only with a named confirmer. ChatGPT: boards ClientHome, ClientRequest, ClientShipment, ClientTeam.
+- **WP-8 Client portal.** Structured client_requests (AR-08), projections only, ETA shown only with a named confirmer; then boards ClientHome, ClientRequest, ClientShipment, ClientTeam.
