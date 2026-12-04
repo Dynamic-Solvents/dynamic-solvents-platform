@@ -69,7 +69,7 @@ Standing rules in every prompt (keep them in the paste):
 | 0b Generated enums and types (AR-05 names, AR-07) | Codex | 0a | **prompt ready** |
 | 0c `app/ds` Tideline tokens and components (AR-06) | Codex | 0b | **prompt ready** |
 | 1 Public site restyle | Codex | 0c | **prompt ready** |
-| 2 Roles migration + People & access | Codex | 0b | outline |
+| 2 Roles migration + People & access | Codex | 0b, 1 | **prompt ready** |
 | 3 Model consolidation (AR-01, AR-04) | Codex | 0b | outline |
 | 4 Staff shell + Today, Intake, Jobs, Deadlines | Codex | 0c, 3 | outline |
 | 5 Dispatch + driver page | Codex | 4 | outline |
@@ -244,11 +244,89 @@ OUT OF SCOPE: wording changes, new pages, operations or client portal, any API o
 HANDOFF: branch build/wp-1-public-restyle, draft PR from the template plus "Board check".
 ```
 
+### WP-2 (Codex): D-034 roles and the People & access screen
+
+```
+You are the builder for the Dynamic Solvents platform (vinext = Next 16 / React 19 on Cloudflare
+Workers, TypeScript, Supabase Postgres). WP-0a, WP-0b and WP-0c are merged; WP-1 (public site) is merged.
+
+AUTHORITY, read in order:
+1. docs/architecture/ARCHITECTURE.md (AR-05, invariants 1, 6, 7)
+2. docs/design/tideline/DIRECTION.md (D-034: five staff roles; finance_read_only dropped)
+3. docs/design/tideline/screens/portal/PortalPeople.jpg (the People & access board)
+4. lib/domain/roles.ts, lib/domain/generated.ts, lib/supabase/staff-access.ts, app/api/staff/invitations/route.ts
+If they conflict, ARCHITECTURE.md wins. If you need a decision it does not give, stop and write QUESTION: in the PR.
+
+GOAL: the database, the generated types and every role check use the five D-034 staff roles
+(admin, director, ops_controller, staff, driver) plus client_admin and client_viewer. The People & access
+screen lists members and changes roles through one audited command. Nothing else in the product changes.
+
+ROLE MAP (D-034):
+  administrator, portal_admin  -> admin
+  director_manager             -> director
+  operations_controller        -> ops_controller
+  coordinator, staff           -> staff
+  driver                       -> driver (unchanged)
+  finance_read_only            -> removed everywhere (no RLS array, no UI, no invitation)
+  client_admin, viewer         -> client_admin, client_viewer (rename viewer)
+
+FILE MAP (change nothing else):
+- supabase/migrations/<new timestamp>_d034_portal_roles.sql  (new; corrective, never edit applied migrations)
+- supabase/migrations/<new timestamp>_relink_share_audit.sql  (new; see step 6)
+- lib/domain/roles.ts, lib/domain/generated.ts (regenerate, do not hand-edit)
+- lib/supabase/staff-access.ts, lib/operations/types.ts (remove the legacy maps marked TODO(WP-2))
+- app/api/staff/**  (invitations and role change use the new command only)
+- app/operations/people/** (new: People & access route, server component fetch, client island for actions)
+- app/operations/StaffAccessPanel.tsx (replaced by the new screen; delete the old file once unused)
+- tests/staff-roles.test.ts, tests/staff-access-database.test.ts (update), tests/people-screen.test.tsx (new)
+
+EXECUTE IN THIS ORDER:
+1. List every reference to the old role names and to finance_read_only (grep the whole repo, including
+   RLS policies and seed files). Put the list in the PR body.
+2. Postgres cannot drop an enum value in place. Create portal_role_v2 with the five values, add a new
+   column or migrate each column with a USING mapping, recreate every policy that referenced the old
+   type, then drop the old type. Map memberships and invitations with the table above. Keep the whole
+   migration idempotent and wrap it so a failure leaves the database unchanged.
+3. Remove finance_read_only from every RLS array, every UI option and every invitation path.
+4. Make one command RPC, command_change_staff_role(actor, membership, new_role), that:
+   - allows only admin to assign admin, and admin or director to assign any other staff role;
+   - refuses to remove the last active admin;
+   - writes audit_events with before and after roles (invariant 7).
+   The People & access screen calls only this RPC, through the existing server route pattern.
+5. People & access screen (board PortalPeople.jpg): one row per member with role, status and last
+   action; NavStrip, Lanes-free table layout as on the board; DetailPanel for a selected member. Use the
+   app/ds components from WP-0c. Keyboard operable, visible focus, 44px targets on mobile.
+6. Fix the WP-0a gap: when a job is linked to another client, its document shares are revoked
+   without an audit row. In the same migration series, write one audit_events row per revoked share
+   with event_type 'client.revoke_share_on_relink'. Add a database test for it.
+7. Tests:
+   - for each of the five staff roles and the two client roles, one allowed and one refused action
+     on each table that role can read or write;
+   - the role change RPC refuses a non-admin assigning admin, and refuses removing the last admin;
+   - every role change writes exactly one audit row;
+   - the relink path writes one audit row per revoked share.
+
+INVARIANTS: 1 (owner on every person row), 6 (client roles see only their own organisation),
+7 (audit on role change and relink).
+
+ACCEPTANCE: npm run lint, npm test, npm run test:coverage (80% gate), npm run build, and the db-reset
+CI job green. Screenshots of /operations/people at 1440 and 390 wide next to PortalPeople.jpg in the PR.
+
+OUT OF SCOPE: Today, Intake, Jobs, Deadlines, Dispatch, Enquiries, Director, client portal, driver page,
+the shipments* freeze (WP-3), the 5-minute scheduler (WP-6). Do not change the public site.
+
+SAFETY: never connect to the production project; use only the local Supabase stack. Use only synthetic
+names (Coordinator A. Jacobs, Harbourline Fresh and similar). Never commit secrets or real data.
+
+HANDOFF: branch build/wp-2-roles, draft PR from .github/pull_request_template.md, with a "Role map"
+section that repeats the table above, a "Rollback" line for the migration, and a "Board check" section.
+```
+
 ---
 
 ## 7. Outlines for later packages (full prompts written when the previous one merges)
 
-- **WP-2 Roles.** One migration mapping administrator and portal_admin to admin, coordinator to staff, removing finance_read_only from every RLS array, regenerating types; tests per role per table. Then the People & access screen (board PortalPeople.jpg); role changes go through one RPC and are audited.
+- **WP-2 Roles (full prompt in section 6).** One migration mapping administrator and portal_admin to admin, coordinator to staff, removing finance_read_only from every RLS array, regenerating types; tests per role per table. Then the People & access screen (board PortalPeople.jpg); role changes go through one RPC and are audited.
 - **WP-3 Model consolidation.** Move readiness capabilities and client access onto jobs and movements, freeze shipments* (revoke writes), keep movement_access as the only driver token, drop the others after a read audit. Two PRs: read paths first, drops second.
 - **WP-4 Staff shell.** Sidebar plus navy strip, the shared NavStrip + Lanes + RankedList + DetailPanel pattern, then Today (PortalBC), Intake (PortalIntake), Jobs (PortalShipments) and Deadlines (CDeadlines). Add any missing read views and commands first.
 - **WP-5 Dispatch and driver.** Board PortalDispatch and DriverJob. Dispatch stays locked until readiness is met; sign-off for admin and ops_controller only (invariant 3). The driver page is mobile-first and works offline with a queued proof of delivery.
