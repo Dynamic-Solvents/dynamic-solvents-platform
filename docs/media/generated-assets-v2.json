@@ -1,6 +1,6 @@
 {
-  "tier": "P1",
-  "asset_count": 17,
+  "tier": "P1/P2",
+  "asset_count": 32,
   "assets": [
     {
       "id": "HOME-02",
@@ -31,7 +31,8 @@
         "source": "public/dynamic-solvents-logo.png",
         "placement": "cab door only",
         "method": "perspective composite after generation"
-      }
+      },
+      "tier": "P1"
     },
     {
       "id": "HOME-03",
@@ -57,7 +58,8 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nContainer yard at dawn seen from a raised walkway: tidy rows of plain grey and navy 40-foot containers stacked two high, one reefer unit visible, straight aisles, soft haze. No machinery moving, no people.\n\nCompose the original at 1:1. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Checked stationery yard, two-high stacks and the visible reefer. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site."
+      "notes": "Checked stationery yard, two-high stacks and the visible reefer. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site.",
+      "tier": "P1"
     },
     {
       "id": "HOME-04",
@@ -97,7 +99,8 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nWide blue-hour view across a container terminal from the water's edge: ship-to-shore cranes with warm work lights, a berthed vessel, calm water reflecting deep blue sky. Horizon in the middle third; left half darker and calm for white text. No suspended loads.\n\nCompose the original at 16:9. Keep defining objects within the middle half of the frame height; keep the subject readable in a 4:5 crop as well. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Checked the ship, cranes and reflections at blue hour; keep darker left space, and bias the portrait crop towards the cranes. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution."
+      "notes": "Checked the ship, cranes and reflections at blue hour; keep darker left space, and bias the portrait crop towards the cranes. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution.",
+      "tier": "P1"
     },
     {
       "id": "HOME-05",
@@ -123,7 +126,8 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nPort gate at dawn: a white truck with a plain container waits at the boom gate, a gate officer in PPE holds a clipboard beside the cab window. Barrier arm and kiosk visible, no readable signs.\n\nCompose the original at 4:5. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures. Safety-critical composition: show a stopped truck, with wheel fully behind the stop line, and a wider protected raised inspection platform level with the cab window. The gate officer stands entirely on the protected platform behind a solid steel pedestrian guardrail at the kiosk, never on asphalt, never beneath or alongside the lowered boom. Show an unmistakable two-metre paved buffer to the traffic lane and the boom lowered farther ahead of the truck, entirely spanning roadway only. Officer holds clipboard at chest level. Keep proportions natural.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Regenerated after the officer appeared inside the traffic lane. Selected frame puts officer behind raised platform guardrail. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution."
+      "notes": "Regenerated after the officer appeared inside the traffic lane. Selected frame puts officer behind raised platform guardrail. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution.",
+      "tier": "P1"
     },
     {
       "id": "HOME-06",
@@ -149,7 +153,8 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nDriver doing a pre-trip walk-around: crouched beside the trailer, gloved hand checking a tyre, cab door open, depot behind in soft focus.\n\nCompose the original at 3:2. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Parked pre-trip check, crouching driver and gloved tyre inspection viewed in profile. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution."
+      "notes": "Parked pre-trip check, crouching driver and gloved tyre inspection viewed in profile. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution.",
+      "tier": "P1"
     },
     {
       "id": "HOME-07",
@@ -175,7 +180,8 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nClose detail: gloved hands checking a container twist-lock on a trailer chassis, shallow depth of field, steel and paint texture.\n\nCompose the original at 4:5. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Tight check of a supported container corner and twist-lock; gloves and PPE visible. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution."
+      "notes": "Tight check of a supported container corner and twist-lock; gloves and PPE visible. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution.",
+      "tier": "P1"
     },
     {
       "id": "HOME-08",
@@ -201,7 +207,8 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nReach stacker placing a container onto a waiting trailer in an open yard, operator cab in shadow, ground staff at a safe distance behind a painted walkway.\n\nCompose the original at 3:2. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures. Wide 28 mm viewpoint from a raised protected pedestrian observation zone. One distant spotter far right stands behind both a painted pedestrian walkway and a continuous waist-high steel guardrail, at least ten metres from the truck, machine and container footprint; place the spotter small and unmistakably segregated with visible empty pavement buffer. No person elsewhere outside cabs. Straight-on level to show a full reach stacker spreader, and container directly aligned above the empty skeletally framed waiting trailer, with stationary tyres and no other truck overlapping. No foreground warning sign or text.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Regenerated to separate the raised load and staff with a guardrail and protected walkway. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution."
+      "notes": "Regenerated to separate the raised load and staff with a guardrail and protected walkway. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution.",
+      "tier": "P1"
     },
     {
       "id": "HOME-09",
@@ -227,7 +234,8 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nReefer unit close-up on a white container: hand in a glove pointing at the plain control panel, no readable digits, cool morning light.\n\nCompose the original at 4:5. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Blank reefer interface and gloved inspection; cool morning framing. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution."
+      "notes": "Blank reefer interface and gloved inspection; cool morning framing. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution.",
+      "tier": "P1"
     },
     {
       "id": "HOME-10",
@@ -253,7 +261,13 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nTruck on a long straight Karoo road at sunrise, seen from a low side angle, flat-topped hills, empty road, motion only implied (no blur trails).\n\nCompose the original at 3:2. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Low side angle, grounded truck and muted dawn across the Karoo. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution."
+      "notes": "Low side angle, grounded truck and muted dawn across the Karoo. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution. P1 revision: genuine Dynamic Solvents logo added to the clean side cab door. Trailer and surroundings remain unbranded.",
+      "branding": {
+        "source": "public/dynamic-solvents-logo.png",
+        "placement": "cab door only",
+        "method": "perspective composite after generation"
+      },
+      "tier": "P1"
     },
     {
       "id": "HOME-11",
@@ -279,7 +293,8 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nOperations coordinator at a desk by a window overlooking a yard: headset, notebook, out-of-focus screens with no readable content, natural face in three-quarter profile.\n\nCompose the original at 4:5. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures. The coordinator is alone indoors in safe office. The visible yard beyond the window contains only parked trucks and stacked, grounded containers in shallow blur: no outdoor people, lifting, moving equipment, or legible screens. Only one person in the entire composition. Cool overcast morning; face in three-quarter profile, eyes down at notebook.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Regenerated to remove incidental activity in the yard. Coordinator alone, screen indistinct, candid profile. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution."
+      "notes": "Regenerated to remove incidental activity in the yard. Coordinator alone, screen indistinct, candid profile. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution.",
+      "tier": "P1"
     },
     {
       "id": "HOME-12",
@@ -305,7 +320,8 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nDelivery handover at a customer warehouse dock: driver and receiver in PPE stand beside the open container doors, receiver holds a plain clipboard, pallets inside.\n\nCompose the original at 3:2. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures. Show the backed-in vehicle stopped with chocked wheels, open container and pallets in background. Both people are entirely to the side, on a protected marked pedestrian platform behind industrial pedestrian guardrail, nowhere in the gap between trailer and dock and nowhere in a live lane. Eye contact with the clipboard rather than camera; one person holding the clipboard against their body and the other gesturing with a relaxed believable hand. No letters or plates.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Regenerated to move handover to a protected raised walkway and show parked, chocked wheels. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution."
+      "notes": "Regenerated to move handover to a protected raised walkway and show parked, chocked wheels. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution.",
+      "tier": "P1"
     },
     {
       "id": "SVC-01",
@@ -338,7 +354,8 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nWhite truck with plain grey 40-foot container leaving a container terminal lane at dawn, three-quarter front view, cranes and stacked containers behind in haze.\n\nCompose the original at 3:2. Keep all defining subjects inside the central 55% of the frame width so a central 4:5 crop still tells the complete story. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Centred truck reads both wide and tight, with terminal context and plain cab. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution."
+      "notes": "Centred truck reads both wide and tight, with terminal context and plain cab. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution.",
+      "tier": "P1"
     },
     {
       "id": "SVC-02",
@@ -371,7 +388,8 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nFlatbed trailer loaded with banded steel coils and timber-crated cargo, secured with straps and edge protectors, inside an open-sided freight shed; worker in PPE checks a strap.\n\nCompose the original at 3:2. Keep all defining subjects inside the central 55% of the frame width so a central 4:5 crop still tells the complete story. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Trailer load retained with visible coil restraints, crating and PPE in central crop. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution."
+      "notes": "Trailer load retained with visible coil restraints, crating and PPE in central crop. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution.",
+      "tier": "P1"
     },
     {
       "id": "SVC-03",
@@ -404,7 +422,8 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nWhite refrigerated container on a skeletal trailer, refrigeration unit facing camera at three-quarter angle, power cable connected to a yard reefer point, cool blue morning.\n\nCompose the original at 3:2. Keep all defining subjects inside the central 55% of the frame width so a central 4:5 crop still tells the complete story. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures. Compose with both the full refrigeration face and its clearly connected power cable and weatherproof reefer point tightly grouped around dead centre. Place the pedestal just to one side of the machinery within the central 45 percent, not on the frame edge. Parked supported trailer, no people, no readable digits, no labels, no extra cable coils. Medium-wide two steps back to retain machinery and axle contact.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Regenerated to center a clear reefer-to-pedestal power connection; portrait crop slightly right-biased. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution."
+      "notes": "Regenerated to center a clear reefer-to-pedestal power connection; portrait crop slightly right-biased. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution.",
+      "tier": "P1"
     },
     {
       "id": "SVC-04",
@@ -437,7 +456,8 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nClosed container at a secure bonded warehouse dock, intact bolt seal on the door, a customs-style officer in a plain navy uniform and a warehouse supervisor in PPE inspecting the seal together. No insignia, no readable paperwork.\n\nCompose the original at 3:2. Keep all defining subjects inside the central 55% of the frame width so a central 4:5 crop still tells the complete story. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures. Both people wear unbranded hard hats, gloves and safety boots; the officer has a plain navy uniform and navy hard hat, no badges; supervisor has white hard hat and lime vest. Pair and intact seal centered together. Closed stationary container, parked and chocked in an isolated marked inspection bay, warehouse loading docks softly visible behind/to side, never place people between vehicle and dock. Shoot at waist to head height without any visible plates or readable text.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Regenerated with both inspectors in hard hats; intact door seal and chocks on an isolated parked trailer. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution."
+      "notes": "Regenerated with both inspectors in hard hats; intact door seal and chocks on an isolated parked trailer. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution.",
+      "tier": "P1"
     },
     {
       "id": "SVC-05",
@@ -470,7 +490,8 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nContainer vessel alongside a quay with a ship-to-shore crane, a line of three white trucks with plain containers queued in the truck lane below, high three-quarter angle, morning haze.\n\nCompose the original at 3:2. Keep all defining subjects inside the central 55% of the frame width so a central 4:5 crop still tells the complete story. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures. No people whatsoever, not even in the far distance. Exactly three white trucks with plain containers, at a standstill in one marked truck lane, compressed into a central cluster covering at most 45 percent of the frame width to preserve all three even in the portrait crop. Place frame center on the trucks, with a berthed ship behind them in plausible water, and the ship-to-shore crane visible overhead with no suspended load. Grey morning haze, unbranded equipment.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Regenerated to remove people from the truck lanes and retain all three trucks in the central portrait crop. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution."
+      "notes": "Regenerated to remove people from the truck lanes and retain all three trucks in the central portrait crop. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution.",
+      "tier": "P1"
     },
     {
       "id": "SVC-06",
@@ -503,7 +524,513 @@
       "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nStainless ISO tank container on a trailer parked in a marked bay with spill kit and wheel chocks, driver in PPE and flame-resistant coveralls doing a walk-around. Placard holders present but **blank** (no UN numbers, no hazard text).\n\nCompose the original at 3:2. Keep all defining subjects inside the central 55% of the frame width so a central 4:5 crop still tells the complete story. Natural full-frame digital camera rendering, plausible lens perspective, controlled highlights and honest fine textures.",
       "generator": "OpenAI built-in ImageGen (model version not exposed)",
       "date": "2026-12-04",
-      "notes": "Chocked stationary tank with blank placard holders and spill kit; frame crops keep equipment and worker. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution."
+      "notes": "Chocked stationary tank with blank placard holders and spill kit; frame crops keep equipment and worker. Illustrative generated scene, not a Dynamic Solvents employee, truck or operating site. Delivery pixels are resized from the native generator output; not native resolution.",
+      "tier": "P1"
+    },
+    {
+      "id": "IND-01",
+      "status": "new",
+      "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nAerial dawn view of a logistics park beside a highway: warehouse roofs, docks with trucks reversed in, container stacks, a ribbon of road leading to a distant port. Left 40 % sky and haze for headline. Compose a 16:9 wide aerial, warehouse/docks and road concentrated in right half, far horizon and empty pale haze as a readable left 40 percent. Render believable unsignposted roads and parked trucks, no licence plates or logos. Natural full-frame digital camera rendering, restrained noise and documentary texture. Exactly one photograph, aspect ratio 16:9.",
+      "tier": "P2",
+      "master": "media-masters/v2/IND-01.jpg",
+      "master_dimensions": {
+        "width": 2400,
+        "height": 1350
+      },
+      "native_dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "crops": [
+        {
+          "ratio": "16:9",
+          "width": 2400,
+          "height": 1350,
+          "avif": "public/media/v2/IND-01-16x9.avif",
+          "webp": "public/media/v2/IND-01-16x9.webp"
+        },
+        {
+          "ratio": "4:3",
+          "width": 1800,
+          "height": 1350,
+          "avif": "public/media/v2/IND-01-4x3.avif",
+          "webp": "public/media/v2/IND-01-4x3.webp"
+        },
+        {
+          "ratio": "4:5",
+          "width": 1200,
+          "height": 1500,
+          "avif": "public/media/v2/IND-01-4x5.avif",
+          "webp": "public/media/v2/IND-01-4x5.webp"
+        }
+      ],
+      "generator": "OpenAI built-in ImageGen (model version not exposed)",
+      "date": "2026-12-04",
+      "notes": "Checked aerial geometry, corridor and warehouse loading context. Desktop uses quiet sky and haze at left; narrower variants favour the logistics park. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution. Tablet 4:3 exported at 1800 × 1350 because the brief gives no 4:3 pixel width."
+    },
+    {
+      "id": "IND-02",
+      "status": "new",
+      "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nWarehouse receiving dock: container doors open, pallets of plain boxed goods being counted by a staff member with a handheld scanner (no screen content). Frame the stationary, docked cargo and worker together near centre for a portrait crop; scanner display faced away. Staff in high visibility vest, hard hat, gloves and footwear on warehouse side, no moving vehicle. Natural full-frame digital camera rendering, restrained noise and documentary texture. Exactly one photograph, aspect ratio 3:2.",
+      "tier": "P2",
+      "master": "media-masters/v2/IND-02.jpg",
+      "master_dimensions": {
+        "width": 2100,
+        "height": 1400
+      },
+      "native_dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crops": [
+        {
+          "ratio": "3:2",
+          "width": 1800,
+          "height": 1200,
+          "avif": "public/media/v2/IND-02-3x2.avif",
+          "webp": "public/media/v2/IND-02-3x2.webp"
+        },
+        {
+          "ratio": "4:5",
+          "width": 1200,
+          "height": 1500,
+          "avif": "public/media/v2/IND-02-4x5.avif",
+          "webp": "public/media/v2/IND-02-4x5.webp"
+        }
+      ],
+      "generator": "OpenAI built-in ImageGen (model version not exposed)",
+      "date": "2026-12-04",
+      "notes": "Worker uses a scanner alongside stationary palletized goods; retain the receiving scene in portrait. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution."
+    },
+    {
+      "id": "IND-03",
+      "status": "new",
+      "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nProduce or packaged goods being loaded into a reefer container at a packhouse dock, staff in hairnets and PPE, cool clean interior light. Generic plain cartons, no branding. Photograph inside the clean packhouse at the stationary chocked dock, crew only inside the safe loading area, nobody in a gap between truck and dock; cargo and activity grouped centrally so portrait crop works. Natural full-frame digital camera rendering, restrained noise and documentary texture. Exactly one photograph, aspect ratio 3:2. Safety constraint: show a stationary packhouse staging operation at the reefer dock, with sealed plain produce cartons visibly passing on a waist-high gravity roller conveyor into the back of the white reefer. All staff are behind safety rails on the working/inspection side of the conveyor. Reefer correctly backed square to dock and immobilised. NO forklift, NO powered vehicle in scene, NO pedestrians in cargo lane, nobody in the trailer-to-dock gap. Hairnets, reflective vests and gloves. Keep open reefer doorway, roller conveyor and at least one worker close together inside central 50% of frame.",
+      "tier": "P2",
+      "master": "media-masters/v2/IND-03.jpg",
+      "master_dimensions": {
+        "width": 2100,
+        "height": 1400
+      },
+      "native_dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crops": [
+        {
+          "ratio": "3:2",
+          "width": 1800,
+          "height": 1200,
+          "avif": "public/media/v2/IND-03-3x2.avif",
+          "webp": "public/media/v2/IND-03-3x2.webp"
+        },
+        {
+          "ratio": "4:5",
+          "width": 1200,
+          "height": 1500,
+          "avif": "public/media/v2/IND-03-4x5.avif",
+          "webp": "public/media/v2/IND-03-4x5.webp"
+        }
+      ],
+      "generator": "OpenAI built-in ImageGen (model version not exposed)",
+      "date": "2026-12-04",
+      "notes": "Rejected first image because staff were too close to the powered forklift. Selected stationary packhouse conveyor, with workers outside live equipment lanes. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution."
+    },
+    {
+      "id": "IND-04",
+      "status": "new",
+      "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nContainer depot at blue hour under floodlights, truck entering between stacks, wet tarmac reflections. Front three-quarter white cab showing a clean side door lower panel near centre; one truck only, driving in the designated lane. No pedestrians, lifting loads or loading machinery. Blue hour, wet textures, real digital camera. Leave all unbranded. Natural full-frame digital camera rendering, restrained noise and documentary texture. Exactly one photograph, aspect ratio 3:2.",
+      "tier": "P2",
+      "master": "media-masters/v2/IND-04.jpg",
+      "master_dimensions": {
+        "width": 2100,
+        "height": 1400
+      },
+      "native_dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crops": [
+        {
+          "ratio": "3:2",
+          "width": 1800,
+          "height": 1200,
+          "avif": "public/media/v2/IND-04-3x2.avif",
+          "webp": "public/media/v2/IND-04-3x2.webp"
+        },
+        {
+          "ratio": "4:5",
+          "width": 1200,
+          "height": 1500,
+          "avif": "public/media/v2/IND-04-4x5.avif",
+          "webp": "public/media/v2/IND-04-4x5.webp"
+        }
+      ],
+      "generator": "OpenAI built-in ImageGen (model version not exposed)",
+      "date": "2026-12-04",
+      "notes": "Unbranded white tractor entering a quiet depot in blue-hour light; keep truck prominent in portrait. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution."
+    },
+    {
+      "id": "IND-05",
+      "status": "new",
+      "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nWhite truck reversing to a factory dock, banksman in PPE guiding with raised hand, dock leveller and roller door visible. Critical vehicle geometry: the BACK of the trailer faces the open dock bay on the RIGHT of the photograph and is backing toward its dock bumpers. The white tractor is forward of the trailer on the LEFT, cab nose and headlights point LEFT away from the bay. The vehicle is straight on a perpendicular line to the warehouse wall (NOT parallel, no cab pointing at dock). Side-on scene from a slightly elevated safe vantage point. Banksman clearly visible on the RIGHT on a steel-railed raised pedestrian refuge BESIDE the bay, physically separated from vehicle path, outside the gap, signaling. Keep the rear trailer, dock and raised refuge readable in the central portrait crop. Overcast cool morning, no other people or trucks, chock storage attached to wall, no lettering or logos. Exactly one landscape 3:2 documentary photograph.",
+      "tier": "P2",
+      "master": "media-masters/v2/IND-05.jpg",
+      "master_dimensions": {
+        "width": 2100,
+        "height": 1400
+      },
+      "native_dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crops": [
+        {
+          "ratio": "3:2",
+          "width": 1800,
+          "height": 1200,
+          "avif": "public/media/v2/IND-05-3x2.avif",
+          "webp": "public/media/v2/IND-05-3x2.webp"
+        },
+        {
+          "ratio": "4:5",
+          "width": 1200,
+          "height": 1500,
+          "avif": "public/media/v2/IND-05-4x5.avif",
+          "webp": "public/media/v2/IND-05-4x5.webp"
+        }
+      ],
+      "generator": "OpenAI built-in ImageGen (model version not exposed)",
+      "date": "2026-12-04",
+      "notes": "Rejected first image because the cab pointed toward the dock. Selected an aligned trailer with its rear facing the dock and the banksman on the raised protected side. Portrait prioritizes trailer rear, dock and guide. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution."
+    },
+    {
+      "id": "IND-06",
+      "status": "new",
+      "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nTwo professionals in business-casual at a meeting table near a window with a distant port view, reviewing a plain printed route map and laptop (screen turned away). Central grouping with two managers in profile, blank paper map without labels, laptop front turned away. Natural hands, cool daylight, sharp faces but neither looks at camera. Natural full-frame digital camera rendering, restrained noise and documentary texture. Exactly one photograph, aspect ratio 3:2.",
+      "tier": "P2",
+      "master": "media-masters/v2/IND-06.jpg",
+      "master_dimensions": {
+        "width": 2100,
+        "height": 1400
+      },
+      "native_dimensions": {
+        "width": 1536,
+        "height": 1024
+      },
+      "crops": [
+        {
+          "ratio": "3:2",
+          "width": 1800,
+          "height": 1200,
+          "avif": "public/media/v2/IND-06-3x2.avif",
+          "webp": "public/media/v2/IND-06-3x2.webp"
+        },
+        {
+          "ratio": "4:5",
+          "width": 1200,
+          "height": 1500,
+          "avif": "public/media/v2/IND-06-4x5.avif",
+          "webp": "public/media/v2/IND-06-4x5.webp"
+        }
+      ],
+      "generator": "OpenAI built-in ImageGen (model version not exposed)",
+      "date": "2026-12-04",
+      "notes": "Two procurement staff review a schematic without visible names or branding. Portrait favours keeping both faces in frame. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution."
+    },
+    {
+      "id": "SAF-01",
+      "status": "new",
+      "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nDriver and safety officer in PPE beside a parked truck doing a checklist review at dawn, cones and a marked safe walkway, calm and orderly. Left 40 % calm. Cluster staff and a parked chocked white cab in the right middle, beyond a solid pedestrian guardrail; no moving machinery. Clearly readable negative space on left 40%; frame the two people shoulder to waist on right, plain white cab door behind them where it can be seen. Natural full-frame digital camera rendering, restrained noise and documentary texture. Exactly one photograph, aspect ratio 16:9. Both people MUST wear white hard hats, clean lime high-visibility vests, gloves and safety boots: no exposed heads. Shot from head to boots in a right-biased composition. They share a plain clipboard looking down. Put them on the raised right-side pedestrian sidewalk BEHIND a continuous safety barrier with the securely parked stationary cab on the other side; ensure unmistakable traffic separation. No other people or moving machines. Overcast pale blue morning.",
+      "tier": "P2",
+      "master": "media-masters/v2/SAF-01.jpg",
+      "master_dimensions": {
+        "width": 2400,
+        "height": 1350
+      },
+      "native_dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "crops": [
+        {
+          "ratio": "16:9",
+          "width": 2400,
+          "height": 1350,
+          "avif": "public/media/v2/SAF-01-16x9.avif",
+          "webp": "public/media/v2/SAF-01-16x9.webp"
+        },
+        {
+          "ratio": "4:3",
+          "width": 1800,
+          "height": 1350,
+          "avif": "public/media/v2/SAF-01-4x3.avif",
+          "webp": "public/media/v2/SAF-01-4x3.webp"
+        },
+        {
+          "ratio": "4:5",
+          "width": 1200,
+          "height": 1500,
+          "avif": "public/media/v2/SAF-01-4x5.avif",
+          "webp": "public/media/v2/SAF-01-4x5.webp"
+        }
+      ],
+      "generator": "OpenAI built-in ImageGen (model version not exposed)",
+      "date": "2026-12-04",
+      "notes": "Rejected first image because the driver lacked a hard hat. Selected a chocked parked truck and two protected staff behind the pedestrian barrier, with left-side caption space on desktop. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution. Tablet 4:3 exported at 1800 × 1350 because the brief gives no 4:3 pixel width."
+    },
+    {
+      "id": "SAF-05",
+      "status": "new",
+      "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nOverhead detail of a plain checklist on a clipboard, gloved hand with pen, hard hat edge in frame. No readable text. One clearly natural gloved hand holding a pen normally, resting over blank rules, no letters, numbers or illegible signature-like marks. Helmet off to the side. Natural full-frame digital camera rendering, restrained noise and documentary texture. Exactly one photograph, aspect ratio 1:1.",
+      "tier": "P2",
+      "master": "media-masters/v2/SAF-05.jpg",
+      "master_dimensions": {
+        "width": 1200,
+        "height": 1200
+      },
+      "native_dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "crops": [
+        {
+          "ratio": "1:1",
+          "width": 1200,
+          "height": 1200,
+          "avif": "public/media/v2/SAF-05-1x1.avif",
+          "webp": "public/media/v2/SAF-05-1x1.webp"
+        }
+      ],
+      "generator": "OpenAI built-in ImageGen (model version not exposed)",
+      "date": "2026-12-04",
+      "notes": "Overhead blank checklist, protective gloves and helmet; no operational records shown. Illustrative generated photo, not evidence of actual staff, premises or fleet."
+    },
+    {
+      "id": "SAF-06",
+      "status": "new",
+      "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nClose detail of a container door bolt seal being checked between gloved fingers. Closed supported grey container in stationary bay; correctly shaped high-security bolt seal threading correctly through one closed door hasp. One gloved hand lightly checks intact seal without undoing it. Hands naturally proportioned. No markings. Natural full-frame digital camera rendering, restrained noise and documentary texture. Exactly one photograph, aspect ratio 1:1.",
+      "tier": "P2",
+      "master": "media-masters/v2/SAF-06.jpg",
+      "master_dimensions": {
+        "width": 1200,
+        "height": 1200
+      },
+      "native_dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "crops": [
+        {
+          "ratio": "1:1",
+          "width": 1200,
+          "height": 1200,
+          "avif": "public/media/v2/SAF-06-1x1.avif",
+          "webp": "public/media/v2/SAF-06-1x1.webp"
+        }
+      ],
+      "generator": "OpenAI built-in ImageGen (model version not exposed)",
+      "date": "2026-12-04",
+      "notes": "Gloved check on a closed, stationary container door with an intact unlabelled bolt seal. Illustrative generated photo, not evidence of actual staff, premises or fleet."
+    },
+    {
+      "id": "SAF-07",
+      "status": "new",
+      "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nCoordinator's hand on a desk phone, out-of-focus wall map of Southern Africa (no labels legible), morning window light. One hand resting on a desk landline handset in a quiet daytime office. Keypad and wall map out of focus, no letters or readable numbers. Bright cool window light for consistent set. Natural full-frame digital camera rendering, restrained noise and documentary texture. Exactly one photograph, aspect ratio 1:1.",
+      "tier": "P2",
+      "master": "media-masters/v2/SAF-07.jpg",
+      "master_dimensions": {
+        "width": 1200,
+        "height": 1200
+      },
+      "native_dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "crops": [
+        {
+          "ratio": "1:1",
+          "width": 1200,
+          "height": 1200,
+          "avif": "public/media/v2/SAF-07-1x1.avif",
+          "webp": "public/media/v2/SAF-07-1x1.webp"
+        }
+      ],
+      "generator": "OpenAI built-in ImageGen (model version not exposed)",
+      "date": "2026-12-04",
+      "notes": "Office monitoring vignette with a phone and a blurred regional map, no identifying information. Illustrative generated photo, not evidence of actual staff, premises or fleet."
+    },
+    {
+      "id": "SAF-08",
+      "status": "new",
+      "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nDriver handing a plain envelope of documents to a receiver at a dock, only hands and forearms in frame. One hand each extends a blank envelope across a safe indoor dock counter; no other appendages, exact human anatomy; natural focus, only sleeves and forearms, no moving vehicle. Natural full-frame digital camera rendering, restrained noise and documentary texture. Exactly one photograph, aspect ratio 1:1.",
+      "tier": "P2",
+      "master": "media-masters/v2/SAF-08.jpg",
+      "master_dimensions": {
+        "width": 1200,
+        "height": 1200
+      },
+      "native_dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "crops": [
+        {
+          "ratio": "1:1",
+          "width": 1200,
+          "height": 1200,
+          "avif": "public/media/v2/SAF-08-1x1.avif",
+          "webp": "public/media/v2/SAF-08-1x1.webp"
+        }
+      ],
+      "generator": "OpenAI built-in ImageGen (model version not exposed)",
+      "date": "2026-12-04",
+      "notes": "Plain document envelope exchanged through a protected dock-side counter. No company marks or records. Illustrative generated photo, not evidence of actual staff, premises or fleet."
+    },
+    {
+      "id": "ABT-01",
+      "status": "new",
+      "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nSmall team of four in PPE walking together along a depot safe walkway at sunrise, seen from behind and side, trucks parked in a neat row. Left 40 % calm. Exactly four people in PPE all walking along a raised striped pedestrian walkway separated by continuous solid guardrail from stationary trucks, not looking at camera. Keep main subjects in right half and left 40 percent clear at headline height. Wide environmental shot. Natural full-frame digital camera rendering, restrained noise and documentary texture. Exactly one photograph, aspect ratio 16:9.",
+      "tier": "P2",
+      "master": "media-masters/v2/ABT-01.jpg",
+      "master_dimensions": {
+        "width": 2400,
+        "height": 1350
+      },
+      "native_dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "crops": [
+        {
+          "ratio": "16:9",
+          "width": 2400,
+          "height": 1350,
+          "avif": "public/media/v2/ABT-01-16x9.avif",
+          "webp": "public/media/v2/ABT-01-16x9.webp"
+        },
+        {
+          "ratio": "4:3",
+          "width": 1800,
+          "height": 1350,
+          "avif": "public/media/v2/ABT-01-4x3.avif",
+          "webp": "public/media/v2/ABT-01-4x3.webp"
+        },
+        {
+          "ratio": "4:5",
+          "width": 1200,
+          "height": 1500,
+          "avif": "public/media/v2/ABT-01-4x5.avif",
+          "webp": "public/media/v2/ABT-01-4x5.webp"
+        }
+      ],
+      "generator": "OpenAI built-in ImageGen (model version not exposed)",
+      "date": "2026-12-04",
+      "notes": "Four crew in protective workwear on a segregated pedestrian walkway; neutral fleet supports but does not crowd the scene. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution. Tablet 4:3 exported at 1800 × 1350 because the brief gives no 4:3 pixel width."
+    },
+    {
+      "id": "ABT-02",
+      "status": "new",
+      "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nRow of three white trucks with plain cabs parked perfectly aligned in a depot at dawn, low angle. Photorealistic 4:5 portrait. Three stationary white tractor cabs aligned at a safe depot. Nearest truck shown in side/front three-quarter view with broad unobstructed clean white driver door and realistically visible seam/handle, nearest truck fills central foreground, pillars and mirrors do not cover paintable lower central door. Leave plain for genuine company decal later, never invent a logo. Grounded plausible tyres. Other two white trucks recede. Natural full-frame digital camera rendering, restrained noise and documentary texture. Exactly one photograph, aspect ratio 4:5.",
+      "tier": "P2",
+      "master": "media-masters/v2/ABT-02.jpg",
+      "master_dimensions": {
+        "width": 1200,
+        "height": 1500
+      },
+      "native_dimensions": {
+        "width": 1122,
+        "height": 1402
+      },
+      "crops": [
+        {
+          "ratio": "4:5",
+          "width": 1200,
+          "height": 1500,
+          "avif": "public/media/v2/ABT-02-4x5.avif",
+          "webp": "public/media/v2/ABT-02-4x5.webp"
+        }
+      ],
+      "generator": "OpenAI built-in ImageGen (model version not exposed)",
+      "date": "2026-12-04",
+      "notes": "Foreground cab carries the genuine Dynamic Solvents mark on its door. Trailers and more distant vehicles stay plain. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution.",
+      "branding": {
+        "source": "public/dynamic-solvents-logo.png",
+        "placement": "foreground cab door only",
+        "method": "perspective composite after generation"
+      }
+    },
+    {
+      "id": "ABT-03",
+      "status": "new",
+      "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nWorker fastening a load strap, focused expression, PPE, hands and ratchet in sharp focus. Parked and chocked flatbed, worker stands alongside in designated safe stationary work bay. A single realistic cargo ratchet and taut strap; two gloved hands anatomically plausible operating one mechanism. Correct PPE, no active traffic. Natural full-frame digital camera rendering, restrained noise and documentary texture. Exactly one photograph, aspect ratio 4:5.",
+      "tier": "P2",
+      "master": "media-masters/v2/ABT-03.jpg",
+      "master_dimensions": {
+        "width": 1200,
+        "height": 1500
+      },
+      "native_dimensions": {
+        "width": 1122,
+        "height": 1402
+      },
+      "crops": [
+        {
+          "ratio": "4:5",
+          "width": 1200,
+          "height": 1500,
+          "avif": "public/media/v2/ABT-03-4x5.avif",
+          "webp": "public/media/v2/ABT-03-4x5.webp"
+        }
+      ],
+      "generator": "OpenAI built-in ImageGen (model version not exposed)",
+      "date": "2026-12-04",
+      "notes": "Parked flatbed in a designated bay; real-looking ratchet, strap, chock, helmet and work gloves. No branding on safety equipment. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution."
+    },
+    {
+      "id": "ABT-04",
+      "status": "new",
+      "prompt": "Use case: photorealistic documentary logistics photography for a South African freight company website. Premium editorial realism, natural light (dawn, overcast morning or blue-hour dusk as stated), cool palette that sits well next to sky blue #56AEFF and deep navy #0B2A4A: soft whites, mineral greys, steel blues, restrained warm materials, deep ink shadows. No dominant orange or yellow cast. South African setting: plausible ports (Cape Town, Durban style), depots, N-road highways, Karoo and coastal landscapes. Trucks are white cab-over or conventional South African-style tractors with plain unbranded cabs and plain grey, navy or white containers. People are illustrative, diverse South African workforce, correct PPE (hard hat, reflective vest, safety boots, gloves where handling), natural hands and anatomy, candid not posed, never looking at camera. Realistic machinery, wheels, twist-locks, corner castings, perspective and scale. No logos, brand names, readable text, number plates, UN numbers, certificates, watermarks, CGI sheen, miniature effect, lens flare, collage or split frame. One photograph.\n\nCoordinator in a navy company-style shirt (no logo) on the phone at a yard office window, clipboard in hand. Seated Black South African coordinator, navy collared shirt with a smooth visible upper chest panel on camera-facing side, facing partly off frame while on the phone. No fake logo; keep chest for later company logo composite. Other hand naturally holds blank clipboard if visible. Through window only parked unbranded freight vehicles, no busy activity. Natural full-frame digital camera rendering, restrained noise and documentary texture. Exactly one photograph, aspect ratio 4:5.",
+      "tier": "P2",
+      "master": "media-masters/v2/ABT-04.jpg",
+      "master_dimensions": {
+        "width": 1200,
+        "height": 1500
+      },
+      "native_dimensions": {
+        "width": 1122,
+        "height": 1402
+      },
+      "crops": [
+        {
+          "ratio": "4:5",
+          "width": 1200,
+          "height": 1500,
+          "avif": "public/media/v2/ABT-04-4x5.avif",
+          "webp": "public/media/v2/ABT-04-4x5.webp"
+        }
+      ],
+      "generator": "OpenAI built-in ImageGen (model version not exposed)",
+      "date": "2026-12-04",
+      "notes": "Genuine Dynamic Solvents mark positioned as a small badge on the visible plain navy shirt, avoiding seams and accessories. Illustrative generated photo, not evidence of actual staff, premises or fleet. Delivery pixels resized from native generation; not native resolution.",
+      "branding": {
+        "source": "public/dynamic-solvents-logo.png",
+        "placement": "small upper-chest uniform badge",
+        "method": "perspective composite after generation"
+      }
     }
+  ],
+  "tiers": [
+    "P1",
+    "P2"
+  ],
+  "cumulative_by_tier": {
+    "P1": 17,
+    "P2": 15
+  },
+  "branding_reference_urls": [
+    "https://www.dsv.com/en-za/about-dsv/press/media-kit/images",
+    "https://investor.dsv.com/static-files/5d7f9ee9-2084-4143-b42a-6b85fd5ebfc1#page=22",
+    "https://www.unitransafrica.com/solutions/logistics-and-distribution/"
   ]
 }
