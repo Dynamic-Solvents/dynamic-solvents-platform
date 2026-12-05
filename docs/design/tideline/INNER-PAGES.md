@@ -2,7 +2,7 @@
 
 Status: **awaiting owner approval. Nothing is built from this board yet.**
 
-Board: [`boards/D-inner-pages.jpg`](boards/D-inner-pages.jpg). Single screens (desktop 1440 px and mobile 390 px) are in [`screens/inner/`](screens/inner/). Source: [`source/inner-screens.html`](source/inner-screens.html) (`?s=<page>&m=1` for mobile).
+Board: [`boards/D-inner-pages.jpg`](boards/D-inner-pages.jpg). Single screens (desktop 1440 px and mobile 390 px) are in [`screens/inner/`](screens/inner/). Source: [`source/inner-screens.html`](source/inner-screens.html) (`?s=<page>&m=1` for mobile, `&v=b` for Industries option B).
 
 ## Why
 
@@ -20,7 +20,7 @@ The home page follows the C + B direction (D-032): photo bands, bento grids, one
 |---|---|
 | About | Hero → full-width truck photo band with the commitment text and a glass checklist → three portrait photo cards joined by the route line (01 Reliability, 02 Safety, 03 Professionalism) → quote call to action |
 | Services | Hero → sticky "On this page" menu beside six alternating photo + colour cards (white, blue, navy) with the three checks and "Quote this service" → regional road photo band → quote call to action |
-| Industries | Hero → photo bento, Importers large, four smaller tiles → navy strip with the shared sentence and "Discuss your requirements" |
+| Industries | Hero → photo bento, Importers large, four smaller tiles, each with the shared sentence (option A) → navy strip with "Discuss your requirements" |
 | Safety & compliance | Hero → three photo cards (dangerous goods, bonded, documentation) → photo + navy "Prepare the right review" checklist → navy "Four checks" route with photos → quote call to action |
 | Resources | Hero → three cards: FAQs (blue), Company profile (white with photo), Insights (navy, faded photos, "Coming soon") |
 | Careers | Hero (no enquiry button) → photo beside the "No public vacancies" card |
@@ -32,8 +32,12 @@ The home page follows the C + B direction (D-032): photo bands, bento grids, one
 ## Decision for the owner
 
 1. Approve Board D as drawn.
-2. **Industries:** the same sentence ("Transport requirements are reviewed with your team…") sits under all five industry cards today. The board shows it once, in the closing strip. Approve that, or keep it on every card.
+2. **Industries copy.** Today the same sentence ("Transport requirements are reviewed with your team before cargo, equipment and routing are confirmed.") sits under all five industry cards. Both options are on [`boards/D-industries-options.jpg`](boards/D-industries-options.jpg):
+   - **Option A (default):** keep the sentence under every card, as live. This keeps the current copy exactly.
+   - **Option B:** show it once, in the closing navy strip. This is a copy change under D-029 and needs the owner's explicit choice.
 
 ## After approval
 
-Build page by page against these images, compare built and design side by side at 1440 and 390 px, and update the copy fingerprints in `tests/public-pages.test.ts` only where markup changes (the text itself must not change).
+- Build in a separate implementation PR, page by page against these images, with matching 1440 and 390 px built-vs-design evidence.
+- Routes, form behaviour and the logo stay unchanged.
+- Keep the copy baseline in `tests/public-pages.test.ts` intact. Isolate the approved navigation labels (and option B, if chosen) as named exceptions rather than re-baselining whole pages.

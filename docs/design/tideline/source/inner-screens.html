@@ -116,7 +116,7 @@ body.m .legal p{font-size:16px}
 </style></head><body>
 <div id="root" class="wrap"></div>
 <script>
-const P=new URLSearchParams(location.search),S=P.get('s')||'about',M=P.get('m')==='1';if(M)document.body.classList.add('m');
+const P=new URLSearchParams(location.search),S=P.get('s')||'about',V=P.get('v')||'a',M=P.get('m')==='1';if(M)document.body.classList.add('m');
 const IMG=n=>`../../../../public/media/${n}`;const V2=n=>IMG('v2/'+n+'.webp');
 const NAVS=['About','Services','Industries','Safety & Compliance','Resources','Careers','Contact'];
 const NAV=on=>`<header class="nav"><img src="../../../../public/dynamic-solvents-logo.png" alt=""><nav class="links">${NAVS.map(n=>`<span class="${n===on?'on':''}">${n}</span>`).join('')}</nav><div class="navr"><a class="lgn" href="#">Login</a><a class="pill" href="#">Start an enquiry</a><span class="burger">☰</span></div></header>`;
@@ -161,12 +161,12 @@ services:()=>`${NAV('Services')}${HERO('Services','Logistics services','The righ
   </div></section>
  <section class="band pad"><img src="${IMG('regional-road-v1-first.webp')}" alt=""><div class="in" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap"><div><div class="eyebrow">Regional delivery</div><h2>Road-freight movements across South Africa and <em>sub-Saharan Africa.</em></h2><p style="color:#DCEBFA;margin:14px 0 0;font-size:16px">Every request is subject to cargo, route and operational review.</p></div><a class="pill white" href="#">Discuss your route →</a></div></section>
  <div class="pad">${CTA}</div><div class="pad">${FOOT}</div>`,
-industries:()=>{const IND=[['01','Importers','IND-02-3x2'],['02','Exporters','IND-03-3x2'],['03','Port & depot movements','IND-04-3x2'],['04','Customer deliveries','IND-05-3x2'],['05','Procurement teams','IND-06-3x2']];
+industries:()=>{const SHARED='Transport requirements are reviewed with your team before cargo, equipment and routing are confirmed.';const IND=[['01','Importers','IND-02-3x2'],['02','Exporters','IND-03-3x2'],['03','Port & depot movements','IND-04-3x2'],['04','Customer deliveries','IND-05-3x2'],['05','Procurement teams','IND-06-3x2']];
  return `${NAV('Industries')}${HERO('Industries','Industries','Freight planning shaped around your operation.','We assess the cargo, route, timing and handling requirements behind every movement.',V2('IND-01-16x9'),'Logistics park · N1 corridor')}
  <section class="pad g" style="display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:${M?'auto':'300px 300px'};gap:12px">
-  ${IND.map(([n,t,i],k)=>`<article class="ph" style="${k===0&&!M?'grid-row:span 2;':''}height:${M?220:'auto'}"><img src="${V2(i)}" alt="" style="position:absolute;inset:0"><span class="tag" style="position:absolute;left:18px;top:18px;background:#fff">${n}</span><div class="ov"><h3 style="font-size:${k===0&&!M?30:22}px">${t}</h3></div></article>`).join('')}
+  ${IND.map(([n,t,i],k)=>`<article class="ph" style="${k===0&&!M?'grid-row:span 2;':''}height:${M?'220px':'auto'}"><img src="${V2(i)}" alt="" style="position:absolute;inset:0"><span class="tag" style="position:absolute;left:18px;top:18px;background:#fff">${n}</span><div class="ov"><h3 style="font-size:${k===0&&!M?30:22}px">${t}</h3>${V==='b'?'':`<p>${SHARED}</p>`}</div></article>`).join('')}
  </section>
- <section class="pad"><div class="navy" style="padding:${M?'28px 22px':'36px 48px'};display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap"><p style="margin:0;font-family:Archivo;font-weight:700;font-size:${M?22:28}px;letter-spacing:-.02em;line-height:1.2;max-width:760px">Transport requirements are reviewed with your team before cargo, equipment and routing are confirmed.</p><a class="pill blue" href="#">Discuss your requirements →</a></div></section>
+ <section class="pad"><div class="navy" style="padding:${M?'28px 22px':'36px 48px'};display:flex;justify-content:${V==='b'?'space-between':'flex-end'};align-items:center;gap:20px;flex-wrap:wrap">${V==='b'?`<p style="margin:0;font-family:Archivo;font-weight:700;font-size:${M?22:28}px;letter-spacing:-.02em;line-height:1.2;max-width:760px">${SHARED}</p>`:''}<a class="pill blue" href="#">Discuss your requirements →</a></div></section>
  <div class="pad">${FOOT}</div>`},
 'safety-compliance':()=>`${NAV('Safety & Compliance')}${HERO('Safety &amp; compliance','Safety & compliance','Compliance you can verify. Documents you can request.','Cargo, route and documentation requirements are reviewed before acceptance and dispatch, with human confirmation at every stage.',V2('SAF-01-16x9'),'Pre-trip checklist')}
  <section class="pad g" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
