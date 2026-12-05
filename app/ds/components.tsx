@@ -41,7 +41,7 @@ export function Block({ title, children, variant = "surface", className }: Block
 
 export type NavStripProps = {
   eyebrow?: string;
-  title: string;
+  title: ReactNode;
   counts: readonly { label: string; value: number; tone?: "critical" | "high" }[];
   actions?: ReactNode;
 };

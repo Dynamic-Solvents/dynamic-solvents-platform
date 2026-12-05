@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createSupabaseAdminClient } from "../../lib/supabase/admin";
-import { isPortalAdminRole, PRIVILEGED_PORTAL_ROLES } from "../../lib/supabase/admin-access";
+import { isPortalAdminRole } from "../../lib/supabase/admin-access";
 import { pendingStaffInvitation } from "../../lib/supabase/reset-context";
 import { safePostAuthRedirect, staffHomePath } from "../../lib/supabase/safe-redirect";
 import { createSupabaseServerClient } from "../../lib/supabase/server";
@@ -32,18 +32,22 @@ export async function login(_state: AuthActionState, formData: FormData): Promis
     return { title: "That email and password don’t match.", message: "Check both and try again. Too many tries will pause sign-in for a few minutes." };
 
   const { data: { user } } = await client.auth.getUser();
+  // Staff land in the staff workspace; client-only accounts have no staff membership and land in the client portal.
+  let home = "/portal";
   if (user) {
-    const { data: membership } = await client.from("organization_memberships").select("role")
-      .eq("user_id", user.id).eq("is_active", true)
-      .in("role", PRIVILEGED_PORTAL_ROLES).limit(1).maybeSingle();
-    if (membership && isPortalAdminRole(membership.role)) {
+    const { data: memberships } = await client.from("organization_memberships").select("role")
+      .eq("user_id", user.id).eq("is_active", true).limit(20);
+    if (memberships?.length) home = staffHomePath();
+    if (memberships?.some(membership => isPortalAdminRole(membership.role))) {
       const { data: assurance } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
       if (assurance?.currentLevel !== "aal2") redirect("/login/mfa");
     }
   }
 
-  const requested = formData.get("next");
-  redirect(safePostAuthRedirect(requested, process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"));
+  // A client account never goes to a staff page, even when one was requested.
+  const next = formData.get("next");
+  const requested = home === "/portal" && typeof next === "string" && /^\/(staff|operations)(\/|$)/.test(next) ? null : next;
+  redirect(safePostAuthRedirect(requested, process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000", home));
 }
 
 /** Always answers the same way for a well-formed address, so the page never reveals whether an account exists. */

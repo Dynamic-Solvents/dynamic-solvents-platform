@@ -28,3 +28,8 @@ export async function shipmentDetails(context: PortalContext, id: string) {
 export async function submitRequest({ db, scope }: PortalContext, request: NonNullable<ReturnType<typeof parseRequest>>) {
   return db.rpc("submit_client_request", { p_client: scope.clientId, p_key: request.key, p_payload: request.payload });
 }
+/** Every document currently shared with the client organisation, newest first. */
+export function sharedDocuments({ db, scope }: PortalContext) {
+  return db.from("client_document_share_projection").select("id,job_id,display_name,shared_at")
+    .eq("client_organization_id", scope.clientId).order("shared_at", { ascending: false }).limit(500);
+}

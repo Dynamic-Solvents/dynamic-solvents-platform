@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { staffHomePath } from "../../lib/supabase/safe-redirect";
 import { AuthShell, SIGN_IN_SIDE } from "./AuthShell";
 import { SignInForm } from "./SignInForm";
 
@@ -21,7 +20,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const notice = typeof params.error === "string" ? NOTICES[params.error] : undefined;
   const next = typeof params.next === "string" && params.next.startsWith("/") && !params.next.startsWith("//")
     ? params.next
-    : staffHomePath();
+    : ""; // Empty: the sign-in action picks the home for the account (staff workspace or client portal).
 
   return <AuthShell side={SIGN_IN_SIDE}>
     <h1>Sign in</h1>

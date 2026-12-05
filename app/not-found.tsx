@@ -1,32 +1,13 @@
 import Link from "next/link";
-import Image from "./site-image";
-import styles from "./not-found.module.css";
+import { StatePage } from "./StatePage";
 
 export default function NotFound() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.content}>
-        <p className={styles.number} aria-hidden="true">404</p>
-        <p className={styles.eyebrow}>Page not found</p>
-        <h1 className={styles.heading}>The page you are looking for is not here.</h1>
-        <p className={styles.description}>
-          The address may be mistyped, or the page may have moved.
-        </p>
-        <Link className={styles.action} href="/">Back to home</Link>
-      </main>
-
-      <footer className={styles.footer}>
-        <Link className={styles.brand} href="/" aria-label="Dynamic Solvents home">
-          <Image
-            src="/dynamic-solvents-logo.png"
-            width={424}
-            height={299}
-            alt="Dynamic Solvents"
-          />
-        </Link>
-        <span>© 2026 Dynamic Solvents (Pty) Ltd.</span>
-        <span>Cape Town, South Africa</span>
-      </footer>
+  return <StatePage code="404" eyebrow="Page not found" title={<>This page is<br /><em>off the route.</em></>}
+    photo="/container-yard.png" caption="Container yard · Cape Town" quickLinks brokenRoute>
+    <p className="sp-lede">The address may be mistyped, or the page has moved. Everything we offer is one click away.</p>
+    <div className="sp-acts">
+      <Link className="sp-btn" href="/">Back to home</Link>
+      <Link className="sp-btn" data-variant="secondary" href="/request-a-quote">Request a quote</Link>
     </div>
-  );
+  </StatePage>;
 }

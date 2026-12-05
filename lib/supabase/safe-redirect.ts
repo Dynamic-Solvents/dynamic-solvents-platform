@@ -8,18 +8,18 @@ export function staffHomePath(env: Record<string, string | undefined> = process.
   return env.STAFF_WORKSPACE_ENABLED === "1" ? "/staff/today" : "/operations";
 }
 
-export function safePostAuthRedirect(requested: unknown, trustedOrigin: string): string {
+export function safePostAuthRedirect(requested: unknown, trustedOrigin: string, fallback: string = staffHomePath()): string {
   if (typeof requested !== "string" || !requested.startsWith("/") || requested.startsWith("//"))
-    return staffHomePath();
+    return fallback;
 
   try {
     const origin = new URL(trustedOrigin).origin;
     const destination = new URL(requested, origin);
     if (destination.origin !== origin || !ALLOWED_POST_AUTH_PATHS.has(destination.pathname))
-      return staffHomePath();
+      return fallback;
 
     return destination.pathname;
   } catch {
-    return staffHomePath();
+    return fallback;
   }
 }
