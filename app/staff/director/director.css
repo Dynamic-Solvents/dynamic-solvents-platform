@@ -1,0 +1,24 @@
+.dv-summary { display: grid; grid-template-columns: minmax(0,2fr) minmax(240px,1fr); gap: 12px; }
+.dv-ladder { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+.dv-ladder section { border: 1px solid var(--ds-line); border-radius: var(--ds-radius-control); padding: 8px; min-width: 0; }
+.dv-ladder section[data-lane="No owner"] { border-style: dashed; background: var(--ds-frame); }
+.dv-ladder h3 { margin: 0 0 8px; display: flex; justify-content: space-between; gap: 4px; }
+.dv-ladder p { color: var(--ds-muted); }
+.dv-ladder ul,.dv-load,.dv-ranked { list-style: none; padding: 0; margin: 0; }
+.dv-ladder li+li { margin-top: 6px; }
+.dv-ladder a,.dv-ranked a { min-height: var(--ds-target); display: flex; align-items: center; text-decoration: none;
+  color: var(--ds-ink); padding: 8px; border-radius: 8px; overflow-wrap: anywhere; }
+.dv-ladder a { background: var(--ds-ready-bg); }
+.dv-ladder [data-lane="Backup"] a,.dv-ladder [data-lane="No owner"] a { background: var(--ds-high-bg); }
+.dv-ladder [data-lane="Duty director"] a { background: var(--ds-critical-bg); }
+.dv-ladder a[aria-current=true],.dv-ranked a[aria-current=true] { outline: 2px solid var(--ds-link); background: var(--ds-blue-50); }
+.dv-load li,.dv-ranked li { border-bottom: 1px solid var(--ds-line); padding: 8px 0; }
+.dv-load li { display: flex; justify-content: space-between; gap: 6px; }
+.dv-ranked a { justify-content: space-between; gap: 8px; }
+.dv-ranked small { display: block; color: var(--ds-muted); }
+.dv-reassign { border: 1px dashed var(--ds-link); background: var(--ds-blue-50); padding: 12px; border-radius: var(--ds-radius-control); }
+.dv-reassign > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 10px; }
+.dv-reassign select { display: block; width: 100%; min-height: var(--ds-target); margin-top: 4px; font: inherit; font-size: 1rem;
+  background: var(--ds-white); color: var(--ds-ink); border: 1px solid var(--ds-interactive-border); border-radius: 8px; }
+.dv-reassign select:focus-visible { outline: 3px solid var(--ds-link); outline-offset: 2px; }
+@media(max-width:800px){.dv-summary{grid-template-columns:1fr}.dv-ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.dv-ranked a{align-items:flex-start;flex-wrap:wrap}}
