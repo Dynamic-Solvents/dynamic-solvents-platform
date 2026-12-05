@@ -21,7 +21,7 @@
 .wp8-eta { padding: .6rem .85rem; background: #eef4fb; color: #1f5f8b; border-radius: 12px; }
 .wp8-eta[data-confirmed="true"] { background: #eaf7f0; color: #1e6b47; }
 .wp8-progress, .wp8-rows, .wp8-timeline { padding: 0; margin: .65rem 0; list-style: none; }
-.wp8-progress { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .25rem; font-size: .73rem; text-align: center; color: #0b2a4a; background: #f4f8fb; border-radius: 12px; padding: .5rem .2rem; }
+.wp8-progress { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .25rem; font-size: .75rem; text-align: center; color: #0b2a4a; background: #f4f8fb; border-radius: 12px; padding: .5rem .2rem; }
 .wp8-progress span { display: block; width: 1.6rem; line-height: 1.6rem; border-radius: 50%; background: white; border: 1px solid #8aa4ba; margin: 0 auto .25rem; }
 .wp8-progress [data-reached="true"] span { border-color: #1f5f8b; background: #56aeff; }
 .wp8-progress [aria-current] { font-weight: 800; }

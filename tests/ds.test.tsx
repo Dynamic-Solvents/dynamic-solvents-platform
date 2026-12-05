@@ -47,6 +47,8 @@ for (const status of Object.keys(pairs) as StatusTone[]) {
     assert.equal(token(`${stem}-text`), foreground);
     assert.ok(contrast(bg, foreground) >= 4.5);
     if (status === "time_unknown" || status === "expected") assert.match(rule, /border-style: dashed/);
+    const repeated = renderToStaticMarkup(<StatusPill status={status} detail={STATUS_LABELS[status]} />);
+    assert.ok(repeated.includes(`data-status="${status}">${STATUS_LABELS[status]}</span>`), "a detail that repeats the label is not shown twice");
   });
 }
 test("renders Button, Pill, Block and NavStrip with the correct semantics", () => {

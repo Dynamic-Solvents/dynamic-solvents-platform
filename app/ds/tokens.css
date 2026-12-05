@@ -158,7 +158,7 @@
   border: 0; border-block-start: 1px solid var(--ds-line); border-inline-start: 4px solid transparent;
   background: transparent; color: var(--ds-ink); padding: 10px 10px 10px 12px;
 }
-.ds-ranked-item small, .ds-checklist small { display: block; color: var(--ds-meta); }
+.ds-ranked-item small, .ds-checklist small { display: block; color: var(--ds-meta); font-size: .8125rem; }
 .ds-ranked-item[aria-pressed="true"] { background: var(--ds-blue-50); border-inline-start-color: var(--ds-link); }
 .ds-ranked li:last-child .ds-ranked-item { border-end-start-radius: var(--ds-radius-panel); border-end-end-radius: var(--ds-radius-panel); }
 .ds-ranked-empty { color: var(--ds-meta); padding: 0 16px 16px; }

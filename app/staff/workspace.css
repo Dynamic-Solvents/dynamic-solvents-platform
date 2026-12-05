@@ -42,6 +42,15 @@
 .sw-board .ds-lane-chip { inline-size: 100%; min-inline-size: 0; white-space: normal; overflow-wrap: break-word; }
 .sw-board .ds-ranked-item strong { overflow-wrap: anywhere; }
 .sw-board .ds-lane-axis span { white-space: nowrap; }
+/* Tablets and small laptops: the sidebar becomes a top bar so the list and detail get the full width. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .sw-shell { grid-template-columns: minmax(0,1fr); }
+  .sw-sidebar { position: static; min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 12px; }
+  .sw-wordmark { margin: 0; }
+  .sw-sidebar nav { display: flex; flex-wrap: wrap; flex: 1 1 auto; }
+  .sw-user { margin: 0 0 0 auto; border-top: 0; padding-top: 0; text-align: right; }
+  .sw-board .ds-ranked-item { grid-template-columns: 1fr; gap: 4px; }
+}
 @media (max-width: 760px) {
   .sw-shell { display: block; padding: 8px; }
   .sw-sidebar { position: static; min-height: 0; margin-bottom: 8px; padding: 10px; }
@@ -52,3 +61,5 @@
   .sw-detail-link { display: inline-flex; padding-inline: 8px; }
 }
 .sw-page-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding-inline: 8px; }
+/* Keep the selected item's detail in view while scrolling a long list on wider screens. */
+@media (min-width: 761px) { .sw-split > :last-child { position: sticky; top: 12px; } }

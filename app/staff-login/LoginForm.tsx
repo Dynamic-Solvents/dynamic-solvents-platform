@@ -17,7 +17,8 @@ export function LoginForm({ next }: { next: string }) {
       {loginState.message && <p role="alert">{loginState.message}</p>}
       <button className="button button-primary" type="submit" disabled={loginPending}>{loginPending ? "Signing in…" : "Login"}</button>
     </form>
-    <form action={resetAction}>
+    <form action={resetAction} aria-labelledby="password-recovery-heading">
+      <h2 id="password-recovery-heading">Forgot your password?</h2>
       <label>Password recovery email<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
       {resetState.message && <p role="status">{resetState.message}</p>}
       <button className="button button-secondary" type="submit" disabled={resetPending}>{resetPending ? "Requesting…" : "Reset password"}</button>
