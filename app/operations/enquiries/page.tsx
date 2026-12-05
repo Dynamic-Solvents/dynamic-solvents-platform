@@ -1,18 +1,23 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getStaffMembership } from "../../../lib/supabase/auth";
-import { createSupabaseAdminClient } from "../../../lib/supabase/admin";
+import { createSupabaseServerClient } from "../../../lib/supabase/server";
+import { validUuid } from "../../../lib/operations/client-portal";
 import { canReadEnquiryInbox } from "../../../lib/enquiries/access";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Enquiry inbox", robots: { index: false, follow: false } };
 
-export default async function EnquiryInboxPage() {
+export default async function EnquiryInboxPage({searchParams}:{searchParams?:Promise<{id?:string}>}) {
   const actor = await getStaffMembership();
   if (!actor || !canReadEnquiryInbox(actor.membership.role)) redirect("/operations");
-  const { data, error } = await createSupabaseAdminClient().from("enquiries")
+  const focus=(await searchParams)?.id;
+  const client=await createSupabaseServerClient();
+  let query=client.from("enquiries")
     .select("id,kind,name,email,company,phone,subject,message,details,created_at")
-    .order("created_at", { ascending: false }).limit(100);
+    .eq("organization_id",actor.membership.organization_id);
+  if(validUuid(focus))query=query.eq("id",focus);
+  const {data,error}=await query.order("created_at",{ascending:false}).limit(100);
 
   return <main className="shell section-pad">
     <p><Link href="/operations">← Operations</Link></p>
