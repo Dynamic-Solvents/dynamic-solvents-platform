@@ -1,6 +1,6 @@
 import { createSupabaseAdminClient } from "../../../../lib/supabase/admin";
 import { getStaffMembership } from "../../../../lib/supabase/auth";
-import { boundedText, parseAssignment, randomSecret, record, sha256, uuid } from "../../../../lib/operations/driver-input";
+import { boundedText, driverLink, parseAssignment, randomSecret, record, sha256, uuid } from "../../../../lib/operations/driver-input";
 import { privateBody, privateJson, rpcFailure } from "../../../../lib/operations/driver-http";
 export async function GET() {
   try {
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
       const input=parseAssignment(body); const secret=randomSecret();
       const {data,error}=await admin.rpc("issue_movement_access",{...args,p_input:input,p_token_hash:await sha256(secret)});
       if(error) return rpcFailure(error);
-      return privateJson({...data,link:`${new URL(request.url).origin}/driver/#${secret}`},201);
+      return privateJson({...data,link:driverLink(new URL(request.url).origin,secret)},201);
     }
     if(body.action === "revoke") {
       const {error}=await admin.rpc("revoke_movement_access",{...args,p_access:uuid(body.accessId)});
