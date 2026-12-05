@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Board D · public inner pages</title>
+<style>
+@font-face{font-family:Archivo;font-weight:700;src:url(../../../../public/fonts/archivo-latin-700-normal.woff2)}
+@font-face{font-family:Archivo;font-weight:800;src:url(../../../../public/fonts/archivo-latin-800-normal.woff2)}
+@font-face{font-family:Archivo;font-weight:600;font-style:italic;src:url(../../../../public/fonts/archivo-latin-600-italic.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:400;src:url(../../../../public/fonts/inter-tight-latin-400-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:500;src:url(../../../../public/fonts/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(../../../../public/fonts/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:700;src:url(../../../../public/fonts/inter-tight-latin-700-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter Tight',system-ui,sans-serif;color:#0C1118;background:#EAF1F8;-webkit-font-smoothing:antialiased;padding:12px;width:1440px}
+a{color:#165FA6}
+img{display:block}
+.wrap{display:grid;gap:12px}
+/* header */
+.nav{background:#fff;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 22px;height:64px}
+.nav img{height:44px}.links{display:flex;gap:22px;font-size:14px;font-weight:500}.links span.on{box-shadow:inset 0 -2px #56AEFF;padding-bottom:4px}
+.navr{display:flex;gap:16px;align-items:center;font-size:14px;font-weight:600}.navr a{text-decoration:none}
+.pill{background:#0C1118;color:#fff;border-radius:999px;padding:12px 20px;font-weight:600;font-size:14px;text-decoration:none;display:inline-flex;gap:8px;align-items:center;border:0}
+.pill.blue{background:#56AEFF;color:#0C1118}.pill.white{background:#fff;color:#0C1118}.pill.line{background:transparent;color:#0C1118;border:1px solid #0C1118}
+.burger{display:none;width:40px;height:40px;border-radius:999px;border:1px solid #DCE6F0;place-items:center;font-size:16px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+.hblue{position:relative;overflow:hidden;background:#56AEFF;border-radius:28px;padding:40px 52px 48px;min-height:500px;display:flex;flex-direction:column;justify-content:space-between}
+.rings{position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:999px;border:1.5px solid rgba(11,42,74,.22);box-shadow:0 0 0 46px transparent,inset 0 0 0 46px transparent}
+.rings:before,.rings:after{content:"";position:absolute;inset:46px;border-radius:999px;border:1.5px solid rgba(11,42,74,.18)}.rings:after{inset:96px}
+.crumb{font-size:13px;font-weight:500;position:relative}.crumb a{color:#0C1118}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+h1{font-family:Archivo;font-weight:800;font-size:66px;line-height:.98;letter-spacing:-.04em;margin:14px 0 0;max-width:640px;position:relative}
+h1 em,h2 em{font-weight:600;color:#0B2A4A}
+.lede{font-size:18px;line-height:1.5;max-width:520px;margin:18px 0 26px}
+.photo{position:relative;border-radius:28px;overflow:hidden;background:#0B2A4A;min-height:300px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .cap{position:absolute;left:18px;bottom:18px;z-index:1;color:#0C1118;font-size:13px;font-weight:600;background:rgba(255,255,255,.82);backdrop-filter:blur(8px);border-radius:999px;padding:8px 14px}
+/* sections */
+.card{background:#fff;border-radius:20px;padding:30px 32px}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:28px 6px 6px}
+.sec-h h2{font-family:Archivo;font-weight:800;font-size:46px;letter-spacing:-.035em;line-height:1;margin:8px 0 0}
+.sec-h p{font-size:16px;color:#3E4A58;max-width:380px;line-height:1.5;margin:0}
+h2.t{font-family:Archivo;font-weight:800;font-size:38px;letter-spacing:-.03em;line-height:1.02;margin:10px 0 14px}
+h3{font-family:Archivo;font-weight:800;font-size:22px;letter-spacing:-.015em;margin:0}
+.muted{color:#3E4A58;line-height:1.55;font-size:16px}
+.num{font-size:13px;font-weight:700;color:#165FA6}
+.navy{background:#0B2A4A;color:#fff;border-radius:28px}
+.navy .eyebrow{color:#8CC8FF}.navy .muted{color:#CFE6FF}.navy h2 em{color:#8CC8FF}
+.band{position:relative;border-radius:28px;overflow:hidden;min-height:460px;color:#fff;display:flex;align-items:flex-end}
+.band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,24,43,.88),rgba(6,24,43,.35) 60%,rgba(6,24,43,.1))}
+.band>.in{position:relative;z-index:1;padding:48px 52px;width:100%}
+.band .eyebrow{color:#8CC8FF}.band h2{font-family:Archivo;font-weight:800;font-size:46px;letter-spacing:-.035em;line-height:1;margin:10px 0 0;max-width:640px}.band h2 em{color:#8CC8FF;font-weight:600}
+.glass{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);border-radius:20px;padding:22px}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:500}
+.oncolor .checks li:before{background:#0B2A4A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.checks li:before{content:"";flex:none;width:24px;height:24px;border-radius:999px;background:#56AEFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230C1118' stroke-width='3'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.route{position:relative;display:grid;gap:12px}
+.route .line{position:absolute;left:0;right:0;top:20px;height:2px;background:repeating-linear-gradient(90deg,#56AEFF 0 10px,transparent 10px 18px)}
+.dot{width:40px;height:40px;border-radius:999px;background:#56AEFF;color:#0C1118;display:grid;place-items:center;font-weight:700;font-size:14px;position:relative;z-index:1;border:4px solid #EAF1F8}
+.navy .dot{border-color:#0B2A4A}
+.cta{background:#0C1118;color:#fff;border-radius:28px;padding:40px 48px;display:grid;grid-template-columns:1.2fr 1fr auto;gap:32px;align-items:center}
+.cta h2{font-family:Archivo;font-weight:800;font-size:36px;letter-spacing:-.03em;line-height:1.05;margin:8px 0 0}
+.cta .eyebrow{color:#8CC8FF}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 14px;font-size:14px;color:#CFE6FF}
+.foot{background:#0C1118;border-radius:28px;padding:40px 44px 26px;color:#B8C4D2;font-size:13px}
+.foot .cols{display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:24px}
+.foot b{color:#fff;font-size:13px;display:block;margin-bottom:12px}.foot .cols div span{display:block;margin-bottom:9px}
+.foot .lg{background:#fff;border-radius:12px;padding:6px 10px;height:52px;width:auto}
+.foot .bar{border-top:1px solid #253041;margin-top:26px;padding-top:18px;display:flex;justify-content:space-between}
+.tag{display:inline-flex;font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;background:#EEF7FF;color:#165FA6}
+.arrow{font-weight:700;font-size:15px;text-decoration:none;color:#165FA6}
+.navy .arrow,.band .arrow{color:#8CC8FF}
+.ph{position:relative;border-radius:20px;overflow:hidden;background:#0B2A4A}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ov{position:absolute;inset:auto 0 0 0;padding:20px 22px;color:#fff;background:linear-gradient(0deg,rgba(6,24,43,.85),rgba(6,24,43,0))}
+.ov h3{color:#fff}.ov p{margin:6px 0 0;font-size:14px;color:#DCEBFA;line-height:1.45}
+.field{display:grid;gap:7px;font-size:14px;font-weight:600}.field i{font-style:normal;height:48px;border:1px solid #C9D6E3;border-radius:10px;background:#fff;display:flex;align-items:center;padding:0 14px;font-weight:400;color:#5B6776}
+.toc a{display:block;padding:9px 0 9px 16px;border-left:2px solid #DCE6F0;color:#3E4A58;text-decoration:none;font-size:15px}.toc a.on{border-color:#56AEFF;color:#0C1118;font-weight:600}
+.legal h2{font-family:Archivo;font-weight:800;font-size:26px;letter-spacing:-.02em;margin:34px 0 10px}
+.legal p{font-size:17px;line-height:1.65;color:#2B3644;max-width:68ch;margin:0}
+.qa{border-bottom:1px solid #DCE6F0;padding:22px 0;display:grid;grid-template-columns:44px 1fr 40px;gap:16px;align-items:start}
+.qa b{font-family:Archivo;font-weight:700;font-size:20px;letter-spacing:-.01em}
+.qa .pm{width:36px;height:36px;border-radius:999px;border:1px solid #C9D6E3;display:grid;place-items:center;font-size:18px}
+.qa.open .pm{background:#56AEFF;border-color:#56AEFF}
+.qa p{grid-column:2;margin:10px 0 0;font-size:17px;line-height:1.55;color:#3E4A58;max-width:60ch}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.strip .ph{height:210px}
+/* ---------- mobile ---------- */
+body.m{width:390px;padding:0}
+body.m .wrap{gap:10px}
+body.m .nav{border-radius:0;height:60px;padding:8px 12px 8px 16px}
+body.m .links,body.m .navr .lgn,body.m .navr .pill{display:none}body.m .burger{display:grid}
+body.m .hero{grid-template-columns:1fr;padding:0 10px}
+body.m .hblue{min-height:0;padding:24px 22px 28px;border-radius:24px}
+body.m h1{font-size:42px}body.m .lede{font-size:17px;margin:14px 0 20px}
+body.m .photo{min-height:220px;border-radius:24px}
+body.m .rings{width:220px;height:220px;right:-80px;top:-80px}
+body.m .pad{padding:0 10px}
+body.m .sec-h{flex-direction:column;align-items:flex-start;gap:10px;padding:18px 16px 2px}
+body.m .sec-h h2{font-size:34px}
+body.m h2.t{font-size:30px}
+body.m .card{padding:24px 20px}
+body.m .band{min-height:0;border-radius:24px}body.m .band>.in{padding:28px 22px}body.m .band h2{font-size:32px}
+body.m .band:after{background:linear-gradient(0deg,rgba(6,24,43,.92),rgba(6,24,43,.55))}
+body.m .cta{grid-template-columns:1fr;padding:28px 22px;gap:18px;border-radius:24px}body.m .cta h2{font-size:28px}
+body.m .cta .pill{justify-content:center}
+body.m .foot{border-radius:24px;padding:28px 22px}body.m .foot .cols{grid-template-columns:1fr 1fr}body.m .foot .cols>div:first-child{grid-column:1/-1}
+body.m .foot .bar{flex-direction:column;gap:8px}
+body.m .g{grid-template-columns:1fr!important}
+body.m .g2m{grid-template-columns:1fr 1fr!important}
+body.m .hide-m{display:none!important}
+body.m .strip{grid-template-columns:1fr 1fr}body.m .strip .ph{height:150px}
+body.m .route .line{display:none}
+body.m .qa{grid-template-columns:32px 1fr 36px;gap:10px}body.m .qa b{font-size:17px}body.m .qa p{grid-column:1/-1;font-size:16px}
+body.m .legal p{font-size:16px}
+</style></head><body>
+<div id="root" class="wrap"></div>
+<script>
+const P=new URLSearchParams(location.search),S=P.get('s')||'about',M=P.get('m')==='1';if(M)document.body.classList.add('m');
+const IMG=n=>`../../../../public/media/${n}`;const V2=n=>IMG('v2/'+n+'.webp');
+const NAVS=['About','Services','Industries','Safety & Compliance','Resources','Careers','Contact'];
+const NAV=on=>`<header class="nav"><img src="../../../../public/dynamic-solvents-logo.png" alt=""><nav class="links">${NAVS.map(n=>`<span class="${n===on?'on':''}">${n}</span>`).join('')}</nav><div class="navr"><a class="lgn" href="#">Login</a><a class="pill" href="#">Start an enquiry</a><span class="burger">☰</span></div></header>`;
+const em=t=>{const w=t.trim().split(' ');const last=w.pop();return `${w.join(' ')} <em>${last}</em>`};
+const HERO=(crumb,eye,title,lede,img,cap,cta=true)=>`<section class="hero"><div class="hblue"><span class="rings"></span><div><div class="crumb"><a href="#">Home</a> / ${crumb}</div></div>
+ <div style="position:relative"><div class="eyebrow">${eye}</div><h1>${em(title)}</h1><p class="lede">${lede}</p>${cta?'<a class="pill" href="#">Start an enquiry →</a>':''}</div></div>
+ <div class="photo"><img src="${img}" alt=""></div></section>`;
+const CTA=`<section class="cta"><div><div class="eyebrow">Prepare your quote</div><h2>Send us your requirements. We’ll take it from there.</h2></div><div class="chips"><span>Cargo type and description</span><span>Collection and delivery</span><span>Timing and handling</span></div><a class="pill blue" href="#">Request a quote →</a></section>`;
+const FOOT=`<footer class="foot"><div class="cols"><div><img class="lg" src="../../../../public/dynamic-solvents-logo.png" alt=""><p style="line-height:1.5;margin:14px 0 0;max-width:220px">Reliable containerised, bulk and reefer logistics across South Africa and Southern Africa.</p></div>
+ <div><b>Services</b><span>Containerised deliveries</span><span>Bulk load deliveries</span><span>Reefer containers</span><span>Bonded cargo</span><span>Dangerous goods</span></div>
+ <div><b>Industries</b><span>Importers</span><span>Exporters</span><span>Port &amp; depot movements</span><span>Customer deliveries</span></div>
+ <div><b>Company</b><span>About</span><span>Safety &amp; compliance</span><span>Company profile</span><span>Careers</span></div>
+ <div><b>Resources</b><span>FAQs</span><span>Insights &amp; news</span><span>Company profile</span><span>PAIA manual</span></div>
+ <div><b>Contact</b><span>Cape Town, South Africa</span><span>021 873 9008</span><span>info@dynamicsolvents.co.za</span><span>WhatsApp: 064 228 8544</span></div></div>
+ <div class="bar"><span>© 2026 Dynamic Solvents (Pty) Ltd · Company Reg. No. 2021/480980/07</span><span>Privacy policy · Terms · POPIA · Cookie policy · Accessibility</span></div></footer>`;
+const SVC=[['Containerised deliveries','Container movements between ports, customers and depots across South and Southern Africa.','SVC-01-3x2'],
+ ['Bulk load deliveries','Planned transport for bulk commodities and high-volume cargo, matched to route and handling requirements.','SVC-02-3x2'],
+ ['Reefer container deliveries','Time-sensitive, temperature-controlled container transport for perishable and sensitive cargo.','SVC-03-3x2'],
+ ['Bonded & non-bonded cargo','Controlled cargo movement supported by route, customs and documentation requirements.','SVC-04-3x2'],
+ ['Import & export containers','Coordinated port, depot and customer deliveries for inbound and outbound containers.','SVC-05-3x2'],
+ ['Dangerous goods','Cargo requirements reviewed before acceptance, routing and handling are confirmed by the operations team.','SVC-06-3x2']];
+const SVC_LI=`<ul class="checks" style="margin-top:18px;gap:10px"><li>Requirements reviewed by operations</li><li>Route and timing confirmation</li><li>Documentation aligned to the movement</li></ul>`;
+const R={
+about:()=>`${NAV('About')}${HERO('About','About Dynamic Solvents','A logistics partner built around accountable delivery.','Established in 2021, we help businesses move containerised, bulk, reefer and regulated cargo across South Africa and sub-Saharan Africa.',V2('ABT-01-4x3'),'Depot walkway · first light')}
+ <section class="band pad" style="min-height:${M?0:560}px"><img src="${IMG('story-truck-branded-v3.webp')}" alt=""><div class="in" style="display:grid;grid-template-columns:${M?'1fr':'1.1fr .9fr'};gap:${M?22:40}px;align-items:end">
+  <div><div class="eyebrow">Our commitment</div><h2>Operational discipline from <em>request to handover.</em></h2><p class="muted" style="color:#DCEBFA;font-size:18px;max-width:520px;margin:18px 0 0">Dynamic Solvents plans each movement around cargo requirements, route, documentation and delivery timing, with on-time and in-full delivery as the operating aim.</p></div>
+  <div class="glass"><ul class="checks"><li>Human-reviewed cargo requirements</li><li>Clear route and handling confirmation</li><li>Safety and documentation at every handover</li><li>Responsive communication throughout</li></ul></div></div></section>
+ <div class="sec-h"><div><div class="eyebrow" style="color:#165FA6">What guides us</div><h2>Trust is earned <em style="color:#1C82E0">in the details.</em></h2></div></div>
+ <section class="route pad"><span class="line hide-m" style="top:20px"></span><div class="g" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+  ${[['01','Reliability','Plans and communication built around the realities of your cargo and route.','ABT-02-4x5'],['02','Safety','Handling and documentation requirements reviewed before movement.','ABT-03-4x5'],['03','Professionalism','A responsive, accountable partner for procurement and operations teams.','ABT-04-4x5']].map(([n,t,d,i],k)=>`
+  <article style="display:grid;gap:12px"><span class="dot">${n}</span><div class="ph" style="height:${M?240:380}px"><img src="${V2(i)}" alt=""><div class="ov"><h3>${t}</h3><p>${d}</p></div></div></article>`).join('')}</div></section>
+ <div class="pad">${CTA}</div><div class="pad">${FOOT}</div>`,
+services:()=>`${NAV('Services')}${HERO('Services','Logistics services','The right controls for every cargo movement.','From port containers and bulk loads to reefers and regulated goods, we assess the route and handling requirements before dispatch.',IMG('hero-regional-road.webp'),'Regional road freight')}
+ <section class="pad" style="display:grid;grid-template-columns:${M?'1fr':'280px 1fr'};gap:12px;align-items:start">
+  <aside class="card hide-m" style="position:sticky;top:12px"><div class="eyebrow" style="color:#165FA6">On this page</div><nav class="toc" style="margin:14px 0 22px">${SVC.map((s,k)=>`<a class="${k===0?'on':''}" href="#">${s[0]}</a>`).join('')}</nav><a class="pill" href="#" style="width:100%;justify-content:center">Request a quote →</a></aside>
+  <div style="display:grid;gap:12px">
+   ${SVC.map(([t,d,i],k)=>{const tone=['card','blue2','navyc','card','blue2','navyc'][k];const bg=tone==='card'?'#fff':tone==='blue2'?'#56AEFF':'#0B2A4A';const fg=tone==='navyc'?'#fff':'#0C1118';const sub=tone==='navyc'?'#CFE6FF':tone==='blue2'?'#0C1118':'#3E4A58';const flip=k%2===1&&!M;
+   return `<article class="g" style="display:grid;grid-template-columns:1.1fr 1fr;gap:12px"><div class="ph" style="height:${M?220:340}px;order:${flip?2:1}"><img src="${V2(i)}" alt=""></div>
+   <div style="background:${bg};color:${fg};border-radius:20px;padding:${M?'24px 22px':'34px 36px'};display:flex;flex-direction:column;justify-content:center;order:${flip?1:2}">
+   <span class="num" style="color:${tone==='navyc'?'#8CC8FF':tone==='blue2'?'#0B2A4A':'#165FA6'}">0${k+1}</span><h2 class="t" style="font-size:${M?28:32}px">${t}</h2><p style="font-size:16px;line-height:1.55;color:${sub};margin:0">${d}</p>
+   <div class="${tone==='blue2'?'oncolor':''}" style="color:${fg}">${SVC_LI.replace(/class="checks"/,`class="checks" `)}</div><a class="arrow" style="margin-top:20px;color:${tone==='navyc'?'#8CC8FF':tone==='blue2'?'#0C1118':'#165FA6'}" href="#">Quote this service →</a></div></article>`}).join('')}
+  </div></section>
+ <section class="band pad"><img src="${IMG('regional-road-v1-first.webp')}" alt=""><div class="in" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap"><div><div class="eyebrow">Regional delivery</div><h2>Road-freight movements across South Africa and <em>sub-Saharan Africa.</em></h2><p style="color:#DCEBFA;margin:14px 0 0;font-size:16px">Every request is subject to cargo, route and operational review.</p></div><a class="pill white" href="#">Discuss your route →</a></div></section>
+ <div class="pad">${CTA}</div><div class="pad">${FOOT}</div>`,
+industries:()=>{const IND=[['01','Importers','IND-02-3x2'],['02','Exporters','IND-03-3x2'],['03','Port & depot movements','IND-04-3x2'],['04','Customer deliveries','IND-05-3x2'],['05','Procurement teams','IND-06-3x2']];
+ return `${NAV('Industries')}${HERO('Industries','Industries','Freight planning shaped around your operation.','We assess the cargo, route, timing and handling requirements behind every movement.',V2('IND-01-16x9'),'Logistics park · N1 corridor')}
+ <section class="pad g" style="display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:${M?'auto':'300px 300px'};gap:12px">
+  ${IND.map(([n,t,i],k)=>`<article class="ph" style="${k===0&&!M?'grid-row:span 2;':''}height:${M?220:'auto'}"><img src="${V2(i)}" alt="" style="position:absolute;inset:0"><span class="tag" style="position:absolute;left:18px;top:18px;background:#fff">${n}</span><div class="ov"><h3 style="font-size:${k===0&&!M?30:22}px">${t}</h3></div></article>`).join('')}
+ </section>
+ <section class="pad"><div class="navy" style="padding:${M?'28px 22px':'36px 48px'};display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap"><p style="margin:0;font-family:Archivo;font-weight:700;font-size:${M?22:28}px;letter-spacing:-.02em;line-height:1.2;max-width:760px">Transport requirements are reviewed with your team before cargo, equipment and routing are confirmed.</p><a class="pill blue" href="#">Discuss your requirements →</a></div></section>
+ <div class="pad">${FOOT}</div>`},
+'safety-compliance':()=>`${NAV('Safety & Compliance')}${HERO('Safety &amp; compliance','Safety & compliance','Compliance you can verify. Documents you can request.','Cargo, route and documentation requirements are reviewed before acceptance and dispatch, with human confirmation at every stage.',V2('SAF-01-16x9'),'Pre-trip checklist')}
+ <section class="pad g" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+  ${[['Dangerous goods','Requirements are assessed before cargo acceptance, routing and equipment confirmation.','SVC-06-4x5','#fff'],['Bonded cargo','Controlled cargo movement supported by route, customs and documentation requirements.','SVC-04-4x5','#CFE6FF'],['Documentation','Relevant company and operational documents will be shared only after review and approval.','compliance','#fff']].map(([t,d,i,bg])=>`
+  <article style="background:${bg};border-radius:20px;overflow:hidden;display:grid;grid-template-rows:${M?'200px':'240px'} auto"><div class="ph" style="border-radius:0"><img src="${i==='compliance'?IMG('compliance.webp'):V2(i)}" alt=""></div><div style="padding:24px 26px 28px"><h3>${t}</h3><p class="muted" style="margin:8px 0 0;font-size:15px">${d}</p></div></article>`).join('')}
+ </section>
+ <section class="pad g" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+  <div class="ph" style="min-height:${M?220:480}px"><img src="${IMG('compliance.webp')}" alt="" style="position:absolute;inset:0"></div>
+  <div class="navy" style="padding:${M?'28px 22px':'48px 52px'};display:flex;flex-direction:column;justify-content:center"><div class="eyebrow">Supplier onboarding</div><h2 class="t" style="color:#fff;font-size:${M?30:44}px">Prepare the <em>right review.</em></h2><p class="muted" style="margin:0 0 22px">Tell us what your procurement or operational review requires. Any supporting material remains subject to company approval.</p>
+  <ul class="checks" style="color:#fff"><li>Company information request</li><li>Safety-process questions</li><li>Cargo handling requirements</li><li>Delivery and handover requirements</li></ul><a class="pill blue" style="margin-top:26px;align-self:flex-start" href="#">Discuss requirements →</a></div></section>
+ <section class="pad"><div class="navy" style="padding:${M?'28px 22px':'44px 52px'}"><div class="eyebrow">Operational control</div><h2 class="t" style="color:#fff;font-size:${M?30:44}px">Four checks across <em>every movement.</em></h2>
+  <div class="route" style="margin-top:26px"><span class="line"></span><div class="g2m" style="display:grid;grid-template-columns:repeat(4,1fr);gap:${M?12:20}px">
+  ${[['01','Review','Assess cargo, route and handling needs.','SAF-05-1x1'],['02','Confirm','Agree timing, documents and controls.','SAF-06-1x1'],['03','Monitor','Manage the movement through dispatch.','SAF-07-1x1'],['04','Complete','Close out delivery and handover.','SAF-08-1x1']].map(([n,t,d,i])=>`<div style="display:grid;gap:12px"><span class="dot">${n}</span><div class="ph" style="height:${M?120:180}px;border-radius:16px"><img src="${V2(i)}" alt=""></div><b style="font-size:18px">${t}</b><span style="color:#CFE6FF;font-size:15px;line-height:1.45">${d}</span></div>`).join('')}
+  </div></div></div></section>
+ <div class="pad">${CTA}</div><div class="pad">${FOOT}</div>`,
+resources:()=>`${NAV('Resources')}${HERO('Resources','Resources','Practical information for confident cargo planning.','Company information and operational guidance will be published here as each item is reviewed and approved.',V2('RES-01-16x9'),'Container yard from above')}
+ <section class="pad g" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+  <article style="background:#56AEFF;border-radius:20px;padding:30px;display:flex;flex-direction:column;min-height:${M?0:360}px"><span class="num" style="color:#0B2A4A">01</span><h2 class="t" style="font-size:30px">Frequently asked questions</h2><p style="line-height:1.55;margin:0">Answers covering quoting, cargo information, routes and handling requirements.</p><a class="pill" style="margin-top:auto;align-self:flex-start;${M?'margin-top:22px':''}" href="#">Read FAQs →</a></article>
+  <article class="card" style="display:flex;flex-direction:column;padding:0;overflow:hidden"><div class="ph" style="height:170px;border-radius:0"><img src="${V2('CPR-01-16x9')}" alt=""></div><div style="padding:24px 28px 28px;display:flex;flex-direction:column;flex:1"><span class="num">02</span><h2 class="t" style="font-size:30px;margin-bottom:8px">Company profile</h2><p class="muted" style="margin:0 0 18px">Review the currently available company information and documentation.</p><a class="arrow" style="margin-top:auto" href="#">View profile →</a></div></article>
+  <article class="navy" style="border-radius:20px;padding:30px;display:flex;flex-direction:column"><span class="num" style="color:#8CC8FF">03</span><h2 class="t" style="color:#fff;font-size:30px">Insights &amp; case studies</h2><p class="muted" style="margin:0 0 18px">Verified operational stories and updates will appear here after approval.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto"><div class="ph" style="height:96px;border-radius:12px;opacity:.6"><img src="${V2('RES-02-3x2')}" alt=""></div><div class="ph" style="height:96px;border-radius:12px;opacity:.6"><img src="${V2('RES-03-3x2')}" alt=""></div></div><span class="tag" style="margin-top:14px;align-self:flex-start;background:rgba(140,200,255,.16);color:#8CC8FF">Coming soon</span></article>
+ </section>
+ <div class="pad">${FOOT}</div>`,
+careers:()=>`${NAV('Careers')}${HERO('Careers','Careers','Move Southern Africa with us.','We value safety-minded, accountable people who understand that every handover matters.',V2('CAR-01-16x9'),'Early start · Cape Town',false)}
+ <section class="pad g" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+  <div class="ph" style="min-height:${M?240:460}px"><img src="${V2('CAR-02-4x5')}" alt="" style="position:absolute;inset:0"></div>
+  <div class="card" style="display:flex;flex-direction:column;justify-content:center;padding:${M?'28px 22px':'48px 56px'}"><div class="eyebrow" style="color:#165FA6">Careers at Dynamic Solvents</div><h2 class="t" style="font-size:${M?30:42}px;margin-top:14px">No public vacancies are listed <em style="color:#1C82E0">right now.</em></h2><p class="muted" style="margin:0 0 24px">Check back for future opportunities.</p><a class="pill blue" style="align-self:flex-start" href="#">Contact the team →</a></div>
+ </section>
+ <div class="pad">${FOOT}</div>`,
+contact:()=>`${NAV('Contact')}${HERO('Contact','Contact','Speak to the Dynamic Solvents team.','For formal freight pricing, use the dedicated quote request. For general questions, contact us directly.',IMG('human-handover.webp'),'Operations desk · Cape Town')}
+ <section class="pad g" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+  ${[['Call us','021 873 9008','#56AEFF','#0C1118','☏'],['Email us','info@dynamicsolvents.co.za','#fff','#0C1118','✉'],['Head office','Cape Town, South Africa','#0B2A4A','#fff','⌖']].map(([l,v,bg,fg,ic])=>`<a href="#" style="background:${bg};color:${fg};border-radius:20px;padding:26px 28px;text-decoration:none;display:grid;gap:14px"><span style="width:44px;height:44px;border-radius:12px;background:${bg==='#0B2A4A'?'rgba(255,255,255,.1)':bg==='#fff'?'#EEF7FF':'rgba(255,255,255,.4)'};display:grid;place-items:center;font-size:20px">${ic}</span><span style="font-size:14px;font-weight:600;opacity:.8">${l}</span><b style="font-family:Archivo;font-size:${M?22:24}px;letter-spacing:-.01em">${v}</b></a>`).join('')}
+ </section>
+ <section class="pad"><div class="card g" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px 26px;font-size:15px"><span><b>Operating hours:</b> Monday to Saturday, 08:00–17:00.</span><span><b>After hours:</b> urgent shipment enquiries via <a href="#">WhatsApp on 064 228 8544</a>.</span></div></section>
+ <section class="pad g" style="display:grid;grid-template-columns:.85fr 1.15fr;gap:12px">
+  <div class="navy" style="padding:${M?'28px 22px':'44px 44px'};display:flex;flex-direction:column"><div class="eyebrow">General enquiry</div><h2 class="t" style="color:#fff;font-size:${M?30:42}px">How can <em>we help?</em></h2><p class="muted" style="margin:0">Use this form for company, careers or document requests. Freight pricing belongs in the quote form so the team gets the right details.</p>
+   <div class="glass hide-m" style="margin-top:auto"><a class="arrow" href="#">Go to quote request →</a></div></div>
+  <form class="card" style="display:grid;grid-template-columns:${M?'1fr':'1fr 1fr'};gap:16px 14px;padding:${M?'24px 20px':'36px 40px'}">
+   <label class="field">Full name<i></i></label><label class="field">Email address<i></i></label><label class="field">Company<i></i></label><label class="field">Enquiry type<i style="justify-content:space-between;color:#0C1118">General enquiry <span>▾</span></i></label>
+   <label class="field" style="grid-column:1/-1">Message<i style="height:130px"></i></label>
+   <label style="grid-column:1/-1;display:flex;gap:10px;align-items:center;font-size:14px"><span style="width:22px;height:22px;border:1.5px solid #C9D6E3;border-radius:6px"></span>I agree that these details may be used to respond to my enquiry.</label>
+   <div style="grid-column:1/-1;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><a class="pill blue" href="#">Send enquiry</a>${M?'<a class="arrow" href="#">Go to quote request →</a>':''}</div></form>
+ </section>
+ <div class="pad">${FOOT}</div>`,
+faqs:()=>{const F=[['Which areas do you cover?','Dynamic Solvents supports deliveries across South Africa and Southern Africa, subject to route and cargo review.'],['What information is needed for a quote?','Cargo type, collection address, delivery address, timing and any bonded, reefer or dangerous goods requirements.'],['Can you give an instant price?','No. Final pricing, availability and cargo acceptance are confirmed by the operations team after reviewing your requirements.'],['Do you transport reefers?','Yes. Reefer and refrigerated container movements are one of the company’s core service areas.'],['Can we request company and compliance documents?','Yes. Relevant company, safety, cargo handling and delivery documentation can be requested for onboarding or operational review.'],['Do you handle bonded and dangerous goods?','These movements are assessed individually. Requirements must be reviewed and accepted before confirmation.']];
+ return `${NAV('Resources')}${HERO('FAQs','Frequently asked questions','Clear answers before your cargo moves.','Start here, then send the details of your route and cargo for a confirmed response.',V2('RES-01-16x9'),'Container yard from above')}
+ <section class="pad g" style="display:grid;grid-template-columns:1fr 360px;gap:12px;align-items:start">
+  <div class="card" style="padding:${M?'8px 20px':'12px 40px'}">${F.map(([q,a],k)=>`<div class="qa ${k<2?'open':''}" style="${k===F.length-1?'border:0':''}"><span class="num" style="padding-top:5px">0${k+1}</span><b>${q}</b><span class="pm">${k<2?'−':'+'}</span>${k<2?`<p>${a}</p>`:''}</div>`).join('')}</div>
+  <aside class="ph hide-m" style="height:520px;position:sticky;top:12px"><img src="${V2('SVC-01-3x2')}" alt="" style="position:absolute;inset:0"><div class="ov" style="padding:26px"><a class="pill blue" href="#">Start an enquiry →</a></div></aside>
+ </section>
+ <div class="pad">${FOOT}</div>`},
+'company-profile':()=>`${NAV('Resources')}${HERO('Company profile','Company profile & documents','Information for procurement review.','Review our approved company overview and contact the team for movement-specific supporting information.',V2('CPR-01-16x9'),'Fleet line-up · depot')}
+ <section class="pad g" style="display:grid;grid-template-columns:1.1fr .9fr;gap:12px">
+  <article class="navy" style="padding:${M?'28px 22px':'44px 48px'};display:flex;flex-direction:column"><h2 class="t" style="color:#fff;font-size:${M?30:42}px">Company profile</h2><p class="muted" style="margin:0;font-size:17px;max-width:520px">Dynamic Solvents (Pty) Ltd, registration number 2021/480980/07, was established in 2021 and provides road-freight services across sub-Saharan Africa.</p>
+   <div style="height:26px"></div>
+   <a class="pill blue" style="align-self:flex-start;margin-top:auto" href="#">View company profile ↗</a></article>
+  <div class="ph" style="min-height:${M?220:440}px"><img src="${V2('CPR-02-4x5')}" alt="" style="position:absolute;inset:0"></div>
+ </section>
+ <section class="pad g" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+  ${[['Transport capability','Services include general break-bulk and consolidation cargo, containers, reefers, dangerous goods and bonded goods. The fleet includes flat-deck trailers, skeletal triaxles and heavy-duty trucks.','Explore services','#56AEFF'],['Visibility and safety','Company vehicles are fitted with a tracking system monitored around the clock. Cargo acceptance and supporting documents remain subject to movement-specific review.','Review our approach','#fff']].map(([t,d,a,bg])=>`<article style="background:${bg};border-radius:20px;padding:${M?'26px 22px':'36px 40px'}"><h2 class="t" style="font-size:30px">${t}</h2><p style="line-height:1.6;margin:0 0 20px;color:${bg==='#fff'?'#3E4A58':'#0C1118'};font-size:16px">${d}</p><a class="${bg==='#fff'?'arrow':'pill'}" href="#">${a} →</a></article>`).join('')}
+ </section>
+ <div class="pad">${FOOT}</div>`,
+legal:()=>{const H=['Information we collect','Why we use it','Sharing and safeguards','Retention','Your choices and rights'];const B=['When you contact us or request a quote, we may collect the details you provide, including your name, contact details, company, cargo, collection and delivery information, and the content of your enquiry. Essential technical information may also be processed to keep the website and authenticated areas secure.','We use this information to assess and respond to enquiries, prepare requested quotations, communicate about services, protect the website, and meet applicable business and legal obligations. Submitting an enquiry does not create a transport contract or guarantee cargo acceptance.','Access is limited to authorised personnel and approved service providers that support hosting, authentication, data storage, email delivery or website operations. Providers must be assessed and governed under appropriate agreements before production use. We do not sell personal information.','Information is kept only for as long as reasonably required for the purpose for which it was collected and for applicable legal, contractual or dispute requirements. The formal retention schedule is awaiting company and legal approval.','You may ask about personal information held about you or request access, correction, deletion, restriction or objection where applicable. Email info@dynamicsolvents.co.za; we may need to verify your identity before acting on a request.'];
+ return `${NAV('')}<section class="pad"><div class="hblue" style="min-height:0;padding:${M?'24px 22px':'36px 52px 40px'}"><span class="rings"></span><div class="crumb"><a href="#">Home</a> / Legal / Privacy policy</div><div style="margin-top:${M?28:44}px;position:relative"><div class="eyebrow">Legal &amp; governance — draft</div><h1 style="font-size:${M?40:60}px">Privacy <em>policy</em></h1><p class="lede" style="margin-bottom:0">How personal information submitted through this website is handled.</p></div></div></section>
+ <section class="pad g" style="display:grid;grid-template-columns:260px 1fr;gap:12px;align-items:start">
+  <aside class="card hide-m" style="position:sticky;top:12px;padding:26px"><div class="eyebrow" style="color:#165FA6">On this page</div><nav class="toc" style="margin-top:12px">${H.map((h,k)=>`<a class="${k===0?'on':''}" href="#">${h}</a>`).join('')}</nav><div style="border-top:1px solid #DCE6F0;margin-top:18px;padding-top:16px;font-size:14px;display:grid;gap:8px"><b>Other policies</b><a href="#">Terms</a><a href="#">POPIA notice</a><a href="#">Cookie policy</a><a href="#">PAIA manual</a><a href="#">Accessibility</a></div></aside>
+  <article class="card legal" style="padding:${M?'24px 20px':'40px 56px 48px'}"><div style="background:#FEF6E7;color:#7A4F00;border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.5;display:flex;gap:12px"><b style="flex:none">Draft</b><span>Draft for company and legal review. Information Officer registration, retention periods, approved operators, the PAIA manual and final legal wording remain approval gates.</span></div>
+  ${H.map((h,k)=>`<h2>${h}</h2><p>${B[k]}</p>`).join('')}</article>
+ </section>
+ <div class="pad">${FOOT}</div>`},
+};
+document.getElementById('root').innerHTML=R[S]();
+</script></body></html>
