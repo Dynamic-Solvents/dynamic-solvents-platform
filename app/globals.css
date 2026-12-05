@@ -619,17 +619,6 @@ h1,h2,h3{font-family:"Archivo",Arial,sans-serif}
 }
 
 /* Sign-in, password reset and MFA forms: one stacked card, 48px controls, readable on any width. */
-.portal-login-form{width:100%;max-width:440px;margin:28px auto 0;display:grid;gap:18px;text-align:left}
-.portal-login-form form,form.portal-login-form{display:grid;gap:14px;min-width:0;background:var(--ds-white,#fff);border:1px solid var(--ds-line);border-radius:var(--ds-radius-panel,20px);padding:clamp(18px,5vw,32px)}
-.portal-login-form h2{font:700 1.15rem/1.2 var(--ds-font-display);margin:0;color:var(--ds-ink)}
-.portal-login-form p{margin:0;color:var(--ds-ink);font-size:.95rem;max-width:none}
-.portal-login-form label{display:grid;gap:6px;font-size:.95rem;font-weight:600;color:var(--ds-ink)}
-.portal-login-form :is(input:not([type=hidden])){display:block;width:100%;min-width:0;min-height:48px;padding:10px 14px;font:inherit;font-size:1rem;font-weight:400;color:var(--ds-ink);background:var(--ds-white,#fff);border:1px solid var(--ds-interactive-border);border-radius:var(--ds-radius-control)}
-.portal-login-form .button{width:100%;min-height:48px;display:inline-flex;align-items:center;justify-content:center;margin:4px 0 0}
-.portal-login-form [role=alert]{background:var(--ds-critical-bg);color:var(--ds-critical-text);border-radius:var(--ds-radius-control);padding:10px 12px}
-.portal-login-form [role=status]{background:var(--ds-ready-bg,#eef4fb);border-radius:var(--ds-radius-control);padding:10px 12px}
-.portal-login-form img{justify-self:center;max-width:100%;height:auto}
-.portal-login-form code{overflow-wrap:anywhere}
 @media(max-width:420px){.footer-main{grid-template-columns:1fr}.footer-brand{grid-column:auto}}
 /* Phone and email links are primary actions on small screens: give them a 44px tap area. */
 .contact-methods small a{display:inline-flex;align-items:center;min-height:44px}

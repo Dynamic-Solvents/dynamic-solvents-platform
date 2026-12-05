@@ -5,14 +5,16 @@ import test from "node:test";
 const root = new URL("../", import.meta.url);
 
 test("login uses password auth and does not expose public registration", async () => {
-  const [page, form, actions] = await Promise.all([
+  const [page, form, fields, actions] = await Promise.all([
     readFile(new URL("app/login/page.tsx", root), "utf8"),
-    readFile(new URL("app/staff-login/LoginForm.tsx", root), "utf8"),
+    readFile(new URL("app/login/SignInForm.tsx", root), "utf8"),
+    readFile(new URL("app/login/fields.tsx", root), "utf8"),
     readFile(new URL("app/staff-login/actions.ts", root), "utf8"),
   ]);
 
   assert.match(form, /type=["']email["']/i);
-  assert.match(form, /type=["']password["']/i);
+  assert.match(form, /<PasswordField/);
+  assert.match(fields, /type=\{shown \? "text" : "password"\}/);
   assert.match(actions, /signInWithPassword/);
   assert.match(actions, /resetPasswordForEmail/);
   assert.match(actions, /updateUser\(\{ password \}\)/);
