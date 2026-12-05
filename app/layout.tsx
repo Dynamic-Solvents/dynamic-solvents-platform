@@ -8,6 +8,7 @@ import "@fontsource/inter-tight/700.css";
 import "./globals.css";
 import "@fontsource/archivo/latin-600-italic.css";
 import "./ds/tokens.css";
+import "./inner-pages.css";
 
 const description = "Containerised, bulk, reefer, bonded and regulated cargo logistics across South Africa and Southern Africa.";
 

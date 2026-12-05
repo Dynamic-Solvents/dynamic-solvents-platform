@@ -11,12 +11,32 @@ const normalize=(text: string)=>decode(text).replace(/\s+/g," ").trim();
 const stripFragment=(html: string)=>normalize(html.replace(/<!--[\s\S]*?-->/g,"").replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi,"").replace(/<br\b[^>]*>/gi," ").replace(/<(?:[^>'"]|"[^"]*"|'[^']*')*>/g,""));
 const extract=(html: string,tag: string)=>html.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`,"i"))?.[1]??"";
 const attribute=(tag: string,name: string)=>decode(tag.match(new RegExp(`\\s${name}="([^"]*)"`,"i"))?.[1]??"");
-function copyOf(source: string) {
-  const html=source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,"");
+// Board D (approved on PR #62) adds navigation labels only: the hero breadcrumb and the
+// "On this page" / contents menus. They are marked data-copy-exception and removed here, so
+// every other sentence, link and field is still checked against the original baseline.
+const exceptionPattern=/<(nav|aside)\b[^>]*\bdata-copy-exception="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/gi;
+function copyExceptions(source: string) {
+  return [...source.matchAll(exceptionPattern)].map(([,,kind,inner])=>({kind,text:stripFragment(inner),links:[...inner.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/gi)].map(([,a])=>attribute(a,"href"))}));
+}
+// Industries option B (owner-approved on PR #62) shows the shared review sentence once, in the
+// closing strip, instead of under each of the five cards. Rebuilding the old placement from the
+// new page lets the original baseline still prove that nothing else on the page changed.
+const industriesSentence="Transport requirements are reviewed with your team before cargo, equipment and routing are confirmed.";
+const industryCards=["01Importers","02Exporters","03Port & depot movements","04Customer deliveries","05Procurement teams"];
+// The extracted text joins adjacent elements without spaces, e.g. "01Importers".
+function industriesBeforeOptionB(main: string) {
+  assert.equal(main.split(industriesSentence).length-1,1,"/industries shows the shared sentence exactly once");
+  assert.ok(main.includes(`05Procurement teams${industriesSentence}Discuss your requirements`),"/industries sentence sits in the closing strip, below the five cards");
+  let legacy=main.replace(`${industriesSentence}Discuss your requirements`,"Discuss your requirements");
+  for (const card of industryCards) { assert.ok(legacy.includes(card),card); legacy=legacy.replace(card,`${card}${industriesSentence}`); }
+  return legacy;
+}
+function copyOf(source: string, path = "") {
+  const html=source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,"").replace(exceptionPattern,"");
   const regions=["header","main","footer"].map(tag=>extract(html,tag));
   return {
     title: normalize(extract(html,"title")),
-    text:regions.map(stripFragment),
+    text:regions.map(stripFragment).map((text,index)=>path==="/industries"&&index===1?industriesBeforeOptionB(text):text),
     links:regions.flatMap(region=>[...region.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/gi)].map(([,a,b])=>[attribute(a,"href"),stripFragment(b)])),
     fields:[...regions[1].matchAll(/<(?:input|select|textarea)\b[^>]*>/gi)].map(([tag])=>["name","type","placeholder","autocomplete","minlength","maxlength","accept"].map(a=>attribute(tag,a)).concat(/\srequired[\s=>]/i.test(tag)?"required":"optional")),
   };
@@ -86,13 +106,24 @@ test("all public routes render with unchanged copy, navigation, links and field 
       }), { ASSETS: assets }, context);
       assert.equal(result.status, 200, path);
       const html = await result.text();
-      const actual = copyOf(html);
+      const actual = copyOf(html, path);
+      const exceptions = copyExceptions(html);
+      // Only the approved label kinds may be excluded, and only on Board D's inner pages.
+      for (const exception of exceptions) assert.ok(["breadcrumb", "on-this-page"].includes(exception.kind), `${path} unexpected copy exception ${exception.kind}`);
+      if (path !== "/" && path !== "/request-a-quote" && !path.startsWith("/careers/")) {
+        const crumb = exceptions.find(exception => exception.kind === "breadcrumb");
+        assert.ok(crumb && crumb.text.startsWith("Home") && crumb.links[0] === "/", `${path} breadcrumb starts at Home`);
+      } else assert.equal(exceptions.length, 0, `${path} has no Board D labels`);
+      for (const toc of exceptions.filter(exception => exception.kind === "on-this-page")) {
+        assert.ok(toc.text.startsWith("On this page"), `${path} contents label`);
+        for (const href of toc.links) assert.ok(href.startsWith("#") ? html.includes(`id="${href.slice(1)}"`) : href.startsWith("/legal/"), `${path} contents link ${href} has a target`);
+      }
       assert.match(html, /class="tideline"/, path);
       assert.ok(actual.text.every(Boolean), `${path} landmarks`);
       assert.equal(fingerprint(actual), expected, `${path} copy, navigation or form contracts changed`);
       // Line breaks in this heading are hidden by CSS, so the words need real spaces for screen readers.
       if (path === "/") assert.match(html, /Logistics <span>with<\/span> care/, "home heading words need real separators");
-      assert.equal((html.match(/<img[^>]*fetchpriority="high"/gi) ?? []).length, /<picture\b/.test(html) && path !== "/contact" && path !== "/request-a-quote" ? 1 : 0, `${path} hero priority`);
+      assert.equal((html.match(/<img[^>]*fetchpriority="high"/gi) ?? []).length, /<picture\b/.test(html) && path !== "/request-a-quote" ? 1 : 0, `${path} hero priority`);
     }
   } finally {
     restore();
