@@ -261,6 +261,64 @@ test("WP-3 freezes shipment writes, preserves readiness and audit, and guards le
       where n.nspname='public' and proname in ('issue_movement_access','redeem_movement_access')`)).rows, [
       { old_trigger_removed: true, live_commands: 2 },
     ]);
+    const dropShipments = await readFile(new URL("20261205230000_drop_shipments.sql", folder), "utf8");
+    const legacy = ["shipments", "work_orders", "equipment", "milestones", "shipment_client_access", "client_shipment_summaries", "driver_assignments"];
+    const present = () => db.query("select name, to_regclass('public.'||name) is not null as exists from unnest($1::text[]) name", [legacy]);
+    await assert.rejects(db.exec(dropShipments), /WP-3C refused: shipments is not empty/);
+    await db.exec("rollback");
+    assert.ok((await present()).rows.every((row) => row.exists));
+    assert.equal((await db.query("select count(*)::int n from public.shipments")).rows[0].n, 5);
+
+    // The local test operator archives synthetic legacy data after the refusal.
+    // Production application code and the drop migration never delete rows.
+    await db.exec(`
+      delete from public.driver_assignments;
+      delete from public.shipment_client_access;
+      update public.operational_tasks set shipment_id=null;
+      update public.alerts set shipment_id=null;
+      update public.deadline_clocks set shipment_id=null;
+      update public.operations_jobs set shipment_id=null;
+      delete from public.shipments;
+      set role authenticated;
+      select set_config('request.jwt.claim.sub',admin_user::text,false),
+        set_config('request.jwt.claims','{"aal":"aal2"}',false) from info;
+      select public.command_client_publication(admin,'share',
+        jsonb_build_object('jobId',job,'documentId',doc,'displayName','Synthetic clearance'))
+      from f cross join info where job_no='canonical-ready';
+      reset role;
+    `);
+    const publication = async (actor: string) => {
+      await db.exec("set role authenticated");
+      try {
+        await db.exec(`select set_config('request.jwt.claim.sub',${actor}::text,false) from info`);
+        return (await db.query("select * from public.client_document_share_projection order by job_id")).rows;
+      } finally {
+        await db.exec("reset role");
+      }
+    };
+    const a = await publication("client1");
+    assert.equal(a.length, 1);
+    assert.deepEqual(await publication("client2"), []);
+    await db.exec(dropShipments);
+    assert.ok((await present()).rows.every((row) => !row.exists));
+    assert.deepEqual(await publication("client1"), a);
+    assert.deepEqual(await publication("client2"), []);
+    const retired = String.raw`\m(shipments|work_orders|equipment|milestones|shipment_client_access|client_shipment_summaries|driver_assignments|mark_shipment_ready|wp3a_[a-z_]+)\M`;
+    assert.deepEqual((await db.query(`
+      select p.proname as name from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+      where n.nspname in ('public','private') and p.prokind='f' and pg_get_functiondef(p.oid) ~* $1
+      union all select viewname from pg_views where definition ~* $1
+      union all select policyname from pg_policies where concat_ws(' ',qual,with_check) ~* $1
+    `, [retired])).rows, []);
+    await db.exec(`
+      insert into public.operations_readiness_facts(organization_id,movement_id,code,review_note,verified_by)
+      select org,movement,'cargo_checked','Synthetic approval after removal',admin from f cross join info where job_no='missing-fact';
+      set role service_role;
+      select public.command_operations_movement(admin,movement,1,1,'mark_ready')
+      from f cross join info where job_no='missing-fact';
+      reset role;
+    `);
+    assert.equal((await db.query("select count(*)::int n from public.audit_events where event_type='operations_movement.mark_ready'")).rows[0].n, 3);
   } finally {
     await db.close();
   }
