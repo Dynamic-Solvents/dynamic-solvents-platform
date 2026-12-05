@@ -1,0 +1,45 @@
+.wp8-frame { min-height: 100vh; padding: clamp(.75rem, 2vw, 1.5rem); background: #eaf1f8; color: #0b2a4a; }
+.wp8-frame > * { max-width: 1440px; margin-inline: auto; }
+.wp8-nav, .wp8-nav nav, .wp8-row, .wp8-rows li { display: flex; flex-wrap: wrap; gap: .65rem 1rem; align-items: center; justify-content: space-between; }
+.wp8-nav { padding: .75rem 1.125rem; background: white; border-radius: 22px; }
+.wp8-nav strong, .wp8-frame small { display: block; }
+.wp8-nav a, .wp8-link { display: inline-flex; min-height: 44px; align-items: center; padding-inline: .5rem; font-weight: 700; }
+.wp8-nav a { padding-inline: 1rem; border-radius: 999px; text-decoration: none; }
+.wp8-nav a[aria-current] { background: #56aeff; color: #0b2a4a; }
+.wp8-link { text-decoration: underline; text-underline-offset: .15em; }
+.wp8-main, .wp8-stack, .wp8-form, .wp8-cards { display: grid; gap: 1rem; }
+.wp8-main { margin-top: 1rem; }
+.wp8-main h1, .wp8-main h2, .wp8-main h3, .wp8-main p { margin: 0 0 .65rem; }
+.wp8-main h1 { font-size: clamp(1.65rem, 3vw, 2.7rem); }
+.wp8-main h2 { font-size: clamp(1.3rem, 2vw, 1.8rem); }
+.wp8-main .ds-nav-strip h2 { color: white; }
+.wp8-split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr); gap: 1rem; align-items: start; }
+.wp8-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wp8-card { min-width: 0; }
+.wp8-frame small, .wp8-frame strong, .wp8-frame p { overflow-wrap: anywhere; }
+.wp8-row h1, .wp8-row h3, .wp8-frame .wp8-eta { margin: 0; }
+.wp8-eta { padding: .6rem .85rem; background: #eef4fb; color: #1f5f8b; border-radius: 12px; }
+.wp8-eta[data-confirmed="true"] { background: #eaf7f0; color: #1e6b47; }
+.wp8-progress, .wp8-rows, .wp8-timeline { padding: 0; margin: .65rem 0; list-style: none; }
+.wp8-progress { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .25rem; font-size: .73rem; text-align: center; color: #0b2a4a; background: #f4f8fb; border-radius: 12px; padding: .5rem .2rem; }
+.wp8-progress span { display: block; width: 1.6rem; line-height: 1.6rem; border-radius: 50%; background: white; border: 1px solid #8aa4ba; margin: 0 auto .25rem; }
+.wp8-progress [data-reached="true"] span { border-color: #1f5f8b; background: #56aeff; }
+.wp8-progress [aria-current] { font-weight: 800; }
+.wp8-rows li { padding: .55rem 0; border-top: 1px solid #d6e3ee; }
+.wp8-timeline li { position: relative; border-left: 2px solid #56aeff; padding: 0 .8rem .9rem; }
+.wp8-fields { display: grid; gap: .75rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.wp8-form label:not(.wp8-choice) { display: grid; gap: .3rem; min-width: 0; font-weight: 700; }
+.wp8-form input:not([type=radio]), .wp8-form select, .wp8-form textarea { box-sizing: border-box; width: 100%; min-height: 44px; border-radius: 12px; border: 1px solid #687f95; font: inherit; color: #0b2a4a; background: white; padding: .55rem .7rem; }
+.wp8-form fieldset { border: 0; padding: 0; margin: 0; }
+.wp8-choice { display: flex; align-items: center; gap: .75rem; padding: .65rem; border: 1px solid #687f95; border-radius: 12px; margin-block: .5rem; min-height: 44px; }
+.wp8-choice:has(:checked) { background: #eef4fb; border-color: #1f5f8b; }
+.wp8-frame :is(a,button,input,textarea,select):focus-visible { outline: 2px solid #0b2a4a; outline-offset: 2px; box-shadow: 0 0 0 4px white; }
+.wp8-frame [data-variant="navy"] .wp8-link { color: #eaf1f8; }
+.wp8-visually-hidden, .wp8-skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.wp8-skip:focus { position: absolute; z-index: 1; background: white; padding: .7rem; }
+@media (max-width: 920px) { .wp8-cards { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .wp8-split, .wp8-fields { grid-template-columns: 1fr; } .wp8-nav nav { order: 3; flex-basis: 100%; justify-content: flex-start; } }
+.wp8-frame { font-family: var(--ds-font-body); }
+.wp8-main h1 { font-family: var(--ds-font-display); }
+.wp8-form summary { min-height: 44px; padding-block: .65rem; cursor: pointer; }
+.wp8-form summary:focus-visible { outline: 2px solid var(--ds-navy); outline-offset: 2px; }

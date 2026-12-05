@@ -1,40 +1,37 @@
 import { NextResponse } from "next/server";
-import { createSupabaseAdminClient } from "../../../lib/supabase/admin";
-import { getClientScope } from "../../../lib/operations/client-portal";
-import { projectClientJob } from "../../../lib/operations/client-projection";
+import { portalContext, requests, shipments, submitRequest } from "../../../lib/client/data";
+import { parseRequest } from "../../../lib/client/request";
 
 export async function GET() {
-  const scope = await getClientScope();
-  if (!scope) return NextResponse.json({ error: "Client access is required." }, { status: 403 });
-  const admin = createSupabaseAdminClient();
-  const [requests, jobs] = await Promise.all([
-    admin.from("client_requests").select("id,reference,details,status,job_id,created_at")
-      .eq("operator_organization_id", scope.operatorId).eq("client_organization_id", scope.clientId)
-      .order("created_at", { ascending: false }).limit(100),
-    admin.from("operations_jobs").select("id,job_number,customer_reference,service_type,direction,status,created_at")
-      .eq("organization_id", scope.operatorId).eq("client_organization_id", scope.clientId)
-      .neq("status", "draft").order("created_at", { ascending: false }).limit(100),
-  ]);
-  if (requests.error || jobs.error) return NextResponse.json({ error: "Client data is temporarily unavailable." }, { status: 503 });
-  return NextResponse.json({ requests: requests.data ?? [], jobs: (jobs.data ?? []).map(projectClientJob) },
-    { headers: { "Cache-Control": "private, no-store" } });
+  const context = await portalContext();
+  if (!context) return NextResponse.json({ error: "Client access is required." }, { status: 403 });
+  const [requestRows, jobs] = await Promise.all([requests(context), shipments(context).order("created_at", { ascending: false }).limit(100)]);
+  if (requestRows.error || jobs.error) return NextResponse.json({ error: "Client data is temporarily unavailable." }, { status: 503 });
+  return NextResponse.json({ requests: requestRows.data, jobs: jobs.data?.map((job) => ({ id: job.id, reference: job.reference, customerReference: job.customer_reference,
+    service: job.service, direction: job.direction, status: job.status, createdAt: job.created_at })) }, { headers: { "Cache-Control": "private, no-store" } });
 }
 
 export async function POST(request: Request) {
-  const origin = request.headers.get("origin");
-  if (origin !== new URL(request.url).origin || Number(request.headers.get("content-length") ?? 0) > 4096)
+  if (request.headers.get("origin") !== new URL(request.url).origin)
     return NextResponse.json({ error: "Invalid request." }, { status: 403 });
-  const scope = await getClientScope();
-  if (!scope) return NextResponse.json({ error: "Client access is required." }, { status: 403 });
-  const body = await request.json().catch(() => null) as Record<string, unknown> | null;
-  const reference = typeof body?.reference === "string" ? body.reference.trim() : "";
-  const details = typeof body?.details === "string" ? body.details.trim() : "";
-  if (reference.length < 1 || reference.length > 120 || details.length < 10 || details.length > 2000)
-    return NextResponse.json({ error: "Enter a reference and details (10–2000 characters)." }, { status: 400 });
-  const admin = createSupabaseAdminClient();
-  const { data, error } = await admin.from("client_requests").insert({ operator_organization_id: scope.operatorId,
-    client_organization_id: scope.clientId, submitted_by: scope.userId, reference, details })
-    .select("id,reference,status,created_at").single();
-  if (error) return NextResponse.json({ error: "Request could not be submitted." }, { status: 503 });
-  return NextResponse.json({ request: data }, { status: 201 });
+  const context = await portalContext();
+  if (!context || context.scope.role !== "client_admin") return NextResponse.json({ error: "Client admin access is required." }, { status: 403 });
+  // Bound the actual byte stream, not a caller-supplied Content-Length.
+  const reader = request.body?.getReader();
+  let input = ""; let size = 0;
+  const decoder = new TextDecoder();
+  if (reader) for (;;) {
+    const chunk = await reader.read();
+    if (chunk.done) { input += decoder.decode(); break; }
+    size += chunk.value.byteLength;
+    if (size > 8192) { await reader.cancel(); return NextResponse.json({ error: "Request too large." }, { status: 413 }); }
+    input += decoder.decode(chunk.value, { stream: true });
+  }
+  let body: Record<string, unknown>;
+  try { body = JSON.parse(input); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
+  const parsed = parseRequest((key) => body?.[key]);
+  if (!parsed) return NextResponse.json({ error: "Complete the structured request fields." }, { status: 400 });
+  const result = await submitRequest(context, parsed);
+  if (result.error) return NextResponse.json({ error: "Request could not be submitted." }, { status: 422 });
+  return NextResponse.json({ request: result.data }, { status: 201, headers: { "Cache-Control": "private, no-store" } });
 }

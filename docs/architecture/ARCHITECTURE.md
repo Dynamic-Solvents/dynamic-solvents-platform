@@ -66,13 +66,13 @@ Design boards are on the canvas (https://claude.ai/artifact/PXV2JRfMeKBVc1FUHyn5
 | `/operations/clients` | (PortalPeople pattern) | client_organizations, client_invitations; `command_client_publication` | admin, ops_controller |
 | `/operations/careers`, `/sources`, `/notifications`, `/fleet` | existing panels, restyled | as today | as today |
 
-### Client portal `/client/*`
+### Client portal `/portal/*`
 | Route | Board | Data |
 |---|---|---|
-| `/client` | ClientHome | client-safe job projection, client_requests, client_job_updates |
-| `/client/request` | ClientRequest | `client_requests` (**AR-08:** add structured fields matching the quote form instead of free text only) |
-| `/client/jobs/[id]` | ClientShipment | client_job_updates (ETA only when `eta_confirmed_by` is set), client_document_shares (not revoked) |
-| `/client/team` | ClientTeam | client_memberships, client_invitations (client_admin only) |
+| `/portal` | ClientHome | client-safe job projection, client_requests, client_job_updates |
+| `/portal/request` | ClientRequest | `client_requests` (**AR-08:** add structured fields matching the quote form instead of free text only) |
+| `/portal/shipments/[id]` | ClientShipment | client_job_updates (ETA only after a named staff member confirms it), client_document_shares (not revoked) |
+| `/portal/team` | ClientTeam | client_memberships, client_invitations (client_admin only) |
 
 ### Driver `/driver/[token]` (new page; the API already exists)
 | Route | Board | Data |
@@ -121,3 +121,7 @@ lib/domain/        generated enums/types from the DB + pure rules (deadlines, es
 9. **WP-8 Client portal** (AR-08 structured requests).
 
 Each package ships behind a flag, with its invariant tests, and is reviewed against its board before merge.
+
+**AR-08 implementation:** WP-8 adds typed client requests, a transactional audited submission, tenant-bound projections and named ETA confirmation. Staging and production acceptance remain separate.
+
+**Hosted release backlog:** Before applying WP-3C to production, prove the WP-3A freeze was applied and watch for zero legacy shipment writes after rollout. Reconcile actual migration history first, rehearse on isolated staging, and verify a recoverable backup. This observation does not gate development or CI; the migration must still refuse a nonempty legacy table.
