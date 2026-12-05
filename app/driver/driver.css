@@ -1,0 +1,14 @@
+.dw-root { max-width: 560px; min-height: 100dvh; margin-inline: auto; padding: 12px; display: grid; align-content: start; gap: 12px; }
+.dw-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--ds-white); border-radius: var(--ds-radius-panel); padding: 10px 12px; }
+.dw-top span,.dw-offline { color: var(--ds-high-text); background: var(--ds-high-bg); padding: 8px 10px; border-radius: var(--ds-radius-control); }
+.dw-top span[data-offline=false] { color: var(--ds-completed-text); background: var(--ds-completed-bg); }
+.dw-offline { margin: 0; }
+.dw-stops { display: grid; gap: 16px; padding-inline-start: 24px; }
+.dw-stops :is(strong,span,small),.dw-form label { display: block; }
+.dw-stops small { color: var(--ds-muted); text-transform: uppercase; }
+.dw-form { display: grid; gap: 12px; margin-top: 12px; }
+.dw-form :is(input,textarea,select) { display: block; min-height: var(--ds-target); width: 100%; padding: 8px; margin-top: 4px; font: inherit; font-size: 1rem;
+  border: 1px solid var(--ds-interactive-border); border-radius: var(--ds-radius-control); color: var(--ds-ink); background: var(--ds-white); }
+.dw-form :is(input,textarea,select):focus-visible { outline: 3px solid var(--ds-link); outline-offset: 2px; }
+.dw-form .ds-button { border-radius: var(--ds-radius-pill); }
+.dw-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
