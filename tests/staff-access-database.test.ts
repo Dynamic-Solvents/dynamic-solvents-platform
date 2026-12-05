@@ -74,8 +74,11 @@ insert into public.client_memberships(operator_organization_id,client_organizati
 select (select id from wp2_org where slug='wp2-operator'),c.id,a.uid,a.role::public.client_membership_role
   from wp2_actor a join wp2_org c on c.slug=case when a.role='client_admin' then 'wp2-client-a' else 'wp2-client-b' end
   where a.role like 'client_%';
-insert into public.enquiries(idempotency_key,payload_fingerprint,kind,name,email,subject,message)
-values(gen_random_uuid(),repeat('a',64),'contact','Synthetic A','synthetic@example.invalid','WP2 test enquiry','Synthetic body');
+insert into public.enquiries(idempotency_key,payload_fingerprint,kind,name,email,subject,message,
+  organization_id,owner_membership_id,backup_membership_id,stage)
+select gen_random_uuid(),repeat('a',64),'contact','Synthetic A','synthetic@example.invalid','WP2 test enquiry','Synthetic body',
+  o.id,a.mem,b.mem,'open' from wp2_org o cross join wp2_actor a cross join wp2_actor b
+where o.slug='wp2-operator' and a.role='staff' and b.role='ops_controller';
 insert into public.audit_events(organization_id,event_type,entity_type,entity_id)
 select o.id,'staff_access_granted','organization_membership',a.mem
   from wp2_actor a cross join wp2_org o where o.slug='wp2-operator' and a.role='admin';
@@ -365,7 +368,8 @@ test("WP-2 role mapping, fail-closed migration and role-based command/RLS checks
     await db.exec([body, legacyFixtures, shareMigration, shareMigration, legacyAssertions].join("\n"));
 
     for (const file of ["20261204193400_freeze_shipments.sql", "20261204203500_drop_legacy_driver_tokens.sql",
-      "20261205230000_drop_shipments.sql"]) {
+      "20261205230000_drop_shipments.sql","20261206000100_staff_read_views.sql",
+      "20261206000300_enquiry_ownership.sql","20261206000400_escalation_commands.sql"]) {
       await db.exec(await readFile(new URL(file, folder), "utf8"));
     }
     await db.exec(scenario);
