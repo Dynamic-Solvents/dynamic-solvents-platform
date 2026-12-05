@@ -79,6 +79,13 @@ test("dispatch checks every required fact, denies other roles, and commits refus
       await revoke(m,code,false);
     }
     await db.query("update public.operations_movements set status='planned' where id=$1",[mi]);
+    await db.exec("set role service_role");
+    try {
+      for(const role of ["director","staff","driver","client_admin","client_viewer"] as const){
+        await assert.rejects(db.query("select public.command_operations_movement($1,$2,1,1,'mark_ready')",
+          [actors[role].mem,mi]),/sign-off required|Staff access required/i);
+      }
+    } finally { await db.exec("reset role"); }
     assert.equal((await attempt(ops.mem,mi)).code,"sign_off_required");
     await db.query("update public.operations_movements set status='ready' where id=$1",[mi]);
     await db.query("update public.movement_access set revoked_at=now() where movement_id=$1",[mi]);

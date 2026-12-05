@@ -29,7 +29,7 @@ async function loadTask(token?:string):Promise<{task?:DriverTask;blocked?:boolea
   return {task:raw};
 }
 
-export function DriverWorkspace({initialTask,previewOffline=false}:{initialTask?:DriverTask;previewOffline?:boolean}={}){
+export function DriverWorkspace({initialTask,previewOffline=false}:{initialTask?:DriverTask;previewOffline?:boolean}){
   const [task,setTask]=useState<DriverTask|undefined>(initialTask);
   const [online,setOnline]=useState(!previewOffline);
   const [loading,setLoading]=useState(!initialTask);
