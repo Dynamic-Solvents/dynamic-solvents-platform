@@ -77,8 +77,8 @@ test("mobile navigation hydrates and the branded 404 returns home", async ({ pag
 
   const notFoundResponse = await page.goto("/this-page-does-not-exist", { waitUntil: "networkidle" });
   expect(notFoundResponse?.status()).toBe(404);
-  await expect(page.getByRole("heading", { level: 1, name: "The page you are looking for is not here." })).toBeVisible();
-  await expect(page.getByRole("img", { name: "Dynamic Solvents" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /This page is\s*off the route\./ })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Dynamic Solvents" }).first()).toBeVisible();
   await page.getByRole("link", { name: "Back to home" }).click();
   await expect(page).toHaveURL(new URL("/", baseURL).toString());
   await expect(page.getByRole("button", { name: "Toggle navigation" })).toBeVisible();
