@@ -7,6 +7,54 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 
 const folder = new URL("../supabase/migrations/", import.meta.url);
 const roleMigration = "20261204181900_d034_portal_roles.sql";
+const legacyFixtures = String.raw`
+alter table wp0a_fixture add column legacy_shipment uuid not null default gen_random_uuid(),
+  add column legacy_grant uuid not null default gen_random_uuid(),
+  add column legacy_a uuid not null default gen_random_uuid(),
+  add column legacy_b uuid not null default gen_random_uuid(),
+  add column job_c uuid not null default gen_random_uuid(),
+  add column job_d uuid not null default gen_random_uuid();
+insert into public.shipments(id,organization_id,direction,reference_number)
+select legacy_shipment,org,'import','WP0A-LEGACY' from wp0a_fixture;
+insert into public.shipment_client_access(id,operator_organization_id,shipment_id,client_organization_id,granted_by_membership_id)
+select legacy_grant,org,legacy_shipment,client_a,staff from wp0a_fixture;
+insert into public.operations_jobs(id,organization_id,job_number,client_name,service_type,direction,status,
+  cargo_summary,primary_owner_membership_id,backup_owner_membership_id,client_organization_id,shipment_id)
+select job_c,org,'WP0A-C','Legacy C','bulk','import','accepted','Synthetic cargo',staff,backup,client_a,legacy_shipment from wp0a_fixture union all
+select job_d,org,'WP0A-D','Legacy D','bulk','import','accepted','Synthetic cargo',staff,backup,client_a,legacy_shipment from wp0a_fixture;
+insert into public.operations_job_documents(organization_id,job_id,document_id,linked_by)
+select org,job_c,doc_a,staff from wp0a_fixture union all
+select org,job_c,doc_b,staff from wp0a_fixture union all select org,job_d,doc_b,staff from wp0a_fixture;
+insert into private.client_document_shares(id,operator_organization_id,shipment_client_access_id,client_organization_id,
+  source_document_id,display_name,granted_by_membership_id,granted_at,revoked_at)
+select legacy_a,org,legacy_grant,client_a,doc_a,'Revoked legacy A',staff,now()-interval '2 days',now()-interval '1 day'
+  from wp0a_fixture union all
+select legacy_b,org,legacy_grant,client_a,doc_b,'Ambiguous legacy B',staff,now()-interval '2 days',null
+  from wp0a_fixture;
+-- Force the backfill inside the rollback-only fixture transaction.
+comment on table private.wp0a_job_share_archive is null;
+`;
+
+const legacyAssertions = String.raw`
+do $$ begin
+  if not exists (select 1 from public.client_document_shares s
+    join private.client_document_share_metadata m using(job_id,document_id)
+    join private.client_document_shares old on old.id=m.id cross join wp0a_fixture f
+    where s.job_id=f.job_c and s.document_id=f.doc_a and m.id=f.legacy_a
+      and s.shared_by=f.staff and s.created_at=old.granted_at and s.revoked_at=old.revoked_at) then
+    raise exception 'Unambiguous revoked share was not migrated exactly';
+  end if;
+  if exists (select 1 from public.client_document_shares s cross join wp0a_fixture f
+    where s.job_id in(f.job_c,f.job_d) and s.document_id=f.doc_b) then
+    raise exception 'Ambiguous legacy share was published';
+  end if;
+  if not exists (select 1 from private.client_document_shares s cross join wp0a_fixture f where s.id=f.legacy_b) then
+    raise exception 'Ambiguous legacy share was lost';
+  end if;
+end $$;
+rollback;
+`;
+
 const actorFixtures = String.raw`
 create temp table wp2_actor(role text primary key, uid uuid default gen_random_uuid(), mem uuid default gen_random_uuid());
 create temp table wp2_org(slug text primary key, id uuid default gen_random_uuid());
@@ -46,19 +94,15 @@ insert into public.source_documents(organization_id,source,status,scan_status,id
 select o.id,'upload','verified','clean',o.slug,o.slug||'/synthetic-wp2.pdf','synthetic-wp2.pdf','application/pdf',1,repeat('f',64),now(),a.mem,now()
 from wp2_org o join wp2_actor a on a.role=case when o.slug='wp2-operator' then 'admin' else 'outsider' end
 where o.slug in ('wp2-operator','wp2-other');
-insert into public.shipments(organization_id,direction,reference_number,verified_source_document_id)
-select organization_id,'import','WP2 shipment',id from public.source_documents where original_filename='synthetic-wp2.pdf';
 insert into storage.objects(bucket_id,name)
 select storage_bucket,storage_path from public.source_documents where original_filename='synthetic-wp2.pdf';
-insert into public.deadline_clocks(organization_id,shipment_id,kind,expires_at,timezone)
-select organization_id,id,'terminal_storage',now()+interval '1 day','Africa/Johannesburg'
-from public.shipments where reference_number='WP2 shipment';
-insert into public.external_events(organization_id,shipment_id,source_system,source_channel,event_type,
+insert into public.external_events(organization_id,source_system,source_channel,event_type,
   temporal_classification,effective_at,source_timezone,raw_payload_sha256_hex,parser_version,field_confidence)
-select organization_id,id,'synthetic','manual_verification','synthetic WP2 arrival','actual',now(),
- 'Africa/Johannesburg',repeat('f',64),'wp2','{}'::jsonb from public.shipments where reference_number='WP2 shipment';
-insert into public.reconciliation_exceptions(organization_id,shipment_id,exception_type,severity)
-select organization_id,id,'WP2 exception','warning' from public.shipments where reference_number='WP2 shipment';
+select organization_id,'synthetic','manual_verification','synthetic WP2 arrival','actual',now(),
+ 'Africa/Johannesburg',repeat('f',64),'wp2','{}'::jsonb
+ from public.source_documents where original_filename='synthetic-wp2.pdf';
+insert into public.reconciliation_exceptions(organization_id,external_event_id,exception_type,severity)
+select organization_id,id,'WP2 exception','warning' from public.external_events where parser_version='wp2';
 
 insert into auth.users(id,email) values ('31000000-0000-4000-8000-000000000001','wp2-other-backup@example.invalid');
 insert into public.organization_memberships(id,organization_id,user_id,role,display_name)
@@ -68,6 +112,11 @@ insert into public.operations_jobs(organization_id,job_number,client_name,servic
   primary_owner_membership_id,backup_owner_membership_id)
 select o.id,'WP2-other job','Synthetic client','bulk','domestic','accepted','Synthetic cargo',a.mem,'31000000-0000-4000-8000-000000000002'
 from wp2_org o cross join wp2_actor a where o.slug='wp2-other' and a.role='outsider';
+insert into public.deadline_clocks(organization_id,job_id,kind,expires_at,timezone,source_document_id)
+select distinct on (d.organization_id) d.organization_id,j.id,'terminal_storage',now()+interval '1 day',
+  'Africa/Johannesburg',d.id
+from public.source_documents d join public.operations_jobs j on j.organization_id=d.organization_id and j.job_number like 'WP2-%'
+where d.original_filename='synthetic-wp2.pdf' order by d.organization_id,j.job_number;
 insert into public.operations_movements(organization_id,job_id,sequence_number)
 select organization_id,id,1 from public.operations_jobs where job_number like 'WP2-%';
 insert into public.operations_stops(organization_id,movement_id,sequence_number,stop_type,name,address_text)
@@ -80,7 +129,7 @@ select 'public.locations',id,organization_id=(select id from wp2_org where slug=
 union all select 'public.escalation_policies',id,organization_id=(select id from wp2_org where slug='wp2-operator'),false from public.escalation_policies where name='WP2 escalation'
 union all select 'public.source_documents',id,organization_id=(select id from wp2_org where slug='wp2-operator'),false from public.source_documents where original_filename='synthetic-wp2.pdf'
 union all select 'public.deadline_clocks',d.id,d.organization_id=(select id from wp2_org where slug='wp2-operator'),false
-  from public.deadline_clocks d join public.shipments sh on sh.id=d.shipment_id where sh.reference_number='WP2 shipment'
+  from public.deadline_clocks d join public.operations_jobs j on j.id=d.job_id where j.job_number like 'WP2-%'
 union all select 'public.external_events',id,organization_id=(select id from wp2_org where slug='wp2-operator'),false from public.external_events where parser_version='wp2'
 union all select 'public.reconciliation_exceptions',id,organization_id=(select id from wp2_org where slug='wp2-operator'),false from public.reconciliation_exceptions where exception_type='WP2 exception'
 union all select 'public.operations_movements',m.id,m.organization_id=(select id from wp2_org where slug='wp2-operator'),false
@@ -307,11 +356,19 @@ test("WP-2 role mapping, fail-closed migration and role-based command/RLS checks
     ]);
     const invites = await db.query<{ role: string }>("select requested_role::text role from staff_invitations order by canonical_email");
     assert.deepEqual(invites.rows.map(row => row.role), ["admin","staff"]);
-    await db.exec(scenario);
-
     // Exercise the same share/relink assertions that the CLI reset runs.
     const shares = await readFile(new URL("./client-document-shares.test.ts", import.meta.url), "utf8");
     const body = shares.split("const scenario = String.raw`")[1].split("`;")[0];
+    const shareMigration = await readFile(new URL("20261204135746_consolidate_client_document_shares.sql", folder), "utf8");
+
+    // Exercise WP-0A’s migration replay before dropping the source tables.
+    await db.exec([body, legacyFixtures, shareMigration, shareMigration, legacyAssertions].join("\n"));
+
+    for (const file of ["20261204193400_freeze_shipments.sql", "20261204203500_drop_legacy_driver_tokens.sql",
+      "20261205230000_drop_shipments.sql"]) {
+      await db.exec(await readFile(new URL(file, folder), "utf8"));
+    }
+    await db.exec(scenario);
     await db.exec(body + "\nrollback;");
   } finally { await db.close(); }
 });
