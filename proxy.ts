@@ -5,4 +5,4 @@ export async function proxy(request: NextRequest) {
   return updateSession(request);
 }
 
-export const config = { matcher: ["/operations/:path*", "/api/staff/:path*", "/api/operations/:path*", "/client/:path*", "/api/client/:path*"] };
+export const config = { matcher: ["/operations/:path*", "/api/staff/:path*", "/api/operations/:path*", "/client/:path*", "/api/client/:path*", "/portal/:path*"] };

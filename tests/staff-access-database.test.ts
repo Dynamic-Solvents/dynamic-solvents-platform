@@ -164,13 +164,24 @@ begin
       end if;
     else
       select id into own_client from wp2_org where slug=(case when a.role='client_admin' then 'wp2-client-a' else 'wp2-client-b' end);
-      select count(*) into visible_count from public.client_memberships where user_id in (select uid from wp2_actor);
-      if visible_count <> 1 or not exists(select 1 from public.client_memberships where user_id=a.uid and client_organization_id=own_client) then
-        raise exception '% client membership isolation failed',a.role;
-      end if;
-      if exists (select 1 from public.client_organizations c where c.id in (select id from wp2_org where slug like 'wp2-client-%') and c.id<>own_client)
-         or not exists(select 1 from public.client_organizations where id=own_client) then
-        raise exception '% client organisation isolation failed',a.role;
+      if to_regclass('public.wp8_client_identity') IS NOT NULL then
+        if has_table_privilege(current_user,'public.client_memberships','SELECT')
+          or has_table_privilege(current_user,'public.client_organizations','SELECT') then
+          raise exception '% client base table grant remains',a.role;
+        end if;
+        select count(*) into visible_count from public.wp8_client_identity where client_organization_id=own_client;
+        if visible_count <> 1 or exists(select 1 from public.wp8_client_identity where client_organization_id<>own_client) then
+          raise exception '% client identity projection leaked or was unavailable',a.role;
+        end if;
+      else
+        select count(*) into visible_count from public.client_memberships where user_id in (select uid from wp2_actor);
+        if visible_count <> 1 or not exists(select 1 from public.client_memberships where user_id=a.uid and client_organization_id=own_client) then
+          raise exception '% client membership isolation failed',a.role;
+        end if;
+        if exists (select 1 from public.client_organizations c where c.id in (select id from wp2_org where slug like 'wp2-client-%') and c.id<>own_client)
+           or not exists(select 1 from public.client_organizations where id=own_client) then
+          raise exception '% client organisation isolation failed',a.role;
+        end if;
       end if;
       if exists(select 1 from public.organization_memberships where id in (select mem from wp2_actor)) then
         raise exception '% read internal memberships',a.role;
