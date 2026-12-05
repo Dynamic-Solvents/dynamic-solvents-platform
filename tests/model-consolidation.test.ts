@@ -263,11 +263,11 @@ test("WP-3 freezes shipment writes, preserves readiness and audit, and guards le
     ]);
     const dropShipments = await readFile(new URL("20261205230000_drop_shipments.sql", folder), "utf8");
     const legacy = ["shipments", "work_orders", "equipment", "milestones", "shipment_client_access", "client_shipment_summaries", "driver_assignments"];
-    const present = () => db.query("select name, to_regclass('public.'||name) is not null as exists from unnest($1::text[]) name", [legacy]);
+    const present = () => db.query<{ name: string; exists: boolean }>("select name, to_regclass('public.'||name) is not null as exists from unnest($1::text[]) name", [legacy]);
     await assert.rejects(db.exec(dropShipments), /WP-3C refused: shipments is not empty/);
     await db.exec("rollback");
     assert.ok((await present()).rows.every((row) => row.exists));
-    assert.equal((await db.query("select count(*)::int n from public.shipments")).rows[0].n, 5);
+    assert.equal((await db.query<{ n: number }>("select count(*)::int n from public.shipments")).rows[0].n, 5);
 
     // The local test operator archives synthetic legacy data after the refusal.
     // Production application code and the drop migration never delete rows.
@@ -318,7 +318,7 @@ test("WP-3 freezes shipment writes, preserves readiness and audit, and guards le
       from f cross join info where job_no='missing-fact';
       reset role;
     `);
-    assert.equal((await db.query("select count(*)::int n from public.audit_events where event_type='operations_movement.mark_ready'")).rows[0].n, 3);
+    assert.equal((await db.query<{ n: number }>("select count(*)::int n from public.audit_events where event_type='operations_movement.mark_ready'")).rows[0].n, 3);
   } finally {
     await db.close();
   }
