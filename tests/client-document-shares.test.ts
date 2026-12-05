@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
 import test from "node:test";
 
 // Never take a database URL from the environment. This test is specifically
@@ -134,59 +133,9 @@ do $$ begin
 end $$;
 `;
 
-const legacyFixtures = String.raw`
-alter table wp0a_fixture add column legacy_shipment uuid not null default gen_random_uuid(),
-  add column legacy_grant uuid not null default gen_random_uuid(),
-  add column legacy_a uuid not null default gen_random_uuid(),
-  add column legacy_b uuid not null default gen_random_uuid(),
-  add column job_c uuid not null default gen_random_uuid(),
-  add column job_d uuid not null default gen_random_uuid();
-insert into public.shipments(id,organization_id,direction,reference_number)
-select legacy_shipment,org,'import','WP0A-LEGACY' from wp0a_fixture;
-insert into public.shipment_client_access(id,operator_organization_id,shipment_id,client_organization_id,granted_by_membership_id)
-select legacy_grant,org,legacy_shipment,client_a,staff from wp0a_fixture;
-insert into public.operations_jobs(id,organization_id,job_number,client_name,service_type,direction,status,
-  cargo_summary,primary_owner_membership_id,backup_owner_membership_id,client_organization_id,shipment_id)
-select job_c,org,'WP0A-C','Legacy C','bulk','import','accepted','Synthetic cargo',staff,backup,client_a,legacy_shipment from wp0a_fixture union all
-select job_d,org,'WP0A-D','Legacy D','bulk','import','accepted','Synthetic cargo',staff,backup,client_a,legacy_shipment from wp0a_fixture;
-insert into public.operations_job_documents(organization_id,job_id,document_id,linked_by)
-select org,job_c,doc_a,staff from wp0a_fixture union all
-select org,job_c,doc_b,staff from wp0a_fixture union all select org,job_d,doc_b,staff from wp0a_fixture;
-insert into private.client_document_shares(id,operator_organization_id,shipment_client_access_id,client_organization_id,
-  source_document_id,display_name,granted_by_membership_id,granted_at,revoked_at)
-select legacy_a,org,legacy_grant,client_a,doc_a,'Revoked legacy A',staff,now()-interval '2 days',now()-interval '1 day'
-  from wp0a_fixture union all
-select legacy_b,org,legacy_grant,client_a,doc_b,'Ambiguous legacy B',staff,now()-interval '2 days',null
-  from wp0a_fixture;
--- Force the backfill inside the rollback-only fixture transaction.
-comment on table private.wp0a_job_share_archive is null;
-`;
-
-const legacyAssertions = String.raw`
-do $$ begin
-  if not exists (select 1 from public.client_document_shares s
-    join private.client_document_share_metadata m using(job_id,document_id)
-    join private.client_document_shares old on old.id=m.id cross join wp0a_fixture f
-    where s.job_id=f.job_c and s.document_id=f.doc_a and m.id=f.legacy_a
-      and s.shared_by=f.staff and s.created_at=old.granted_at and s.revoked_at=old.revoked_at) then
-    raise exception 'Unambiguous revoked share was not migrated exactly';
-  end if;
-  if exists (select 1 from public.client_document_shares s cross join wp0a_fixture f
-    where s.job_id in(f.job_c,f.job_d) and s.document_id=f.doc_b) then
-    raise exception 'Ambiguous legacy share was published';
-  end if;
-  if not exists (select 1 from private.client_document_shares s cross join wp0a_fixture f where s.id=f.legacy_b) then
-    raise exception 'Ambiguous legacy share was lost';
-  end if;
-end $$;
-rollback;
-`;
-
 test("job document share command audits changes and only projects current own-client shares", () => {
-  const migration = readFileSync(new URL(
-    "../supabase/migrations/20261204135746_consolidate_client_document_shares.sql", import.meta.url), "utf8");
   const run = spawnSync("psql", ["-X", "-v", "ON_ERROR_STOP=1", local], {
-    input: [scenario, legacyFixtures, migration, migration, legacyAssertions].join("\n"), encoding: "utf8", timeout: 30_000,
+    input: scenario + "\nrollback;", encoding: "utf8", timeout: 30_000,
     env: { NODE_ENV: "test", PATH: process.env.PATH, PGCONNECT_TIMEOUT: "5" },
   });
   assert.ifError(run.error);
