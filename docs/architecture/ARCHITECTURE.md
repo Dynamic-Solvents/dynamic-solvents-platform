@@ -114,7 +114,7 @@ lib/domain/        generated enums/types from the DB + pure rules (deadlines, es
 2. **WP-1 Public site restyle** (frontend only, no data changes).
 3. **WP-2 Roles migration** (AR-05) plus the People & access screen.
 4. **WP-3 Model consolidation** (AR-01, AR-04): read paths first, then drop the frozen tables.
-5. **WP-4 Staff portal shell** plus Today, Intake, Jobs and Deadlines.
+5. **WP-4 Staff portal shell** plus Today, Intake, Jobs and Deadlines. **Implementation:** the opt-in `/staff/*` rollout preserves the existing `/operations/*` routes. The four screens read scoped views with the staff JWT; existing audited commands handle acknowledgement, document verification, and draft-to-planned job transitions. Enable `STAFF_WORKSPACE_ENABLED=1` only where the WP-4 database migration is installed.
 6. **WP-5 Dispatch** plus the driver page.
 7. **WP-6 Enquiries** (new owner and stage fields) plus the 5-minute scheduler (AR-02).
 8. **WP-7 Director view.**
