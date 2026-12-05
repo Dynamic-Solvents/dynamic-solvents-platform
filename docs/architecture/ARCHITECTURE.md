@@ -115,7 +115,7 @@ lib/domain/        generated enums/types from the DB + pure rules (deadlines, es
 3. **WP-2 Roles migration** (AR-05) plus the People & access screen.
 4. **WP-3 Model consolidation** (AR-01, AR-04): read paths first, then drop the frozen tables.
 5. **WP-4 Staff portal shell** plus Today, Intake, Jobs and Deadlines. **Implementation:** the opt-in `/staff/*` rollout preserves the existing `/operations/*` routes. The four screens read scoped views with the staff JWT; existing audited commands handle acknowledgement, document verification, and draft-to-planned job transitions. Enable `STAFF_WORKSPACE_ENABLED=1` only where the WP-4 database migration is installed.
-6. **WP-5 Dispatch** plus the driver page.
+6. **WP-5 Dispatch** plus the driver page. **Implementation:** the guarded dispatch command records refusals before the server reports an error and rechecks clean readiness evidence. Opt in with `DISPATCH_WORKSPACE_ENABLED=1` and `DRIVER_WORKSPACE_ENABLED=1` in a compatible environment. The offline driver shell caches no API responses or credentials; proof remains locally queued for the original movement access until the server acknowledges its ID.
 7. **WP-6 Enquiries** (new owner and stage fields) plus the 5-minute scheduler (AR-02).
 8. **WP-7 Director view.**
 9. **WP-8 Client portal** (AR-08 structured requests).

@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { DomainError } from "../../../../lib/operations/errors";
 import { parseAddMovement, parseMovementAction } from "../../../../lib/operations/movement-input";
 import { createSupabaseAdminClient } from "../../../../lib/supabase/admin";
+import { createSupabaseServerClient } from "../../../../lib/supabase/server";
+import { canApproveDispatch, dispatchDenial } from "../../../../lib/operations/dispatch";
 import { getStaffMembership } from "../../../../lib/supabase/auth";
 
 function safe(request: Request) {
@@ -37,6 +39,23 @@ export async function PATCH(request: Request) {
         p_movement: input.movementId, p_code: input.code, p_document: input.documentId, p_note: input.note });
       if (error) throw error;
       return NextResponse.json({ id: data });
+    }
+    if (input.action === "dispatch" || input.action === "mark_ready") {
+      const role = actor.membership.role;
+      const assurance = role === "admin" ? await (await createSupabaseServerClient()).auth.mfa.getAuthenticatorAssuranceLevel() : null;
+      const level = assurance?.error ? null : assurance?.data?.currentLevel;
+      if (input.action === "mark_ready" && !canApproveDispatch(role, level))
+        return NextResponse.json({ error: dispatchDenial("forbidden").message }, { status: 403 });
+      if (input.action === "dispatch") {
+        const result = await admin.rpc("dispatch_movement", { p_actor: actor.membership.id, p_movement: input.movementId,
+          p_expected_movement_version: input.expectedMovementVersion, p_expected_job_version: input.expectedJobVersion, p_mfa: level === "aal2" });
+        if (result.error) throw result.error;
+        if (result.data?.accepted !== true) {
+          const denial = dispatchDenial(result.data?.code);
+          return NextResponse.json({ error: denial.message }, { status: denial.status });
+        }
+        return NextResponse.json({ movement: result.data.movement });
+      }
     }
     const { data, error } = await admin.rpc("command_operations_movement", { p_actor: actor.membership.id,
       p_movement: input.movementId, p_expected_movement_version: input.expectedMovementVersion,
