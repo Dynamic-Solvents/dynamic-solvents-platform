@@ -20,7 +20,7 @@ const getDB=(factory:IDBFactory)=>new Promise<IDBDatabase>((resolve,reject)=>{
   req.onerror=()=>reject(req.error);
   req.onblocked=()=>reject(new Error("Close other driver tabs and retry."));
 });
-function useStore<T>(db:IDBDatabase,store:"reports"|"tasks",mode:IDBTransactionMode,cb:(s:IDBObjectStore)=>IDBRequest<T>){
+function accessStore<T>(db:IDBDatabase,store:"reports"|"tasks",mode:IDBTransactionMode,cb:(s:IDBObjectStore)=>IDBRequest<T>){
   return new Promise<T>((resolve,reject)=>{
     const tx=db.transaction(store,mode);
     const req=cb(tx.objectStore(store));
@@ -32,12 +32,12 @@ export async function openDriverQueue(factory:IDBFactory=indexedDB){
   const db=await getDB(factory);
   return {
     close:()=>db.close(),
-    cacheTask:(task:DriverTask)=>useStore(db,"tasks","readwrite",s=>s.put(task,"current")),
-    readTask:()=>useStore<DriverTask|undefined>(db,"tasks","readonly",s=>s.get("current")),
-    removeTask:()=>useStore(db,"tasks","readwrite",s=>s.delete("current")),
-    add:(r:SavedReport)=>useStore(db,"reports","readwrite",s=>s.add(r)),
-    get:(grant:string)=>useStore<SavedReport[]>(db,"reports","readonly",s=>s.index("grant").getAll(grant)),
-    remove:(id:string)=>useStore(db,"reports","readwrite",s=>s.delete(id)),
+    cacheTask:(task:DriverTask)=>accessStore(db,"tasks","readwrite",s=>s.put(task,"current")),
+    readTask:()=>accessStore<DriverTask|undefined>(db,"tasks","readonly",s=>s.get("current")),
+    removeTask:()=>accessStore(db,"tasks","readwrite",s=>s.delete("current")),
+    add:(r:SavedReport)=>accessStore(db,"reports","readwrite",s=>s.add(r)),
+    get:(grant:string)=>accessStore<SavedReport[]>(db,"reports","readonly",s=>s.index("grant").getAll(grant)),
+    remove:(id:string)=>accessStore(db,"reports","readwrite",s=>s.delete(id)),
   };
 }
 export type DriverQueue=Awaited<ReturnType<typeof openDriverQueue>>;

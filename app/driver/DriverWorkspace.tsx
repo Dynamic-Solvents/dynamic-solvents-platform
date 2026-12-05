@@ -84,11 +84,11 @@ export function DriverWorkspace({initialTask,previewOffline=false}:{initialTask?
         setProblem("Access expired. Ask operations for an updated link. Pending proof has not been deleted.");
       }else if(navigator.onLine)void sync();
     },30_000);
-    setOnline(navigator.onLine);
     void (async()=>{
       try{
         const q=await openDriverQueue();
         if(!active){q.close();return;}
+        setOnline(navigator.onLine);
         db.current=q;
         if(raw||invalidHash)await q.removeTask();
         const cached=raw||invalidHash?undefined:await q.readTask();
