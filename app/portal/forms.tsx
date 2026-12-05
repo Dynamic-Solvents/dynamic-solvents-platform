@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
 import { Button } from "../ds";
 import { deadlines, requestTypes, services } from "../../lib/client/request";
@@ -70,19 +70,19 @@ export function InviteForm({ action }: { action: Action }) {
 }
 
 export function InvitationButton({ action, id, label }: { action: Action; id?: string; label: string }) {
-  const [token, setToken] = useState("");
   const [state, submit, pending] = useActionState(action, { message: "" });
-  useEffect(() => {
-    if (id || !location.hash) return;
-    const value = new URLSearchParams(location.hash.slice(1)).get("token");
-    if (value) {
-      setToken(value);
-      history.replaceState(history.state, "", location.pathname + location.search);
+  function send(form: FormData) {
+    if (!id) {
+      const token = new URLSearchParams(location.hash.slice(1)).get("token");
+      if (token) {
+        history.replaceState(history.state, "", location.pathname + location.search);
+        form.set("token", token);
+      }
     }
-  }, [id]);
-  if (!id && !token) return null;
-  return <form action={submit} className="wp8-form">
-    <input type="hidden" name={id ? "invite" : "token"} value={id ?? token} />
+    submit(form);
+  }
+  return <form action={send} className="wp8-form">
+    {id && <input type="hidden" name="invite" value={id} />}
     {id && <details><summary>Set a password for future sign-ins (optional)</summary>
       <label>New password<input type="password" name="password" autoComplete="new-password" minLength={12} maxLength={128} /></label>
       <label>Confirm new password<input type="password" name="confirmation" autoComplete="new-password" minLength={12} maxLength={128} /></label>
