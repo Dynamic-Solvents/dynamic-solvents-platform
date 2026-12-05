@@ -58,9 +58,9 @@ function ItemAction({ item, staffId, role, runStaffAction }: { item:StaffWorkspa
   </form>;
 }
 
-export function StaffBoard({ screen, items, initialNow, role, staffId, truncated, readOnly=false, runStaffAction }: {
+export function StaffBoard({ screen, items, initialNow, role, staffId, page=1, more=false, readOnly=false, runStaffAction }: {
   screen:StaffScreen; items:readonly StaffWorkspaceItem[]; initialNow:number;
-  staffId:string; role:PortalRole; truncated?:boolean; readOnly?:boolean; runStaffAction?:Action;
+  staffId:string; role:PortalRole; page?:number; more?:boolean; readOnly?:boolean; runStaffAction?:Action;
 }) {
   const config = settings[screen];
   const clockFilters = screen === "deadlines" ? Object.values(CLOCK_LABELS).filter(kind => items.some(item => item.lane===kind)) : [];
@@ -99,7 +99,11 @@ export function StaffBoard({ screen, items, initialNow, role, staffId, truncated
     <h1 className="sw-heading">{config.heading}</h1>
     <NavStrip eyebrow={`${fullTime.format(now)} SAST · Staff workspace`}
       title={screen==="today" ? "What needs attention today" : config.heading} counts={counts}/>
-    {truncated && <p role="status" className="sw-notice">Showing the first 101 records per queue. Counts are for the records shown, not the whole workspace.</p>}
+    {(page>1 || more) && <nav aria-label="Work queue pages" className="sw-page-nav">
+      {page>1 && <a className="sw-text-link" href={`?page=${page-1}`}>Previous page</a>}
+      <span>Page {page} · Counts reflect this page only</span>
+      {more && <a className="sw-text-link" href={`?page=${page+1}`}>Next page</a>}
+    </nav>}
     {!!clockFilters.length && <nav className="sw-filters" aria-label="Deadline kind">
       <Button variant="secondary" aria-pressed={!clock} onClick={() => setClock("")}>All clocks</Button>
       {clockFilters.map(kind => <Button key={kind} variant="secondary" aria-pressed={clock===kind} onClick={() => setClock(kind)}>{kind}</Button>)}

@@ -8,6 +8,11 @@ export const STAFF_SCREENS = [
   { id: "deadlines", label: "Port deadlines", path: "/staff/deadlines" },
 ] as const;
 export type StaffScreen = typeof STAFF_SCREENS[number]["id"];
+export function staffQueuePage(value: string | string[] | undefined) {
+  if (typeof value !== "string" || !/^[1-9][0-9]{0,6}$/.test(value)) return 1;
+  const page = Number(value);
+  return Math.min(page, 10_000);
+}
 
 export function canOpenStaffWorkspace(role: unknown, assurance: unknown) {
   return role === "staff" || role === "ops_controller"

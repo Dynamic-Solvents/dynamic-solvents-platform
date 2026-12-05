@@ -51,3 +51,4 @@
   .sw-split { grid-template-columns: minmax(0,1fr); }
   .sw-detail-link { display: inline-flex; padding-inline: 8px; }
 }
+.sw-page-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding-inline: 8px; }

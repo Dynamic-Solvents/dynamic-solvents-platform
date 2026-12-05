@@ -6,7 +6,7 @@ import test from "node:test";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { StaffBoard } from "../app/staff/StaffBoard";
-import { STAFF_SCREENS, deadlineState, rankWork, matchesQueue, ownershipGap, type StaffWorkspaceItem } from "../lib/operations/staff-workspace";
+import { STAFF_SCREENS, deadlineState, rankWork, matchesQueue, ownershipGap, staffQueuePage, type StaffWorkspaceItem } from "../lib/operations/staff-workspace";
 
 const now=Date.parse("2026-12-05T09:00:00+02:00");
 const item: StaffWorkspaceItem={id:"deadline:1",recordId:"1",kind:"deadline",lane:"Port deadlines",title:"Terminal storage",
@@ -23,6 +23,14 @@ test("all four screens render ranked work and visible ownership gaps, never a di
     assert.match(html,/Backup: missing/);
     assert.doesNotMatch(html,/<(?:button|a)[^>]*>[^<]*(?:dispatch|issue driver)/i);
   }
+  const paged=renderToStaticMarkup(createElement(StaffBoard,{screen:"today",items:[item],initialNow:now,role:"staff",
+    staffId:"staff",page:2,more:true,readOnly:true}));
+  assert.match(paged,/href="\?page=1"/);
+  assert.match(paged,/href="\?page=3"/);
+  assert.equal(staffQueuePage("8"),8);
+  assert.equal(staffQueuePage("098"),1);
+  assert.equal(staffQueuePage(["1","2"]),1);
+  assert.equal(staffQueuePage("90000"),10_000);
   const empty=renderToStaticMarkup(createElement(StaffBoard,{screen:"intake",items:[],initialNow:now,role:"staff",staffId:"staff",readOnly:true}));
   assert.match(empty,/Nothing in this queue/);
 });

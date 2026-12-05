@@ -1,2 +1,2 @@
-import { Screen } from "../Screen";
-export default function Page() { return <Screen screen="deadlines" />; }
+import { Screen, type StaffPageProps } from "../Screen";
+export default function Page({searchParams}:StaffPageProps) { return <Screen screen="deadlines" searchParams={searchParams} />; }
