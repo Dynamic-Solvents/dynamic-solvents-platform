@@ -1,10 +1,17 @@
-# Board A (account and sign-in) and Board B (design audit)
+# Boards A, B and C: account, design audit, errors and documents
 
 Date: 5 December 2026. Status: **proposal, awaiting owner approval. Nothing here is built yet.**
 
 - Board A: [`boards/A-auth-flow.jpg`](boards/A-auth-flow.jpg). Single screens are in [`screens/auth/`](screens/auth/), each at desktop (1440 × 900) and phone (390 px) size.
 - Board B: [`boards/B-design-audit.jpg`](boards/B-design-audit.jpg).
 - Source: [`source/auth-screens.html`](source/auth-screens.html) holds the exact spacing, colours and copy for the build. Open it with `?s=<screen>&m=0|1`.
+
+## How these boards get built (owner instruction, 5 Dec 2026)
+
+1. Every screen is designed first, as images at desktop (1440) and phone (390) size.
+2. Nothing is built until the owner approves the images.
+3. Once approved, Claude builds the front end to match the images exactly. The backend (server actions, database functions, data loaders) is kept. Each screen's front end is rebuilt from its image rather than patched.
+4. Boards only show data the backend already provides, or mark it **Proposed**.
 
 ## Board A: sign-in, recovery and first-time setup
 
@@ -55,3 +62,14 @@ Areas built with no design:
 - Full-page boards for the public inner pages.
 - The client Documents tab.
 - Authentication, now covered by Board A.
+
+## Board C: error pages and client Documents
+
+Board: [`boards/C-errors-documents.jpg`](boards/C-errors-documents.jpg). Single screens are in [`screens/states/`](screens/states/); the source is [`source/states-screens.html`](source/states-screens.html).
+
+| Screen | Route | Key decision |
+| --- | --- | --- |
+| Page not found | any unknown URL (`app/not-found.tsx`) | Keeps the site header and footer. A broken route line shows "off the route". Four quick links: services, quote, contact, login. |
+| Something went wrong | `app/error.tsx` (new) | Says it isn't the visitor's fault and that an enquiry was not sent. Offers Try again, a reference code and urgent contact numbers. |
+| Documents | `/portal/documents` (new) | Shared files grouped by shipment, newest first, with search and Download. Uses only `client_document_share_projection` (name, shipment, date shared). Category filters and file sizes were left out because the backend doesn't store them. |
+| Documents, empty | `/portal/documents` | Explains when files appear. |
