@@ -1,6 +1,12 @@
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 export const MAX_PROOF_BYTES = 2 * 1024 * 1024;
 export const DRIVER_COOKIE = "ds_driver_session";
+/** The WP-5 driver page. /driver/ itself is served by the legacy static app in public/driver. */
+export const DRIVER_TASK_PATH = "/driver/task";
+/** The link a driver receives: the WP-5 page when it is switched on, else the legacy static app. */
+export function driverLink(origin: string, secret: string, env: Record<string, string | undefined> = process.env): string {
+  return env.DRIVER_WORKSPACE_ENABLED === "1" ? `${origin}/driver/${secret}` : `${origin}/driver/#${secret}`;
+}
 export const DRIVER_KINDS = ["acknowledge", "arrived", "collected", "problem", "reefer_check", "completion"] as const;
 export type DriverKind = typeof DRIVER_KINDS[number];
 export function record(value: unknown): Record<string, unknown> {

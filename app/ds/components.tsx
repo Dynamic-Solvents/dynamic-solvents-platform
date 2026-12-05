@@ -28,7 +28,7 @@ export type StatusTone = keyof typeof STATUS_LABELS;
 export type StatusPillProps = { status: StatusTone; detail?: string };
 export function StatusPill({ status, detail }: StatusPillProps) {
   return <span className="ds-pill ds-status" data-status={status}>
-    {STATUS_LABELS[status]}{detail ? ` · ${detail}` : ""}
+    {STATUS_LABELS[status]}{detail && detail !== STATUS_LABELS[status] ? ` · ${detail}` : ""}
   </span>;
 }
 
@@ -41,7 +41,7 @@ export function Block({ title, children, variant = "surface", className }: Block
 
 export type NavStripProps = {
   eyebrow?: string;
-  title: string;
+  title: ReactNode;
   counts: readonly { label: string; value: number; tone?: "critical" | "high" }[];
   actions?: ReactNode;
 };

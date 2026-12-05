@@ -2,7 +2,7 @@
 
 import { useCallback,useEffect,useRef,useState,type FormEvent } from "react";
 import { Button,Block,StateBlock } from "../ds";
-import { validSecret,type DriverKind } from "../../lib/operations/driver-input";
+import { DRIVER_TASK_PATH,validSecret,type DriverKind } from "../../lib/operations/driver-input";
 import { openDriverQueue,syncDriverReports,usableTask,validatedProof,type DriverQueue,type DriverTask,type SavedReport } from "./offline/queue";
 
 const label:Record<DriverKind,string>={acknowledge:"Acknowledge job",arrived:"Arrived at a stop",collected:"Collected",
@@ -72,7 +72,7 @@ export function DriverWorkspace({initialTask,previewOffline=false}:{initialTask?
     if(!issued.current){
       const value=location.hash.startsWith("#access=")?location.hash.slice(8):location.hash.slice(1);
       issued.current={token:validSecret(value)?value:undefined,invalid:Boolean(location.hash)&&!validSecret(value)};
-      if(location.hash)history.replaceState(null,"","/driver");
+      if(location.hash)history.replaceState(null,"",DRIVER_TASK_PATH);
     }
     const link=issued.current,raw=link.token,invalidHash=link.invalid;
     const reset=()=>{setOnline(navigator.onLine);void sync();};
@@ -109,7 +109,7 @@ export function DriverWorkspace({initialTask,previewOffline=false}:{initialTask?
       finally{if(active)setLoading(false);}
     })();
     if("serviceWorker" in navigator&&navigator.onLine){
-      void navigator.serviceWorker.register("/driver/offline/worker",{scope:"/driver"}).then(async()=>{
+      void navigator.serviceWorker.register("/driver/offline/worker",{scope:DRIVER_TASK_PATH}).then(async()=>{
         const registration=await navigator.serviceWorker.ready;
         registration.active?.postMessage({type:"DRIVER_SHELL_ASSETS",urls:performance.getEntriesByType("resource").map(x=>x.name)});
       }).catch(()=>{});

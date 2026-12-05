@@ -17,11 +17,13 @@ const labels: Record<string,string> = { accepted: "Accepted", planned: "Planned"
   closed: "Closed", cancelled: "Cancelled", submitted: "Submitted", under_review: "Under review", declined: "Declined", general_road: "General road",
   reefer: "Refrigerated", containerised: "Containerised", bulk: "Bulk", quote: "Quote", booking: "Booking", change: "Change", legacy: "Previous request" };
 const label = (key: string) => labels[key] ?? key.replaceAll("_", " ");
+export const shipmentLabel = (job: Pick<Shipment, "service" | "status">) => `${label(job.service)} · ${label(job.status)}`;
 export const clientRole = (role: string) => role === "client_admin" ? "Client admin" : "Client viewer";
 
 export function PortalFrame({ identity, active, children }: { identity?: Identity; active?: string; children: ReactNode }) {
-  const links = [{ name: "My shipments", href: "/portal" }, ...(identity?.role === "client_admin"
-    ? [{ name: "Request work", href: "/portal/request" }, { name: "Team", href: "/portal/team" }] : [])];
+  const admin = identity?.role === "client_admin";
+  const links = [{ name: "My shipments", href: "/portal" }, ...(admin ? [{ name: "Request work", href: "/portal/request" }] : []),
+    { name: "Documents", href: "/portal/documents" }, ...(admin ? [{ name: "Team", href: "/portal/team" }] : [])];
   return <div className="wp8-frame">
     <a className="wp8-skip" href="#portal-main">Skip to content</a>
     <header className="wp8-nav"><div><strong>{identity?.displayName ?? "Dynamic Solvents"}</strong><small>Client portal</small></div>

@@ -12,3 +12,6 @@
 .dw-form :is(input,textarea,select):focus-visible { outline: 3px solid var(--ds-link); outline-offset: 2px; }
 .dw-form .ds-button { border-radius: var(--ds-radius-pill); }
 .dw-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* Drivers read this outdoors on small phones: keep secondary text at 14px. */
+.dw-stops small, .dw-form small { font-size: .875rem; }
+.dw-stops { padding-left: 0; list-style: none; }

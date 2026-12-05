@@ -59,8 +59,8 @@ test("renders the branded not-found page with a clear route home", async () => {
   assert.equal(response.status, 404);
 
   const html = await response.text();
-  assert.match(html, /The page you are looking for is not here\./i);
-  assert.match(html, /address may be mistyped|page may have moved/i);
+  assert.match(html, /This page is<br\/?>\s*<em>off the route\.<\/em>/i);
+  assert.match(html, /address may be mistyped|page has moved/i);
   assert.match(html, /href="\/"[^>]*>Back to home<\/a>/i);
   assert.match(html, /src="\/dynamic-solvents-logo\.png"[^>]*alt="Dynamic Solvents"/i);
 });

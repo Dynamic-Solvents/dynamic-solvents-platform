@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Board C screens</title>
+<style>
+@font-face{font-family:Archivo;font-weight:700;src:url(fonts/archivo-latin-700-normal.woff2)}
+@font-face{font-family:Archivo;font-weight:800;src:url(fonts/archivo-latin-800-normal.woff2)}
+@font-face{font-family:Archivo;font-weight:600;font-style:italic;src:url(fonts/archivo-latin-600-italic.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:400;src:url(fonts/inter-tight-latin-400-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:500;src:url(fonts/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(fonts/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:700;src:url(fonts/inter-tight-latin-700-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter Tight',system-ui,sans-serif;color:#0C1118;background:#EAF1F8;-webkit-font-smoothing:antialiased;padding:12px}
+a{color:#165FA6}
+.nav{background:#fff;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 22px;height:64px}
+.nav img{height:44px}.links{display:flex;gap:22px;font-size:14px;font-weight:500}.links span{color:#0C1118}
+.navr{display:flex;gap:16px;align-items:center;font-size:14px;font-weight:600}
+.pillb{background:#0C1118;color:#fff;border-radius:999px;padding:11px 18px;font-weight:600;font-size:14px;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.btn{background:#56AEFF;color:#0C1118;border-radius:999px;padding:14px 22px;font-weight:600;font-size:16px;text-decoration:none;display:inline-flex;gap:8px;align-items:center;border:0}
+.btn.sec{background:#fff;border:1px solid #C9D6E3}
+.btn.ink{background:#0C1118;color:#fff}
+.hero{margin-top:12px;display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+.blue{position:relative;overflow:hidden;background:#56AEFF;border-radius:28px;padding:48px 52px;min-height:520px;display:flex;flex-direction:column;justify-content:space-between}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;position:relative}
+h1{font-family:Archivo;font-weight:800;font-size:72px;line-height:.95;letter-spacing:-.04em;margin:0;position:relative}
+h1 em{font-weight:600;color:#0B2A4A}
+.lede{font-size:18px;line-height:1.5;max-width:520px;margin:18px 0 26px;position:relative}
+.photo{position:relative;border-radius:28px;overflow:hidden;background:#0B2A4A}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,24,43,.72),rgba(6,24,43,0) 55%)}
+.photo .cap{position:absolute;left:22px;bottom:20px;z-index:1;color:#fff;font-size:14px;font-weight:600}
+.code{position:absolute;right:40px;top:26px;font-family:Archivo;font-weight:800;font-size:150px;letter-spacing:-.06em;color:#0B2A4A;opacity:.13;line-height:1}
+.quick{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.qc{background:#fff;border-radius:20px;padding:22px;display:grid;gap:6px;text-decoration:none;color:#0C1118}
+.qc b{font-size:17px}.qc span{font-size:14px;color:#3E4A58;line-height:1.45}.qc i{font-style:normal;color:#165FA6;font-weight:700;font-size:14px;margin-top:6px}
+.foot{margin-top:12px;background:#0C1118;color:#fff;border-radius:28px;padding:26px 36px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#B8C4D2}
+.foot img{height:40px;background:#fff;border-radius:10px;padding:4px 8px}
+.ref{display:inline-flex;gap:8px;align-items:center;font-size:13px;background:rgba(255,255,255,.55);border-radius:999px;padding:6px 12px;font-family:ui-monospace,Menlo,monospace;position:relative}
+svg.brk{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%}
+/* portal */
+.ph{background:#fff;border-radius:20px;display:flex;align-items:center;justify-content:space-between;padding:12px 16px 12px 20px}
+.org{display:flex;gap:12px;align-items:center}.org .lg{width:38px;height:38px;border-radius:10px;background:#EEF7FF;display:grid;place-items:center;font-weight:800;color:#165FA6;font-family:Archivo}
+.org b{display:block;font-size:15px}.org span{font-size:12px;color:#5B6776}
+.tabs{display:flex;gap:4px;font-size:14px;font-weight:600}.tabs span{padding:10px 16px;border-radius:999px}.tabs .on{background:#56AEFF}
+.user{display:flex;gap:8px;align-items:center;border:1px solid #DCE6F0;border-radius:999px;padding:4px 12px 4px 4px;font-size:13px;font-weight:600}
+.av{width:30px;height:30px;border-radius:999px;background:#0B2A4A;color:#fff;display:grid;place-items:center;font-size:12px}
+.strip{margin-top:12px;background:#0B2A4A;color:#fff;border-radius:22px;padding:24px 28px;display:flex;justify-content:space-between;align-items:flex-end}
+.strip .e{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8CC8FF}
+.strip h2{font-family:Archivo;font-weight:800;font-size:30px;letter-spacing:-.02em;margin:8px 0 0}.strip h2 em{font-weight:600;color:#8CC8FF}
+.stats{display:flex;gap:8px}.stats div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 14px;font-size:12px;color:#CFE6FF}.stats b{display:block;font-size:22px;color:#fff;font-family:Archivo}
+.grid2{margin-top:12px;display:grid;grid-template-columns:1fr 340px;gap:12px;align-items:start}
+.card{background:#fff;border-radius:20px;padding:22px 24px}
+.card h3{margin:0;font-size:20px;font-family:Archivo;font-weight:800;letter-spacing:-.01em}
+.filters{display:flex;gap:8px;align-items:center;margin:16px 0 6px;flex-wrap:wrap}
+.chip{border:1px solid #C9D6E3;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;background:#fff}.chip.on{background:#0C1118;color:#fff;border-color:#0C1118}
+.search{flex:1;min-width:220px;border:1px solid #C9D6E3;border-radius:10px;padding:10px 12px;font-size:14px;color:#5B6776;display:flex;gap:8px;align-items:center}
+.grp{margin-top:18px}
+.gh{display:flex;justify-content:space-between;align-items:baseline;padding:0 0 8px;border-bottom:1px solid #DCE6F0}
+.gh b{font-size:15px}.gh span{font-size:13px;color:#5B6776}.gh a{font-size:13px;font-weight:600;text-decoration:none}
+.doc{display:grid;grid-template-columns:40px 1fr auto auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #EEF2F6}
+.fi{width:40px;height:40px;border-radius:10px;background:#EEF7FF;color:#165FA6;display:grid;place-items:center;font-size:11px;font-weight:800}
+.doc b{font-size:15px;display:block}.doc small{font-size:13px;color:#5B6776}
+.new{background:#EEF7FF;color:#165FA6;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700}
+.dl{background:#56AEFF;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;color:#0C1118;text-decoration:none}
+.navy{background:#0B2A4A;color:#fff;border-radius:20px;padding:22px 24px;font-size:14px;line-height:1.55;color:#CFE6FF}.navy b{color:#fff;font-size:16px;display:block;margin-bottom:6px}
+.empty{text-align:center;padding:50px 20px}.empty .ic{width:64px;height:64px;border-radius:18px;background:#EEF7FF;color:#165FA6;display:grid;place-items:center;margin:0 auto 16px}
+/* mobile */
+body.m{padding:0;background:#EAF1F8}
+body.m .nav{border-radius:0;height:60px;padding:8px 12px 8px 16px}.m .links,.m .navr .lgn{display:none}
+.burger{display:none;width:40px;height:40px;border-radius:999px;border:1px solid #DCE6F0;place-items:center}
+body.m .burger{display:grid}
+body.m .hero{grid-template-columns:1fr;padding:10px;margin:0}
+body.m .blue{min-height:0;padding:28px 22px;border-radius:24px}
+body.m h1{font-size:44px}body.m .code,body.m svg.brk{display:none}
+body.m .photo{height:190px;border-radius:24px}
+body.m .quick{grid-template-columns:1fr 1fr;padding:0 10px;margin-top:0}
+body.m .qc{padding:16px}.m .qc span{display:none}
+body.m .foot{margin:10px;flex-direction:column;gap:10px;align-items:flex-start}
+body.m .btn{width:100%;justify-content:center}
+body.m .acts{flex-direction:column}
+body.m .ph{border-radius:0;padding:10px 14px}.m .tabs{display:none}
+body.m .mtabs{display:flex}
+.mtabs{display:none;gap:4px;overflow:hidden;padding:10px 10px 0;font-size:13px;font-weight:600}.mtabs span{padding:9px 13px;border-radius:999px;background:#fff;white-space:nowrap}.mtabs .on{background:#56AEFF}
+body.m .strip{margin:10px;flex-direction:column;align-items:flex-start;gap:14px;padding:20px}
+body.m .strip h2{font-size:24px}
+body.m .grid2{grid-template-columns:1fr;margin:0 10px 10px}
+body.m .doc{grid-template-columns:36px 1fr auto}body.m .doc>:nth-child(3){display:none}
+body.m .dl{padding:9px 12px}
+body.m .side{display:none}
+</style></head><body>
+<div id="root"></div>
+<script>
+const P=new URLSearchParams(location.search),S=P.get('s'),M=P.get('m')==='1'; if(M)document.body.classList.add('m');
+const NAV=`<div class="nav"><img src="dynamic-solvents-logo.png" alt="Dynamic Solvents"><div class="links"><span>About</span><span>Services</span><span>Industries</span><span>Safety &amp; Compliance</span><span>Resources</span><span>Careers</span><span>Contact</span></div><div class="navr"><a class="lgn" href="#" style="text-decoration:none">Login</a><a class="pillb" href="#">Start an enquiry</a><span class="burger">☰</span></div></div>`;
+const FOOT=`<div class="foot"><img src="dynamic-solvents-logo.png" alt=""><span>© 2026 Dynamic Solvents (Pty) Ltd · Cape Town, South Africa</span><span>Privacy · Terms · POPIA · Accessibility</span></div>`;
+const BROKEN=`<svg class="brk" viewBox="0 0 800 300" preserveAspectRatio="none"><path d="M0 250 C 140 170, 260 260, 400 190" stroke="#0B2A4A" stroke-width="3" fill="none" stroke-dasharray="8 10" opacity=".55"/><circle cx="404" cy="188" r="7" fill="#0B2A4A"/><path d="M470 150 C 580 90, 680 150, 800 70" stroke="#0B2A4A" stroke-width="3" fill="none" stroke-dasharray="2 12" opacity=".3"/></svg>`;
+const QUICK=`<div class="quick">
+ <a class="qc" href="#"><b>Our services</b><span>Containerised, bulk, reefer, bonded and dangerous goods.</span><i>Services →</i></a>
+ <a class="qc" href="#"><b>Request a quote</b><span>Tell us the cargo, route and timing.</span><i>Start →</i></a>
+ <a class="qc" href="#"><b>Contact the team</b><span>021 873 9008 · Mon–Sat 08:00–17:00</span><i>Contact →</i></a>
+ <a class="qc" href="#"><b>Portal login</b><span>Staff and invited client teams.</span><i>Log in →</i></a></div>`;
+const PORTAL=(tab)=>`<div class="ph"><div class="org"><div class="lg">HF</div><div><b>Harbourline Fresh</b><span>Client portal</span></div></div><div class="tabs">${['My shipments','Request work','Documents','Team'].map(t=>`<span class="${t===tab?'on':''}">${t}</span>`).join('')}</div><div class="user"><span class="av">AK</span>${M?'':'Ayanda Khumalo ▾'}</div></div>
+ <div class="mtabs">${['My shipments','Request work','Documents','Team'].map(t=>`<span class="${t===tab?'on':''}">${t}</span>`).join('')}</div>`;
+const FILE=()=>`<div class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></div>`;
+const DOCS=[
+ ['JOB-2041','Cape Town → Paarl · In transit',[['PDF','Delivery note, JOB-2041','Shared today 08:30',1],['PDF','Commercial invoice, import','Shared Tue 2 Dec',0],['XLS','Packing list','Shared Tue 2 Dec',0]]],
+ ['JOB-2038','Durban → Pinetown · In transit',[['PDF','Bill of lading','Shared Mon 1 Dec',0]]],
+ ['JOB-2029','Cape Town → Epping · Delivered',[['PDF','Proof of delivery, signed','Shared Mon 1 Dec 15:20',0],['PDF','Customs release','Shared Fri 28 Nov',0]]],
+];
+const R={
+ notfound:`${NAV}<div class="hero"><div class="blue"><span class="code">404</span><span class="eyebrow">Page not found</span>
+  <div style="position:relative;z-index:1"><h1>This page is<br><em>off the route.</em></h1><p class="lede">The address may be mistyped, or the page has moved. Everything we offer is one click away.</p>
+  <div class="acts" style="display:flex;gap:10px"><a class="btn ink" href="#">Back to home</a><a class="btn sec" href="#">Request a quote</a></div></div>${BROKEN}</div>
+  ${M?'':'<div class="photo"><img src="container-yard.png" alt=""><span class="cap">Container yard · Cape Town</span></div>'}</div>${QUICK}${FOOT}`,
+ error:`${NAV}<div class="hero"><div class="blue"><span class="code">500</span><span class="eyebrow">Something went wrong</span>
+  <div style="position:relative;z-index:1"><h1>We hit a<br><em>delay on our side.</em></h1><p class="lede">This page didn’t load. It isn’t anything you did. Try again in a moment. If you were sending an enquiry, nothing was sent, so you may need to submit it again.</p>
+  <div class="acts" style="display:flex;gap:10px;margin-bottom:18px"><a class="btn ink" href="#">Try again</a><a class="btn sec" href="#">Back to home</a></div>
+  <span class="ref">Reference · 7F3A-21C9</span><p style="font-size:14px;margin:10px 0 0;position:relative">Urgent shipment? WhatsApp 064 228 8544 or call 021 873 9008.</p></div></div>
+  ${M?'':'<div class="photo"><img src="hero-port-truck.png" alt=""><span class="cap">Our team is notified automatically</span></div>'}</div>${FOOT}`,
+ docs:`${PORTAL('Documents')}<div class="strip"><div><div class="e">Documents · shared with Harbourline Fresh</div><h2>Every file our team <em>has shared with you.</em></h2></div><div class="stats"><div><b>6</b>documents</div><div><b>1</b>new this week</div><div><b>3</b>shipments</div></div></div>
+  <div class="grid2"><div class="card"><h3>Shared documents</h3>
+  <div class="filters"><span class="search">🔍 Search by name or JOB number</span><span class="chip">Newest first ▾</span></div>
+  ${DOCS.map(([j,sub,ds])=>`<div class="grp"><div class="gh"><span><b>${j}</b> <span>· ${sub}</span></span><a href="#">Open shipment →</a></div>${ds.map(([t,n,s,nw])=>`<div class="doc">${FILE(t)}<div><b>${n}</b><small>${s}</small></div>${nw?'<span class="new">New</span>':'<span></span>'}<a class="dl" href="#">Download</a></div>`).join('')}</div>`).join('')}
+  </div><div class="side" style="display:grid;gap:12px"><div class="card"><h3 style="font-size:17px">Not seeing a file?</h3><p style="font-size:14px;color:#3E4A58;line-height:1.5;margin:8px 0 14px">Our team shares documents once they are checked. Ask for one on the shipment page under “Need something changed?”.</p><a class="btn sec" href="#" style="font-size:14px;padding:10px 16px">Go to my shipments</a></div>
+  <div class="navy"><b>Who can see these?</b>Everyone at Harbourline Fresh with portal access. If our team stops sharing a file, it disappears here straight away.</div></div></div>`,
+ docs_empty:`${PORTAL('Documents')}<div class="strip"><div><div class="e">Documents · shared with Harbourline Fresh</div><h2>Every file our team <em>has shared with you.</em></h2></div><div class="stats"><div><b>0</b>documents</div></div></div>
+  <div class="grid2"><div class="card empty"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></div><h3>No documents shared yet</h3><p style="font-size:15px;color:#3E4A58;max-width:420px;margin:10px auto 0;line-height:1.5">When our team shares a delivery note, invoice or proof of delivery, it appears here and on the shipment page.</p></div>
+  <div class="side navy"><b>Who can see these?</b>Everyone at Harbourline Fresh with portal access.</div></div>`,
+};
+document.getElementById('root').innerHTML=R[S];
+</script></body></html>

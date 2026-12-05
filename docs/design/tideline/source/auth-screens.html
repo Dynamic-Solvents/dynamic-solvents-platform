@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Auth screens</title>
+<style>
+@font-face{font-family:Archivo;font-weight:700;src:url(fonts/archivo-latin-700-normal.woff2)}
+@font-face{font-family:Archivo;font-weight:800;src:url(fonts/archivo-latin-800-normal.woff2)}
+@font-face{font-family:Archivo;font-weight:600;font-style:italic;src:url(fonts/archivo-latin-600-italic.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:400;src:url(fonts/inter-tight-latin-400-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:500;src:url(fonts/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(fonts/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:700;src:url(fonts/inter-tight-latin-700-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter Tight',system-ui,sans-serif;color:#0C1118;background:#EAF1F8;-webkit-font-smoothing:antialiased}
+.page{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;height:100vh}
+.side{display:grid;grid-template-rows:1fr 1fr;gap:12px;min-height:0}
+.blue{position:relative;overflow:hidden;background:#56AEFF;border-radius:22px;padding:44px 48px;display:flex;flex-direction:column;justify-content:space-between}
+.rings{position:absolute;right:-110px;top:-110px;width:360px;opacity:.35}
+.eyebrow{position:relative;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hero{position:relative;font-family:Archivo;font-weight:800;font-size:52px;line-height:.95;letter-spacing:-.04em;margin:0}
+.hero em{font-weight:600;color:#0B2A4A}
+.lede{position:relative;font-size:16px;max-width:440px;margin:12px 0 0}
+.photo{position:relative;overflow:hidden;border-radius:22px;background:#0B2A4A}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,24,43,.78),rgba(6,24,43,0) 60%)}
+.photo svg{position:absolute;left:0;bottom:0;width:100%;height:60%;z-index:1}
+.route{position:relative;display:flex;align-items:flex-start;margin-top:28px}
+.stop{flex:1;display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600;position:relative}
+.stop:before{content:"";position:absolute;left:14px;right:0;top:13px;height:2px;background:rgba(11,42,74,.25)}
+.stop:last-child:before{display:none}
+.stop.done:before{background:#0B2A4A}
+.dot{position:relative;width:28px;height:28px;border-radius:999px;border:2px solid #0B2A4A;background:#56AEFF;display:grid;place-items:center;font-size:12px;font-weight:700}
+.stop.done .dot{background:#0B2A4A;color:#56AEFF}
+.stop.now .dot{background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.45)}
+.stop span{color:#0B2A4A;opacity:.8;max-width:110px}.stop.now span{opacity:1}
+.panel{background:#fff;border-radius:22px;padding:40px 64px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top img{height:52px}
+.top a{font-size:14px;color:#3E4A58;text-decoration:none;font-weight:500}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:440px;width:100%}
+h1{margin:0;font-family:Archivo;font-weight:800;font-size:38px;letter-spacing:-.02em;line-height:1.05}
+.sub{margin:10px 0 0;font-size:16px;color:#3E4A58;line-height:1.5}
+form{display:flex;flex-direction:column;gap:18px;margin-top:28px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.lrow{display:flex;justify-content:space-between;align-items:baseline}
+.ghost{font-size:13px;font-weight:500;color:#5B6776;text-decoration:none;border-radius:6px;padding:2px 4px;margin-right:-4px}
+.ghost.hl{outline:2px dashed #56AEFF;outline-offset:3px}
+input{font:inherit;font-size:16px;font-weight:400;padding:13px 14px;border-radius:10px;border:1px solid #C9D6E3;width:100%;color:#0C1118;background:#fff}
+input.err{border-color:#8A1F1F;box-shadow:0 0 0 3px #FCEBEB}
+input.ok{border-color:#27500A}
+input.focus{border-color:#165FA6;box-shadow:0 0 0 3px #CFE6FF}
+.pw{position:relative;display:flex}.pw input{padding-right:72px}
+.show{position:absolute;right:6px;top:6px;bottom:6px;font:inherit;font-size:13px;font-weight:600;border:0;background:#EEF7FF;color:#165FA6;border-radius:8px;padding:0 10px}
+.btn{font:inherit;font-size:16px;font-weight:600;border:0;border-radius:999px;padding:14px 20px;background:#56AEFF;color:#0C1118;text-align:center;text-decoration:none;display:block}
+.btn.sec{background:#fff;border:1px solid #C9D6E3}
+.btn.dis{background:#CFE6FF;color:#3E4A58}
+.back{font-size:14px;font-weight:600;color:#165FA6;text-decoration:none;align-self:flex-start}
+.fine{font-size:13px;color:#5B6776;line-height:1.5;margin:0}
+.alert{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;display:flex;gap:10px;align-items:flex-start}
+.alert b{display:block}
+.alert.critical{background:#FCEBEB;color:#8A1F1F}
+.alert.info{background:#EEF7FF;color:#165FA6}
+.alert.ok{background:#EAF3DE;color:#27500A}
+.alert.warn{background:#FEF6E7;color:#7A4F00}
+.ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:22px}
+.ico.tb{background:#EEF7FF;color:#165FA6}.ico.green{background:#EAF3DE;color:#27500A}.ico.amber{background:#FEF6E7;color:#7A4F00}
+.checks{list-style:none;margin:-6px 0 0;padding:0;display:grid;gap:6px;font-size:13px}
+.checks li{display:flex;gap:8px;align-items:center;color:#5B6776}
+.checks li.met{color:#27500A}
+.checks i{width:16px;height:16px;border-radius:999px;border:1.5px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:10px}
+.checks li.met i{background:#27500A;color:#fff;border-color:#27500A}
+.meter{display:flex;gap:4px;margin-top:-8px}.meter span{flex:1;height:4px;border-radius:9px;background:#DCE6F0}.meter span.on{background:#27500A}
+.qr{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;border:1px solid #DCE6F0;border-radius:16px;padding:14px}
+.key{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#F4F7FA;border-radius:8px;padding:8px 10px;letter-spacing:.06em;word-break:break-all}
+.otp{display:flex;gap:8px}.otp span{flex:1;height:56px;border:1px solid #C9D6E3;border-radius:10px;display:grid;place-items:center;font-size:24px;font-weight:600}
+.otp span.c{border-color:#165FA6;box-shadow:0 0 0 3px #CFE6FF}
+.role{display:inline-flex;align-items:center;gap:6px;background:#EEF7FF;color:#165FA6;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.mailcard{border:1px solid #DCE6F0;border-radius:16px;padding:16px;display:grid;gap:4px;font-size:14px}
+.divider{height:1px;background:#DCE6F0;margin:4px 0}
+.timer{font-variant-numeric:tabular-nums}
+.annot{position:fixed;right:16px;bottom:14px;font:600 11px 'Inter Tight';color:#5B6776;letter-spacing:.06em;text-transform:uppercase}
+/* mobile */
+body.m .page{grid-template-columns:1fr;padding:0;gap:0;height:auto;min-height:100vh;background:#fff}
+body.m .side{display:block}
+body.m .photo{display:none}
+body.m .blue{border-radius:0 0 22px 22px;padding:20px 20px 22px}
+body.m .rings{width:220px;right:-80px;top:-80px}
+body.m .hero{font-size:30px}
+body.m .lede{display:none}
+body.m .route{margin-top:16px}body.m .stop span{font-size:12px;visibility:hidden;white-space:nowrap}body.m .stop.now span{visibility:visible}
+body.m .mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;position:relative}
+body.m .mtop img{height:36px;background:#fff;border-radius:10px;padding:4px 6px}
+body.m .mtop a{font-size:13px;color:#0B2A4A;font-weight:600;text-decoration:none}
+body.m .panel{border-radius:0;padding:26px 20px 32px}
+body.m .top{display:none}
+body.m .body{justify-content:flex-start}
+body.m h1{font-size:30px}
+body.m .qr{grid-template-columns:110px 1fr}
+.mtop{display:none}
+</style></head>
+<body>
+<div class="page"><div class="side"><div class="blue" id="blue"></div><div class="photo"><img id="photo" src="hero-port-truck.png" alt=""><svg viewBox="0 0 720 300" preserveAspectRatio="none"><path d="M0 240 C 180 120, 360 280, 720 80" stroke="#56AEFF" stroke-width="2.5" stroke-dasharray="6 10" fill="none"/></svg></div></div>
+<div class="panel"><div class="top"><img src="dynamic-solvents-logo.png" alt="Dynamic Solvents"><a href="#">← Back to website</a></div><div class="body" id="body"></div></div></div>
+<script>
+const P = new URLSearchParams(location.search), S = P.get('s'), M = P.get('m') === '1';
+if (M) document.body.classList.add('m');
+const I = {
+ mail:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
+ ok:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg>',
+ clock:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ key:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3"/></svg>',
+ shield:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>',
+ warn:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3.5v.5"/></svg>',
+ info:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-9.5v.5"/></svg>',
+};
+const pw = (label, val, cls='', hint='', id='') => `<label>${label}<span class="pw"><input type="password" value="${val}" class="${cls}"><button type="button" class="show">Show</button></span>${hint}</label>`;
+const RECOVERY = ['Request a link','Check your email','New password','Sign in'];
+const MFA = ['Set password','Set up two-step','Workspace'];
+function route(steps, at){ return `<div class="route">${steps.map((s,i)=>`<div class="stop ${i<at?'done':i===at?'now':''}"><div class="dot">${i<at?'✓':i+1}</div><span>${s}</span></div>`).join('')}</div>`; }
+const SIGN = {eyebrow:'Dynamic Solvents portal', hero:'Protected <em>access.</em>', lede:'For Dynamic Solvents staff and invited client teams. Accounts are created by invitation only.'};
+const REC = {eyebrow:'Account recovery', hero:'Back on the <em>road.</em>', lede:'Four short steps. The link we send works once and expires after one hour.'};
+const SCREENS = {
+ signin:{side:SIGN, html:`
+  <h1>Sign in</h1><p class="sub">Use the email address your invitation was sent to.</p>
+  <form><label>Email address<input type="email" value="l.mokoena@example.com"></label>
+  <label><span class="lrow">Password<a class="ghost" href="#">Forgot your password?</a></span><span class="pw"><input type="password" value="example-pass-1"><button type="button" class="show">Show</button></span></label>
+  <a class="btn" href="#">Sign in</a></form>
+  <p class="fine" style="margin-top:22px">No public registration. Accounts are created by invitation from an administrator.</p>`},
+ signin_error:{side:SIGN, html:`
+  <h1>Sign in</h1><p class="sub">Use the email address your invitation was sent to.</p>
+  <form><div class="alert critical" role="alert">${I.warn}<span><b>That email and password don’t match.</b>Check both and try again. Too many tries will pause sign-in for a few minutes.</span></div>
+  <label>Email address<input type="email" value="l.mokoena@example.com"></label>
+  <label><span class="lrow">Password<a class="ghost" href="#">Forgot your password?</a></span><span class="pw"><input type="password" value="" class="err focus"><button type="button" class="show">Show</button></span></label>
+  <a class="btn" href="#">Sign in</a></form>
+  <p class="fine" style="margin-top:22px">No public registration. Accounts are created by invitation from an administrator.</p>`},
+ forgot:{side:{...REC, at:0}, html:`
+  <a class="back" href="#">← Back to sign in</a>
+  <h1 style="margin-top:22px">Forgot your password?</h1><p class="sub">Enter the email address on your account. We’ll send you a link to choose a new password.</p>
+  <form><label>Email address<input type="email" value="l.mokoena@example.com" class="focus"></label>
+  <a class="btn" href="#">Send reset link</a></form>
+  <p class="fine" style="margin-top:22px">Can’t reach that inbox any more? Ask your administrator to update your email address.</p>`},
+ check:{side:{...REC, at:1}, html:`
+  <div class="ico tb">${I.mail}</div>
+  <h1>Check your email</h1><p class="sub">If an account exists for <b style="color:#0C1118">l.mokoena@example.com</b>, a reset link is on its way. Open it on this device to choose a new password.</p>
+  <div class="mailcard" style="margin-top:24px"><span style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5B6776">Look for</span><b>“Reset your Dynamic Solvents password”</b><span style="color:#3E4A58">from no-reply@dynamicsolvents.co.za · the link works once, for 1 hour</span></div>
+  <form style="margin-top:22px"><a class="btn sec" href="#">Resend email <span class="timer" style="color:#5B6776;font-weight:500">· available in 0:42</span></a></form>
+  <p class="fine" style="margin-top:18px">Nothing after a few minutes? Check spam or junk, or <a href="#" style="color:#165FA6;font-weight:600">try a different email</a>.</p>
+  <a class="back" style="margin-top:26px" href="#">← Back to sign in</a>`},
+
+ newpw:{side:{...REC, at:2}, html:`
+  <h1>Choose a new password</h1><p class="sub">For <b style="color:#0C1118">l.mokoena@example.com</b>. You’ll sign in with it straight after.</p>
+  <form>${pw('New password','harbour-tide-2026','focus')}
+  <div class="meter" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+  <ul class="checks"><li class="met"><i>✓</i>At least 12 characters</li><li class="met"><i>✓</i>Not your email address</li><li class="met"><i>✓</i>Not a commonly used password</li></ul>
+  ${pw('Confirm new password','harbour-tide-20','err','<span style="font-size:13px;font-weight:500;color:#8A1F1F">The two passwords don’t match yet.</span>')}
+  <a class="btn" href="#">Update password</a></form>
+  <p class="fine" style="margin-top:20px">A long phrase you can remember beats a short complex one. A password manager is fine.</p>`},
+ updated:{side:{...REC, at:3}, html:`
+  <div class="ico green">${I.ok}</div>
+  <h1>Password updated</h1><p class="sub">Your new password is saved. For safety we’ve signed you out everywhere, so sign in again to continue.</p>
+  <form><a class="btn" href="#">Sign in</a></form>
+  <div class="alert info" style="margin-top:22px">${I.info}<span>We’ve emailed <b style="display:inline">l.mokoena@example.com</b> to confirm the change. If this wasn’t you, contact your administrator straight away.</span></div>`},
+ expired:{side:{...REC, at:1}, html:`
+  <div class="ico amber">${I.clock}</div>
+  <h1>This link has expired</h1><p class="sub">Reset links work once and only for 1 hour. Request a fresh one and use the newest email.</p>
+  <form><label>Email address<input type="email" value="l.mokoena@example.com"></label><a class="btn" href="#">Send a new link</a></form>
+  <a class="back" style="margin-top:26px" href="#">← Back to sign in</a>`},
+ mfa:{side:{eyebrow:'Two-step sign-in', hero:'One more <em>check.</em>', lede:'Admins, directors and operations controllers confirm sign-in with an authenticator app.'}, html:`
+  <div class="ico tb">${I.shield}</div>
+  <h1>Enter your 6-digit code</h1><p class="sub">Open your authenticator app and enter the code for <b style="color:#0C1118">Dynamic Solvents</b>.</p>
+  <form><div class="otp" aria-label="Verification code"><span>4</span><span>8</span><span>2</span><span>9</span><span class="c"></span><span></span></div>
+  <a class="btn dis" href="#">Verify and continue</a></form>
+  <p class="fine" style="margin-top:20px">The code changes every 30 seconds. Lost your device? Ask an administrator to reset two-step sign-in.</p>
+  <a class="back" style="margin-top:22px;color:#5B6776;font-weight:500" href="#">Not you? Sign out</a>`},
+ mfasetup:{side:{eyebrow:'Account setup', hero:'Set up two-step <em>sign-in.</em>', lede:'Your role can sign off work and see people and access, so the account needs a second check.', steps:MFA, at:1}, html:`
+  <span class="fine" style="font-weight:600;color:#165FA6">Step 2 of 2</span>
+  <h1 style="margin-top:6px">Link your authenticator</h1><p class="sub">Use Google Authenticator, Microsoft Authenticator, 1Password or similar.</p>
+  <div class="qr" style="margin-top:22px"><svg viewBox="0 0 29 29" width="${M?110:150}" height="${M?110:150}" shape-rendering="crispEdges" id="qr"></svg>
+   <div style="display:grid;gap:8px;font-size:14px"><b>1 · Scan this code</b><span style="color:#3E4A58">Can’t scan? Enter this key instead:</span><span class="key">JBSW Y3DP EHPK 3PXP</span></div></div>
+  <form style="margin-top:20px"><label>2 · Enter the 6-digit code it shows<input inputmode="numeric" value="482 913" style="font-size:20px;letter-spacing:.2em"></label>
+  <a class="btn" href="#">Verify and finish</a></form>`},
+ invite:{side:{eyebrow:'Welcome', hero:'Welcome to the <em>workspace.</em>', lede:'An administrator invited you. Set a password to finish your account.', steps:MFA, at:0}, html:`
+  <span class="fine" style="font-weight:600;color:#165FA6">Step 1 of 2</span>
+  <h1 style="margin-top:6px">Set your password</h1><p class="sub">Invited as <span class="role">Operations controller</span> by N. Dlamini.</p>
+  <form><label>Email address<input type="email" value="r.pillay@example.com" disabled style="background:#F4F7FA;color:#3E4A58"></label>
+  ${pw('Password','harbour-tide-2026','ok')}
+  <ul class="checks"><li class="met"><i>✓</i>At least 12 characters</li><li class="met"><i>✓</i>Not your email address</li></ul>
+  ${pw('Confirm password','harbour-tide-2026','ok','<span style="font-size:13px;font-weight:500;color:#27500A">✓ Passwords match</span>')}
+  <a class="btn" href="#">Continue to two-step sign-in</a></form>`},
+ client:{side:{eyebrow:'Client portal', hero:'Your shipments, <em>in one place.</em>', lede:'See progress our team publishes, request work and download shared documents.', photo:'container-yard.png'}, html:`
+  <h1>Join Harbourline Fresh</h1><p class="sub">Ayanda Khumalo invited you to the Dynamic Solvents client portal as a <span class="role">Viewer</span></p>
+  <form><label>Email address<input type="email" value="t.nkosi@example.com" disabled style="background:#F4F7FA;color:#3E4A58"></label>
+  ${pw('Choose a password','reefer-route-88!','ok')}
+  ${pw('Confirm password','reefer-route-88!','ok','<span style="font-size:13px;font-weight:500;color:#27500A">✓ Passwords match</span>')}
+  <a class="btn" href="#">Accept invitation</a></form>
+  <p class="fine" style="margin-top:20px">Viewers can see shipments and documents. Only a client admin can request work or invite people.</p>`},
+};
+const sc = SCREENS[S];
+const sd = sc.side, steps = sd.steps || (sd.at!==undefined ? RECOVERY : null);
+document.getElementById('blue').innerHTML = `
+ <svg class="rings" viewBox="0 0 400 400"><circle cx="200" cy="200" r="150" fill="none" stroke="#0B2A4A"/><circle cx="200" cy="200" r="110" fill="none" stroke="#0B2A4A"/><circle cx="200" cy="200" r="70" fill="none" stroke="#0B2A4A"/></svg>
+ <div class="mtop"><img src="dynamic-solvents-logo.png" alt="Dynamic Solvents"><a href="#">Website</a></div>
+ <span class="eyebrow">${sd.eyebrow}</span>
+ <div style="position:relative"><h2 class="hero">${sd.hero}</h2><p class="lede">${sd.lede}</p>${steps?route(steps, sd.at):''}</div>`;
+if (sd.photo) document.getElementById('photo').src = sd.photo;
+document.getElementById('body').innerHTML = sc.html;
+const q = document.getElementById('qr');
+if (q) { let s=7, r=''; const rnd=()=>((s=(s*9301+49297)%233280)/233280);
+ const fin=(x,y)=>[[0,0],[22,0],[0,22]].some(([a,b])=>x>=a&&x<a+7&&y>=b&&y<b+7);
+ for(let y=0;y<29;y++)for(let x=0;x<29;x++){ let on;
+  const f=[[0,0],[22,0],[0,22]].find(([a,b])=>x>=a&&x<a+7&&y>=b&&y<b+7);
+  if(f){const dx=x-f[0],dy=y-f[1];on=dx==0||dy==0||dx==6||dy==6||(dx>=2&&dx<=4&&dy>=2&&dy<=4);} else on=rnd()>.52;
+  if(on) r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`; }
+ q.innerHTML = r; }
+</script></body></html>

@@ -1,6 +1,7 @@
+import { DRIVER_TASK_PATH } from "../../../../lib/operations/driver-input";
 const script=String.raw`
 const CACHE='ds-driver-shell-v1';
-const shell=new URL('/driver',self.location.origin).href;
+const shell=new URL('${DRIVER_TASK_PATH}',self.location.origin).href;
 function asset(url) {
   return url.origin===self.location.origin && !url.search && !url.hash &&
     (/^\/_next\/static\//.test(url.pathname)||/^\/assets\//.test(url.pathname)) &&
@@ -54,5 +55,5 @@ self.addEventListener('fetch',event=>{
 export function GET(){
   if(process.env.DRIVER_WORKSPACE_ENABLED!=="1") return new Response("Not found",{status:404});
   return new Response(script,{headers:{"Content-Type":"application/javascript; charset=utf-8","Cache-Control":"no-store",
-    "Service-Worker-Allowed":"/driver","X-Content-Type-Options":"nosniff"}});
+    "Service-Worker-Allowed":DRIVER_TASK_PATH,"X-Content-Type-Options":"nosniff"}});
 }

@@ -1,27 +1,31 @@
 import type { Metadata } from "next";
-import { SiteFooter, SiteHeader } from "../site-components";
-import { LoginForm } from "../staff-login/LoginForm";
+import { redirect } from "next/navigation";
+import { AuthShell, SIGN_IN_SIDE } from "./AuthShell";
+import { SignInForm } from "./SignInForm";
 
 export const metadata: Metadata = {
-  title: "Login",
-  description: "Secure login for authorised Dynamic Solvents staff.",
+  title: "Sign in",
+  description: "Sign in to the Dynamic Solvents portal.",
   robots: { index: false, follow: false },
+};
+
+const NOTICES: Record<string, { title: string; message: string }> = {
+  unauthorised: { title: "This account doesn’t have workspace access.", message: "Ask your administrator to check your invitation." },
+  "signed-out": { title: "You’re signed out.", message: "Sign in again to continue." },
 };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams;
-  const denied = params.error === "unauthorised";
-  const recoveryError = params.error === "recovery";
+  if (params.error === "recovery") redirect("/login/forgot?expired=1");
+  const notice = typeof params.error === "string" ? NOTICES[params.error] : undefined;
   const next = typeof params.next === "string" && params.next.startsWith("/") && !params.next.startsWith("//")
     ? params.next
-    : "/operations";
+    : ""; // Empty: the sign-in action picks the home for the account (staff workspace or client portal).
 
-  return <><SiteHeader /><main><section className="shell section-pad empty-state">
-    <p className="eyebrow">Private operations portal</p>
-    <h1>Login</h1>
-    <p>Authorised staff and invited clients can sign in with their email and password.</p>
-    {denied && <p role="alert">Your account does not have active staff access. Contact a portal administrator.</p>}
-    {recoveryError && <p role="alert">The recovery link is invalid or expired. Request a new password recovery email.</p>}
-    <LoginForm next={next} />
-  </section></main><SiteFooter /></>;
+  return <AuthShell side={SIGN_IN_SIDE}>
+    <h1>Sign in</h1>
+    <p className="au-sub">Use the email address your invitation was sent to.</p>
+    <SignInForm next={next} notice={notice} />
+    <p className="au-fine" style={{ marginTop: 22 }}>No public registration. Accounts are created by invitation from an administrator.</p>
+  </AuthShell>;
 }

@@ -31,7 +31,9 @@ test("the staff email route and confirmation form use the encoding helper", asyn
   ]);
   assert.match(invite, /trustedMailOrigin\(process.env.NEXT_PUBLIC_SITE_URL/);
   assert.match(invite, /html: escapedHtml/);
-  assert.match(confirm, /new Response\(escapedHtml/);
-  assert.match(confirm, /Referrer-Policy": "no-referrer"/);
+  assert.match(confirm, /escapedHtml`<!doctype html>/);
+  assert.match(confirm, /new Response\(html,/);
+  assert.match(confirm, /Referrer-Policy": "same-origin"/);
+  assert.match(confirm, /action="\/auth\/confirm"/);
   assert.match(worker, /shell: false/);
 });

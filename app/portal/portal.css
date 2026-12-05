@@ -21,7 +21,7 @@
 .wp8-eta { padding: .6rem .85rem; background: #eef4fb; color: #1f5f8b; border-radius: 12px; }
 .wp8-eta[data-confirmed="true"] { background: #eaf7f0; color: #1e6b47; }
 .wp8-progress, .wp8-rows, .wp8-timeline { padding: 0; margin: .65rem 0; list-style: none; }
-.wp8-progress { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .25rem; font-size: .73rem; text-align: center; color: #0b2a4a; background: #f4f8fb; border-radius: 12px; padding: .5rem .2rem; }
+.wp8-progress { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .25rem; font-size: .75rem; text-align: center; color: #0b2a4a; background: #f4f8fb; border-radius: 12px; padding: .5rem .2rem; }
 .wp8-progress span { display: block; width: 1.6rem; line-height: 1.6rem; border-radius: 50%; background: white; border: 1px solid #8aa4ba; margin: 0 auto .25rem; }
 .wp8-progress [data-reached="true"] span { border-color: #1f5f8b; background: #56aeff; }
 .wp8-progress [aria-current] { font-weight: 800; }
@@ -43,3 +43,35 @@
 .wp8-main h1 { font-family: var(--ds-font-display); }
 .wp8-form summary { min-height: 44px; padding-block: .65rem; cursor: pointer; }
 .wp8-form summary:focus-visible { outline: 2px solid var(--ds-navy); outline-offset: 2px; }
+/* Documents (Board C) */
+.wp8-docs h2 + .wp8-doc-filters { margin-top: 16px; }
+.wp8-doc-filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 16px 0 6px; }
+.wp8-doc-search { flex: 1; min-width: 220px; display: flex; gap: 8px; align-items: center; border: 1px solid #C9D6E3; border-radius: 10px; padding: 0 12px; color: #5B6776; background: #fff; }
+.wp8-doc-search:focus-within { outline: 3px solid #56AEFF; outline-offset: 1px; }
+.wp8-doc-search input { flex: 1; min-width: 0; min-height: 42px; border: 0; outline: 0; font: inherit; font-size: 14px; color: #0C1118; background: transparent; }
+.wp8-doc-sort select { min-height: 42px; border: 1px solid #C9D6E3; border-radius: 999px; padding: 0 14px; font: inherit; font-size: 13px; font-weight: 600; color: #0C1118; background: #fff; }
+.wp8-doc-group { margin-top: 18px; }
+.wp8-doc-group > header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 8px; border-bottom: 1px solid #DCE6F0; }
+.wp8-doc-group > header b { font-size: 15px; } .wp8-doc-group > header span span { font-size: 13px; color: #5B6776; }
+.wp8-doc-group > header a { font-size: 13px; font-weight: 600; color: #165FA6; text-decoration: none; } .wp8-doc-group > header a:hover { text-decoration: underline; }
+.wp8-doc-group ul { list-style: none; margin: 0; padding: 0; }
+.wp8-doc-group li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EEF2F6; }
+.wp8-doc-group li b { display: block; font-size: 15px; overflow-wrap: anywhere; } .wp8-doc-group li small { font-size: 13px; color: #5B6776; }
+.wp8-doc-icon { width: 40px; height: 40px; border-radius: 10px; background: #EEF7FF; color: #165FA6; display: grid; place-items: center; }
+.wp8-doc-new { background: #EEF7FF; color: #165FA6; border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 700; }
+.wp8-doc-download { background: #56AEFF; color: #0C1118; border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 600; text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
+.wp8-doc-download:hover { background: #3F9FF5; } .wp8-doc-download:focus-visible { outline: 3px solid #0B2A4A; outline-offset: 2px; }
+.wp8-doc-none { color: #5B6776; padding: 18px 0; }
+.wp8-docs-empty { text-align: center; padding: 50px 20px; }
+.wp8-docs-empty .wp8-doc-icon { width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 16px; }
+.wp8-docs-empty h2 { margin: 0; } .wp8-docs-empty p { color: #3E4A58; max-width: 420px; margin: 10px auto 0; line-height: 1.5; }
+.ds-nav-strip h2 em { font-weight: 600; color: #8CC8FF; }
+@media (max-width: 760px) {
+  .wp8-doc-group li { grid-template-columns: 36px minmax(0, 1fr) auto; }
+  .wp8-doc-group li > :nth-child(3) { display: none; }
+  .wp8-doc-download { padding: 9px 12px; }
+  .wp8-docs + .wp8-stack > :first-child { display: none; }
+}
+.wp8-docs-page .ds-block h2, .wp8-docs-page .ds-block h3 { font-size: 20px; letter-spacing: -.01em; }
+.wp8-docs-page .wp8-stack .ds-block h2 { font-size: 17px; }
+.wp8-docs-page .wp8-stack p { font-size: 14px; line-height: 1.5; }

@@ -29,7 +29,7 @@ test("worker caches only the public shell and allowlisted assets",async()=>{
     delete process.env.DRIVER_WORKSPACE_ENABLED;
     assert.equal(worker().status,404);
     process.env.DRIVER_WORKSPACE_ENABLED="1";
-    const r=worker();assert.equal(r.headers.get("Service-Worker-Allowed"),"/driver");
+    const r=worker();assert.equal(r.headers.get("Service-Worker-Allowed"),"/driver/task");
     const source=await r.text();
     assert.match(source,/fetch\(shell,\{credentials:'omit'/);
     assert.match(source,/request\.method!=='GET'/);
@@ -110,11 +110,14 @@ test("driver redeems the issued link, saves proof offline, reloads offline, and 
   let reportId="";
   const token="a".repeat(64), sessionCookie="wp5-driver-session=fixture";
   const server=createServer(async(request,res)=>{
-    if(request.url==="/driver/"){res.writeHead(308,{location:"/driver"});res.end();return;}
+    // Production: /driver redirects to /driver/, which the legacy static app in public/driver serves.
+    if(request.url==="/driver"){res.writeHead(307,{location:"/driver/"});res.end();return;}
+    if(request.url==="/driver/"){res.writeHead(200,{"content-type":"text/html"});res.end("<!doctype html><title>Legacy driver app</title>");return;}
+    if(request.url==="/driver/"+token){res.writeHead(303,{location:"/driver/task#access="+token});res.end();return;}
     if(request.url==="/driver/offline/worker"){
       res.writeHead(200,Object.fromEntries(response.headers));res.end(script);return;
     }
-    if(request.url==="/driver"){
+    if(request.url==="/driver/task"){
       res.writeHead(200,{"content-type":"text/html","cache-control":"no-store"});
       res.end('<!doctype html><div id="root"></div><script defer src="/assets/demo-driver.js"></script>');return;
     }
@@ -149,13 +152,14 @@ test("driver redeems the issued link, saves proof offline, reloads offline, and 
       const ctx=await browser.newContext();
       const page=await ctx.newPage();
       page.setDefaultTimeout(8_000);
-      await page.goto(origin+"/driver/#"+token);
+      await page.goto(origin+"/driver/"+token);
+      assert.equal(new URL(page.url()).pathname,"/driver/task");
       await page.getByText("Collect, then deliver.").waitFor();
       assert.equal(new URL(page.url()).hash,"");
       assert.equal(redemptions,1);
       await page.waitForFunction(async()=>{
         const c=await caches.open("ds-driver-shell-v1");
-        return Boolean(await c.match("/driver")&&await c.match("/assets/demo-driver.js")&&navigator.serviceWorker.controller);
+        return Boolean(await c.match("/driver/task")&&await c.match("/assets/demo-driver.js")&&navigator.serviceWorker.controller);
       });
       assert.equal(await page.evaluate(async()=>Boolean(await caches.match("/api/driver/task"))),false);
       await ctx.setOffline(true);

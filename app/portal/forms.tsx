@@ -69,26 +69,3 @@ export function InviteForm({ action }: { action: Action }) {
   </form>;
 }
 
-export function InvitationButton({ action, id, label }: { action: Action; id?: string; label: string }) {
-  const [state, submit, pending] = useActionState(action, { message: "" });
-  function send(form: FormData) {
-    if (!id) {
-      const token = new URLSearchParams(location.hash.slice(1)).get("token");
-      if (token) {
-        history.replaceState(history.state, "", location.pathname + location.search);
-        form.set("token", token);
-      }
-    }
-    submit(form);
-  }
-  return <form action={send} className="wp8-form">
-    {id && <input type="hidden" name="invite" value={id} />}
-    {id && <details><summary>Set a password for future sign-ins (optional)</summary>
-      <label>New password<input type="password" name="password" autoComplete="new-password" minLength={12} maxLength={128} /></label>
-      <label>Confirm new password<input type="password" name="confirmation" autoComplete="new-password" minLength={12} maxLength={128} /></label>
-      <small>Leave these blank if you already have a Dynamic Solvents password.</small>
-    </details>}
-    {state.message && <p role="alert">{state.message}</p>}
-    <div><Button type="submit" disabled={pending}>{pending ? "Checking…" : label}</Button></div>
-  </form>;
-}
