@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { isPortalAdminRole } from "../../../lib/supabase/admin-access";
 import { getStaffMembership } from "../../../lib/supabase/auth";
 import { createSupabaseServerClient } from "../../../lib/supabase/server";
+import { staffHomePath } from "../../../lib/supabase/safe-redirect";
 
 export type MfaState = { message?: string; factorId?: string; qrCode?: string; secret?: string };
 
@@ -29,5 +30,5 @@ export async function verifyMfa(_state: MfaState, formData: FormData): Promise<M
   const client = await createSupabaseServerClient();
   const { error } = await client.auth.mfa.challengeAndVerify({ factorId, code });
   if (error) return { message: "The code was not accepted. Try a fresh code." };
-  redirect("/operations");
+  redirect(staffHomePath());
 }
