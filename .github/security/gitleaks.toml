@@ -6,15 +6,23 @@ useDefault = true
 [[allowlists]]
 description = "QA and test idempotency UUIDs, not access credentials"
 condition = "AND"
-paths = ['''^(?:docs/release/qa-public-email-activation-2026-10-04/(?:SCHEDULED-SUBMISSION|FINAL-VALIDATION|LIVE-SUBMISSIONS)\.json|tests/enquiries\.test\.ts)$''']
+paths = ['''^(?:docs/release/qa-public-email-activation-2026-10-04/(?:SCHEDULED-SUBMISSION|FINAL-VALIDATION|LIVE-SUBMISSIONS)\.json|docs/release/qa-public-site-refinement-2026-10-03/LIVE-INTAKE\.json|tests/enquiries\.test\.ts)$''']
 regexTarget = "match"
 regexes = ['''^idempotencyKey"?\s*:\s*"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"$''']
 
 # The worker hashes the inbound credential before comparison. This constant
 # is only the SHA-256 verifier, not the bearer credential.
 [[allowlists]]
-description = "Exactly the named SHA-256 verifier in the scheduler config"
+description = "Exactly the named SHA-256 verifier in the scheduler configs"
 condition = "AND"
-paths = ['''^supabase/functions/process-public-enquiry-notifications/scheduler-config\.ts$''']
+paths = ['''^supabase/functions/process-(?:public-enquiry-notifications|access-invitations)/scheduler-config\.ts$''']
 regexTarget = "match"
 regexes = ['''^SCHEDULER_TOKEN_DIGEST\s*=\s*"[0-9a-f]{64}"$''']
+
+# An upsert that copies the incoming row's lease column. It names a column, it holds no value.
+[[allowlists]]
+description = "lease_token column assignment in SQL upserts"
+condition = "AND"
+paths = ['''^supabase/migrations/[0-9]{14}_[a-z0-9_]+\.sql$''']
+regexTarget = "match"
+regexes = ['''^excluded\.lease_token,lease_until=excluded\.lease_until;$''']
