@@ -697,3 +697,111 @@ test('phase D versioned staff adapter makes audited state changes without switch
  assert.deepEqual((await say(inspectIssuer)).rows,issuer);
  assert.equal((await say("select count(*)::int n from public.audit_events where event_type='rehearsal.staff_v2.changed'")).rows[0].n,0);
 });
+
+test('phase E: atomic staff write fence preserves old driver and shared dispatcher contracts',archiveOption,async t=>{
+ const db=await archived(t),uuid=randomUUID,org=uuid(),admin=uuid(),adminUid=uuid(),target=uuid(),targetUid=uuid(),driverUid=uuid(),driverReq=uuid();
+ const actor='split-fence-admin@example.invalid',driverMail='split-fence-driver@example.invalid';
+ await db.query('insert into public.organizations(id,name,slug) values($1,$2,$2)',[org,'synthetic-fenced-operator']);
+ for(const [id,email] of [[adminUid,actor],[targetUid,'split-fence-staff@example.invalid'],[driverUid,driverMail]])
+   await db.query('insert into auth.users (id,email) values ($1,$2)',[id,email]);
+ await db.query(`insert into public.organization_memberships(id,organization_id,user_id,role,display_name)
+    values($1,$2,$3,'administrator','Synthetic admin'),($4,$2,$5,'coordinator','Synthetic staff')`,[admin,org,adminUid,target,targetUid]);
+ const archiveApp=process.env.DS_HISTORICAL_APP_DIR;
+ const p=JSON.parse(await local('phase-e-caller-contracts.json'));
+ if(archiveApp)for(const [file,sha] of Object.entries(p.archivedApplicationFingerprints)){
+   const bytes=await readFile(join(archiveApp,file));assert.equal(createHash('sha256').update(bytes).digest('hex'),sha,file);
+ }
+ const writers=(await db.query(`select n.nspname,p.proname from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+    where n.nspname in ('public','private') and p.prokind='f'
+    and p.prosrc ~* '(insert[[:space:]]+into|update|delete[[:space:]]+from)[[:space:]]+public[.](organization_memberships|invitation_generation|staff_invitation_delivery|staff_invitations)'
+    order by 1,2`)).rows;
+ assert.deepEqual(writers,p.archiveDirectWriterInventory);
+ await reviewedEnumPlan(db);
+ const snapshots=async()=> (await db.query(`select p.proname,p.prosrc,p.proacl::text,p.proargtypes::text,p.prosecdef,p.proconfig
+    from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname=any($1::text[]) order by 1`,
+    [[...p.archiveDirectWriterInventory.map(x=>x.proname),'submit_legacy_access','issue_movement_access','read_external_task']])).rows;
+ const previous=await snapshots(); const legacyAccess=async()=>(await db.query(`select
+   has_table_privilege('service_role','public.organization_memberships','UPDATE') direct,
+   has_column_privilege('service_role','public.organization_memberships','role','UPDATE') role_update,
+   has_column_privilege('service_role','public.organization_memberships','display_name','UPDATE') profile_update`)).rows[0];
+ const previousGrants=await legacyAccess();
+ const phase=await local('phase-d-staff-v2.sql'),fence=await local('phase-e-owner-fence.sql');
+ const epoch=async()=>(await db.query("select to_regclass('private.rehearsal_staff_v2_owner_epoch') is not null ok")).rows[0].ok;
+ async function install(){
+   await reviewedEnumPlan(db);await db.exec(phase);
+   await db.exec('revoke execute on function private.rehearsal_staff_v2_change(uuid,uuid,integer,text,private.rehearsal_staff_v2_role,uuid) from authenticated');
+   await db.exec(fence);
+ }
+ async function as(role,fn){await db.exec('set local role '+role);const v=await fn();await db.exec('reset role');return v;}
+ async function refuse(fn,error){await db.exec('savepoint fenced_denial');try{await assert.rejects(fn,error);}
+  finally{await db.exec('rollback to savepoint fenced_denial; release savepoint fenced_denial');}}
+ const service=(sql,args=[])=>as('service_role',()=>db.query(sql,args));
+
+ await db.exec('begin');
+ try{
+  // Late installation failure: rollback after every write path changed and before any release.
+  await install();assert.equal(await epoch(),true);
+  await assert.rejects(db.exec("do $$begin raise exception 'synthetic verification failure at the owner switch';end$$"),/synthetic verification failure/);
+ }finally{await db.exec('rollback');}
+ assert.equal(await epoch(),false);assert.deepEqual(await snapshots(),previous);assert.deepEqual(await legacyAccess(),previousGrants);
+
+ await db.exec('begin');
+ try{
+  await install();assert.equal(await epoch(),true);
+  const owner=(await db.query('select active_owner,epoch,new_staff_issuance_paused from private.rehearsal_staff_v2_owner_epoch')).rows[0];
+  assert.deepEqual(owner,{active_owner:'staff_v2',epoch:2,new_staff_issuance_paused:true});
+  assert.deepEqual(await legacyAccess(),{direct:false,role_update:false,profile_update:true});
+  const now=await snapshots();
+  const fenced=new Set(['reserve_invitation_generation','manage_staff_membership','grant_staff_membership',
+    'grant_and_queue_staff_invitation','finalize_staff_invitation_generation','accept_staff_invitation']);
+  assert.deepEqual(now.filter(x=>!fenced.has(x.proname)),previous.filter(x=>!fenced.has(x.proname)));
+  assert.deepEqual(now.map(({prosrc,...r})=>r),previous.map(({prosrc,...r})=>r),'same callable signature/ACL through legacy routed functions');
+  const bodyBefore=previous.find(x=>x.proname==='reserve_invitation_generation').prosrc;
+  const bodyAfter=now.find(x=>x.proname==='reserve_invitation_generation').prosrc;
+  assert.equal(bodyAfter.replace(/  IF p_role IS DISTINCT FROM 'driver'::public\.portal_role THEN\n    RAISE EXCEPTION 'Legacy staff reservation is fenced' USING ERRCODE='42501';\n  END IF;\n/,''),bodyBefore);
+  const reserve="select public.reserve_invitation_generation($1,$2,$3,$4,$5) r";
+  const dispatch="select public.submit_legacy_access($1,$2,$3,$4) r";
+  await refuse(()=>service(reserve,[admin,'blocked-staff@example.invalid','coordinator',null,uuid()]),/Legacy staff reservation is fenced/);
+  await refuse(()=>service(dispatch,[admin,uuid(),'staff.role',{membershipId:target,role:'director'}]),/Legacy staff write is fenced/);
+  await refuse(()=>service("select public.grant_staff_membership($1,$2,$3,'coordinator',false,$4)",[admin,targetUid,'split-fence-staff@example.invalid',uuid()]),/Legacy staff write is fenced/);
+  await refuse(()=>service("update public.organization_memberships set role='director' where id=$1",[target]),/permission denied/);
+  assert.equal((await db.query('select role::text from public.organization_memberships where id=$1',[target])).rows[0].role,'coordinator');
+  assert.ok((await service(dispatch,[admin,uuid(),'client.create',{name:'Synthetic client branch'}])).rows[0].r.id);
+
+  const v2=await as('authenticated',async()=>{
+   await db.query("select set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[adminUid,JSON.stringify({aal:'aal2'})]);
+   return db.query("select private.rehearsal_staff_v2_change($1,$2,1,'role','director',$3) n",[org,target,uuid()]);
+  });
+  assert.equal(v2.rows[0].n,2);
+  assert.equal((await db.query('select count(*)::int n from public.audit_events where entity_id=$1 and event_type=$2',[target,'rehearsal.staff_v2.changed'])).rows[0].n,1);
+  assert.equal((await db.query('select role::text from public.organization_memberships where id=$1',[target])).rows[0].role,'coordinator');
+  await service("update public.organization_memberships set display_name='Synthetic name update' where id=$1",[target]);
+  assert.equal((await db.query('select display_name from public.organization_memberships where id=$1',[target])).rows[0].display_name,'Synthetic name update');
+  // An old benign profile save also changes the source timestamp. The epoch is not a live compatibility solution.
+  await refuse(()=>as('authenticated',async()=>{
+   await db.query("select set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[adminUid,JSON.stringify({aal:'aal2'})]);
+   return db.query("select private.rehearsal_staff_v2_change($1,$2,2,'role','staff',$3)",[org,target,uuid()]);
+  }),/Staff v2 membership unavailable/);
+
+  const d=(await service(reserve,[admin,driverMail,'driver','Synthetic driver',driverReq])).rows[0].r;
+  assert.equal(d.state,'acquired');
+  await service("select public.finalize_external_invitation_generation($1,$2,$3,'driver','Synthetic driver',false,$4,'synthetic-driver-noncredential','invite',$5)",
+    [admin,driverUid,driverMail,driverReq,d.lease]);
+  const work=(await service('select id,lease_token from public.claim_staff_invitation_delivery(1)')).rows[0];
+  assert.ok(work.id);
+  await service("select public.finish_staff_invitation_delivery($1,$2,true,'synthetic-driver-sink')",[work.id,work.lease_token]);
+  await db.query("update auth.users set email_confirmed_at=now(),encrypted_password='synthetic-placeholder' where id=$1",[driverUid]);
+  assert.equal((await service('select public.accept_external_invitation($1,$2) n',[driverUid,driverMail])).rows[0].n,1);
+  assert.equal((await service('select public.accept_staff_invitation($1,$2) n',[driverUid,driverMail])).rows[0].n,0);
+  assert.equal(await as('authenticated',async()=>{
+   await db.query("select set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[driverUid,JSON.stringify({aal:'aal1'})]);
+   return (await db.query('select public.accept_client_invitation() n')).rows[0].n;
+  }),0);
+  const dRoles=(await db.query('select role::text,is_active from public.organization_memberships where user_id=$1',[driverUid])).rows;
+  assert.deepEqual(dRoles,[{role:'driver',is_active:true}]);
+  assert.equal((await db.query('select count(*)::int n from private.rehearsal_staff_v2_member where user_id=$1',[driverUid])).rows[0].n,0);
+ }finally{await db.exec('rollback');}
+ assert.equal(await epoch(),false);assert.deepEqual(await snapshots(),previous);assert.deepEqual(await legacyAccess(),previousGrants);
+ assert.equal((await db.query('select count(*)::int n from public.staff_invitation_delivery')).rows[0].n,0);
+ await reviewedEnumPlan(db);
+});
