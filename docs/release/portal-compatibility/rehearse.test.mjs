@@ -218,3 +218,166 @@ test('phase A: existing-policy parity, original WP-2 atomic refusal, and issuer 
  assert.deepEqual((await present()).rows,[{active:false,guarded:false}]);assert.deepEqual(await queue(),oldDigest);
  assert.deepEqual(await inspect(db),before);await scope('after rollback');
 });
+const enumInventorySql = `select e.typname enum_name, concat_ws('.',n.nspname,pg_describe_object(d.classid,d.objid,d.objsubid)) qualified_description,
+  pg_describe_object(d.classid,d.objid,d.objsubid) object_name, d.deptype::text dependency_type,
+  case d.refobjid when e.oid then 'enum' else 'array' end via,
+  case
+    when d.classid='pg_proc'::regclass then jsonb_build_array(pg_get_functiondef(p.oid),p.proacl::text,pg_get_userbyid(p.proowner))
+    when d.classid='pg_policy'::regclass then jsonb_build_array(po.polpermissive,po.polcmd,(select jsonb_agg(case when r=0 then 'PUBLIC' else pg_get_userbyid(r) end order by r) from unnest(po.polroles) r),
+      pg_get_expr(po.polqual,po.polrelid),pg_get_expr(po.polwithcheck,po.polrelid))
+    when d.classid='pg_class'::regclass and d.objsubid>0 then jsonb_build_array(format_type(at.atttypid,at.atttypmod),at.attnotnull,
+      pg_get_expr(ad.adbin,ad.adrelid),(
+        select jsonb_agg(pg_get_constraintdef(con.oid) order by con.conname) from pg_constraint con
+        where con.conrelid=d.objid and at.attnum=any(con.conkey) and con.contype='c'
+      ))
+    when d.classid='pg_attrdef'::regclass then jsonb_build_array(pg_get_expr(ddf.adbin,ddf.adrelid))
+    when d.classid='pg_type'::regclass then jsonb_build_array(format_type(d.objid,null),d.deptype::text)
+    else jsonb_build_array(d.classid::regclass::text,d.deptype::text)
+  end as shape
+from pg_type e
+join pg_namespace en on en.oid=e.typnamespace
+join pg_depend d on d.refclassid='pg_type'::regclass and d.refobjid in(e.oid,e.typarray)
+left join pg_proc p on d.classid='pg_proc'::regclass and p.oid=d.objid
+left join pg_policy po on d.classid='pg_policy'::regclass and po.oid=d.objid
+left join pg_attrdef ddf on d.classid='pg_attrdef'::regclass and ddf.oid=d.objid
+left join pg_class pc on pc.oid=case when po.oid is not null then po.polrelid when ddf.oid is not null then ddf.adrelid when d.classid='pg_class'::regclass then d.objid end
+left join pg_type ty on d.classid='pg_type'::regclass and ty.oid=d.objid
+left join pg_namespace n on n.oid=coalesce(p.pronamespace,pc.relnamespace,ty.typnamespace)
+left join pg_attribute at on pc.oid=at.attrelid and at.attnum=d.objsubid and d.classid='pg_class'::regclass
+left join pg_attrdef ad on at.attrelid=ad.adrelid and at.attnum=ad.adnum
+where en.nspname='public' and e.typname in ('portal_role','client_membership_role')
+order by enum_name,qualified_description,via,dependency_type`;
+async function enumInventory(db){
+ const rows=(await db.query(enumInventorySql)).rows;
+ return rows.map(({shape,...object})=>({...object, fingerprint:createHash('sha256').update(JSON.stringify(shape)).digest('hex')}));
+}
+
+async function reviewedEnumPlan(db) {
+ const known=JSON.parse(await local('phase-b-enum-plan.json'));
+ const expected=known.map(({disposition,contract,...entry})=>entry);
+ assert.ok(known.every(x=>['convert','preserve','stop'].includes(x.disposition)&&x.contract.length>10));
+ assert.deepEqual(await enumInventory(db),expected,'Unreviewed enum dependency or definition drift: stop');
+ return known;
+}
+test('phase B inventory: both role enums, both arrays, and exact reviewed objects are pinned',archiveOption,async t=>{
+ const db=await archived(t),known=await reviewedEnumPlan(db);
+ assert.equal(known.filter(k=>k.enum_name==='portal_role').length,28);
+ assert.equal(known.filter(k=>k.enum_name==='client_membership_role').length,9);
+ assert.equal(known.find(k=>k.object_name==='function private.has_org_role(uuid,portal_role[])').via,'array');
+ for(const ddl of [
+   'create table public.synthetic_unreviewed_portal_role (role public.portal_role)',
+   'create table public.synthetic_unreviewed_client_roles (role public.client_membership_role[])',
+   'alter policy enquiries_scoped_read on public.enquiries using (false)',
+ ]){
+   await db.exec('begin');
+   try{await db.exec(ddl);await assert.rejects(reviewedEnumPlan(db),/enum dependency or definition drift/);}
+   finally{await db.exec('rollback');}
+   await reviewedEnumPlan(db);
+ }
+});
+
+test('phase B shadow conversion: role provenance, expiry and reactivation without issuer change',archiveOption,async t=>{
+ const db=await archived(t),uuid=randomUUID;
+ const orgs=[uuid(),uuid()];
+ for(const [i,id] of orgs.entries())await db.query('insert into public.organizations(id,name,slug) values($1,$2,$2)',[id,'synthetic-shadow-'+i]);
+ const specs={admin:['administrator',true,0],director:['director',true,0],assigned:['coordinator',true,0],
+  cover:['coordinator',true,0],other:['coordinator',true,1],driver:['driver',true,0],
+  generic:['staff',false,0],oldAdmin:['portal_admin',false,0],inactive:['coordinator',false,0],finance:['finance_read_only',false,0],
+  partner:['subcontractor',false,0]};
+ const ids={};
+ for(const [name,[role,active,j]] of Object.entries(specs)){
+   const a=ids[name]={member:uuid(),user:uuid(),org:orgs[j]};
+   await db.query('insert into auth.users(id,email) values($1,$2)',[a.user,name+'@example.invalid']);
+   await db.query('insert into public.organization_memberships(id,organization_id,user_id,role,is_active,display_name) values($1,$2,$3,$4,$5,$6)',[a.member,a.org,a.user,role,active,name]);
+ }
+ const targets=[['Assigned',0,ids.assigned.member],['Unassigned',0,null],['Other team',1,ids.other.member]];
+ for(const [name,i,member] of targets){
+   const id=uuid(),actor=i===0?ids.admin.member:ids.other.member;
+   await db.query(`insert into public.enquiries(id,idempotency_key,payload_fingerprint,kind,name,email,subject,message,organization_id,assigned_membership_id,followup_at)
+   values($1,$2,repeat('b',64),'contact','Synthetic Customer','example@example.invalid',$3,'synthetic enquiry',$4,$5,case when $5::uuid is null then null else now()+interval '1 day' end)`,[id,uuid(),name,orgs[i],member]);
+   await db.query(`insert into public.enquiry_history(organization_id,enquiry_id,actor_membership_id,action,note,before_state,after_state)
+     values($1,$2,$3,'synthetic',$4,'{}','{}')`,[orgs[i],id,actor,name]);
+ }
+ await db.query(`insert into public.enquiry_triage_config(organization_id,primary_membership_id,backup_membership_id,cover_membership_id,cover_from,cover_until)
+   values($1,$2,$3,$3,now()-interval '1 day',now()+interval '1 day')`,[orgs[0],ids.assigned.member,ids.cover.member]);
+ const inviteUid=uuid(),req=uuid(),addr='pending-shadow@example.invalid';
+ await db.query('insert into auth.users(id,email) values($1,$2)',[inviteUid,addr]);
+ await db.exec('set role service_role');
+ try{
+   const a=[ids.admin.member,addr,'coordinator',null,req];
+   const r=(await db.query('select public.reserve_invitation_generation($1,$2,$3,$4,$5) reservation',a)).rows[0].reservation;
+   assert.equal(r.state,'acquired');
+   await db.query('select public.finalize_staff_invitation_generation($1,$2,$3,$4,$5,$6,$7,$8,$9)',
+     [ids.admin.member,inviteUid,addr,'coordinator',false,req,'synthetic-noncredential','invite',r.lease]);
+ }finally{await db.exec('reset role');}
+ ids.pending={user:inviteUid,org:orgs[0],member:(await db.query('select id from public.organization_memberships where user_id=$1',[inviteUid])).rows[0].id};
+ const queues=async()=> (await db.query(`select
+   (select md5(coalesce(string_agg(md5(to_jsonb(x)::text),'' order by request_id),'')) from public.staff_invitation_delivery x) delivery,
+   (select md5(coalesce(string_agg(md5(to_jsonb(x)::text),'' order by request_id),'')) from public.invitation_generation x) generation,
+   (select md5(coalesce(string_agg(md5(to_jsonb(x)::text),'' order by id),'')) from public.staff_invitations x) invitations,
+   (select md5(string_agg(md5(to_jsonb(x)::text),'' order by id)) from public.organization_memberships x) membership`)).rows[0];
+ const first=await queues(),catalogue=await inspect(db);await reviewedEnumPlan(db);
+ async function originalFingerprints(){
+   const found={};
+   for(const [k,q] of Object.entries(queries))found[k]=createHash('sha256').update(JSON.stringify((await db.query(q)).rows)).digest('hex');
+   assert.deepEqual(found,catalogue.actual);
+ }
+ const exactMatrix=[
+  ['admin','aal1',[]],['admin','aal2',['Assigned','Unassigned']],['director','aal1',[]],['director','aal2',['Assigned','Unassigned']],
+  ['assigned','aal1',['Assigned']],['cover','aal1',['Assigned','Unassigned']],['other','aal1',['Other team']],
+  ...['driver','generic','oldAdmin','inactive','finance','partner','pending'].map(name=>[name,'aal2',[]])
+ ];
+ async function scope(name,aal,shadow){
+   const [a,b]=shadow?['private.rehearsal_wp2_shadow_enquiry','private.rehearsal_wp2_shadow_history']:['public.enquiries','public.enquiry_history'];
+   await db.exec('set role authenticated');
+   try {
+     await db.query("select set_config('request.jwt.claim.sub',$1,false), set_config('request.jwt.claims',$2,false)",[ids[name].user,JSON.stringify({aal})]);
+     const r=(await db.query('select subject from '+a+' order by subject')).rows.map(x=>x.subject);
+     const history=(await db.query('select note from '+b+' order by note')).rows.map(x=>x.note);
+     assert.deepEqual(history,r);return r;
+   } finally {await db.exec('reset role');}
+ }
+ for(const [name,aal,want] of exactMatrix)assert.deepEqual(await scope(name,aal,false),want,'legacy '+name);
+ const phase=await local('phase-b-shadow.sql');
+ await db.exec('begin');
+ try{
+  await db.exec(phase);
+  assert.deepEqual(await queues(),first);await originalFingerprints();await reviewedEnumPlan(db);
+  for(const [name,aal,want] of exactMatrix)assert.deepEqual(await scope(name,aal,true),want,'canonical '+name);
+  const hidden=(await db.query("select has_table_privilege('anon','private.rehearsal_wp2_shadow_provenance','SELECT') a")).rows[0].a;
+  assert.equal(hidden,false);
+  assert.equal((await db.query(`select has_table_privilege('authenticated','private.rehearsal_wp2_shadow_provenance','SELECT') auth_read,
+     has_table_privilege('service_role','private.rehearsal_wp2_shadow_provenance','UPDATE') worker_write`)).rows
+     .some(x=>x.auth_read||x.worker_write),false);
+  const model='private.rehearsal_wp2_shadow_member';
+  // Legacy labels that collapse into admin/staff never gain historical scope solely due to activation.
+  for(const name of ['generic','oldAdmin','inactive','pending']){
+     await db.query('update '+model+' set is_active=true where id=$1',[ids[name].member]);
+     assert.deepEqual(await scope(name,'aal2',true),[],name+' has no explicit provenance');
+  }
+  assert.deepEqual((await db.query('select role_label from '+model+' where id=$1',[ids.finance.member])).rows,[{role_label:null}]);
+  assert.deepEqual((await db.query('select role_label from '+model+' where id=$1',[ids.partner.member])).rows,[{role_label:null}]);
+
+  await db.query("update "+model+" set role_label='driver' where id=$1",[ids.assigned.member]);
+  await db.query("update "+model+" set role_label='staff' where id=$1",[ids.assigned.member]);
+  assert.deepEqual(await scope('assigned','aal1',true),[],'role rollback is not a regrant');
+  await db.query("update "+model+" set is_active=false where id=$1",[ids.admin.member]);
+  await db.query("update "+model+" set is_active=true where id=$1",[ids.admin.member]);
+  assert.deepEqual(await scope('admin','aal2',true),[],'reactivation is not a regrant');
+  await db.query("update "+model+" set user_id=$1 where id=$2",[uuid(),ids.director.member]);
+  await db.query("update "+model+" set user_id=$1 where id=$2",[ids.director.user,ids.director.member]);
+  assert.deepEqual(await scope('director','aal2',true),[],'identity restoration is not a regrant');
+  await db.query("update "+model+" set organization_id=$1 where id=$2",[orgs[0],ids.other.member]);
+  await db.query("update "+model+" set organization_id=$1 where id=$2",[orgs[1],ids.other.member]);
+  assert.deepEqual(await scope('other','aal1',true),[],'tenant restoration is not a regrant');
+  await db.query("update public.enquiry_triage_config set cover_from=now()-interval '2 days',cover_until=now()-interval '1 day'");
+  assert.deepEqual(await scope('cover','aal1',true),[],'cover expiry remains enforced');
+
+  assert.deepEqual(await queues(),first,'shadow mutation did not change real memberships or any old queue');
+  await originalFingerprints(); // Issuer definitions and ACLs stayed unchanged inside the transaction.
+ }finally{await db.exec('rollback');}
+ assert.deepEqual(await queues(),first);
+ assert.deepEqual(await inspect(db),catalogue);
+ for(const [name,aal,want] of exactMatrix)assert.deepEqual(await scope(name,aal,false),want,'rolled back '+name);
+ assert.equal((await db.query("select to_regclass('private.rehearsal_wp2_shadow_member') is null as gone")).rows[0].gone,true);
+});
