@@ -381,3 +381,181 @@ test('phase B shadow conversion: role provenance, expiry and reactivation withou
  for(const [name,aal,want] of exactMatrix)assert.deepEqual(await scope(name,aal,false),want,'rolled back '+name);
  assert.equal((await db.query("select to_regclass('private.rehearsal_wp2_shadow_member') is null as gone")).rows[0].gone,true);
 });
+
+test('phase C split handoff: settle both senders, keep client v1 replay, and preserve external authority',archiveOption,async t=>{
+ const db=await archived(t),uuid=randomUUID;
+ await reviewedEnumPlan(db);
+ await db.exec('begin');
+ const actor=uuid(),operator=uuid(),actorUser=uuid(),other=uuid(),client=uuid(),otherClient=uuid(),
+   clientUser=uuid(),driverUser=uuid(),partnerUser=uuid(),clientReq=uuid(),driverReq=uuid();
+ const clientEmail='pending-client@example.invalid',driverEmail='scoped-driver@example.invalid',partnerEmail='legacy-partner@example.invalid';
+ const as=async(role,fn)=>{
+   await db.exec("set local role "+role);
+   const result=await fn(); // On refusal the enclosing savepoint restores the role and original SQL error.
+   await db.exec('reset role');return result;
+ };
+ const service=(q,args=[])=>as('service_role',()=>db.query(q,args));
+ async function rejects(fn,message){
+   await db.exec('savepoint local_rejected');
+   try{await assert.rejects(fn,message);}
+   finally {await db.exec('rollback to savepoint local_rejected; release savepoint local_rejected');}
+ }
+ try {
+  for(const [i,org] of [operator,other].entries())await db.query(
+   'insert into public.organizations(id,name,slug) values($1,$2,$2)',[org,'split-operator-'+i]);
+  for(const [id,email] of [[actorUser,'split-admin@example.invalid'],[clientUser,clientEmail],[driverUser,driverEmail],[partnerUser,partnerEmail]])
+    await db.query('insert into auth.users(id,email) values($1,$2)',[id,email]);
+  await db.query(`insert into public.organization_memberships(id,organization_id,user_id,role,display_name,is_active) values
+    ($1,$2,$3,'administrator','Synthetic admin',true),($4,$2,$5,'subcontractor','Synthetic historic partner',false)`,
+    [actor,operator,actorUser,uuid(),partnerUser]);
+  await db.query(`insert into public.client_organizations(id,operator_organization_id,display_name) values($1,$2,'Synthetic one'),($3,$4,'Synthetic two')`,
+   [client,operator,otherClient,other]);
+  const guarded=await local('phase-c-split-client.sql');
+  const reserve='select public.reserve_client_invitation_generation($1,$2,$3,$4,$5) result';
+  const finalize='select public.finalize_client_invitation_generation($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) result';
+  const staffReserve='select public.reserve_invitation_generation($1,$2,$3,$4,$5) result';
+  const externalFinalize='select public.finalize_external_invitation_generation($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)';
+  const clientOld=[actor,clientReq,client,clientEmail,'viewer'];
+  const driverArgs=[actor,driverEmail,'driver','Synthetic scoped driver',driverReq];
+  const opened=(await service(reserve,clientOld)).rows[0].result;
+  const external=(await service(staffReserve,driverArgs)).rows[0].result;
+  assert.equal(opened.state,'acquired');assert.equal(external.state,'acquired');
+  const guard=()=>db.exec(guarded);
+  const generator=/unresolved invitation generation/;
+  const sender=/unresolved invitation delivery/;
+  const label=async()=> (await db.query(`select enum_range(null::public.client_membership_role)::text c,enum_range(null::public.portal_role)::text p`)).rows[0];
+  const beforeLabel=await label();
+  await rejects(guard,generator);assert.deepEqual(await label(),beforeLabel);
+  await rejects(async()=>{
+    await db.exec("update private.client_invitation_generation set lease_until=now()-interval '5 minutes'; update public.invitation_generation set lease_until=now()-interval '5 minutes'");
+    await guard();
+  },generator);
+  const legacyResult=(await service(finalize,[...clientOld,clientUser,false,'synthetic-client-noncredential','invite',opened.lease])).rows[0].result;
+  assert.equal(legacyResult.status,'pending');
+  await rejects(guard,generator); // The driver side still has one valid generation lease.
+  await service(externalFinalize,[actor,driverUser,driverEmail,'driver','Synthetic scoped driver',false,driverReq,'synthetic-driver-noncredential','invite',external.lease]);
+  await rejects(guard,sender); // Neither queued item was reconciled by an operator yet.
+  const cx=(await service('select id,lease_token from public.claim_client_invitation_delivery(1)')).rows[0];
+  const dx=(await service('select id,lease_token from public.claim_staff_invitation_delivery(1)')).rows[0];
+  assert.ok(cx.id);assert.ok(dx.id);
+  await rejects(guard,sender);
+  await rejects(async()=>{
+   await db.exec("update public.client_invitation_delivery set lease_until=now()-interval '5 minutes';update public.staff_invitation_delivery set lease_until=now()-interval '5 minutes'");
+   await guard();
+  },sender);
+  // No transport or provider. The old finish commands record fixture-only receipt IDs after a simulated sink acceptance.
+  assert.equal((await service("select public.finish_client_invitation_delivery($1,$2,true,'synthetic-client-sink') ok",[cx.id,cx.lease_token])).rows[0].ok,true);
+  await rejects(guard,sender); // A shared onboarding sender is still processing.
+  await service("select public.finish_staff_invitation_delivery($1,$2,true,'synthetic-driver-sink')",[dx.id,dx.lease_token]);
+  const driverReceipt=(await db.query("select delivery_status,provider_id,token_hash is null cleared from public.staff_invitation_delivery where id=$1",[dx.id])).rows[0];
+  assert.deepEqual(driverReceipt,{delivery_status:'accepted',provider_id:'synthetic-driver-sink',cleared:true});
+  await rejects(async()=>{
+    await db.query('update public.client_invitation_delivery set provider_id=null where id=$1',[cx.id]);
+    await guard();
+  },sender);
+  await rejects(async()=>{
+    await db.query("update private.submission_receipts set payload_fingerprint=repeat('f',64) where submission_id=$1",[clientReq]);
+    await guard();
+  },generator);
+  const original=await label();
+  const clientRecords=async()=> (await db.query(`select g.payload_fingerprint generation,r.payload_fingerprint receipt,
+      g.lease_token is null settled,r.result,i.status::text,i.id invitation_id,d.id delivery_id,d.provider_id,
+      d.delivery_status,d.token_hash is null credential_cleared
+    from private.client_invitation_generation g join private.submission_receipts r using (organization_id,submission_id)
+    join public.client_invitation_delivery d using (organization_id,submission_id)
+    join public.client_invitations i on i.id=d.invitation_id where g.submission_id=$1`,[clientReq])).rows[0];
+  const before=await clientRecords();
+  assert.equal(before.generation,before.receipt);
+  assert.equal(before.status,'pending');
+  assert.equal(before.delivery_status,'accepted');
+  assert.equal(before.credential_cleared,true);
+  const extState=async()=> (await db.query(`select
+      (select md5(string_agg(md5(to_jsonb(x)::text),'' order by request_id)) from public.invitation_generation x) generation,
+      (select md5(string_agg(md5(to_jsonb(x)::text),'' order by request_id)) from public.staff_invitation_delivery x) delivery,
+      (select md5(string_agg(md5(to_jsonb(x)::text),'' order by id)) from public.staff_invitations x) invitations,
+      (select md5(string_agg(md5(to_jsonb(x)::text),'' order by id)) from public.organization_memberships x) memberships`)).rows[0];
+  const oldExt=await extState();
+  const aclSql=`select n.nspname,p.proname,p.proargtypes::text,p.proacl::text,p.prosecdef,p.proconfig
+    from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname in
+     ('reserve_client_invitation_generation','finalize_client_invitation_generation','reserve_invitation_generation',
+      'finalize_external_invitation_generation','grant_external_membership','grant_and_queue_external_invitation',
+      'accept_external_invitation','accept_staff_invitation') order by p.proname`;
+  const access=async()=> (await db.query(aclSql)).rows;
+  const originalAcl=await access();
+  const clientBodiesSql=`select p.proname,p.prosrc from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+    where n.nspname='public' and p.proname in ('reserve_client_invitation_generation','finalize_client_invitation_generation')
+    order by p.proname`;
+  const clientBodies=(await db.query(clientBodiesSql)).rows;
+  const portalSignatures=(await enumInventory(db)).filter(e=>e.enum_name==='portal_role');
+  await db.exec('savepoint split_transition');
+  await guard();
+  assert.deepEqual(await label(),{p:original.p,c:'{client_admin,client_viewer}'});
+  assert.deepEqual(await access(),originalAcl);
+  assert.deepEqual((await db.query(clientBodiesSql)).rows,clientBodies.map(r=>({...r,prosrc:r.prosrc
+      .replace("'viewer'::public.client_membership_role","'client_viewer'::public.client_membership_role")
+      .replace("'role',p_role","'role','viewer'::text")})), 'exactly two changes in each routine; no change to approval or identity logic');
+  assert.deepEqual(await extState(),oldExt);
+  assert.deepEqual((await enumInventory(db)).filter(e=>e.enum_name==='portal_role'),portalSignatures);
+  assert.deepEqual(await clientRecords(),before);
+  const renamed=[...clientOld.slice(0,4),'client_viewer'];
+  const replay=(await service(reserve,renamed)).rows[0].result;
+  assert.equal(replay.state,'replayed');assert.deepEqual(replay.result,{...legacyResult,replayed:true});
+  assert.deepEqual((await service(finalize,[...renamed,clientUser,false,'synthetic-client-noncredential','invite',opened.lease])).rows[0].result,{...legacyResult,replayed:true});
+  await rejects(()=>service(reserve,[...renamed.slice(0,4),'client_admin']),/Only the Client access role/);
+  assert.deepEqual(await clientRecords(),before);
+  assert.equal((await db.query("select count(*)::int n from public.audit_events where request_id=$1 and event_type='client.invitation_queued'",[clientReq])).rows[0].n,1);
+  // Simulate Auth's setup completion before invoking the unchanged, authenticated customer acceptance.
+  await db.query("update auth.users set email_confirmed_at=now(),encrypted_password='synthetic-placeholder' where id=$1",[clientUser]);
+  async function clientWorkspace(){
+    return as('authenticated',async()=>{
+     await db.query("select set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims','{\"aal\":\"aal1\"}',true)",[clientUser]);
+     const accept=await db.query('select public.accept_client_invitation() n');
+     const member=await db.query('select client_organization_id,role::text from public.client_memberships');
+     const orgs=await db.query('select id from public.client_organizations');
+     assert.deepEqual(member.rows,[{client_organization_id:client,role:'client_viewer'}]);
+     assert.deepEqual(orgs.rows,[{id:client}]);return accept.rows[0].n;
+    });
+  }
+  assert.equal(await clientWorkspace(),1);assert.equal(await clientWorkspace(),1); // replay returns authorization, not a new event.
+  assert.equal((await db.query("select count(*)::int n from public.audit_events where entity_id=$1 and event_type='client.invitation_accepted'",[before.invitation_id])).rows[0].n,1);
+  // The driver uses only the unchanged external authority; a legacy partner stays historical.
+  await db.query('update auth.users set email_confirmed_at=now() where id=$1',[driverUser]);
+  assert.equal((await service('select public.accept_staff_invitation($1,$2) n',[driverUser,driverEmail])).rows[0].n,0);
+  assert.equal((await service('select public.accept_external_invitation($1,$2) n',[driverUser,driverEmail])).rows[0].n,1);
+  assert.equal((await service('select public.accept_external_invitation($1,$2) n',[driverUser,driverEmail])).rows[0].n,0);
+  assert.equal((await service('select public.accept_staff_invitation($1,$2) n',[partnerUser,partnerEmail])).rows[0].n,0);
+  assert.equal((await service('select public.accept_external_invitation($1,$2) n',[partnerUser,partnerEmail])).rows[0].n,0);
+  const actorState=async user=> (await db.query('select role::text,is_active from public.organization_memberships where user_id=$1',[user])).rows;
+  assert.deepEqual(await actorState(driverUser),[{role:'driver',is_active:true}]);
+  assert.deepEqual(await actorState(partnerUser),[{role:'subcontractor',is_active:false}]);
+  assert.deepEqual(await actorState(clientUser),[]);
+  assert.equal((await db.query("select count(*)::int n from public.audit_events where actor_user_id=$1 and event_type='external_invitation_accepted'",[driverUser])).rows[0].n,1);
+  const owner=uuid(),ownerUser=uuid();
+  await db.query("insert into auth.users(id,email) values($1,'scoped-owner@example.invalid')",[ownerUser]);
+  await db.query("insert into public.organization_memberships(id,organization_id,user_id,role,display_name) values($1,$2,$3,'coordinator','Synthetic assigned owner')",[owner,operator,ownerUser]);
+  const create=await service('select public.submit_operations_job($1,$2,$3) result',[owner,uuid(),{
+   clientName:'Synthetic customer',serviceType:'bulk',direction:'domestic',cargoSummary:'Scoped split-driver delivery',
+   handlingRequirements:[],primaryOwnerId:owner,backupOwnerId:actor,
+   stops:[{type:'pickup',name:'Synthetic depot',address:'Synthetic depot address'},{type:'delivery',name:'Synthetic consignee',address:'Synthetic consignee address'}]
+  }]);
+  const job=create.rows[0].result.job.id;
+  await service("select public.command_operations_job($1,$2,1,'accept')",[owner,job]);
+  const movement=(await db.query('select id from public.operations_movements where job_id=$1',[job])).rows[0].id;
+  const driverRole=(await db.query('select id from public.organization_memberships where user_id=$1',[driverUser])).rows[0].id;
+  const issue=(await service('select public.issue_movement_access($1,$2,$3,$4) result',[owner,ownerUser,{
+   movementId:movement,expectedVersion:2,assigneeType:'driver',assigneeName:'Synthetic scoped driver',
+   driverMembershipId:driverRole,vehicleReference:'SPLIT-01',operationsContact:'Synthetic control desk',expiresAt:new Date(Date.now()+3600000).toISOString()
+  },'6'.repeat(64)])).rows[0].result;
+  await service('select public.assign_external_membership($1,$2,$3,$4)',[actor,issue.id,driverRole,uuid()]);
+  const delegated=(await service('select public.read_external_task($1,$2) task',[driverUser,issue.id])).rows[0].task;
+  assert.equal(delegated.cargoSummary,'Scoped split-driver delivery');assert.equal(delegated.stops.length,2);
+  assert.ok(!Object.hasOwn(delegated,'client_organization_id')&&!Object.hasOwn(delegated,'token_hash'));
+  const remaining=(await db.query(`select count(*)::int n from public.staff_invitation_delivery where delivery_status IN ('queued','processing','failed')`)).rows[0].n;
+  assert.equal(remaining,0);
+  await db.exec('rollback to savepoint split_transition; release savepoint split_transition');
+  assert.deepEqual(await label(),beforeLabel);
+  assert.deepEqual(await clientRecords(),before);assert.deepEqual(await extState(),oldExt);
+  assert.deepEqual(await access(),originalAcl);
+  assert.equal((await service(reserve,clientOld)).rows[0].result.state,'replayed');
+ }finally {await db.exec('rollback');}
+});
