@@ -1,0 +1,74 @@
+{
+  "normalization": "Footer-only captures hide the unrelated fixed header; application CSS unchanged",
+  "results": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "footer": 468,
+      "groups": [
+        "Services",
+        "Who we help",
+        "Company",
+        "Resources",
+        "Contact"
+      ],
+      "nodes": [
+        "rgb(84, 172, 255)",
+        "rgb(84, 172, 255)",
+        "rgb(84, 172, 255)"
+      ]
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "footer": 902.96875,
+      "groups": [
+        "Services",
+        "Who we help",
+        "Company",
+        "Resources",
+        "Contact"
+      ],
+      "nodes": [
+        "rgb(84, 172, 255)",
+        "rgb(84, 172, 255)",
+        "rgb(84, 172, 255)"
+      ]
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "footer": 1357.6875,
+      "groups": [
+        "Services",
+        "Who we help",
+        "Company",
+        "Resources",
+        "Contact"
+      ],
+      "nodes": [
+        "rgb(84, 172, 255)",
+        "rgb(84, 172, 255)",
+        "rgb(84, 172, 255)"
+      ]
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "footer": 1437.6875,
+      "groups": [
+        "Services",
+        "Who we help",
+        "Company",
+        "Resources",
+        "Contact"
+      ],
+      "nodes": [
+        "rgb(84, 172, 255)",
+        "rgb(84, 172, 255)",
+        "rgb(84, 172, 255)"
+      ]
+    }
+  ],
+  "industryAnchors": 6
+}

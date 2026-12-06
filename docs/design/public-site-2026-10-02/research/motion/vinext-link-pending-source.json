@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-10-02",
+  "kind": "installed source inspection; not runtime renderer verification",
+  "package": "vinext",
+  "installedVersion": "0.0.50",
+  "implementation": {
+    "path": "/workspace/dynamic-solvents-platform/node_modules/vinext/dist/shims/link.js",
+    "sha256": "666aa5fee4ae34cd19624023a438adaf8c162ac9f0341b1091f4bb1dab960d6d",
+    "clickGuardsLines": [
+      241,
+      251
+    ],
+    "pendingLifecycleLines": [
+      270,
+      277
+    ],
+    "providerLines": [
+      288,
+      312
+    ],
+    "sourceExcerpt": "\tconst handleClick = async (e) => {\n\t\tif (onClick) onClick(e);\n\t\tif (e.defaultPrevented) return;\n\t\tif (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;\n\t\tif (e.currentTarget.target && e.currentTarget.target !== \"_self\") return;\n\t\tlet navigateHref = localizedHref;\n\t\tif (resolvedHref.startsWith(\"http://\") || resolvedHref.startsWith(\"https://\") || resolvedHref.startsWith(\"//\")) {\n\t\t\tconst localPath = toSameOriginAppPath(resolvedHref, __basePath);\n\t\t\tif (localPath == null) return;\n\t\t\tnavigateHref = localPath;\n\t\t}\n\t\te.preventDefault();\n\t\tconst absoluteHref = resolveRelativeHref(navigateHref, window.location.href, __basePath);\n\t\tconst absoluteFullHref = toBrowserNavigationHref(navigateHref, window.location.href, __basePath);\n\t\tif (onNavigate) try {\n\t\t\tconst navUrl = new URL(absoluteFullHref, window.location.origin);\n\t\t\tlet prevented = false;\n\t\t\tconst navEvent = {\n\t\t\t\turl: navUrl,\n\t\t\t\tpreventDefault() {\n\t\t\t\t\tprevented = true;\n\t\t\t\t},\n\t\t\t\tget defaultPrevented() {\n\t\t\t\t\treturn prevented;\n\t\t\t\t}\n\t\t\t};\n\t\t\tonNavigate(navEvent);\n\t\t\tif (navEvent.defaultPrevented) return;\n\t\t} catch {}\n\t\tif (typeof window.__VINEXT_RSC_NAVIGATE__ === \"function\") {\n\t\t\tsetPending(true);\n\t\t\tReact.startTransition(() => {\n\t\t\t\tnavigateClientSide(navigateHref, replace ? \"replace\" : \"push\", scroll, true).finally(() => {\n\t\t\t\t\tif (mountedRef.current) setPending(false);\n\t\t\t\t});\n\t\t\t});\n\t\t\treturn;"
+  },
+  "declaration": {
+    "path": "/workspace/dynamic-solvents-platform/node_modules/vinext/dist/shims/link.d.ts",
+    "sha256": "0729720a52f8b9bb643fd5f0164ed85266d7ec085fbbf115528bb171fdd6529c",
+    "exports": [
+      "useLinkStatus",
+      "Link onNavigate"
+    ],
+    "pendingContext": "enclosing Link pending:boolean"
+  },
+  "proposedPublicScope": "Eligible public Link child bridge to cancellable loader token; no history patch or internal-window dependency",
+  "unverified": "Actual active renderer pending emission and promise-settlement timing relative to committed/readable DOM; implementation checks required"
+}

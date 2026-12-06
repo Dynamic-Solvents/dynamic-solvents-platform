@@ -1,0 +1,198 @@
+[
+  {
+    "kind": "reference",
+    "width": 1440,
+    "file": "focus-reference-home-1440-full.png",
+    "rects": {
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 88
+      },
+      "footer": {
+        "x": 0,
+        "y": 6805.09375,
+        "width": 1440,
+        "height": 537.1875
+      }
+    }
+  },
+  {
+    "kind": "reference",
+    "width": 1440,
+    "file": "focus-reference-contact-1440-full.png",
+    "rects": {
+      "form": {
+        "x": 650.65625,
+        "y": 1286.15625,
+        "width": 709.34375,
+        "height": 862.3125
+      }
+    },
+    "state": "idle",
+    "key": "contact"
+  },
+  {
+    "kind": "reference",
+    "width": 1440,
+    "file": "focus-reference-quote-1440-full.png",
+    "rects": {
+      "form": {
+        "x": 80,
+        "y": 1129.375,
+        "width": 800,
+        "height": 1538.03125
+      }
+    },
+    "state": "idle",
+    "key": "quote"
+  },
+  {
+    "kind": "rendered",
+    "width": 1440,
+    "file": "focus-rendered-home-1440-full.png",
+    "rects": {
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 88
+      },
+      "footer": {
+        "x": 0,
+        "y": 4020.59375,
+        "width": 1440,
+        "height": 477.1875
+      }
+    }
+  },
+  {
+    "kind": "rendered",
+    "width": 1440,
+    "file": "focus-rendered-contact-1440-full.png",
+    "rects": {
+      "form": {
+        "x": 641.328125,
+        "y": 948,
+        "width": 718.65625,
+        "height": 788.359375
+      }
+    },
+    "state": "idle",
+    "key": "contact"
+  },
+  {
+    "kind": "rendered",
+    "width": 1440,
+    "file": "focus-rendered-quote-1440-full.png",
+    "rects": {
+      "form": {
+        "x": 80,
+        "y": 1092.375,
+        "width": 832,
+        "height": 1301.125
+      }
+    },
+    "state": "idle",
+    "key": "quote"
+  },
+  {
+    "kind": "reference",
+    "width": 390,
+    "file": "focus-reference-home-390-full.png",
+    "rects": {
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 72
+      },
+      "footer": {
+        "x": 0,
+        "y": 7327.109375,
+        "width": 390,
+        "height": 1285.65625
+      }
+    }
+  },
+  {
+    "kind": "reference",
+    "width": 390,
+    "file": "focus-reference-contact-390-full.png",
+    "rects": {
+      "form": {
+        "x": 20,
+        "y": 1512.796875,
+        "width": 350,
+        "height": 910.296875
+      }
+    },
+    "state": "idle",
+    "key": "contact"
+  },
+  {
+    "kind": "reference",
+    "width": 390,
+    "file": "focus-reference-quote-390-full.png",
+    "rects": {
+      "form": {
+        "x": 20,
+        "y": 1024.984375,
+        "width": 350,
+        "height": 2279.546875
+      }
+    },
+    "state": "idle",
+    "key": "quote"
+  },
+  {
+    "kind": "rendered",
+    "width": 390,
+    "file": "focus-rendered-home-390-full.png",
+    "rects": {
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 72
+      },
+      "footer": {
+        "x": 0,
+        "y": 5562.75,
+        "width": 390,
+        "height": 1229.140625
+      }
+    }
+  },
+  {
+    "kind": "rendered",
+    "width": 390,
+    "file": "focus-rendered-contact-390-full.png",
+    "rects": {
+      "form": {
+        "x": 20,
+        "y": 1213.609375,
+        "width": 350,
+        "height": 824.75
+      }
+    },
+    "state": "idle",
+    "key": "contact"
+  },
+  {
+    "kind": "rendered",
+    "width": 390,
+    "file": "focus-rendered-quote-390-full.png",
+    "rects": {
+      "form": {
+        "x": 20,
+        "y": 1007.015625,
+        "width": 350,
+        "height": 1882.671875
+      }
+    },
+    "state": "idle",
+    "key": "quote"
+  }
+]

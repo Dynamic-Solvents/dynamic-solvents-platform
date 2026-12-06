@@ -1,0 +1,66 @@
+{
+  "checkedAtUTC": "2026-10-03T18:59:39Z",
+  "workerSource": "Deployed process-notifications source matches checkout after trim/line-ending normalization",
+  "scheduledRuns": {
+    "total_count": 18,
+    "runs": [
+      {
+        "id": 37139801773,
+        "name": "Background workers",
+        "event": "schedule",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-10-03T17:14:49Z",
+        "source": "5661d612552712002c25053413d85ddbe263d487",
+        "url": "https://github.com/Dynamic-Solvents/dynamic-solvents-platform/actions/runs/37139801773"
+      },
+      {
+        "id": 37123207821,
+        "name": "Background workers",
+        "event": "schedule",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-10-03T12:32:33Z",
+        "source": "5661d612552712002c25053413d85ddbe263d487",
+        "url": "https://github.com/Dynamic-Solvents/dynamic-solvents-platform/actions/runs/37123207821"
+      },
+      {
+        "id": 37103472703,
+        "name": "Background workers",
+        "event": "schedule",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-10-03T06:33:47Z",
+        "source": "5661d612552712002c25053413d85ddbe263d487",
+        "url": "https://github.com/Dynamic-Solvents/dynamic-solvents-platform/actions/runs/37103472703"
+      },
+      {
+        "id": 37085096747,
+        "name": "Background workers",
+        "event": "schedule",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-10-03T01:10:52Z",
+        "source": "5661d612552712002c25053413d85ddbe263d487",
+        "url": "https://github.com/Dynamic-Solvents/dynamic-solvents-platform/actions/runs/37085096747"
+      },
+      {
+        "id": 37066067597,
+        "name": "Background workers",
+        "event": "schedule",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-10-02T21:18:43Z",
+        "source": "5661d612552712002c25053413d85ddbe263d487",
+        "url": "https://github.com/Dynamic-Solvents/dynamic-solvents-platform/actions/runs/37066067597"
+      }
+    ],
+    "error": false
+  },
+  "activationChanged": false,
+  "sharedWorkerInvoked": false,
+  "secureWorkerConfigAvailable": false,
+  "actualSignedInStaffAcceptance": false,
+  "policyFix": "20261003184232_enquiry_cover_read",
+  "continuation": "../public-site-enquiry-delivery-activation-2026-10-03.md"
+}

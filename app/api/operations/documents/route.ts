@@ -1,3 +1,6 @@
+import { historyQuery } from "../../../../lib/operations/staff-history";
+import { submissionKey,handleSubmission } from "../../../../lib/operations/submissions";
+import { DomainError } from "../../../../lib/operations/errors";
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { createSupabaseAdminClient } from "../../../../lib/supabase/admin";
@@ -10,20 +13,22 @@ const MAX_REQUEST_BYTES = MAX_BYTES + 64 * 1024;
 const MIME = new Set(["application/pdf","image/jpeg","image/png"]);
 function sameOrigin(request: Request) { return request.headers.get("origin") === new URL(request.url).origin; }
 
-export async function GET() {
-  const actor = await getStaffMembership();
-  if (!actor) return NextResponse.json({ error: "Staff access required." }, { status: 403 });
-  const { data, error } = await createSupabaseAdminClient().from("source_documents")
-    .select("id,original_filename,status,scan_status,created_at")
-    .eq("organization_id", actor.membership.organization_id).eq("source", "upload")
-    .order("created_at", { ascending: false }).limit(100);
-  return error ? NextResponse.json({ error: "Documents unavailable." }, { status: 503 }) : NextResponse.json({ documents: data ?? [] });
+export async function GET(request:Request) {
+ const actor=await getStaffMembership();if(!actor)return NextResponse.json({error:"Staff access required."},{status:403});
+ try{
+  const url=new URL(request.url),query=historyQuery(url,url.searchParams.get("verifiedOnly")==="true"?"verified_documents":"documents",url.searchParams.get("jobId"));
+  const {data,error}=await createSupabaseAdminClient().rpc("read_staff_history",{p_actor:actor.membership.id,...query});
+  if(error)return NextResponse.json({error:"Documents unavailable."},{status:error.code==="42501"?403:503,headers:{"cache-control":"private, no-store"}});
+  return NextResponse.json({documents:data.items,nextCursor:data.nextCursor},{headers:{"cache-control":"private, no-store"}});
+ }catch{return NextResponse.json({error:"Invalid document query."},{status:400});}
 }
+
 export async function POST(request: Request) {
   if (!sameOrigin(request) || Number(request.headers.get("content-length") ?? 0) > MAX_REQUEST_BYTES)
     return NextResponse.json({ error: "Invalid or oversized upload." }, { status: 403 });
   const actor = await getStaffMembership();
   if (!actor) return NextResponse.json({ error: "Staff access required." }, { status: 403 });
+  const key=submissionKey(request);if(!key)return NextResponse.json({error:"A submission identifier is required."},{status:400});
   try {
     const form = await readBoundedFormData(request, MAX_REQUEST_BYTES); const file = form.get("document"); const jobId = form.get("jobId");
     if (!validUuid(jobId)) return NextResponse.json({ error: "Select a job for this document." }, { status: 400 });
@@ -37,13 +42,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "File signature does not match its type." }, { status: 400 });
     const org = actor.membership.organization_id, sha = createHash("sha256").update(bytes).digest("hex");
     const admin = createSupabaseAdminClient();
-    const existing = await admin.from("source_documents").select("id,status").eq("organization_id", org)
-      .eq("idempotency_key", `operations:${sha}`).maybeSingle();
-    if (existing.data) {
-      const linked = await admin.rpc("link_operations_document", { p_actor: actor.membership.id, p_job: jobId, p_document: existing.data.id });
-      if (linked.error) return NextResponse.json({ error: "Document could not be linked to this job." }, { status: 409 });
-      return NextResponse.json({ document: existing.data, duplicate: true });
-    }
     const path = `${org}/operations/${sha}`, uploaded = await admin.storage.from("shipment-documents")
       .upload(path, bytes, { contentType: file.type, upsert: false });
     if (uploaded.error) {
@@ -51,14 +49,9 @@ export async function POST(request: Request) {
       if (prior.error || !prior.data || createHash("sha256").update(new Uint8Array(await prior.data.arrayBuffer())).digest("hex") !== sha)
         throw uploaded.error;
     }
-    const { data, error } = await admin.from("source_documents").insert({ organization_id: org, source: "upload",
-      status: "received", scan_status: "quarantined", idempotency_key: `operations:${sha}`,
-      storage_bucket: "shipment-documents", storage_path: path, original_filename: file.name.replace(/[\r\n"\\]/g,"_"),
-      mime_type: file.type, size_bytes: bytes.byteLength, sha256_hex: sha }).select("id,status").single();
-    if (error) throw error;
-    const linked = await admin.rpc("link_operations_document", { p_actor: actor.membership.id, p_job: jobId, p_document: data.id });
-    if (linked.error) return NextResponse.json({ error: "Document was queued but could not be linked to this job. Contact operations support." }, { status: 409 });
-    return NextResponse.json({ document: data }, { status: 201 });
+    const {data,error}=await admin.rpc("submit_operations_document",{p_actor:actor.membership.id,p_submission_id:key,p_input:{action:"upload",jobId,sha,size:bytes.byteLength,mime:file.type,name:file.name.replace(/[\r\n"\\]/g,"_")}});
+    if(error)throw error;
+    return NextResponse.json(data,{status:data.replayed?200:201});
   } catch { return NextResponse.json({ error: "Document could not be queued for scanning." }, { status: 503 }); }
 }
 export async function PATCH(request: Request) {
@@ -66,9 +59,5 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ error: "Invalid request." }, { status: 403 });
   const actor = await getStaffMembership();
   if (!actor) return NextResponse.json({ error: "Staff access required." }, { status: 403 });
-  const body = await request.json().catch(() => null) as Record<string, unknown> | null;
-  if (!validUuid(body?.documentId)) return NextResponse.json({ error: "Invalid document." }, { status: 400 });
-  const { data, error } = await createSupabaseAdminClient().rpc("verify_operations_document", { p_actor: actor.membership.id,
-    p_document: body.documentId });
-  return error ? NextResponse.json({ error: "Document must be scanned clean before staff verification." }, { status: 409 }) : NextResponse.json({ id: data });
+  return handleSubmission(request,{maxBytes:1024,resultKey:"id",failureMessage:"Document must be clean and reviewable. Refresh before retrying.",parse:(value)=>{const input=value as {documentId?:unknown};if(!validUuid(input?.documentId))throw new DomainError("INVALID_INPUT","Select a document.");return {action:"verify",documentId:input.documentId};},execute:(input,key)=>createSupabaseAdminClient().rpc("submit_operations_document",{p_actor:actor.membership.id,p_submission_id:key,p_input:input})});
 }

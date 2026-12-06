@@ -1,52 +1,33 @@
 "use client";
 
-import Link from "next/link";
-import { useActionState, useEffect, useState } from "react";
-import { updatePassword, type UpdatePasswordState } from "../../staff-login/actions";
-import { AuthShell, Icons, recoverySide, SETUP_STEPS, type AuthSide } from "../AuthShell";
+import { useActionState, useState } from "react";
+import { setupAccount, updatePassword, type AuthActionState } from "../../staff-login/actions";
+import { AuthShell, Icons, recoverySide, type AuthSide } from "../AuthShell";
 import { MatchHint, PasswordChecks, PasswordField, passwordChecks } from "../fields";
 
-const initial: UpdatePasswordState = {};
+const initial: AuthActionState = {};
 
-export type ResetInvite = { roleLabel: string; invitedBy: string | null; needsTwoStep: boolean };
-
-const inviteSide = (needsTwoStep: boolean): AuthSide => ({
+const setupSide: AuthSide = {
   eyebrow: "Welcome",
   hero: <>Welcome to the <em>workspace.</em></>,
-  lede: "An administrator invited you. Set a password to finish your account.",
-  steps: needsTwoStep ? SETUP_STEPS : undefined,
-  at: needsTwoStep ? 0 : undefined,
-});
+  lede: "Your email is verified. Add your name and set a password to finish your account.",
+};
 
-export function ResetForm({ email: sessionEmail, invite }: { email: string | null; invite: ResetInvite | null }) {
-  const [state, action, pending] = useActionState(updatePassword, initial);
-  const email = sessionEmail ?? state?.email ?? "";
-  const done = Boolean(state?.done);
-  useEffect(() => { if (!sessionEmail && !done) location.replace("/login/forgot?expired=1"); }, [sessionEmail, done]);
+/** One form for both email links: "setup" finishes an invited account, "reset" replaces a forgotten password. */
+export function ResetForm({ mode, email }: { mode: "setup" | "reset"; email: string }) {
+  const [state, action, pending] = useActionState(mode === "setup" ? setupAccount : updatePassword, initial);
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
   const allMet = passwordChecks(password, email).every(check => check.met);
   const mismatch = confirmation.length > 0 && password !== confirmation;
-
-  if (done) return <AuthShell side={recoverySide(3)}>
-    <div className="au-ico" data-tone="green">{Icons.ok}</div>
-    <h1>Password updated</h1>
-    <p className="au-sub" role="status">Your new password is saved. For safety we’ve signed you out everywhere, so sign in again to continue.</p>
-    <div className="au-form"><Link className="au-btn" href="/login">Sign in</Link></div>
-    <p className="au-alert" data-tone="info" style={{ marginTop: 22 }}>{Icons.info}
-      <span>If you didn’t make this change, contact your administrator straight away.</span></p>
-  </AuthShell>;
-
   const error = state?.message && <p className="au-alert" data-tone="critical" role="alert">{Icons.warn}<span>{state.message}</span></p>;
 
-  if (!sessionEmail) return null;
-
-  if (invite) return <AuthShell side={inviteSide(invite.needsTwoStep)}>
-    {invite.needsTwoStep && <p className="au-step">Step 1 of 2</p>}
-    <h1>Set your password</h1>
-    <p className="au-sub">Invited as <span className="au-role">{invite.roleLabel}</span>{invite.invitedBy && <> by {invite.invitedBy}</>}.</p>
+  if (mode === "setup") return <AuthShell side={setupSide}>
+    <h1>Set up your account</h1>
+    <p className="au-sub">For <b>{email}</b>. Your workspace access is linked to this invitation.</p>
     <form action={action} className="au-form">{error}
       <label htmlFor="invite-email">Email address<input id="invite-email" className="au-input" type="email" value={email} readOnly autoComplete="username" /></label>
+      <label htmlFor="account-name">Full name<input id="account-name" className="au-input" name="name" type="text" autoComplete="name" required minLength={2} maxLength={160} /></label>
       <PasswordField id="new-password" label="Password" name="password" autoComplete="new-password" required minLength={12} maxLength={128}
         value={password} onChange={event => setPassword(event.target.value)} ok={allMet} />
       <PasswordChecks password={password} email={email} meter={false} />
@@ -54,13 +35,13 @@ export function ResetForm({ email: sessionEmail, invite }: { email: string | nul
         value={confirmation} onChange={event => setConfirmation(event.target.value)} ok={confirmation.length > 0 && !mismatch} invalid={mismatch}
         hint={<MatchHint password={password} confirmation={confirmation} />} />
       <button className="au-btn" type="submit" disabled={pending || !allMet || password !== confirmation}>
-        {pending ? "Saving…" : invite.needsTwoStep ? "Continue to two-step sign-in" : "Continue to the workspace"}</button>
+        {pending ? "Saving…" : "Set up account"}</button>
     </form>
   </AuthShell>;
 
   return <AuthShell side={recoverySide(2)}>
     <h1>Choose a new password</h1>
-    <p className="au-sub">For <b>{email}</b>. You’ll sign in with it straight after.</p>
+    <p className="au-sub">For <b>{email}</b>. This password replaces the one you used before.</p>
     <form action={action} className="au-form">{error}
       <input type="email" value={email} readOnly autoComplete="username" hidden />
       <PasswordField id="new-password" label="New password" name="password" autoComplete="new-password" required minLength={12} maxLength={128}

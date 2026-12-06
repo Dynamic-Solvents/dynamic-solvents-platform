@@ -2,6 +2,13 @@ alter table public.staff_invitations
   add column if not exists expires_at timestamptz,
   add column if not exists updated_at timestamptz not null default now();
 
+-- Existing invitations retain their legacy role. New grants use the role
+-- names already used by the operational permissions model.
+alter table public.staff_invitations drop constraint if exists staff_invitations_requested_role_check;
+alter table public.staff_invitations add constraint staff_invitations_requested_role_check
+  check (requested_role::text in
+    ('administrator', 'director_manager', 'operations_controller', 'coordinator', 'portal_admin', 'staff'));
+
 create or replace function public.manage_staff_membership(
   p_actor uuid, p_target uuid, p_action text, p_role public.portal_role, p_request_id uuid
 ) returns void language plpgsql security definer set search_path = '' as $$
@@ -11,30 +18,32 @@ declare
   remaining_admins integer;
 begin
   select * into actor_row from public.organization_memberships where id = p_actor and is_active;
-  if not found or actor_row.role::text not in ('portal_admin', 'administrator', 'director_manager') then
+  if not found or actor_row.role::text not in ('portal_admin', 'administrator') then
     raise exception 'Administrator access required' using errcode = '42501';
   end if;
   perform 1 from public.organizations where id = actor_row.organization_id for update;
   select * into actor_row from public.organization_memberships where id = p_actor and is_active;
-  if not found or actor_row.role::text not in ('portal_admin', 'administrator', 'director_manager') then
+  if not found or actor_row.role::text not in ('portal_admin', 'administrator') then
     raise exception 'Administrator access required' using errcode = '42501';
   end if;
   select * into target_row from public.organization_memberships
     where id = p_target and organization_id = actor_row.organization_id for update;
-  if not found or target_row.role::text not in ('staff', 'portal_admin') then
+  if not found or target_row.role::text not in
+    ('administrator', 'director_manager', 'operations_controller', 'coordinator', 'staff', 'portal_admin') then
     raise exception 'Staff membership unavailable' using errcode = '42501';
   end if;
   if p_action not in ('role', 'revoke') then
     raise exception 'Invalid action' using errcode = '22023';
   end if;
-  if p_action = 'role' and (p_role is null or p_role::text not in ('staff', 'portal_admin') or not target_row.is_active) then
+  if p_action = 'role' and (p_role is null or p_role::text not in
+    ('administrator', 'director_manager', 'operations_controller', 'coordinator') or not target_row.is_active) then
     raise exception 'Invalid role change' using errcode = '22023';
   end if;
-  if target_row.is_active and target_row.role::text = 'portal_admin'
-     and (p_action = 'revoke' or p_role::text = 'staff') then
+  if target_row.is_active and target_row.role::text in ('portal_admin', 'administrator')
+     and (p_action = 'revoke' or p_role::text <> 'administrator') then
     select count(*) into remaining_admins from public.organization_memberships
       where organization_id = actor_row.organization_id and is_active
-        and role::text in ('portal_admin', 'administrator', 'director_manager');
+        and role::text in ('portal_admin', 'administrator');
     if remaining_admins <= 1 then
       raise exception 'The last administrator cannot be removed' using errcode = '23514';
     end if;
@@ -73,15 +82,17 @@ declare
   target_id uuid;
 begin
   select * into actor_row from public.organization_memberships where id = p_actor and is_active;
-  if not found or actor_row.role::text not in ('portal_admin', 'administrator', 'director_manager') then
+  if not found or actor_row.role::text not in ('portal_admin', 'administrator') then
     raise exception 'Administrator access required' using errcode = '42501';
   end if;
-  if p_role::text not in ('staff', 'portal_admin') or p_email <> lower(trim(p_email)) then
+  if p_role is null or p_role::text not in
+    ('administrator', 'director_manager', 'operations_controller', 'coordinator')
+    or p_email <> lower(trim(p_email)) then
     raise exception 'Invalid staff grant' using errcode = '22023';
   end if;
   perform 1 from public.organizations where id = actor_row.organization_id for update;
   select * into actor_row from public.organization_memberships where id = p_actor and is_active;
-  if not found or actor_row.role::text not in ('portal_admin', 'administrator', 'director_manager') then
+  if not found or actor_row.role::text not in ('portal_admin', 'administrator') then
     raise exception 'Administrator access required' using errcode = '42501';
   end if;
   if exists(select 1 from public.organization_memberships

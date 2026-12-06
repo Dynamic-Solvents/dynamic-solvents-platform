@@ -1,12 +1,6 @@
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 export const MAX_PROOF_BYTES = 2 * 1024 * 1024;
 export const DRIVER_COOKIE = "ds_driver_session";
-/** The WP-5 driver page. /driver/ itself is served by the legacy static app in public/driver. */
-export const DRIVER_TASK_PATH = "/driver/task";
-/** The link a driver receives: the WP-5 page when it is switched on, else the legacy static app. */
-export function driverLink(origin: string, secret: string, env: Record<string, string | undefined> = process.env): string {
-  return env.DRIVER_WORKSPACE_ENABLED === "1" ? `${origin}/driver/${secret}` : `${origin}/driver/#${secret}`;
-}
 export const DRIVER_KINDS = ["acknowledge", "arrived", "collected", "problem", "reefer_check", "completion"] as const;
 export type DriverKind = typeof DRIVER_KINDS[number];
 export function record(value: unknown): Record<string, unknown> {
@@ -27,17 +21,20 @@ export function parseDriverReport(raw: unknown) {
   if (!DRIVER_KINDS.includes(kind)) throw new Error("Choose a supported progress action.");
   if (typeof v.occurredAt !== "string" || !/T.*(Z|[+-]\d\d:\d\d)$/.test(v.occurredAt) || !Number.isFinite(Date.parse(v.occurredAt)) || Date.parse(v.occurredAt) > Date.now() + 300000) throw new Error("A valid observation time is required.");
   const note = boundedText(v.note ?? "", 1000, kind === "problem");
-  const stopId = ["arrived", "collected"].includes(kind) ? uuid(v.stopId) : null;
+  // Older queued completion reports lack a stop ID. The stop command may bind
+  // one only when the movement has exactly one delivery stop.
+  const stopId = ["arrived", "collected"].includes(kind) ? uuid(v.stopId) :
+    kind === "completion" && v.stopId ? uuid(v.stopId) : null;
   const temperature = kind === "reefer_check" ? v.temperature : null;
   const unit = kind === "reefer_check" ? v.unit : null;
   if (kind === "reefer_check" && (typeof temperature !== "number" || !Number.isFinite(temperature) || temperature < -100 || temperature > 200 || !["C", "F"].includes(String(unit)))) throw new Error("Enter a temperature and select Celsius or Fahrenheit.");
   return { id: uuid(v.id), grantId: uuid(v.grantId), kind, occurredAt: new Date(v.occurredAt).toISOString(), note, stopId, temperature, unit };
 }
-export function parseAssignment(raw: unknown) {
+export function parseAssignment(raw: unknown, deferTimeWindowToDatabase=false) {
   const v = record(raw);
   const expiresAt = boundedText(v.expiresAt, 40);
   const expiry = Date.parse(expiresAt);
-  if (!Number.isFinite(expiry) || expiry <= Date.now() || expiry > Date.now() + 7 * 86400000) throw new Error("Access must expire within seven days.");
+  if (!Number.isFinite(expiry) || (!deferTimeWindowToDatabase && (expiry <= Date.now() || expiry > Date.now() + 7 * 86400000))) throw new Error("Access must expire within seven days.");
   if (!Number.isInteger(v.expectedVersion) || Number(v.expectedVersion) < 1) throw new Error("Reload the current job version.");
   if (!["driver", "subcontractor"].includes(String(v.assigneeType))) throw new Error("Choose driver or subcontractor.");
   return { movementId: uuid(v.movementId), expectedVersion: Number(v.expectedVersion), assigneeType: String(v.assigneeType), assigneeName: boundedText(v.assigneeName, 160), driverMembershipId: v.assigneeType === "driver" ? uuid(v.driverMembershipId) : null, vehicleReference: boundedText(v.vehicleReference, 80), instructions: boundedText(v.instructions ?? "", 2000, false), operationsContact: boundedText(v.operationsContact, 200), expiresAt: new Date(expiry).toISOString() };

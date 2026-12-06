@@ -1,0 +1,28 @@
+{
+  "status": "design-films-for-review",
+  "runtimeUse": "None. These films are review artifacts; production motion uses local SVG/GSAP.",
+  "records": [
+    {
+      "kind": "home",
+      "file": "screens/motion/home-motion-review.mp4",
+      "width": 1440,
+      "height": 900,
+      "fps": 24,
+      "frames": 116,
+      "seconds": 4.8,
+      "notes": "Selected cargo-planning composition; deliberate one-shot 4.8s, no audio or operational status"
+    },
+    {
+      "kind": "loader",
+      "file": "screens/motion/loader-motion-review.mp4",
+      "width": 1440,
+      "height": 900,
+      "fps": 24,
+      "frames": 77,
+      "seconds": 3.2,
+      "notes": "1.8s animation followed by 1.4s quiet pending hold; design study, no actual network loading"
+    }
+  ],
+  "latestRevisionRef": "PLAN-REVISION.md",
+  "revisionApplicability": "Prior-variant evidence retained unchanged. Not recaptured or verified for the latest content-sized/no-Replay/entry/menu motion revision."
+}

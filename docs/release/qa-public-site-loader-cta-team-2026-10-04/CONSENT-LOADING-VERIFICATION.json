@@ -1,0 +1,245 @@
+{
+  "base": "http://127.0.0.1:4192",
+  "checkedAtUTC": "2026-10-03T23:05:10.147Z",
+  "result": "passed",
+  "scope": "Rendered genuine RSC pending and isolated browser consent fixtures; no business submissions",
+  "checks": [
+    {
+      "name": "full pending viewport, genuine threshold, orbit and immediate release 1440x900",
+      "result": "passed",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "viewport": [
+          1440,
+          900
+        ],
+        "parent": "BODY",
+        "inert": true,
+        "overflow": "hidden",
+        "logo": "/dynamic-solvents-logo.png",
+        "road": "none"
+      },
+      "first": "matrix(0.923916, 0.382595, -0.382595, 0.923916, 0, 0)",
+      "second": "matrix(-0.659323, 0.75186, -0.75186, -0.659323, 0, 0)",
+      "longPendingMs": 8100
+    },
+    {
+      "name": "full pending viewport, genuine threshold, orbit and immediate release 390x844",
+      "result": "passed",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "viewport": [
+          390,
+          844
+        ],
+        "parent": "BODY",
+        "inert": true,
+        "overflow": "hidden",
+        "logo": "/dynamic-solvents-logo.png",
+        "road": "none"
+      },
+      "first": "matrix(0.812891, 0.582416, -0.582416, 0.812891, 0, 0)",
+      "second": "matrix(-0.831391, 0.555688, -0.555688, -0.831391, 0, 0)",
+      "longPendingMs": 0
+    },
+    {
+      "name": "full pending viewport, genuine threshold, orbit and immediate release 844x390",
+      "result": "passed",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390,
+        "viewport": [
+          844,
+          390
+        ],
+        "parent": "BODY",
+        "inert": true,
+        "overflow": "hidden",
+        "logo": "/dynamic-solvents-logo.png",
+        "road": "none"
+      },
+      "first": "matrix(0.831465, 0.555577, -0.555577, 0.831465, 0, 0)",
+      "second": "matrix(-0.751802, 0.659389, -0.659389, -0.751802, 0, 0)",
+      "longPendingMs": 0
+    },
+    {
+      "name": "full pending viewport, genuine threshold, orbit and immediate release 320x720",
+      "result": "passed",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 720,
+        "viewport": [
+          320,
+          720
+        ],
+        "parent": "BODY",
+        "inert": true,
+        "overflow": "hidden",
+        "logo": "/dynamic-solvents-logo.png",
+        "road": "none"
+      },
+      "first": "matrix(0.881951, 0.471341, -0.471341, 0.881951, 0, 0)",
+      "second": "matrix(-0.683499, 0.729952, -0.729952, -0.683499, 0, 0)",
+      "longPendingMs": 0
+    },
+    {
+      "name": "fast ready navigation skips branding",
+      "result": "passed",
+      "heldMs": 80
+    },
+    {
+      "name": "rapid cross-Link reversal retains latest owner",
+      "result": "passed",
+      "firstToken": "1",
+      "secondToken": "2"
+    },
+    {
+      "name": "browser Back cancels pending and releases inert/scroll",
+      "result": "passed",
+      "scrollY": 0
+    },
+    {
+      "name": "reduced-motion static full-screen status",
+      "result": "passed"
+    },
+    {
+      "name": "save-data static full-screen status",
+      "result": "passed"
+    },
+    {
+      "name": "live preferences and hidden document pause",
+      "result": "passed",
+      "fixture": "visibility signal only; real pending preserved"
+    },
+    {
+      "name": "five-second compact notice and unchanged saved choices 1440px",
+      "result": "passed",
+      "box": {
+        "x": 1064,
+        "y": 675,
+        "width": 360,
+        "height": 209
+      },
+      "sizes": [
+        {
+          "width": 159,
+          "height": 44
+        },
+        {
+          "width": 159,
+          "height": 44
+        }
+      ],
+      "choice": "acknowledged"
+    },
+    {
+      "name": "five-second compact notice and unchanged saved choices 390px",
+      "result": "passed",
+      "box": {
+        "x": 18,
+        "y": 623,
+        "width": 360,
+        "height": 209
+      },
+      "sizes": [
+        {
+          "width": 159,
+          "height": 44
+        },
+        {
+          "width": 159,
+          "height": 44
+        }
+      ],
+      "choice": "optional-declined"
+    },
+    {
+      "name": "five-second compact notice and unchanged saved choices 320px",
+      "result": "passed",
+      "box": {
+        "x": 12,
+        "y": 603,
+        "width": 296,
+        "height": 229
+      },
+      "sizes": [
+        {
+          "width": 127,
+          "height": 44
+        },
+        {
+          "width": 127,
+          "height": 44
+        }
+      ],
+      "choice": "optional-declined"
+    },
+    {
+      "name": "manual preferences before deadline and shared internal-navigation deadline",
+      "result": "passed"
+    },
+    {
+      "name": "menu defers notice until closed without resetting deadline",
+      "result": "passed"
+    },
+    {
+      "name": "loader defers notice and actual ready route restores overdue notice",
+      "result": "passed"
+    },
+    {
+      "name": "blocked storage preserves visit choice during native client navigation",
+      "result": "passed"
+    },
+    {
+      "name": "expired or invalid choice does not acknowledge notice",
+      "result": "passed",
+      "invalid": {
+        "schemaVersion": 1,
+        "noticeVersion": "2026-10-02-essential-only",
+        "choice": "acknowledged",
+        "expiresAt": 1791068678253
+      }
+    },
+    {
+      "name": "expired or invalid choice does not acknowledge notice",
+      "result": "passed",
+      "invalid": {
+        "schemaVersion": 1,
+        "noticeVersion": "old-notice",
+        "choice": "acknowledged",
+        "expiresAt": 1806620573035
+      }
+    },
+    {
+      "name": "expired or invalid choice does not acknowledge notice",
+      "result": "passed",
+      "invalid": {
+        "schemaVersion": 500,
+        "choice": "invented"
+      }
+    },
+    {
+      "name": "validation feedback remains stable and takes presentation priority",
+      "result": "passed"
+    },
+    {
+      "name": "cross-tab choice and removal invalidate the memory fallback",
+      "result": "passed"
+    },
+    {
+      "name": "no JavaScript preserves readable policy and native settings fallback",
+      "result": "passed"
+    }
+  ],
+  "pageErrors": []
+}

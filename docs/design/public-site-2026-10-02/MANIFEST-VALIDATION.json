@@ -1,0 +1,706 @@
+{
+  "schemaVersion": "2.1",
+  "documentType": "design-manifest-validation",
+  "validatedAt": "2026-10-02T20:24:34.187924+00:00",
+  "status": "revised-planning-consistency-passed",
+  "scope": "Current written plan/manifests/assets/checkpoint only. No build, prototype change, revised screenshots, application QA, legal replacement approval or deployment.",
+  "documents": [
+    {
+      "file": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/ROUTE-DESIGNS.json",
+      "sha256": "6b7ac89df08f08dbf24f365fdf2782fe7edc03e61739191d2385862f286a80e4"
+    },
+    {
+      "file": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/VISUAL-COVERAGE.json",
+      "sha256": "43f615fcc474a911eaf6e4c8d315506f71768794f92a7172861f615b02500185"
+    },
+    {
+      "file": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/MOTION-KEYFRAMES.json",
+      "sha256": "ab8c2dbd0bfd9dc6aeefbe6b1ef780b2f7dae7464d7256730b60646b7953fc73"
+    },
+    {
+      "file": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/IMPLEMENTATION-PLAN.md",
+      "sha256": "4d51b786916dd98fe9fe4db715cff53e841731dafd6c514aadde778eb26c5768"
+    }
+  ],
+  "counts": {
+    "templates": 23,
+    "originalFollowingSections": 124,
+    "immersiveFollowingSections": 0,
+    "contentSizedNarrativeSections": 72,
+    "routeEntries": 30,
+    "routeStories": 16,
+    "baselinePhotographs": 20,
+    "preservedOutsidePackChangedFiles": 460,
+    "priorRouteCaptures": 60,
+    "priorStateCaptures": 186,
+    "priorMotionFrames": 51,
+    "currentRevisionRecaptures": 0
+  },
+  "checks": [
+    {
+      "id": "23-template-keys",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-home",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-home",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-about",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-about",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-services",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-services",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-industries",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-industries",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-coverage",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-coverage",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-safety",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-safety",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-team",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-team",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-resources",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-resources",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-faqs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-faqs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-profile",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-profile",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-careers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-careers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-vacancy",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-vacancy",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-contact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-contact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-quote",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-quote",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-legal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-legal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-containerised",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-containerised",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-break-bulk",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-break-bulk",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-reefer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-reefer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-bonded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-bonded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-import-export",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-import-export",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-dangerous-goods",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-dangerous-goods",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-cargo-guide",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-cargo-guide",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "literal-section-ids-quote-checklist",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "viewport-opening-quote-checklist",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "124-original-following-sections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "all-following-content-sized",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "72-former-immersive-now-natural",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "30-route-and-six-legal-entries",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "all45-source-paths-exist",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-home-road-hero",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-home-terminal-story",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-about-operations",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-services-overview-port",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-industries-warehouse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-coverage-inland-road",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-safety-inspection",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-resources-planning-desk",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-profile-fleet",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-careers-shift",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-contact-cape-town",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-quote-container-detail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-services-container",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-services-breakbulk",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-services-reefer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-services-bonded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-services-import-export",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "photo-owner-services-dangerous",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "single-photo-placement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-about-operations",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-careers-shift",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-contact-cape-town",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-coverage-inland-road",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-home-road-hero-mobile",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-home-road-hero",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-home-terminal-story",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-industries-warehouse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-profile-fleet",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-quote-container-detail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-resources-planning-desk",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-safety-inspection",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-services-bonded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-services-breakbulk",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-services-container",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-services-dangerous",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-services-import-export",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-services-overview-port",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-services-reefer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original-photo-hash-vacancy-yard",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "contact-quote-single-hero-photo",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "six-null-team",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "empty-real-vacancy-art",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "selected3-consistent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "direction-hash-connected-handoffs.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "direction-hash-cargo-to-brief.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "direction-hash-regional-chapters.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "direction-hash-regional-chapters-refined.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "no-replay-controls-or-reserved-space",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "play-once-document-history",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "menu-smooth-icon-values",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "story-placement-home",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "story-placement-coverage",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "story-placement-safety",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "story-placement-cargo-guide",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "story-placement-about",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "story-placement-services",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "story-placement-industries",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "story-placement-resources",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "story-placement-profile",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "story-placement-careers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "story-placement-containerised",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "story-placement-break-bulk",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "story-placement-reefer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "story-placement-bonded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "story-placement-import-export",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "story-placement-dangerous-goods",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "loader-brand-clearance",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "essential-only-cookie-values",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "124-section-IDs-legacy-anchors",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "unchanged-baselineInputs",
+      "passed": true,
+      "detail": {
+        "count": 29,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "unchanged-existingChangedFilesOutsideRefinementPack",
+      "passed": true,
+      "detail": {
+        "count": 460,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "uploaded-clips-unmodified",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "Git-head-unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "no-new-outside-pack-working-tree-changes",
+      "passed": true,
+      "detail": {
+        "count": 460
+      }
+    },
+    {
+      "id": "valid-json-files",
+      "passed": true,
+      "detail": {
+        "count": 45
+      }
+    },
+    {
+      "id": "prior-reference-files-exist",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "prior-proof-not-current-QA",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "plan-mode-and-approval-consistent",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "validationMethod": "JSON parse and explicit semantic/source-ID/ownership/hash/status assertions. Retired earlier schema is not asserted for revised manifests.",
+  "applicationCodeEdited": false,
+  "prototypeOrMediaEditedInLatestRevision": false,
+  "liveSubmissionsOrDatabaseWrites": false,
+  "deploymentPerformed": false
+}

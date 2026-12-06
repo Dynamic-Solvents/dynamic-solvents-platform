@@ -1,0 +1,4 @@
+export type DriverStop={id:string;name:string;address:string;type:string;progressStatus?:string};
+export function nextDriverStop(stops:DriverStop[]){return stops.find(stop=>stop.progressStatus!=="completed")??null;}
+export function reportDestination(kind:string,stopId?:string,grantId?:string){if(!["arrived","problem","completion","acknowledge"].includes(kind))throw new Error("Unsupported report action");const query=new URLSearchParams({action:kind});if(grantId)query.set("assignment",grantId);if(stopId)query.set("stop",stopId);return "/driver/?"+query;}
+export function operationsContactHref(contact:string){const compact=contact.trim().replace(/[\s()-]/g,"");return /^\+?[0-9]{7,15}$/.test(compact)?"tel:"+compact:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.trim())?"mailto:"+contact.trim():null;}

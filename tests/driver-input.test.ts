@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { driverLink, parseDriverReport, parseProof, parseAssignment, randomSecret, sha256 } from "../lib/operations/driver-input";
+import { parseDriverReport, parseProof, parseAssignment, randomSecret, sha256 } from "../lib/operations/driver-input";
 const id = "11111111-1111-4111-8111-111111111111";
 const report = { id, grantId: id, kind: "problem", occurredAt: "2026-09-01T10:00:00+02:00", note: "Access road blocked" };
 test("reports retain observed time and require scoped stops and explicit temperature units", () => {
@@ -27,10 +27,4 @@ test("bearer secrets have 256-bit entropy and only their hashes are persisted", 
   const a = randomSecret(), b = randomSecret();
   assert.match(a, /^[a-f0-9]{64}$/); assert.notEqual(a,b); assert.notEqual(await sha256(a),a);
   assert.equal(await sha256("abc"), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
-});
-
-test("driver links reach the legacy app until the WP-5 page is switched on", () => {
-  const secret = "a".repeat(64), origin = "https://dynamicsolvents.co.za";
-  assert.equal(driverLink(origin, secret, {}), `${origin}/driver/#${secret}`);
-  assert.equal(driverLink(origin, secret, { DRIVER_WORKSPACE_ENABLED: "1" }), `${origin}/driver/${secret}`);
 });

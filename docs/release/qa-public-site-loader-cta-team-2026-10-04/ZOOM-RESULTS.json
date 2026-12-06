@@ -1,0 +1,76 @@
+{
+  "base": "http://127.0.0.1:4192",
+  "mechanism": "Chrome tabs.setZoom(2): actual desktop browser zoom, no CSS or pinch emulation",
+  "results": [
+    {
+      "route": "/",
+      "innerWidth": 720,
+      "outerWidth": 1440,
+      "dpr": 2,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "scrollWidth": 720,
+      "teamLinks": 0
+    },
+    {
+      "route": "/about",
+      "innerWidth": 720,
+      "outerWidth": 1440,
+      "dpr": 2,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "scrollWidth": 720,
+      "teamLinks": 0
+    },
+    {
+      "route": "/services",
+      "innerWidth": 720,
+      "outerWidth": 1440,
+      "dpr": 2,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "scrollWidth": 720,
+      "teamLinks": 0
+    },
+    {
+      "route": "/contact",
+      "innerWidth": 720,
+      "outerWidth": 1440,
+      "dpr": 2,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "scrollWidth": 720,
+      "teamLinks": 0
+    },
+    {
+      "route": "/request-a-quote",
+      "innerWidth": 720,
+      "outerWidth": 1440,
+      "dpr": 2,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "scrollWidth": 720,
+      "teamLinks": 0
+    },
+    {
+      "route": "/legal/privacy",
+      "innerWidth": 720,
+      "outerWidth": 1440,
+      "dpr": 2,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "scrollWidth": 720,
+      "teamLinks": 0
+    },
+    {
+      "route": "/login",
+      "innerWidth": 720,
+      "outerWidth": 1440,
+      "dpr": 2,
+      "visualScale": 1,
+      "cssZoom": "1",
+      "scrollWidth": 720,
+      "teamLinks": 0
+    }
+  ]
+}

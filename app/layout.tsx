@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
+import { InviteSessionBridge } from "./InviteSessionBridge";
 import "@fontsource/archivo/700.css";
 import "@fontsource/archivo/800.css";
 import "@fontsource/inter-tight/400.css";
 import "@fontsource/inter-tight/500.css";
 import "@fontsource/inter-tight/600.css";
 import "@fontsource/inter-tight/700.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
 import "./globals.css";
 import "@fontsource/archivo/latin-600-italic.css";
 import "./ds/tokens.css";
 import "./inner-pages.css";
+import "./workspace/workspace-typography.css";
 import { RevealRoot } from "./ds/RevealRoot";
 
 const description = "Containerised, bulk, reefer, bonded and regulated cargo logistics across South Africa and Southern Africa.";
@@ -22,5 +27,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}<RevealRoot /></body></html>;
+  return <html lang="en"><body><InviteSessionBridge />{children}<RevealRoot /></body></html>;
 }

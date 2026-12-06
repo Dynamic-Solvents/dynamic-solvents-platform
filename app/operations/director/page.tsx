@@ -1,46 +1,24 @@
-import { isPortalAdminRole } from "../../../lib/supabase/admin-access";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { directorReportRange, type DirectorTimeliness, type DirectorReport } from "../../../lib/operations/director-report";
 import { createSupabaseAdminClient } from "../../../lib/supabase/admin";
 import { requireStaffMembership } from "../../../lib/supabase/auth";
-
-export const metadata = { title: "Director overview | Dynamic Solvents", robots: { index: false, follow: false } };
-export const dynamic = "force-dynamic";
-function reportTime() { return Date.now(); }
-
-export default async function DirectorPage() {
-  const actor = await requireStaffMembership();
-  if (!isPortalAdminRole(actor.membership.role)) redirect("/operations");
-  const admin = createSupabaseAdminClient(); const org = actor.membership.organization_id;
-  const [jobs, movements, access, reports, absences, fleet] = await Promise.all([
-    admin.from("operations_jobs").select("id,job_number,status").eq("organization_id", org).limit(1000),
-    admin.from("operations_movements").select("id,job_id,status,vehicle_reference").eq("organization_id", org).limit(2000),
-    admin.from("movement_access").select("id,movement_id,assignee_type,revoked_at,expires_at").eq("organization_id", org).limit(2000),
-    admin.from("driver_reports").select("access_id,kind,review_status,proof_path").eq("organization_id", org).limit(2000),
-    admin.from("driver_absences").select("driver_membership_id,starts_at,ends_at,revoked_at").eq("organization_id", org).limit(500),
-    admin.from("fleet_vehicles").select("id,reference").eq("organization_id", org).eq("active", true).limit(500),
-  ]);
-  const error = [jobs,movements,access,reports,absences,fleet].some((result) => result.error);
-  const now = reportTime();
-  const open = (jobs.data ?? []).filter((job) => !["closed","cancelled"].includes(job.status));
-  const active = (movements.data ?? []).filter((movement) => ["ready","dispatched"].includes(movement.status));
-  const current = (access.data ?? []).filter((grant) => !grant.revoked_at && Date.parse(grant.expires_at) > now);
-  const verified = new Set((reports.data ?? []).filter((r) => r.kind === "completion" && r.review_status === "verified" && r.proof_path).map((r) => r.access_id));
-  const gaps = (movements.data ?? []).filter((movement) => movement.status === "completed" &&
-    !(access.data ?? []).some((grant) => grant.movement_id === movement.id && verified.has(grant.id)));
-  const limited = (jobs.data?.length ?? 0) === 1000 || (movements.data?.length ?? 0) === 2000 || (reports.data?.length ?? 0) === 2000 || (fleet.data?.length ?? 0) === 500;
-  const ref = (jobId: string) => jobs.data?.find((job) => job.id === jobId)?.job_number ?? "Job";
-  return <main style={{ maxWidth: 1100, margin: "3rem auto", padding: "1.5rem", fontFamily: "sans-serif" }}>
-    <Link href="/operations">← Operations</Link><h1>Director overview</h1>
-    {error ? <p role="alert">Reporting data is unavailable.</p> : <>
-      {limited && <p role="alert">The report reached its row limit. Counts may be incomplete.</p>}
-      <section><h2>Open work · {open.length} of {jobs.data?.length ?? 0} loaded jobs</h2><ul>{open.map((job) => <li key={job.id}><Link href="/operations">{job.job_number}</Link> · {job.status}</li>)}</ul></section>
-      <section><h2>Capacity</h2><p>{active.length} ready or dispatched movements; {new Set(active.map((m) => m.vehicle_reference).filter(Boolean)).size} vehicles assigned of {fleet.data?.length ?? 0} active registered vehicles.</p>
-        <p>{new Set((absences.data ?? []).filter((a) => !a.revoked_at && Date.parse(a.starts_at) <= now && Date.parse(a.ends_at) > now).map((a) => a.driver_membership_id)).size} drivers currently absent. Physical vehicle availability has not been independently verified.</p></section>
-      <section><h2>Subcontracting · {current.filter((g) => g.assignee_type === "subcontractor").length} active grants</h2><ul>{current.filter((g) => g.assignee_type === "subcontractor").map((g) => <li key={g.id}>Movement {g.movement_id}</li>)}</ul></section>
-      <section><h2>Evidence gaps · {gaps.length} of {(movements.data ?? []).filter((m) => m.status === "completed").length} completed movements</h2><ul>{gaps.map((m) => <li key={m.id}><Link href="/operations">{ref(m.job_id)}</Link> · movement {m.id}</li>)}</ul></section>
-      <section><h2>Overdue work and service timeliness</h2><p>Insufficient data: committed movement dates are not recorded. Denominator: 0 dated movements; {open.length} open jobs have no comparable commitment.</p></section>
-      <section><h2>Estimated cost exposure</h2><p>Insufficient data: verified rates and time rules are unavailable. No monetary estimate is reported.</p></section>
-    </>}
-  </main>;
+import { getWorkspaceIdentity } from "../../../lib/profile/server";
+import { WorkspaceShell } from "../../workspace/WorkspaceShell";
+import styles from "./director.module.css";
+export const metadata={title:"Director overview | Dynamic Solvents",robots:{index:false,follow:false}};
+export const dynamic="force-dynamic";
+export default async function DirectorPage({searchParams}:{searchParams:Promise<{from?:string;until?:string}>}){
+ const actor=await requireStaffMembership();if(!["administrator","director"].includes(actor.membership.role))redirect("/operations");
+ const identity=await getWorkspaceIdentity("staff");if(!identity)redirect("/login?error=unauthorised");
+ const query=await searchParams;let range;let rangeError="";try{range=directorReportRange(query.from,query.until);}catch(error){rangeError=(error as Error).message;range=directorReportRange(undefined,undefined);}
+ const db=createSupabaseAdminClient();const [{data,error},{data:history,error:historyError}]=await Promise.all([db.rpc("read_director_workspace",{p_actor:actor.membership.id}),db.rpc("read_director_timeliness",{p_actor:actor.membership.id,p_from:range.from,p_until:range.until})]);const report=data as DirectorReport|null;const timeliness=history as DirectorTimeliness|null;
+ return <WorkspaceShell identity={identity}><main className={styles.page}><header className={styles.header}><p className={styles.eyebrow}>Leadership</p><h1>Director overview</h1><p>Current operational totals across this organisation.</p></header>{error||!report?<p role="alert">Reporting data is unavailable. Retry shortly.</p>:<><p>As of {new Date(report.asOf).toLocaleString("en-ZA",{timeZone:"Africa/Johannesburg"})} SAST. Totals cover all records; detail previews show up to 25.</p><div className={styles.grid}>
+ <section className={styles.panel}><h2>Open work · {report.openJobs}</h2><p>{report.activeMovements} ready or dispatched movements.</p><Link href="/operations">Review shipments and actions</Link></section>
+ <section className={styles.panel}><h2>Capacity</h2><p>{report.assignedVehicles} registered vehicles assigned to ready or dispatched movements, across {report.registeredFleet} active registered vehicles. {report.absentDrivers} drivers currently absent.</p><p>Assignments do not establish physical availability.</p><Link href="/operations/fleet">Review availability and reservations</Link></section>
+ <section className={styles.panel}><h2>Director decisions · {report.pendingDirectorDecisions}</h2><p>Partner proposals awaiting an exact-revision decision.</p><Link href="/operations/approvals">Review approvals</Link></section>
+ <section className={styles.panel}><h2>Evidence gaps · {report.evidenceGapCount} of {report.completedMovements} completed movements</h2><ul>{report.evidenceGaps.map(row=><li key={row.movement_id}><Link href={`/operations/jobs/${row.job_id}?movement=${row.movement_id}`}>{row.job_number} · review completion evidence</Link></li>)}</ul>{report.evidenceGapCount===0&&<p>No completed movements lack clean, verified completion proof.</p>}</section>
+ <section className={styles.panel}><h2>Past committed delivery · {report.overdueCount}</h2><ul>{report.overdue.map(row=><li key={row.id}><Link href={`/operations/jobs/${row.id}`}>{row.job_number}</Link> · {new Date(row.committed_delivery_at).toLocaleString("en-ZA",{timeZone:"Africa/Johannesburg"})} SAST</li>)}</ul><p>{report.missingCommitments} unfinished shipments have no committed delivery date. Historical performance and its exclusions are shown below.</p></section>
+ <section className={styles.panel}><h2>Accepted partner commitments</h2><ul>{report.partnerCommitments.map(total=><li key={total.currency}>{total.currency} {(BigInt(total.amountMinor)/BigInt(100)).toString()}.{(BigInt(total.amountMinor)%BigInt(100)).toString().padStart(2,"0")}</li>)}</ul>{report.partnerCommitments.length===0&&<p>No current accepted partner amounts.</p>}<p>Frozen accepted appointment amounts, grouped by currency. Taxes, variations and unrecorded charges are excluded. Client receivables and subcontractor payments are handled separately.</p><Link href="/operations/outsourcing">Review appointments</Link></section>
+ </div><section className={styles.panel}><h2>Delivery timeliness</h2><form method="get" className={styles.filters}><label>Due from<input type="date" name="from" required defaultValue={range.from}/></label><label>Due before (exclusive)<input type="date" name="until" required defaultValue={range.until}/></label><button type="submit">Apply dates</button></form>{rangeError?<p role="alert">{rangeError} Showing the last 30 days.</p>:null}{historyError||!timeliness?<p role="alert">Historical reporting unavailable. Retry shortly.</p>:<><p>{timeliness.cohortCount} non-cancelled shipments due in this SAST date range. {timeliness.unfinished} remain unfinished.</p><p>{timeliness.onTime} on time · {timeliness.late} late · {timeliness.onTime+timeliness.late} completed shipments with audited pre-dispatch commitments and verified delivery evidence form the performance denominator.{timeliness.onTime+timeliness.late>0?` On-time performance: ${(100*timeliness.onTime/(timeliness.onTime+timeliness.late)).toFixed(1)}%.`:" No percentage is available."}</p><p>Excluded completed shipments: {timeliness.missingCommitmentHistory} lack audited commitment history; {timeliness.missingCompletionEvidence} lack complete reviewed delivery timestamps. {timeliness.withoutDeliveryCommitment} non-cancelled shipments across all dates have no delivery commitment and cannot enter a due-date cohort.</p><p>All non-cancelled sibling movements must be complete. The latest reviewed delivery-stop observation determines completion; record edit times are never used. Commitment revisions are frozen at first recorded dispatch. Legacy history is not reconstructed.</p><ul>{timeliness.items.map(row=><li key={row.id}><Link href={`/operations/jobs/${row.id}`}>{row.job_number}</Link> · {row.outcome.replaceAll("_"," ")} · due {new Date(row.due_at).toLocaleString("en-ZA",{timeZone:"Africa/Johannesburg"})} SAST{row.completed_at?` · delivery evidence ${new Date(row.completed_at).toLocaleString("en-ZA",{timeZone:"Africa/Johannesburg"})} SAST`:""}</li>)}</ul><p>Totals cover every matching shipment; this preview shows the first 25 by due date. Monetary deadline exposure is unavailable until verified source-backed rate and time rules are configured. No zero amount or assumed penalties are reported.</p></>}</section></>}</main></WorkspaceShell>;
 }

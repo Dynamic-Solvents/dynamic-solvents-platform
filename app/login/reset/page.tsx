@@ -1,20 +1,16 @@
 import type { Metadata } from "next";
-import { pendingStaffInvitation } from "../../../lib/supabase/reset-context";
+import { redirect } from "next/navigation";
+import { parseAccountName } from "../../../lib/supabase/auth-input";
 import { createSupabaseServerClient } from "../../../lib/supabase/server";
 import { ResetForm } from "./ResetForm";
 
-export const metadata: Metadata = {
-  title: "Choose a new password",
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = { title: "Choose a new password", robots: { index: false, follow: false } };
 
 export default async function ResetPasswordPage() {
   const client = await createSupabaseServerClient();
   const { data: { user } } = await client.auth.getUser();
-  // Only a session created from a reset or invitation link can use this form. Without one the form sends the
-  // visitor to the expired-link page; that happens in the browser so the "Password updated" state survives the
-  // server re-render that follows the global sign-out.
-  const invite = user ? await pendingStaffInvitation(user.id) : null;
-  return <ResetForm email={user?.email ?? null}
-    invite={invite && { roleLabel: invite.roleLabel, invitedBy: invite.invitedBy, needsTwoStep: invite.needsTwoStep }} />;
+  // Only a verified session from a recovery or invitation link can use this form.
+  if (!user?.email || !user.email_confirmed_at) redirect("/login?error=recovery");
+  // An invited account without a name still needs setting up; anyone else is replacing a password.
+  return <ResetForm mode={parseAccountName(user.user_metadata?.full_name) ? "reset" : "setup"} email={user.email} />;
 }

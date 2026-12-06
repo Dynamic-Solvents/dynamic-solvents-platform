@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createSupabaseAdminClient } from "../../../../lib/supabase/admin";
 import { getStaffMembership } from "../../../../lib/supabase/auth";
 import { validUuid } from "../../../../lib/operations/client-portal";
+import { handleSubmission, parseChargeSubmission } from "../../../../lib/operations/submissions";
 
 export async function GET(request: Request) {
   const actor = await getStaffMembership();
@@ -17,23 +18,17 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  if (request.headers.get("origin") !== new URL(request.url).origin || Number(request.headers.get("content-length") ?? 0) > 4096)
+  if (request.headers.get("origin") !== new URL(request.url).origin)
     return NextResponse.json({ error: "Invalid request." }, { status: 403 });
   const actor = await getStaffMembership();
   if (!actor) return NextResponse.json({ error: "Staff access required." }, { status: 403 });
-  const body = await request.json().catch(() => null) as Record<string, unknown> | null;
-  const currency = typeof body?.currency === "string" ? body.currency.trim().toUpperCase() : "";
-  const description = typeof body?.description === "string" ? body.description.trim() : "";
-  if (!validUuid(body?.jobId) || !validUuid(body?.sourceDocumentId) ||
-    (body?.movementId && !validUuid(body.movementId)) || (body?.supersedesId && !validUuid(body.supersedesId)) ||
-    !Number.isSafeInteger(body?.amountMinor) || Number(body?.amountMinor) < 0 || !/^[A-Z]{3}$/.test(currency) ||
-    description.length < 3 || description.length > 240)
-    return NextResponse.json({ error: "Invalid sourced charge." }, { status: 400 });
-  const { data, error } = await createSupabaseAdminClient().rpc("record_operations_charge", {
-    p_actor: actor.membership.id, p_job: body.jobId, p_movement: body.movementId ?? null,
-    p_amount_minor: body.amountMinor, p_currency: currency, p_document: body.sourceDocumentId,
-    p_description: description, p_supersedes: body.supersedesId ?? null,
+  return handleSubmission(request, {
+    maxBytes: 4096, parse: parseChargeSubmission, resultKey: "id",
+    failureMessage: "Charge could not be recorded; check the verified source and job.",
+    execute: (input, key) => createSupabaseAdminClient().rpc("submit_operations_charge", {
+      p_actor: actor.membership.id, p_submission_id: key, p_job: input.jobId, p_movement: input.movementId,
+      p_amount_minor: input.amountMinor, p_currency: input.currency, p_document: input.sourceDocumentId,
+      p_description: input.description, p_supersedes: input.supersedesId,
+    }),
   });
-  if (error) return NextResponse.json({ error: "Charge could not be recorded; check the verified source and job." }, { status: 409 });
-  return NextResponse.json({ id: data }, { status: 201 });
 }

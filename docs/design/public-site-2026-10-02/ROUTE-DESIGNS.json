@@ -1,0 +1,5397 @@
+{
+  "schemaVersion": "2.0",
+  "documentType": "public-route-design-manifest",
+  "packId": "public-site-2026-10-02",
+  "updatedAt": "2026-10-02T20:14:26.087796+00:00",
+  "status": "revised-plan-pending-user-finalization-no-build",
+  "approval": "pending",
+  "implementationAuthorized": false,
+  "deploymentAuthorized": false,
+  "referenceConvention": "sourceRef alias#/JSON/pointer resolves an existing source file; alias::symbol or alias:line is a human source locator. layoutRef/heightMode/actionRefs point to shared documentary catalogs. These are design notes, not a runtime framework/resolver.",
+  "sources": {
+    "spec": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/SITE-SPEC.json",
+    "asset-manifest": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/ASSET-MANIFEST.json",
+    "inventory": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/research/SITE-INVENTORY.md",
+    "layout": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/LAYOUT-SYSTEM.md",
+    "interactions": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/SHARED-INTERACTIONS.md",
+    "generation-registry": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/GENERATION-REGISTRY.json",
+    "proposed-copy": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/research/content/PROPOSED-COPY.md",
+    "content-research": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/research/CONTENT-RESEARCH.md",
+    "legal-research": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/research/LEGAL-RESEARCH.md",
+    "motion-design": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/MOTION.md",
+    "motion-system": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/research/motion/DS-MOTION-SYSTEM.md",
+    "upload-analysis": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/research/motion/UPLOAD-ANALYSIS.md",
+    "motion-research": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/research/MOTION-RESEARCH.md",
+    "sections": "/workspace/dynamic-solvents-platform/app/public-site/Sections.tsx",
+    "hero": "/workspace/dynamic-solvents-platform/app/public-site/PublicHero.tsx",
+    "public-page": "/workspace/dynamic-solvents-platform/app/public-site/PublicPage.tsx",
+    "site-components": "/workspace/dynamic-solvents-platform/app/site-components.tsx",
+    "motion-source": "/workspace/dynamic-solvents-platform/app/motion-effects.tsx",
+    "enquiry": "/workspace/dynamic-solvents-platform/app/enquiry-form.tsx",
+    "application": "/workspace/dynamic-solvents-platform/app/careers/[id]/CareerApplicationForm.tsx",
+    "login-form": "/workspace/dynamic-solvents-platform/app/staff-login/LoginForm.tsx",
+    "login-actions": "/workspace/dynamic-solvents-platform/app/staff-login/actions.ts",
+    "team-data": "/workspace/dynamic-solvents-platform/app/public-site/team-content.ts",
+    "vacancy-artwork": "/workspace/dynamic-solvents-platform/app/public-site/vacancy-artwork.ts",
+    "source-page": "/workspace/dynamic-solvents-platform/app/page.tsx",
+    "source-page-2": "/workspace/dynamic-solvents-platform/app/about/page.tsx",
+    "source-page-3": "/workspace/dynamic-solvents-platform/app/services/page.tsx",
+    "source-page-4": "/workspace/dynamic-solvents-platform/app/industries/page.tsx",
+    "source-page-5": "/workspace/dynamic-solvents-platform/app/coverage/page.tsx",
+    "source-page-6": "/workspace/dynamic-solvents-platform/app/safety-compliance/page.tsx",
+    "source-page-7": "/workspace/dynamic-solvents-platform/app/meet-the-team/page.tsx",
+    "source-page-8": "/workspace/dynamic-solvents-platform/app/resources/page.tsx",
+    "source-page-9": "/workspace/dynamic-solvents-platform/app/faqs/page.tsx",
+    "source-page-10": "/workspace/dynamic-solvents-platform/app/company-profile/page.tsx",
+    "source-page-11": "/workspace/dynamic-solvents-platform/app/careers/page.tsx",
+    "source-page-12": "/workspace/dynamic-solvents-platform/app/careers/[id]/page.tsx",
+    "source-page-13": "/workspace/dynamic-solvents-platform/app/contact/page.tsx",
+    "source-page-14": "/workspace/dynamic-solvents-platform/app/request-a-quote/page.tsx",
+    "source-page-15": "/workspace/dynamic-solvents-platform/app/legal/[document]/page.tsx",
+    "source-page-16": "/workspace/dynamic-solvents-platform/app/services/[service]/page.tsx",
+    "source-page-17": "/workspace/dynamic-solvents-platform/app/resources/[guide]/page.tsx",
+    "source-page-18": "/workspace/dynamic-solvents-platform/app/login/page.tsx",
+    "source-not-found": "/workspace/dynamic-solvents-platform/app/not-found.tsx",
+    "latest-revision": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/PLAN-REVISION.md",
+    "motion-keyframes": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/MOTION-KEYFRAMES.json"
+  },
+  "counts": {
+    "templates": 23,
+    "originalFollowingSections": 124,
+    "immersiveFollowingSections": 0,
+    "routeReviewEntries": 30,
+    "concreteMarketingRoutes": 27,
+    "vacancyTemplates": 1,
+    "legalPages": 6,
+    "publicBoundaries": 2,
+    "actualGeneratedConceptScreens": 3,
+    "generatedRouteFullPages": 60,
+    "contentSizedFollowingSections": 124,
+    "contentSizedNarrativeSections": 72,
+    "formerImmersiveFollowingSections": 72,
+    "renderedRouteFullPageCaptures": 60,
+    "selectedConceptRefinements": 1
+  },
+  "currentDecisionPrecedence": [
+    "latest-revision: latest user correction; plan-only until finalized",
+    "layout / interactions / motion-design / motion-keyframes: revised written design",
+    "source contracts and genuine logo/asset ownership",
+    "structured source-linked copy, subject to recorded editorial/legal boundaries",
+    "prior prototype/captures: retained composition and settled geometry only; no immersive heights or Replay UI",
+    "inventory current audit and spec baseline where unchanged"
+  ],
+  "generatedConceptReferences": [
+    {
+      "id": "direction-01-desktop",
+      "displayedOption": 1,
+      "name": "Connected Handoffs",
+      "file": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/screens/connected-handoffs.png",
+      "requestedSize": [
+        1440,
+        900
+      ],
+      "actualSize": [
+        1586,
+        992
+      ],
+      "sha256": "b9455e854d6d28128b19d7e8684621161c2b6bcad48e4bec50a076d70e6a2c65",
+      "target": "Home cargo-planning chapter; one primary viewport",
+      "kind": "direction-concept-primary-viewport",
+      "status": "unselected-concept",
+      "approved": false,
+      "fullPageRouteApproval": false
+    },
+    {
+      "id": "direction-02-desktop",
+      "displayedOption": 2,
+      "name": "Cargo to Brief",
+      "file": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/screens/cargo-to-brief.png",
+      "requestedSize": [
+        1440,
+        900
+      ],
+      "actualSize": [
+        1586,
+        992
+      ],
+      "sha256": "08aedba62dd674e409502f53de3aecf03d6354c4a51862ae7c4af1510549ba99",
+      "target": "Home cargo-planning chapter; one primary viewport",
+      "kind": "direction-concept-primary-viewport",
+      "status": "unselected-concept",
+      "approved": false,
+      "fullPageRouteApproval": false
+    },
+    {
+      "id": "direction-03-desktop",
+      "displayedOption": 3,
+      "name": "Regional Chapters",
+      "file": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-02/screens/regional-chapters.png",
+      "requestedSize": [
+        1440,
+        900
+      ],
+      "actualSize": [
+        1586,
+        992
+      ],
+      "sha256": "a0960fecb9663b67bf20d4b623c0299f2453dac8debe5fe804304b64bba9313b",
+      "target": "Home cargo-planning chapter; one primary viewport",
+      "kind": "direction-concept-primary-viewport",
+      "status": "selected-direction",
+      "approved": true,
+      "fullPageRouteApproval": false
+    }
+  ],
+  "generationRegistryRef": "generation-registry",
+  "selectedDirection": {
+    "displayedOption": 3,
+    "name": "Regional Chapters",
+    "file": "screens/regional-chapters.png",
+    "sha256": "a0960fecb9663b67bf20d4b623c0299f2453dac8debe5fe804304b64bba9313b",
+    "scope": "Home cargo-planning hierarchy and linework direction; complete route/state review remains pending.",
+    "actorRefinement": "Original ribbed cargo parcel replaces the generated unbranded truck."
+  },
+  "finalMotionApproval": "pending-revised-plan-finalization; option3-already-selected",
+  "uploadsRef": "upload-analysis",
+  "uploadsReviewed": true,
+  "heightModes": {
+    "H": {
+      "mode": "H",
+      "type": "opening",
+      "minBlockSize": "100dvh",
+      "fallbackMinBlockSizes": [
+        "100vh",
+        "100svh"
+      ],
+      "blockSize": "auto",
+      "contentOverflow": "visible",
+      "autoGrow": true,
+      "fixedHeightAllowed": false,
+      "headerSubtracted": false,
+      "headerExclusionPx": {
+        "desktop": 88,
+        "compact": 72
+      },
+      "topBreathingRoomMinPx": 24,
+      "bottomBreathingRoomMinPx": 32,
+      "safeAreaInsets": true,
+      "sourceRef": "layout"
+    },
+    "F": {
+      "mode": "F",
+      "type": "content-flow",
+      "minBlockSize": null,
+      "blockSize": "auto",
+      "contentOverflow": "visible",
+      "autoGrow": true,
+      "fixedHeightAllowed": false,
+      "nestedPageScrollAllowed": false,
+      "sourceRef": "layout",
+      "viewportMinimum": false,
+      "paddingPx": {
+        "desktop": 48,
+        "phone": 32
+      }
+    },
+    "C": {
+      "mode": "C",
+      "type": "compact",
+      "minBlockSize": null,
+      "blockSize": "auto",
+      "contentOverflow": "visible",
+      "autoGrow": true,
+      "fixedHeightAllowed": false,
+      "viewportMinimum": false,
+      "sourceRef": "layout",
+      "paddingPx": {
+        "desktop": 32,
+        "phone": 24
+      }
+    },
+    "N": {
+      "mode": "N",
+      "type": "content-sized-narrative",
+      "minBlockSize": null,
+      "blockSize": "auto",
+      "contentOverflow": "visible",
+      "autoGrow": true,
+      "fixedHeightAllowed": false,
+      "viewportMinimum": false,
+      "paddingPx": {
+        "desktop": 48,
+        "phone": 32
+      },
+      "photoGraphicPaddingMaxPx": {
+        "desktop": 64,
+        "phone": 40
+      },
+      "sourceRef": "layout"
+    }
+  },
+  "responsiveProfiles": {
+    "desktop": {
+      "viewportExamples": [
+        [
+          1440,
+          900
+        ],
+        [
+          1920,
+          1080
+        ]
+      ],
+      "headerPx": 88,
+      "shellMaxWidthPx": 1280,
+      "shellGutterAt1440Px": 80,
+      "content": "Normal-flow grid; copy constrained to a readable width, all text/actions visible.",
+      "textMeasureCh": [
+        62,
+        68
+      ]
+    },
+    "tablet": {
+      "viewportExamples": [
+        [
+          768,
+          1024
+        ],
+        [
+          1024,
+          768
+        ]
+      ],
+      "headerPx": 72,
+      "gutterPx": 32,
+      "content": "Compact navigation; two columns only where text/media fit."
+    },
+    "mobile": {
+      "viewportExamples": [
+        [
+          390,
+          844
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          320,
+          568
+        ]
+      ],
+      "headerPx": 72,
+      "gutterPx": 20,
+      "narrowGutterBelow360Px": 16,
+      "content": "Single normal-flow column; full-width actions; content may exceed the viewport."
+    },
+    "short-landscape": {
+      "viewportExamples": [
+        [
+          844,
+          390
+        ],
+        [
+          932,
+          430
+        ]
+      ],
+      "maxHeightPx": 500,
+      "headerPx": 72,
+      "preferColumnsFromWidthPx": 700,
+      "minimumTextColumnPx": 320,
+      "minimumMediaColumnPx": 280,
+      "content": "Reduce decorative spacing first. Use a split only when both columns fit. Keep body typography and targets readable; allow page growth."
+    },
+    "tall-desktop": {
+      "viewportExamples": [
+        [
+          1440,
+          1200
+        ]
+      ],
+      "content": "Only the opening minimum follows viewport height; all following sections remain content-sized at identical widths. Preserve measures/route-owned framing."
+    },
+    "zoom-200": {
+      "equivalentLayoutViewport": [
+        720,
+        450
+      ],
+      "verification": "Requires actual browser zoom/text-size check after implementation; equivalent viewport alone is not certification.",
+      "content": "Natural wrapping; collapse grids before collision; opening H auto-grows; following N/F/C use content height."
+    },
+    "zoom-400": {
+      "targetReflowWidthCssPx": 320,
+      "content": "One reading column, no horizontal page scrolling, no clipped inputs/errors/actions."
+    }
+  },
+  "policies": {
+    "normal-flow-auto-growth": {
+      "sourceRef": "layout",
+      "allOpeningsH": true,
+      "shortLandscape": "At>=700px use a split only when text>=320px/media>=280px fit; otherwise stack.",
+      "zoom": "Natural wrapping, single column before collision, no shrinking/clipping text/actions.",
+      "noPageScrollHijack": true,
+      "noFixedContentHeight": true,
+      "noNestedPageScroll": true,
+      "overflowForTextActions": "visible",
+      "headerExclusion": "88px desktop/72px compact plus safe area and24px breathing room; header not subtracted from100dvh.",
+      "onlyOpeningsHaveViewportMinimum": true,
+      "allFollowingSectionsContentSized": true,
+      "noReplayControlSpace": true,
+      "noPageSectionHeightAnimation": true,
+      "localCompactDisclosureHeightException": "One content-height measurement per toggle;300ms expand/220ms collapse then auto; no page/grid/framework tween."
+    },
+    "public-finish-first-motion": {
+      "sourceRefs": [
+        "latest-revision",
+        "motion-design",
+        "motion-keyframes",
+        "upload-analysis"
+      ],
+      "clipsReviewed": true,
+      "finalSelectionAndStoryboardApproved": false,
+      "staticFinishIsSSRBaseline": true,
+      "formsLabelsStatusLegalReadingTeamFramesStatic": true,
+      "onePublicContextWithCleanup": true,
+      "noPrivateSurfaceMotion": true,
+      "noHiddenContentIfImportsFail": true,
+      "selectedDirection": 3,
+      "replayControlsAllowed": false,
+      "graphicTrigger": "35% actual drawing frame visibility excluding overlaid header; once per document route+figure ID",
+      "history": "client-effect module Set; mark started before play; no persistent storage; refresh resets",
+      "interruption": "offscreen/hidden/preference/route departure finishes final; return stays final",
+      "contentReveal": "word/phrase heading plus whole-block entries; own group trigger; once per mounted visit; focused/anchor targets settle"
+    },
+    "native-navigation": {
+      "sourceRef": "interactions::Compact navigation",
+      "semantics": "Native non-modal details/summary; no focus trap or ARIA menubar.",
+      "closeCases": [
+        "Escape deepest group then main, focus returned",
+        "outside pointer",
+        "focus leaving navigation",
+        "route selected",
+        "breakpoint to desktop"
+      ],
+      "onePeerGroupOpen": true,
+      "linksUsableBeforeAnimation": true,
+      "panelOpenMs": 300,
+      "panelCloseMs": 200,
+      "rowOpenMs": 360,
+      "rowStartDelayMs": 60,
+      "rowStaggerMs": 30,
+      "rowStaggerCapMs": 180,
+      "iconMs": 320,
+      "compactPlusRotationDeg": 45,
+      "desktopCaretRotationDeg": 180,
+      "compactGroupExpandMs": 300,
+      "compactGroupCollapseMs": 220,
+      "rapidToggle": "reverse/cancel from current visual state; stale callbacks cannot close reopened disclosure",
+      "nativeLinkDelayAllowed": false,
+      "reducedMotion": "instant native disclosure behavior"
+    },
+    "essential-only-choices": {
+      "sourceRef": "interactions",
+      "noOptionalTracking": true,
+      "accept": "Acknowledgement only; no future tracking permission.",
+      "decline": "Records optional refusal; essentials still available.",
+      "noFictionalToggles": true,
+      "noAuthOrDriverStorageDeletion": true,
+      "noAutoAcceptOrScrollConsent": true,
+      "storageFailure": "Current-session actions work; no pretend persistence.",
+      "noticeCoordination": "After readable page; tuck during compact navigation; never under loader; deliberate settings take priority."
+    },
+    "public-loading": {
+      "sourceRefs": [
+        "interactions",
+        "motion-design",
+        "motion-system"
+      ],
+      "onlyRealEligiblePublicPending": true,
+      "noMandatoryIntro": true,
+      "noFakePercent": true,
+      "noPhotoReuse": true,
+      "noFocusSteal": true,
+      "readyAndFailureReleaseImmediately": true,
+      "skip": [
+        "same path/hash",
+        "external/modified clicks",
+        "downloads",
+        "auth/private routes",
+        "form submissions"
+      ],
+      "reducedMotion": "Static genuine logo/status; immediately remove on readiness.",
+      "saveData": "No decorative sequence.",
+      "noJsImportFailure": "Normal native navigation/readableSSR.",
+      "noHistoryMonkeyPatch": true
+    },
+    "source-authoritative-review-fixtures": {
+      "noLiveSubmissions": true,
+      "noRealAuth": true,
+      "noDatabaseOrPublicationWrites": true,
+      "noInventedRoleOrIdentity": true,
+      "mockStatesClearlyLayoutOnly": true,
+      "exactErrorBusySuccessTextSourceLinked": true
+    }
+  },
+  "recipeCatalog": {
+    "three-inline": {
+      "component": "facts-strip",
+      "sourceRef": "sections::renderSectionContent:three-inline",
+      "sourceImplemented": true,
+      "desktop": "3 inline factual groups",
+      "mobile": "Complete groups stack; factual wording never compressed",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "four-facts": {
+      "component": "facts-grid",
+      "sourceRef": "sections::renderSectionContent:four-facts",
+      "sourceImplemented": true,
+      "desktop": "4 confirmed facts across",
+      "mobile": "2×2 then one column where copy needs it",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "split-photo-right": {
+      "component": "photo-editorial",
+      "sourceRef": "sections::renderSectionContent:split-photo-right",
+      "sourceImplemented": true,
+      "desktop": "Copy left, own 3:2 photo right in5:6 grid",
+      "mobile": "Copy then own photo; complete framing and auto growth",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "editorial-two-column": {
+      "component": "text-editorial",
+      "sourceRef": "sections::renderSectionContent:editorial-two-column",
+      "sourceImplemented": true,
+      "desktop": "Two readable columns; one paragraph may use a single wide column",
+      "mobile": "Single readable column; normal text wrapping",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "service-grid": {
+      "component": "service-rows",
+      "sourceRef": "sections::ServiceRows",
+      "sourceImplemented": true,
+      "desktop": "Six service rows in2 columns with destination-specific links",
+      "mobile": "Six complete stacked rows; section may exceed one viewport",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "service-grid-detailed": {
+      "component": "service-rows-detailed",
+      "sourceRef": "sections::ServiceRows(detailed=true)",
+      "sourceImplemented": true,
+      "desktop": "Six rows and their Prepare lists in2 columns",
+      "mobile": "Every Prepare item and destination remains present in a stacked list",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "two-column-six": {
+      "component": "use-case-grid",
+      "sourceRef": "sections::ItemCard",
+      "sourceImplemented": true,
+      "desktop": "Six complete use cases in2×3 grid",
+      "mobile": "One column; row count may extend beyond the viewport",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "two-column-four": {
+      "component": "requirements-grid",
+      "sourceRef": "sections::ItemCard",
+      "sourceImplemented": true,
+      "desktop": "Four groups in2×2 grid",
+      "mobile": "One column; descriptions stay fully visible",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "two-column-three": {
+      "component": "information-grid",
+      "sourceRef": "sections::ItemCard",
+      "sourceImplemented": true,
+      "desktop": "Three complete groups across",
+      "mobile": "Two tablet columns only where copy fits, otherwise one",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "three-principles": {
+      "component": "principles-grid",
+      "sourceRef": "sections::ItemCard",
+      "sourceImplemented": true,
+      "desktop": "Three complete groups across",
+      "mobile": "Two tablet columns where readable, one phone column",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "three-numbered": {
+      "component": "process-steps",
+      "sourceRef": "sections::ItemCard(index)",
+      "sourceImplemented": true,
+      "desktop": "Three stable numbered steps across",
+      "mobile": "Three steps stacked in one normal-flow section",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "navy-editorial": {
+      "component": "navy-text-scene",
+      "sourceRef": "sections::renderSectionContent:navy-editorial",
+      "sourceImplemented": true,
+      "desktop": "Navy scene with readable copy and qualified action",
+      "mobile": "One readable column; acceptance qualification stays beside its action",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "navy-split-diagram": {
+      "component": "home-planning-scene",
+      "sourceRef": "sections::PlanningGraphic(kind=home)",
+      "sourceImplemented": true,
+      "desktop": "Copy left; original Home path graphic right",
+      "mobile": "Copy, original SVG and full-size HTML captions stacked",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "navy-regional-diagram": {
+      "component": "coverage-planning-scene",
+      "sourceRef": "sections::PlanningGraphic(kind=coverage)",
+      "sourceImplemented": true,
+      "desktop": "Own collection/review/delivery schematic and HTML captions",
+      "mobile": "SVG scales; captions stack; no geography is invented",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "four-checks-diagram": {
+      "component": "safety-checks-scene",
+      "sourceRef": "sections::renderSectionContent:four-checks-diagram",
+      "sourceImplemented": true,
+      "desktop": "Four stable named checks and decorative connectors",
+      "mobile": "2×2 tablet; vertical four-check sequence below600px",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "two-resource-links": {
+      "component": "resource-links",
+      "sourceRef": "sections::renderSectionContent:two-resource-links",
+      "sourceImplemented": true,
+      "desktop": "Two complete resource entries side by side",
+      "mobile": "Two stacked entries with usable links",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "six-team-placeholders": {
+      "component": "team-placeholder-grid",
+      "sourceRef": "sections::TeamPlaceholders",
+      "sourceImplemented": true,
+      "desktop": "Six genuinely empty profile records in3×2 grid",
+      "mobile": "2 columns at360–599px;1 below360px; natural grid height",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "photo-editorial": {
+      "component": "photo-editorial",
+      "sourceRef": "sections::renderSectionContent:photo-editorial",
+      "sourceImplemented": true,
+      "desktop": "Copy and own Contact photograph in5:7 grid",
+      "mobile": "Copy then photograph in source baseline",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "document-panel": {
+      "component": "external-document-panel",
+      "sourceRef": "sections::renderSectionContent:document-panel",
+      "sourceImplemented": true,
+      "desktop": "Genuine external document link beside icon/copy",
+      "mobile": "Copy then actual document action; no fabricated preview",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "topic-links": {
+      "component": "anchor-index",
+      "sourceRef": "sections::renderSectionContent:topic-links",
+      "sourceImplemented": true,
+      "desktop": "Wrapping topic anchors in a compact band",
+      "mobile": "Two columns or wrapping list; natural height",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "faq-group": {
+      "component": "faq-reading",
+      "sourceRef": "sections::renderSectionContent:faq-group",
+      "sourceImplemented": true,
+      "desktop": "Independent native details with rule separators",
+      "mobile": "Summaries and open answers wrap; answer height remains auto",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "guide-step": {
+      "component": "guide-reading",
+      "sourceRef": "sections::renderSectionContent:guide-step",
+      "sourceImplemented": true,
+      "desktop": "Readable main column and useful-details aside",
+      "mobile": "Main paragraph then useful details; continuous reading flow",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "static-checklist": {
+      "component": "checklist-reading",
+      "sourceRef": "sections::renderSectionContent:static-checklist",
+      "sourceImplemented": true,
+      "desktop": "Static content in2 columns",
+      "mobile": "One column; ticks are decorative, not another form",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "navy-example-brief": {
+      "component": "brief-example-scene",
+      "sourceRef": "sections::renderSectionContent:navy-example-brief",
+      "sourceImplemented": true,
+      "desktop": "Four stable labelled HTML rows in a navy scene",
+      "mobile": "Four full-size rows stacked, retaining the enquiry/booking distinction",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "cta-band": {
+      "component": "cta-band",
+      "sourceRef": "sections::renderSectionContent:cta-band",
+      "sourceImplemented": true,
+      "desktop": "Compact copy/action band",
+      "mobile": "Copy then full-width action; no viewport minimum",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "quiet-contact-band": {
+      "component": "help-band",
+      "sourceRef": "sections::renderSectionContent:quiet-contact-band",
+      "sourceImplemented": true,
+      "desktop": "Short help copy and ordinary contact links",
+      "mobile": "Help copy then wrapped/stacked contact links",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "quiet-note": {
+      "component": "note-band",
+      "sourceRef": "sections::renderSectionContent:quiet-note",
+      "sourceImplemented": true,
+      "desktop": "Plain factual note in document flow",
+      "mobile": "Same readable note; natural height",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "review-notice": {
+      "component": "review-status",
+      "sourceRef": "sections::renderSectionContent:review-notice",
+      "sourceImplemented": true,
+      "desktop": "Visible draft/approval status in normal flow",
+      "mobile": "Same status until reviewed legal copy replaces it",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "contact-form-split": {
+      "component": "contact-form",
+      "sourceRef": "sections::ContactPanel / ContactForm / EnquiryForm",
+      "sourceImplemented": true,
+      "desktop": "Contact methods5/12 and complete form7/12",
+      "mobile": "Contact methods then complete single-column form",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "quote-form-with-sidebar": {
+      "component": "quote-form",
+      "sourceRef": "sections::QuotePanel / QuoteForm / EnquiryForm",
+      "sourceImplemented": true,
+      "desktop": "Complete form8/12 and source sidebar4/12",
+      "mobile": "Complete form first; source sidebar follows",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "career-application-form": {
+      "component": "application-form",
+      "sourceRef": "sections::Application override / CareerApplicationForm",
+      "sourceImplemented": true,
+      "desktop": "Readable application column; name/email can share a row",
+      "mobile": "All native fields stack; form/status may grow",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "live-careers": {
+      "component": "vacancy-list",
+      "sourceRef": "sections::Opportunities override",
+      "sourceImplemented": true,
+      "desktop": "Actual published rows or authoritative empty/unavailable branch",
+      "mobile": "All records remain reachable in normal flow",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "vacancy-copy": {
+      "component": "vacancy-reading",
+      "sourceRef": "sections::VacancyRole override",
+      "sourceImplemented": true,
+      "desktop": "Actual description and requirements preserving line breaks",
+      "mobile": "Single reading column; long source text extends the page",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "legal-reading-with-toc": {
+      "component": "legal-reading",
+      "sourceRef": "sections::LegalReading override",
+      "sourceImplemented": true,
+      "desktop": "240px contents rail and approximately760px reading column",
+      "mobile": "Contents above full readable text, preserving every anchor",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "legal-links": {
+      "component": "related-documents",
+      "sourceRef": "sections::renderSectionContent:legal-links",
+      "sourceImplemented": true,
+      "desktop": "Wrapped related-document links",
+      "mobile": "Every other document stays reachable in wrapped/stacked links",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    },
+    "contact-location-text": {
+      "component": "text-editorial",
+      "sourceRef": "sections::photo-editorial source branch to be revised after approved implementation",
+      "sourceImplemented": false,
+      "desktop": "Text-only regional context; Contact photograph is used only in the opening.",
+      "mobile": "Single text column; no second photograph.",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "narrative-scroll-reveal-once"
+    },
+    "quote-form-text-sidebar": {
+      "component": "quote-form",
+      "sourceRef": "sections::QuotePanel source branch to be revised after approved implementation",
+      "sourceImplemented": false,
+      "desktop": "Complete form8/12 plus checklist/help text-only sidebar4/12. The photograph is used only in the opening.",
+      "mobile": "Complete form first, then checklist/help text; no sidebar photograph.",
+      "growthPolicy": "normal-flow-auto-growth",
+      "defaultMotionRole": "static-functional"
+    }
+  },
+  "openingRecipes": {
+    "landscape-photograph": {
+      "desktop": "Own photograph starts at top edge with readable directional tint and normal-flow copy.",
+      "mobile": "Own media and full copy/actions; Home uses its existing portrait master on phones. Protect complete subjects/decals; contain where safe cover fails.",
+      "sourceRef": "layout::Hero families",
+      "growthPolicy": "normal-flow-auto-growth"
+    },
+    "split-photograph": {
+      "desktop": "Viewport-minimum roughly52/48 text/media split.",
+      "mobile": "Text then safe own photograph in normal flow; auto growth.",
+      "sourceRef": "layout::Hero families",
+      "growthPolicy": "normal-flow-auto-growth"
+    },
+    "action-introduction": {
+      "desktop": "Own existing photo moved into opening with direct/anchored actions; forms start below.",
+      "mobile": "Single-column full introduction/action/media; photo occurs once; auto growth.",
+      "sourceRef": "layout::Hero families",
+      "growthPolicy": "normal-flow-auto-growth"
+    },
+    "ivory-information": {
+      "desktop": "Readable full-viewport editorial title/intro/actions; no borrowed photo.",
+      "mobile": "Naturally wrapping title/intro/actions; no empty content invented to fill height.",
+      "sourceRef": "layout::Hero families",
+      "growthPolicy": "normal-flow-auto-growth"
+    },
+    "access-opening": {
+      "desktop": "Calm viewport-minimum working login/recovery form; opening grows if needed.",
+      "mobile": "Single-column complete credentials/recovery form and alerts; native scroll.",
+      "sourceRef": "layout::Hero families",
+      "growthPolicy": "normal-flow-auto-growth"
+    },
+    "error-opening": {
+      "desktop": "Calm viewport-minimum404 recovery content; compact footer follows.",
+      "mobile": "Recovery heading/action remain reachable; decorative number cannot crop/displace them.",
+      "sourceRef": "layout::Hero families",
+      "growthPolicy": "normal-flow-auto-growth"
+    }
+  },
+  "sharedComponents": {
+    "public-header": {
+      "sourceRef": "site-components::SiteHeader",
+      "navigationSourceRef": "spec#/nav",
+      "heightPx": {
+        "desktop": 88,
+        "compact": 72
+      },
+      "compactCondition": "width<1100px or height<=500px",
+      "initialSurface": "Transparent with readable hero tint, no opaque white navbar.",
+      "compactControl": {
+        "visibleLabel": null,
+        "closedIcon": "Phosphor List24: three horizontal lines",
+        "lineLengthPx": 24,
+        "strokePx": 2,
+        "lineCenterSpacingPx": 7,
+        "targetPx": [
+          48,
+          48
+        ],
+        "closedAccessibleName": "Open navigation",
+        "openAccessibleName": "Close navigation",
+        "openIcon": "Phosphor X24",
+        "semantics": "native non-modal details/summary",
+        "transition": "fixed48px target;300ms crossfade/rotate; no visible Menu text"
+      },
+      "interactionPolicyRef": "native-navigation",
+      "sourceDesignRef": "interactions::Compact navigation",
+      "desktopCaret": "Phosphor CaretDown16;0↔180deg/320ms",
+      "compactSubgroupIcon": "Phosphor Plus24;0↔45deg/320ms",
+      "motionSourceRef": "interactions::Menu choreography and reversible disclosure behavior"
+    },
+    "public-footer": {
+      "sourceRef": "site-components::SiteFooter",
+      "contentSourceRef": "spec#/footer",
+      "contactFactsSourceRef": "spec#/facts",
+      "heightMode": "C",
+      "photo": null,
+      "logo": "/dynamic-solvents-logo.png",
+      "newAction": {
+        "label": "Cookie settings",
+        "href": "/legal/cookies#cookie-settings",
+        "behavior": "reopen same preferences panel with focus return",
+        "sourceRef": "interactions::Cookie settings"
+      },
+      "desktop": "Company/Explore/Resources/Contact groups on max1280px grid.",
+      "mobile": "Natural-height groups;48px actionable rows; collapse before collision."
+    },
+    "public-error-footer": {
+      "sourceRef": "source-not-found::NotFound footer",
+      "heightMode": "C",
+      "logo": "/dynamic-solvents-logo.png",
+      "photo": null,
+      "cookieActionRef": "public-footer/newAction"
+    },
+    "cookie-notice": {
+      "sourceRef": "interactions::Essential-only cookie notice",
+      "title": "Your cookie choices",
+      "copySourceRef": "interactions::Proposed exact notice copy",
+      "essentialOnly": true,
+      "actions": [
+        {
+          "label": "Accept",
+          "value": "acknowledged"
+        },
+        {
+          "label": "Decline",
+          "value": "optional-declined"
+        },
+        {
+          "label": "Cookie settings",
+          "role": "customise"
+        },
+        {
+          "label": "Read our Cookie policy",
+          "href": "/legal/cookies"
+        }
+      ],
+      "optionalCategories": [],
+      "desktop": {
+        "maxWidthPx": 480,
+        "paddingPx": 24,
+        "offsetPx": 16,
+        "position": "bottom-right non-blocking"
+      },
+      "phone": {
+        "insetPx": 12,
+        "paddingPx": 20
+      },
+      "choiceActionHeightPx": 48,
+      "policyRef": "essential-only-choices"
+    },
+    "cookie-settings": {
+      "sourceRef": "interactions::Cookie settings",
+      "title": "Cookie settings",
+      "essentialRow": {
+        "label": "Essential functions",
+        "state": "Always active when needed",
+        "expandable": true,
+        "canDisable": false
+      },
+      "optionalStatement": "No optional cookies are enabled",
+      "optionalToggles": [],
+      "actions": [
+        "Accept",
+        "Decline",
+        "Close settings"
+      ],
+      "footerReopen": true,
+      "focusReturn": true,
+      "escapeCloses": true,
+      "noJsFallback": "/legal/cookies#cookie-settings",
+      "policyRef": "essential-only-choices"
+    },
+    "public-loader": {
+      "sourceRef": "motion-keyframes#/loader",
+      "visualChoice": "designed-folded-route; revised-plan-finalization-pending",
+      "brandAsset": "/dynamic-solvents-logo.png",
+      "photos": [],
+      "pendingRevealThresholdMs": 300,
+      "proposedOneShotDurationMs": 1800,
+      "readyCancelsImmediately": true,
+      "runtimeCandidate": "vinext0.0.50 next/link useLinkStatus + onNavigate; public-only tokenized bridge",
+      "runtimeSourceInspectionVerified": true,
+      "renderedPendingCancelCommitVerified": false,
+      "policyRef": "public-loading"
+    }
+  },
+  "actionCatalog": {
+    "service-detail-actions": {
+      "sourceRef": "spec#/services",
+      "componentSourceRef": "sections::ServiceRows",
+      "label": "Explore service (summary) / Learn more (detailed)",
+      "hrefField": "route",
+      "accessibleName": "Destination-specific service name",
+      "legacyAnchorField": "legacyOverviewId"
+    },
+    "enquiry-submit": {
+      "sourceRef": "spec#/forms/enquiryStates",
+      "componentSourceRef": "enquiry::EnquiryForm",
+      "label": "Send enquiry",
+      "busyLabel": "Sending…",
+      "successRequires": "response.ok && result.ok===true"
+    },
+    "application-submit": {
+      "sourceRef": "spec#/forms/application",
+      "componentSourceRef": "application",
+      "label": "Submit application",
+      "busyLabel": "Submitting…",
+      "successRequires": "response.ok"
+    },
+    "careers-state-actions": {
+      "sourceRef": "source-page-11::Opportunities",
+      "stateRef": "careers"
+    },
+    "native-faq-summary-actions": {
+      "sourceRef": "sections::faq-group",
+      "stateRef": "faq",
+      "action": "Independent native details summary uses its exact item.title"
+    },
+    "quote-sidebar-actions": {
+      "sourceRef": "sections::QuotePanel",
+      "actions": [
+        {
+          "label": "View the checklist",
+          "href": "/resources/quote-checklist"
+        },
+        {
+          "label": "Contact the team",
+          "href": "/contact"
+        }
+      ]
+    }
+  },
+  "formContracts": {
+    "contact": {
+      "sourceRef": "spec#/forms/contact",
+      "componentSourceRef": "enquiry",
+      "endpoint": "/api/enquiries",
+      "statesSourceRef": "spec#/forms/enquiryStates"
+    },
+    "quote": {
+      "sourceRef": "spec#/forms/quote",
+      "componentSourceRef": "enquiry",
+      "endpoint": "/api/enquiries",
+      "statesSourceRef": "spec#/forms/enquiryStates"
+    },
+    "application": {
+      "sourceRef": "spec#/forms/application",
+      "componentSourceRef": "application",
+      "endpoint": "/api/careers/applications",
+      "statesSourceRef": "application::CareerApplicationForm"
+    }
+  },
+  "dataPolicies": {
+    "empty-vacancy-map": {
+      "sourceRef": "vacancy-artwork",
+      "runtimeMap": {},
+      "defaultArtwork": null,
+      "historicalTemplateImageNotDefault": "vacancy-yard"
+    },
+    "six-null-team-records": {
+      "sourceRef": "team-data",
+      "records": [
+        {
+          "id": "team-01",
+          "name": null,
+          "role": null,
+          "bio": null,
+          "image": null
+        },
+        {
+          "id": "team-02",
+          "name": null,
+          "role": null,
+          "bio": null,
+          "image": null
+        },
+        {
+          "id": "team-03",
+          "name": null,
+          "role": null,
+          "bio": null,
+          "image": null
+        },
+        {
+          "id": "team-04",
+          "name": null,
+          "role": null,
+          "bio": null,
+          "image": null
+        },
+        {
+          "id": "team-05",
+          "name": null,
+          "role": null,
+          "bio": null,
+          "image": null
+        },
+        {
+          "id": "team-06",
+          "name": null,
+          "role": null,
+          "bio": null,
+          "image": null
+        }
+      ]
+    },
+    "quote-text-sidebar": {
+      "photo": null,
+      "textOnly": true,
+      "actionRef": "quote-sidebar-actions",
+      "headings": [
+        "Quote checklist",
+        "Need help?"
+      ]
+    }
+  },
+  "assetCatalog": {
+    "about-operations": {
+      "ownerRoute": "/about",
+      "sourceRef": "asset-manifest#/assets/0",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/about-operations.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "ecd06f40a492c895d933e9e0f2d06afc2f0910a1fb9421400566e1c6d80b3e84",
+      "position": "60% 50%"
+    },
+    "careers-shift": {
+      "ownerRoute": "/careers",
+      "sourceRef": "asset-manifest#/assets/1",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/careers-shift.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "f1fdd8ac0eb4dddcfa193e618bc00da6d0e6fe1c7cfb7a37bbee03720222a0e8",
+      "position": "60% 50%"
+    },
+    "contact-cape-town": {
+      "ownerRoute": "/contact",
+      "sourceRef": "asset-manifest#/assets/2",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/contact-cape-town.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "c90e5701c9e324d0f19daf319e3ca2d102cf7cdd68526493e29a7559203be7ba",
+      "position": "50% 50%"
+    },
+    "coverage-inland-road": {
+      "ownerRoute": "/coverage",
+      "sourceRef": "asset-manifest#/assets/3",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/coverage-inland-road.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "6bbaf83e7970c86c9b391d235ba061d72e847bc89862f5cb531a2796242cb13a",
+      "position": "45% 60%"
+    },
+    "home-road-hero-mobile": {
+      "ownerRoute": "/",
+      "sourceRef": "asset-manifest#/assets/4",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/home-road-hero-mobile.png",
+      "size": [
+        941,
+        1672
+      ],
+      "sha256": "aa1e5ab9ab753f40b3db2f1b84b9a7eea642addaaf8b3565a6d844b4260c0ecd",
+      "position": "50% 75%"
+    },
+    "home-road-hero": {
+      "ownerRoute": "/",
+      "sourceRef": "asset-manifest#/assets/5",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/home-road-hero.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "315272d44336ac4805bce05f1d05995054bd1c02db6b988b51b03d91ae49289f",
+      "position": "70% 65%"
+    },
+    "home-terminal-story": {
+      "ownerRoute": "/",
+      "sourceRef": "asset-manifest#/assets/6",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/home-terminal-story.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "a4b83ab1a32f6caaff59262a62f3d61fd13af5904bc89cee7850c20b895be842",
+      "position": "50% 50%"
+    },
+    "industries-warehouse": {
+      "ownerRoute": "/industries",
+      "sourceRef": "asset-manifest#/assets/7",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/industries-warehouse.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "ddf084a940c73a9ee5cf3c6b6a3f47c38aae34703fe6eb3bae6132d6becc4550",
+      "position": "65% 60%"
+    },
+    "profile-fleet": {
+      "ownerRoute": "/company-profile",
+      "sourceRef": "asset-manifest#/assets/8",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/profile-fleet.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "1b3106bad9170e6d4889e910a645ccdd7bb57468a47c7bba0924dbacd45ed08f",
+      "position": "50% 60%"
+    },
+    "quote-container-detail": {
+      "ownerRoute": "/request-a-quote",
+      "sourceRef": "asset-manifest#/assets/9",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/quote-container-detail.png",
+      "size": [
+        1122,
+        1402
+      ],
+      "sha256": "94470db883882d05e92848624587f4d92481e9feab5e8e8c9584ccf214f03856",
+      "position": "50% 50%"
+    },
+    "resources-planning-desk": {
+      "ownerRoute": "/resources",
+      "sourceRef": "asset-manifest#/assets/10",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/resources-planning-desk.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "5d75219f3eccf53fff5d37dcee032a839c96df08def28019d0e503c8b9bf3cf3",
+      "position": "50% 50%"
+    },
+    "safety-inspection": {
+      "ownerRoute": "/safety-compliance",
+      "sourceRef": "asset-manifest#/assets/11",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/safety-inspection.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "eab95528837dd0ea8906dcaa6723fff728237a215b16d2eaf5343b9b17b15c67",
+      "position": "50% 55%"
+    },
+    "services-bonded": {
+      "ownerRoute": "/services/bonded",
+      "sourceRef": "asset-manifest#/assets/12",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/services-bonded.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "74e59f2d714d4fd03938f0490e5391e9eb8c197f15eb26ade4d54de8f70f1d42",
+      "position": "60% 50%"
+    },
+    "services-breakbulk": {
+      "ownerRoute": "/services/break-bulk",
+      "sourceRef": "asset-manifest#/assets/13",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/services-breakbulk.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "6c08a55b60e965ebbf6784fbac55ba92acda7279e59c3d1da8b9e0c2b4b12696",
+      "position": "55% 55%"
+    },
+    "services-container": {
+      "ownerRoute": "/services/containerised",
+      "sourceRef": "asset-manifest#/assets/14",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/services-container.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "df5da76949a789e5bc038266ffbdda9b81bc9899aa89b1b3bf3a1a7f7f309339",
+      "position": "55% 55%"
+    },
+    "services-dangerous": {
+      "ownerRoute": "/services/dangerous-goods",
+      "sourceRef": "asset-manifest#/assets/15",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/services-dangerous.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "dd2c189cbf8099cbcbfc4090689fadb9cb19d1f96ac8f1e0b1d51f8a84131279",
+      "position": "60% 50%"
+    },
+    "services-import-export": {
+      "ownerRoute": "/services/import-export",
+      "sourceRef": "asset-manifest#/assets/16",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/services-import-export.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "03f25622a9042e0522e74131f1f98cea6e6ea285f76152ad9c2c84707e10abd1",
+      "position": "65% 60%"
+    },
+    "services-overview-port": {
+      "ownerRoute": "/services",
+      "sourceRef": "asset-manifest#/assets/17",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/services-overview-port.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "2240e0e04e7502931679404874afbe9ebbfa4e74108668bec4fc81370339baf3",
+      "position": "65% 65%"
+    },
+    "services-reefer": {
+      "ownerRoute": "/services/reefer",
+      "sourceRef": "asset-manifest#/assets/18",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/services-reefer.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "1ae50acfbc43ee1fc3d00ff125812054741964e21b047692e058215de7dd43ba",
+      "position": "50% 55%"
+    },
+    "vacancy-yard": {
+      "ownerRoute": "/careers/[id]",
+      "sourceRef": "asset-manifest#/assets/19",
+      "master": "/workspace/dynamic-solvents-platform/docs/design/public-site-2026-10-01/assets/vacancy-yard.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "70cfceb30a2c9f1175ba0376d0ecaae506655c950d3886ebb0dd4972a59f8473",
+      "position": "60% 60%"
+    }
+  },
+  "assetPolicy": {
+    "sourceRef": "asset-manifest",
+    "newPhotos": false,
+    "crossRouteReuse": false,
+    "repeatedPhotoPlacement": false,
+    "originalsMutated": false,
+    "exportUpscale": false,
+    "contactPhotoOnlyInOpening": true,
+    "quotePhotoOnlyInOpening": true,
+    "vacancyDefaultArtwork": null,
+    "sharedExceptions": [
+      "genuine logo",
+      "functional icons",
+      "typefaces/tokens",
+      "original vector primitives"
+    ]
+  },
+  "templates": [
+    {
+      "key": "home",
+      "route": "/",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/0",
+      "routeSourceRef": "source-page",
+      "opening": {
+        "id": "opening",
+        "heading": "Built for trade across sub-Saharan Africa.",
+        "eyebrow": "South Africa + sub-Saharan Africa",
+        "introSourceRef": "spec#/pages/0/hero/intro",
+        "sourceRef": "spec#/pages/0/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "landscape-photograph",
+        "sourceLayout": "photo-light",
+        "assets": [
+          "home-road-hero"
+        ],
+        "assetOwnerRoute": "/",
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/0/hero/actions"
+        ],
+        "responsiveAssetVariant": "home-road-hero-mobile"
+      },
+      "sections": [
+        {
+          "id": "capabilities",
+          "heading": "",
+          "sourceRef": "spec#/pages/0/sections/0",
+          "layoutRef": "three-inline",
+          "sourceLayout": "three-inline",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/0/sections/0/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "story",
+          "heading": "Your cargo. A clear path forward.",
+          "sourceRef": "spec#/pages/0/sections/1",
+          "layoutRef": "split-photo-right",
+          "sourceLayout": "split-photo-right",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [
+            "home-terminal-story"
+          ],
+          "assetOwnerRoute": "/",
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/0/sections/1/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "services",
+          "heading": "Services for the way you move.",
+          "sourceRef": "spec#/pages/0/sections/2",
+          "layoutRef": "service-grid",
+          "sourceLayout": "service-grid",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/0/sections/2/links",
+            "service-detail-actions"
+          ],
+          "retainLegacyServiceAnchors": true,
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "coverage",
+          "heading": "Across borders. Around your requirements.",
+          "sourceRef": "spec#/pages/0/sections/3",
+          "layoutRef": "navy-split-diagram",
+          "sourceLayout": "navy-split-diagram",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "home-planning-graphic",
+          "actionRefs": [
+            "spec#/pages/0/sections/3/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections",
+          "graphicRef": "motion-keyframes#/routeStories/home",
+          "graphicPlayback": "scroll-first-entry-once-no-replay",
+          "headingMotionRole": "narrative-scroll-reveal-once"
+        },
+        {
+          "id": "process",
+          "heading": "From brief to next steps.",
+          "sourceRef": "spec#/pages/0/sections/4",
+          "layoutRef": "three-numbered",
+          "sourceLayout": "three-numbered",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/0/sections/4/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "people",
+          "heading": "People who take care of the details.",
+          "sourceRef": "spec#/pages/0/sections/5",
+          "layoutRef": "three-principles",
+          "sourceLayout": "three-principles",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/0/sections/5/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "resources",
+          "heading": "Prepare a better cargo brief.",
+          "sourceRef": "spec#/pages/0/sections/6",
+          "layoutRef": "two-resource-links",
+          "sourceLayout": "two-resource-links",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/0/sections/6/links"
+          ],
+          "itemLinkSourceRef": "spec#/pages/0/sections/6/items",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Have a movement in mind?",
+          "sourceRef": "spec#/pages/0/sections/7",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/0/sections/7/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "capabilities",
+        "story",
+        "services",
+        "coverage",
+        "process",
+        "people",
+        "resources",
+        "cta"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "about",
+      "route": "/about",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/1",
+      "routeSourceRef": "source-page-2",
+      "opening": {
+        "id": "opening",
+        "heading": "A regional focus. A practical approach.",
+        "eyebrow": "About Dynamic Solvents",
+        "introSourceRef": "spec#/pages/1/hero/intro",
+        "sourceRef": "spec#/pages/1/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "split-photograph",
+        "sourceLayout": "split-dark",
+        "assets": [
+          "about-operations"
+        ],
+        "assetOwnerRoute": "/about",
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/1/hero/actions"
+        ],
+        "copyProposalRef": "proposed-copy:7"
+      },
+      "sections": [
+        {
+          "id": "approach",
+          "heading": "Start with the movement.",
+          "sourceRef": "spec#/pages/1/sections/0",
+          "layoutRef": "editorial-two-column",
+          "sourceLayout": "editorial-two-column",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/1/sections/0/links"
+          ],
+          "copyProposalRef": "proposed-copy:17",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "facts",
+          "heading": "The company at a glance.",
+          "sourceRef": "spec#/pages/1/sections/1",
+          "layoutRef": "four-facts",
+          "sourceLayout": "four-facts",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/1/sections/1/links"
+          ],
+          "copyProposalRef": "proposed-copy:23",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "principles",
+          "heading": "Care in the details.",
+          "sourceRef": "spec#/pages/1/sections/2",
+          "layoutRef": "three-principles",
+          "sourceLayout": "three-principles",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/1/sections/2/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections",
+          "graphicRef": "motion-keyframes#/routeStories/about",
+          "graphicPlayback": "scroll-first-entry-once-no-replay",
+          "headingMotionRole": "narrative-scroll-reveal-once"
+        },
+        {
+          "id": "region",
+          "heading": "Built for sub-Saharan cargo enquiries.",
+          "sourceRef": "spec#/pages/1/sections/3",
+          "layoutRef": "navy-editorial",
+          "sourceLayout": "navy-editorial",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/1/sections/3/links"
+          ],
+          "copyProposalRef": "proposed-copy:45",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "people",
+          "heading": "People behind the plan.",
+          "sourceRef": "spec#/pages/1/sections/4",
+          "layoutRef": "editorial-two-column",
+          "sourceLayout": "editorial-two-column",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/1/sections/4/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Tell us what needs to move.",
+          "sourceRef": "spec#/pages/1/sections/5",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/1/sections/5/links"
+          ],
+          "copyProposalRef": "proposed-copy:51",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "approach",
+        "facts",
+        "principles",
+        "region",
+        "people",
+        "cta"
+      ],
+      "copyMappingRef": "content-anchor-reconciliation/0",
+      "proposalLabelsNeedingAliasPlacement": [
+        "working-principles",
+        "services"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "services",
+      "route": "/services",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/2",
+      "routeSourceRef": "source-page-3",
+      "opening": {
+        "id": "opening",
+        "heading": "The right questions for every cargo movement.",
+        "eyebrow": "Our services",
+        "introSourceRef": "spec#/pages/2/hero/intro",
+        "sourceRef": "spec#/pages/2/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "landscape-photograph",
+        "sourceLayout": "photo-light",
+        "assets": [
+          "services-overview-port"
+        ],
+        "assetOwnerRoute": "/services",
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/2/hero/actions"
+        ],
+        "copyProposalRef": "proposed-copy:59"
+      },
+      "sections": [
+        {
+          "id": "cargo-services",
+          "heading": "Choose the service that fits your cargo.",
+          "sourceRef": "spec#/pages/2/sections/0",
+          "layoutRef": "service-grid-detailed",
+          "sourceLayout": "service-grid-detailed",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/2/sections/0/links",
+            "service-detail-actions"
+          ],
+          "retainLegacyServiceAnchors": true,
+          "copyProposalRef": "proposed-copy:69",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "regulated",
+          "heading": "Requirements before arrangements.",
+          "sourceRef": "spec#/pages/2/sections/1",
+          "layoutRef": "navy-editorial",
+          "sourceLayout": "navy-editorial",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/2/sections/1/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "brief",
+          "heading": "Help us assess your request.",
+          "sourceRef": "spec#/pages/2/sections/2",
+          "layoutRef": "three-numbered",
+          "sourceLayout": "three-numbered",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/2/sections/2/links"
+          ],
+          "copyProposalRef": "proposed-copy:89",
+          "spacingSourceRef": "layout::Content-sized following sections",
+          "graphicRef": "motion-keyframes#/routeStories/services",
+          "graphicPlayback": "scroll-first-entry-once-no-replay",
+          "headingMotionRole": "narrative-scroll-reveal-once"
+        },
+        {
+          "id": "help",
+          "heading": "Prepare the details before you enquire.",
+          "sourceRef": "spec#/pages/2/sections/3",
+          "layoutRef": "two-resource-links",
+          "sourceLayout": "two-resource-links",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/2/sections/3/links"
+          ],
+          "itemLinkSourceRef": "spec#/pages/2/sections/3/items",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Unsure which service to select?",
+          "sourceRef": "spec#/pages/2/sections/4",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/2/sections/4/links"
+          ],
+          "copyProposalRef": "proposed-copy:103",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "cargo-services",
+        "regulated",
+        "brief",
+        "help",
+        "cta"
+      ],
+      "copyMappingRef": "content-anchor-reconciliation/1",
+      "proposalLabelsNeedingAliasPlacement": [
+        "overlapping-requirements",
+        "acceptance"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "industries",
+      "route": "/industries",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/3",
+      "routeSourceRef": "source-page-4",
+      "opening": {
+        "id": "opening",
+        "heading": "Cargo planning for the way your business works.",
+        "eyebrow": "Who we help",
+        "introSourceRef": "spec#/pages/3/hero/intro",
+        "sourceRef": "spec#/pages/3/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "landscape-photograph",
+        "sourceLayout": "photo-dark",
+        "assets": [
+          "industries-warehouse"
+        ],
+        "assetOwnerRoute": "/industries",
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/3/hero/actions"
+        ],
+        "copyProposalRef": "proposed-copy:463"
+      },
+      "sections": [
+        {
+          "id": "needs",
+          "heading": "Planning needs we can help assess.",
+          "sourceRef": "spec#/pages/3/sections/0",
+          "layoutRef": "two-column-six",
+          "sourceLayout": "two-column-six",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/3/sections/0/links"
+          ],
+          "copyProposalRef": "proposed-copy:471",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "match",
+          "heading": "Start with the cargo type.",
+          "sourceRef": "spec#/pages/3/sections/1",
+          "layoutRef": "service-grid",
+          "sourceLayout": "service-grid",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/3/sections/1/links",
+            "service-detail-actions"
+          ],
+          "retainLegacyServiceAnchors": true,
+          "copyProposalRef": "proposed-copy:485",
+          "spacingSourceRef": "layout::Content-sized following sections",
+          "graphicRef": "motion-keyframes#/routeStories/industries",
+          "graphicPlayback": "scroll-first-entry-once-no-replay",
+          "headingMotionRole": "narrative-scroll-reveal-once"
+        },
+        {
+          "id": "route",
+          "heading": "A regional enquiry needs local detail.",
+          "sourceRef": "spec#/pages/3/sections/2",
+          "layoutRef": "navy-editorial",
+          "sourceLayout": "navy-editorial",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/3/sections/2/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "check",
+          "heading": "Before you request a quote.",
+          "sourceRef": "spec#/pages/3/sections/3",
+          "layoutRef": "three-numbered",
+          "sourceLayout": "three-numbered",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/3/sections/3/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Bring us your cargo requirements.",
+          "sourceRef": "spec#/pages/3/sections/4",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/3/sections/4/links"
+          ],
+          "copyProposalRef": "proposed-copy:495",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "needs",
+        "match",
+        "route",
+        "check",
+        "cta"
+      ],
+      "copyMappingRef": "content-anchor-reconciliation/10",
+      "proposalLabelsNeedingAliasPlacement": [
+        "handovers"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "coverage",
+      "route": "/coverage",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/4",
+      "routeSourceRef": "source-page-5",
+      "opening": {
+        "id": "opening",
+        "heading": "Built around sub-Saharan trade.",
+        "eyebrow": "Our coverage",
+        "introSourceRef": "spec#/pages/4/hero/intro",
+        "sourceRef": "spec#/pages/4/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "landscape-photograph",
+        "sourceLayout": "photo-light",
+        "assets": [
+          "coverage-inland-road"
+        ],
+        "assetOwnerRoute": "/coverage",
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/4/hero/actions"
+        ],
+        "copyProposalRef": "proposed-copy:421"
+      },
+      "sections": [
+        {
+          "id": "scope",
+          "heading": "A broad regional focus. A route-specific review.",
+          "sourceRef": "spec#/pages/4/sections/0",
+          "layoutRef": "editorial-two-column",
+          "sourceLayout": "editorial-two-column",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/4/sections/0/links"
+          ],
+          "copyProposalRef": "proposed-copy:429",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "schematic",
+          "heading": "From collection point to delivery brief.",
+          "sourceRef": "spec#/pages/4/sections/1",
+          "layoutRef": "navy-regional-diagram",
+          "sourceLayout": "navy-regional-diagram",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "coverage-planning-graphic",
+          "actionRefs": [
+            "spec#/pages/4/sections/1/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections",
+          "graphicRef": "motion-keyframes#/routeStories/coverage",
+          "graphicPlayback": "scroll-first-entry-once-no-replay",
+          "headingMotionRole": "narrative-scroll-reveal-once"
+        },
+        {
+          "id": "requirements",
+          "heading": "What we need to review a route.",
+          "sourceRef": "spec#/pages/4/sections/2",
+          "layoutRef": "two-column-four",
+          "sourceLayout": "two-column-four",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/4/sections/2/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "borders",
+          "heading": "Prepare for cross-border requirements.",
+          "sourceRef": "spec#/pages/4/sections/3",
+          "layoutRef": "editorial-two-column",
+          "sourceLayout": "editorial-two-column",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/4/sections/3/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Have a collection and delivery point?",
+          "sourceRef": "spec#/pages/4/sections/4",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/4/sections/4/links"
+          ],
+          "copyProposalRef": "proposed-copy:455",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "scope",
+        "schematic",
+        "requirements",
+        "borders",
+        "cta"
+      ],
+      "copyMappingRef": "content-anchor-reconciliation/9",
+      "proposalLabelsNeedingAliasPlacement": [
+        "route-brief",
+        "cross-border",
+        "handover"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "safety",
+      "route": "/safety-compliance",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/5",
+      "routeSourceRef": "source-page-6",
+      "opening": {
+        "id": "opening",
+        "heading": "Care starts before cargo moves.",
+        "eyebrow": "Safety & compliance",
+        "introSourceRef": "spec#/pages/5/hero/intro",
+        "sourceRef": "spec#/pages/5/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "split-photograph",
+        "sourceLayout": "split-ivory",
+        "assets": [
+          "safety-inspection"
+        ],
+        "assetOwnerRoute": "/safety-compliance",
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/5/hero/actions"
+        ],
+        "copyProposalRef": "proposed-copy:369"
+      },
+      "sections": [
+        {
+          "id": "checks",
+          "heading": "Review the requirements at every handover.",
+          "sourceRef": "spec#/pages/5/sections/0",
+          "layoutRef": "four-checks-diagram",
+          "sourceLayout": "four-checks-diagram",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "safety-checks-graphic",
+          "actionRefs": [
+            "spec#/pages/5/sections/0/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections",
+          "graphicRef": "motion-keyframes#/routeStories/safety",
+          "graphicPlayback": "scroll-first-entry-once-no-replay",
+          "headingMotionRole": "narrative-scroll-reveal-once"
+        },
+        {
+          "id": "regulated",
+          "heading": "Cargo-specific information matters.",
+          "sourceRef": "spec#/pages/5/sections/1",
+          "layoutRef": "two-column-three",
+          "sourceLayout": "two-column-three",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/5/sections/1/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "visibility",
+          "heading": "Communication remains part of the plan.",
+          "sourceRef": "spec#/pages/5/sections/2",
+          "layoutRef": "navy-editorial",
+          "sourceLayout": "navy-editorial",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/5/sections/2/links"
+          ],
+          "copyProposalRef": "proposed-copy:401",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "documents",
+          "heading": "Request the documents relevant to your cargo.",
+          "sourceRef": "spec#/pages/5/sections/3",
+          "layoutRef": "editorial-two-column",
+          "sourceLayout": "editorial-two-column",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/5/sections/3/links"
+          ],
+          "copyProposalRef": "proposed-copy:407",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Share the requirements early.",
+          "sourceRef": "spec#/pages/5/sections/4",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/5/sections/4/links"
+          ],
+          "copyProposalRef": "proposed-copy:413",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "checks",
+        "regulated",
+        "visibility",
+        "documents",
+        "cta"
+      ],
+      "copyMappingRef": "content-anchor-reconciliation/8",
+      "proposalLabelsNeedingAliasPlacement": [
+        "four-checks",
+        "regulated-cargo",
+        "role-check"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "team",
+      "route": "/meet-the-team",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/6",
+      "routeSourceRef": "source-page-7",
+      "opening": {
+        "id": "opening",
+        "heading": "People behind every movement.",
+        "eyebrow": "Our people",
+        "introSourceRef": "spec#/pages/6/hero/intro",
+        "sourceRef": "spec#/pages/6/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "ivory-information",
+        "sourceLayout": "ivory",
+        "assets": [],
+        "assetOwnerRoute": null,
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/6/hero/actions"
+        ]
+      },
+      "sections": [
+        {
+          "id": "team",
+          "heading": "Meet the team.",
+          "sourceRef": "spec#/pages/6/sections/0",
+          "layoutRef": "six-team-placeholders",
+          "sourceLayout": "six-team-placeholders",
+          "type": "reading",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/6/sections/0/links"
+          ],
+          "dataPolicyRef": "six-null-team-records",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "values",
+          "heading": "How we work together.",
+          "sourceRef": "spec#/pages/6/sections/1",
+          "layoutRef": "three-principles",
+          "sourceLayout": "three-principles",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/6/sections/1/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "region",
+          "heading": "Built around a regional perspective.",
+          "sourceRef": "spec#/pages/6/sections/2",
+          "layoutRef": "navy-editorial",
+          "sourceLayout": "navy-editorial",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/6/sections/2/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Talk to the people behind the plan.",
+          "sourceRef": "spec#/pages/6/sections/3",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/6/sections/3/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "team",
+        "values",
+        "region",
+        "cta"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "resources",
+      "route": "/resources",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/7",
+      "routeSourceRef": "source-page-8",
+      "opening": {
+        "id": "opening",
+        "heading": "Useful information before cargo moves.",
+        "eyebrow": "Resources",
+        "introSourceRef": "spec#/pages/7/hero/intro",
+        "sourceRef": "spec#/pages/7/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "split-photograph",
+        "sourceLayout": "split-ivory",
+        "assets": [
+          "resources-planning-desk"
+        ],
+        "assetOwnerRoute": "/resources",
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/7/hero/actions"
+        ],
+        "copyProposalRef": "proposed-copy:715"
+      },
+      "sections": [
+        {
+          "id": "planning",
+          "heading": "Start with a useful cargo brief.",
+          "sourceRef": "spec#/pages/7/sections/0",
+          "layoutRef": "two-resource-links",
+          "sourceLayout": "two-resource-links",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/7/sections/0/links"
+          ],
+          "itemLinkSourceRef": "spec#/pages/7/sections/0/items",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "library",
+          "heading": "Find the information you need.",
+          "sourceRef": "spec#/pages/7/sections/1",
+          "layoutRef": "two-column-four",
+          "sourceLayout": "two-column-four",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/7/sections/1/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "how",
+          "heading": "Guidance supports a conversation.",
+          "sourceRef": "spec#/pages/7/sections/2",
+          "layoutRef": "navy-editorial",
+          "sourceLayout": "navy-editorial",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/7/sections/2/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections",
+          "graphicRef": "motion-keyframes#/routeStories/resources",
+          "graphicPlayback": "scroll-first-entry-once-no-replay",
+          "headingMotionRole": "narrative-scroll-reveal-once"
+        },
+        {
+          "id": "cta",
+          "heading": "Ready to share the details?",
+          "sourceRef": "spec#/pages/7/sections/3",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/7/sections/3/links"
+          ],
+          "copyProposalRef": "proposed-copy:755",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "planning",
+        "library",
+        "how",
+        "cta"
+      ],
+      "copyMappingRef": "content-anchor-reconciliation/13",
+      "proposalLabelsNeedingAliasPlacement": [
+        "start",
+        "cargo-guides",
+        "company-information",
+        "official-guidance"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "faqs",
+      "route": "/faqs",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/8",
+      "routeSourceRef": "source-page-9",
+      "opening": {
+        "id": "opening",
+        "heading": "Clear answers. Useful next steps.",
+        "eyebrow": "Frequently asked questions",
+        "introSourceRef": "spec#/pages/8/hero/intro",
+        "sourceRef": "spec#/pages/8/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "ivory-information",
+        "sourceLayout": "ivory",
+        "assets": [],
+        "assetOwnerRoute": null,
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/8/hero/actions"
+        ],
+        "copyProposalRef": "proposed-copy:503"
+      },
+      "sections": [
+        {
+          "id": "topics",
+          "heading": "Browse a topic.",
+          "sourceRef": "spec#/pages/8/sections/0",
+          "layoutRef": "topic-links",
+          "sourceLayout": "topic-links",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/8/sections/0/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "services-cargo",
+          "heading": "Services & cargo",
+          "sourceRef": "spec#/pages/8/sections/1",
+          "layoutRef": "faq-group",
+          "sourceLayout": "faq-group",
+          "type": "reading",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/8/sections/1/links",
+            "native-faq-summary-actions"
+          ],
+          "stateRef": "faq",
+          "copyProposalRef": "proposed-copy:511",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "coverage-routes",
+          "heading": "Coverage & routes",
+          "sourceRef": "spec#/pages/8/sections/2",
+          "layoutRef": "faq-group",
+          "sourceLayout": "faq-group",
+          "type": "reading",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/8/sections/2/links",
+            "native-faq-summary-actions"
+          ],
+          "stateRef": "faq",
+          "copyProposalRef": "proposed-copy:533",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "quotes-enquiries",
+          "heading": "Quotes & enquiries",
+          "sourceRef": "spec#/pages/8/sections/3",
+          "layoutRef": "faq-group",
+          "sourceLayout": "faq-group",
+          "type": "reading",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/8/sections/3/links",
+            "native-faq-summary-actions"
+          ],
+          "stateRef": "faq",
+          "copyProposalRef": "proposed-copy:543",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "documents-updates",
+          "heading": "Documents & updates",
+          "sourceRef": "spec#/pages/8/sections/4",
+          "layoutRef": "faq-group",
+          "sourceLayout": "faq-group",
+          "type": "reading",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/8/sections/4/links",
+            "native-faq-summary-actions"
+          ],
+          "stateRef": "faq",
+          "copyProposalRef": "proposed-copy:561",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Still need a cargo-specific answer?",
+          "sourceRef": "spec#/pages/8/sections/5",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/8/sections/5/links"
+          ],
+          "copyProposalRef": "proposed-copy:583",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "topics",
+        "services-cargo",
+        "coverage-routes",
+        "quotes-enquiries",
+        "documents-updates",
+        "cta"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "profile",
+      "route": "/company-profile",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/9",
+      "routeSourceRef": "source-page-10",
+      "opening": {
+        "id": "opening",
+        "heading": "Dynamic Solvents at a glance.",
+        "eyebrow": "Company profile",
+        "introSourceRef": "spec#/pages/9/hero/intro",
+        "sourceRef": "spec#/pages/9/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "landscape-photograph",
+        "sourceLayout": "photo-light",
+        "assets": [
+          "profile-fleet"
+        ],
+        "assetOwnerRoute": "/company-profile",
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/9/hero/actions"
+        ],
+        "copyProposalRef": "proposed-copy:763"
+      },
+      "sections": [
+        {
+          "id": "facts",
+          "heading": "Confirmed company information.",
+          "sourceRef": "spec#/pages/9/sections/0",
+          "layoutRef": "four-facts",
+          "sourceLayout": "four-facts",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/9/sections/0/links"
+          ],
+          "copyProposalRef": "proposed-copy:771",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "services",
+          "heading": "Cargo services.",
+          "sourceRef": "spec#/pages/9/sections/1",
+          "layoutRef": "service-grid",
+          "sourceLayout": "service-grid",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/9/sections/1/links",
+            "service-detail-actions"
+          ],
+          "retainLegacyServiceAnchors": true,
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "equipment",
+          "heading": "Equipment information.",
+          "sourceRef": "spec#/pages/9/sections/2",
+          "layoutRef": "three-principles",
+          "sourceLayout": "three-principles",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/9/sections/2/links"
+          ],
+          "copyProposalRef": "proposed-copy:787",
+          "spacingSourceRef": "layout::Content-sized following sections",
+          "graphicRef": "motion-keyframes#/routeStories/profile",
+          "graphicPlayback": "scroll-first-entry-once-no-replay",
+          "headingMotionRole": "narrative-scroll-reveal-once"
+        },
+        {
+          "id": "scope",
+          "heading": "A regional focus, assessed movement by movement.",
+          "sourceRef": "spec#/pages/9/sections/3",
+          "layoutRef": "navy-editorial",
+          "sourceLayout": "navy-editorial",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/9/sections/3/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "document",
+          "heading": "Read the approved company profile.",
+          "sourceRef": "spec#/pages/9/sections/4",
+          "layoutRef": "document-panel",
+          "sourceLayout": "document-panel",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/9/sections/4/links"
+          ],
+          "copyProposalRef": "proposed-copy:797",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Discuss a cargo enquiry.",
+          "sourceRef": "spec#/pages/9/sections/5",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/9/sections/5/links"
+          ],
+          "copyProposalRef": "proposed-copy:807",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "facts",
+        "services",
+        "equipment",
+        "scope",
+        "document",
+        "cta"
+      ],
+      "copyMappingRef": "content-anchor-reconciliation/14",
+      "proposalLabelsNeedingAliasPlacement": [
+        "cargo-services",
+        "visibility",
+        "contact"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "careers",
+      "route": "/careers",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/10",
+      "routeSourceRef": "source-page-11",
+      "opening": {
+        "id": "opening",
+        "heading": "Help move trade forward.",
+        "eyebrow": "Careers",
+        "introSourceRef": "spec#/pages/10/hero/intro",
+        "sourceRef": "spec#/pages/10/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "split-photograph",
+        "sourceLayout": "split-dark",
+        "assets": [
+          "careers-shift"
+        ],
+        "assetOwnerRoute": "/careers",
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/10/hero/actions"
+        ],
+        "copyProposalRef": "proposed-copy:859"
+      },
+      "sections": [
+        {
+          "id": "values",
+          "heading": "Care in how we work.",
+          "sourceRef": "spec#/pages/10/sections/0",
+          "layoutRef": "three-principles",
+          "sourceLayout": "three-principles",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/10/sections/0/links"
+          ],
+          "copyProposalRef": "proposed-copy:867",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "opportunities",
+          "heading": "Current opportunities.",
+          "sourceRef": "spec#/pages/10/sections/1",
+          "layoutRef": "live-careers",
+          "sourceLayout": "live-careers",
+          "type": "live-content",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/10/sections/1/links",
+            "careers-state-actions"
+          ],
+          "stateRef": "careers",
+          "copyProposalRef": "proposed-copy:875",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "process",
+          "heading": "When a vacancy is published.",
+          "sourceRef": "spec#/pages/10/sections/2",
+          "layoutRef": "three-numbered",
+          "sourceLayout": "three-numbered",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/10/sections/2/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections",
+          "graphicRef": "motion-keyframes#/routeStories/careers",
+          "graphicPlayback": "scroll-first-entry-once-no-replay",
+          "headingMotionRole": "narrative-scroll-reveal-once"
+        },
+        {
+          "id": "region",
+          "heading": "A regional perspective.",
+          "sourceRef": "spec#/pages/10/sections/3",
+          "layoutRef": "navy-editorial",
+          "sourceLayout": "navy-editorial",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/10/sections/3/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Have a careers enquiry?",
+          "sourceRef": "spec#/pages/10/sections/4",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/10/sections/4/links"
+          ],
+          "copyProposalRef": "proposed-copy:893",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "values",
+        "opportunities",
+        "process",
+        "region",
+        "cta"
+      ],
+      "copyMappingRef": "content-anchor-reconciliation/16",
+      "proposalLabelsNeedingAliasPlacement": [
+        "applying",
+        "regional-focus"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "vacancy",
+      "route": "/careers/[id]",
+      "routeKind": "dynamic-template",
+      "sourceRef": "spec#/pages/11",
+      "routeSourceRef": "source-page-12",
+      "opening": {
+        "id": "opening",
+        "heading": "Role title to be supplied",
+        "eyebrow": "Careers / vacancy",
+        "introSourceRef": "spec#/pages/11/hero/intro",
+        "sourceRef": "spec#/pages/11/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "ivory-information",
+        "sourceLayout": "photo-light",
+        "assets": [],
+        "assetOwnerRoute": null,
+        "motionRole": "static-functional",
+        "actionRefs": [
+          "spec#/pages/11/hero/actions"
+        ],
+        "referenceOnlyHistoricalAsset": "vacancy-yard",
+        "runtimeArtworkPolicyRef": "empty-vacancy-map"
+      },
+      "sections": [
+        {
+          "id": "role-facts",
+          "heading": "Role information.",
+          "sourceRef": "spec#/pages/11/sections/0",
+          "layoutRef": "three-inline",
+          "sourceLayout": "three-inline",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/11/sections/0/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "role",
+          "heading": "About the role.",
+          "sourceRef": "spec#/pages/11/sections/1",
+          "layoutRef": "vacancy-copy",
+          "sourceLayout": "vacancy-copy",
+          "type": "live-content",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/11/sections/1/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "application",
+          "heading": "Apply for this role.",
+          "sourceRef": "spec#/pages/11/sections/2",
+          "layoutRef": "career-application-form",
+          "sourceLayout": "career-application-form",
+          "type": "form",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/11/sections/2/links",
+            "application-submit"
+          ],
+          "formRef": "application",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "privacy",
+          "heading": "Your application information.",
+          "sourceRef": "spec#/pages/11/sections/3",
+          "layoutRef": "quiet-note",
+          "sourceLayout": "quiet-note",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/11/sections/3/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "role-facts",
+        "role",
+        "application",
+        "privacy"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "contact",
+      "route": "/contact",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/12",
+      "routeSourceRef": "source-page-13",
+      "opening": {
+        "id": "opening",
+        "heading": "Start a useful conversation.",
+        "eyebrow": "Contact",
+        "introSourceRef": "spec#/pages/12/hero/intro",
+        "sourceRef": "spec#/pages/12/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "action-introduction",
+        "sourceLayout": "ivory",
+        "assets": [
+          "contact-cape-town"
+        ],
+        "assetOwnerRoute": "/contact",
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/12/sections/0/links"
+        ],
+        "assetRelocation": {
+          "key": "contact-cape-town",
+          "from": "location",
+          "repeat": false
+        },
+        "copyProposalRef": "proposed-copy:815"
+      },
+      "sections": [
+        {
+          "id": "contact",
+          "heading": "Contact the team.",
+          "sourceRef": "spec#/pages/12/sections/0",
+          "layoutRef": "contact-form-split",
+          "sourceLayout": "contact-form-split",
+          "type": "form",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/12/sections/0/links",
+            "enquiry-submit"
+          ],
+          "formRef": "contact",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "location",
+          "heading": "Based in Cape Town. Focused on the region.",
+          "sourceRef": "spec#/pages/12/sections/1",
+          "layoutRef": "contact-location-text",
+          "sourceLayout": "photo-editorial",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/12/sections/1/links"
+          ],
+          "removedPhoto": "contact-cape-town",
+          "newPhotoPlacement": "opening",
+          "copyProposalRef": "proposed-copy:845",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "next",
+          "heading": "Help us understand your enquiry.",
+          "sourceRef": "spec#/pages/12/sections/2",
+          "layoutRef": "three-numbered",
+          "sourceLayout": "three-numbered",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/12/sections/2/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Already have a cargo brief?",
+          "sourceRef": "spec#/pages/12/sections/3",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/12/sections/3/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "contact",
+        "location",
+        "next",
+        "cta"
+      ],
+      "copyMappingRef": "content-anchor-reconciliation/15",
+      "proposalLabelsNeedingAliasPlacement": [
+        "channels",
+        "enquiry-type",
+        "quote"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "quote",
+      "route": "/request-a-quote",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/13",
+      "routeSourceRef": "source-page-14",
+      "opening": {
+        "id": "opening",
+        "heading": "Start with the cargo.",
+        "eyebrow": "Request a quote",
+        "introSourceRef": "spec#/pages/13/hero/intro",
+        "sourceRef": "spec#/pages/13/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "action-introduction",
+        "sourceLayout": "ivory",
+        "assets": [
+          "quote-container-detail"
+        ],
+        "assetOwnerRoute": "/request-a-quote",
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [],
+        "actions": [
+          {
+            "kind": "link",
+            "label": "Start your cargo brief",
+            "href": "#form",
+            "sourceRef": "layout::Hero families: Action introduction"
+          }
+        ],
+        "assetRelocation": {
+          "key": "quote-container-detail",
+          "from": "form.sidebar",
+          "repeat": false
+        }
+      },
+      "sections": [
+        {
+          "id": "form",
+          "heading": "Your movement details.",
+          "sourceRef": "spec#/pages/13/sections/0",
+          "layoutRef": "quote-form-text-sidebar",
+          "sourceLayout": "quote-form-with-sidebar",
+          "type": "form",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/13/sections/0/links",
+            "enquiry-submit",
+            "quote-sidebar-actions"
+          ],
+          "formRef": "quote",
+          "sidebarRef": "quote-text-sidebar",
+          "removedPhoto": "quote-container-detail",
+          "newPhotoPlacement": "opening",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "next",
+          "heading": "What happens after your enquiry.",
+          "sourceRef": "spec#/pages/13/sections/1",
+          "layoutRef": "three-numbered",
+          "sourceLayout": "three-numbered",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/13/sections/1/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "help",
+          "heading": "Need help with the brief?",
+          "sourceRef": "spec#/pages/13/sections/2",
+          "layoutRef": "quiet-contact-band",
+          "sourceLayout": "quiet-contact-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/13/sections/2/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "form",
+        "next",
+        "help"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "legal",
+      "route": "/legal/[document]",
+      "routeKind": "dynamic-template",
+      "sourceRef": "spec#/pages/14",
+      "routeSourceRef": "source-page-15",
+      "opening": {
+        "id": "opening",
+        "heading": "Privacy policy",
+        "eyebrow": "Legal & governance — draft",
+        "introSourceRef": "spec#/pages/14/hero/intro",
+        "sourceRef": "spec#/pages/14/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "ivory-information",
+        "sourceLayout": "ivory",
+        "assets": [],
+        "assetOwnerRoute": null,
+        "motionRole": "static-functional",
+        "actionRefs": [
+          "spec#/pages/14/hero/actions"
+        ]
+      },
+      "sections": [
+        {
+          "id": "status",
+          "heading": "Draft for company and legal review.",
+          "sourceRef": "spec#/pages/14/sections/0",
+          "layoutRef": "review-notice",
+          "sourceLayout": "review-notice",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/14/sections/0/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "reading",
+          "heading": "Information we collect",
+          "sourceRef": "spec#/pages/14/sections/1",
+          "layoutRef": "legal-reading-with-toc",
+          "sourceLayout": "legal-reading-with-toc",
+          "type": "reading",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/14/sections/1/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "other",
+          "heading": "Other legal information.",
+          "sourceRef": "spec#/pages/14/sections/2",
+          "layoutRef": "legal-links",
+          "sourceLayout": "legal-links",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/14/sections/2/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "status",
+        "reading",
+        "other"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "containerised",
+      "route": "/services/containerised",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/15",
+      "routeSourceRef": "source-page-16",
+      "opening": {
+        "id": "opening",
+        "heading": "A clear plan for every container handover.",
+        "eyebrow": "Services / Containerised deliveries",
+        "introSourceRef": "spec#/pages/15/hero/intro",
+        "sourceRef": "spec#/pages/15/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "split-photograph",
+        "sourceLayout": "split-ivory",
+        "assets": [
+          "services-container"
+        ],
+        "assetOwnerRoute": "/services/containerised",
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/15/hero/actions"
+        ],
+        "copyProposalRef": "proposed-copy:111"
+      },
+      "sections": [
+        {
+          "id": "understand",
+          "heading": "Understand the movement.",
+          "sourceRef": "spec#/pages/15/sections/0",
+          "layoutRef": "editorial-two-column",
+          "sourceLayout": "editorial-two-column",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/15/sections/0/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections",
+          "graphicRef": "motion-keyframes#/routeStories/containerised",
+          "graphicPlayback": "scroll-first-entry-once-no-replay",
+          "headingMotionRole": "narrative-scroll-reveal-once"
+        },
+        {
+          "id": "requirements",
+          "heading": "Information to include in your enquiry.",
+          "sourceRef": "spec#/pages/15/sections/1",
+          "layoutRef": "two-column-four",
+          "sourceLayout": "two-column-four",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/15/sections/1/links"
+          ],
+          "copyProposalRef": "proposed-copy:127",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "review",
+          "heading": "Before arrangements are confirmed.",
+          "sourceRef": "spec#/pages/15/sections/2",
+          "layoutRef": "navy-editorial",
+          "sourceLayout": "navy-editorial",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/15/sections/2/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "steps",
+          "heading": "From cargo brief to next steps.",
+          "sourceRef": "spec#/pages/15/sections/3",
+          "layoutRef": "three-numbered",
+          "sourceLayout": "three-numbered",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/15/sections/3/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "resources",
+          "heading": "Prepare a useful brief.",
+          "sourceRef": "spec#/pages/15/sections/4",
+          "layoutRef": "two-resource-links",
+          "sourceLayout": "two-resource-links",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/15/sections/4/links"
+          ],
+          "itemLinkSourceRef": "spec#/pages/15/sections/4/items",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Ready to discuss this movement?",
+          "sourceRef": "spec#/pages/15/sections/5",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/15/sections/5/links"
+          ],
+          "copyProposalRef": "proposed-copy:145",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "understand",
+        "requirements",
+        "review",
+        "steps",
+        "resources",
+        "cta"
+      ],
+      "copyMappingRef": "content-anchor-reconciliation/2",
+      "proposalLabelsNeedingAliasPlacement": [
+        "explanation",
+        "handover",
+        "sea-export"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "break-bulk",
+      "route": "/services/break-bulk",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/16",
+      "routeSourceRef": "source-page-16",
+      "opening": {
+        "id": "opening",
+        "heading": "Plan around the load, not just the route.",
+        "eyebrow": "Services / Break-bulk & consolidation",
+        "introSourceRef": "spec#/pages/16/hero/intro",
+        "sourceRef": "spec#/pages/16/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "split-photograph",
+        "sourceLayout": "split-ivory",
+        "assets": [
+          "services-breakbulk"
+        ],
+        "assetOwnerRoute": "/services/break-bulk",
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/16/hero/actions"
+        ],
+        "copyProposalRef": "proposed-copy:153"
+      },
+      "sections": [
+        {
+          "id": "understand",
+          "heading": "Understand the movement.",
+          "sourceRef": "spec#/pages/16/sections/0",
+          "layoutRef": "editorial-two-column",
+          "sourceLayout": "editorial-two-column",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/16/sections/0/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections",
+          "graphicRef": "motion-keyframes#/routeStories/break-bulk",
+          "graphicPlayback": "scroll-first-entry-once-no-replay",
+          "headingMotionRole": "narrative-scroll-reveal-once"
+        },
+        {
+          "id": "requirements",
+          "heading": "Information to include in your enquiry.",
+          "sourceRef": "spec#/pages/16/sections/1",
+          "layoutRef": "two-column-four",
+          "sourceLayout": "two-column-four",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/16/sections/1/links"
+          ],
+          "copyProposalRef": "proposed-copy:169",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "review",
+          "heading": "Before arrangements are confirmed.",
+          "sourceRef": "spec#/pages/16/sections/2",
+          "layoutRef": "navy-editorial",
+          "sourceLayout": "navy-editorial",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/16/sections/2/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "steps",
+          "heading": "From cargo brief to next steps.",
+          "sourceRef": "spec#/pages/16/sections/3",
+          "layoutRef": "three-numbered",
+          "sourceLayout": "three-numbered",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/16/sections/3/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "resources",
+          "heading": "Prepare a useful brief.",
+          "sourceRef": "spec#/pages/16/sections/4",
+          "layoutRef": "two-resource-links",
+          "sourceLayout": "two-resource-links",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/16/sections/4/links"
+          ],
+          "itemLinkSourceRef": "spec#/pages/16/sections/4/items",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Ready to discuss this movement?",
+          "sourceRef": "spec#/pages/16/sections/5",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/16/sections/5/links"
+          ],
+          "copyProposalRef": "proposed-copy:187",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "understand",
+        "requirements",
+        "review",
+        "steps",
+        "resources",
+        "cta"
+      ],
+      "copyMappingRef": "content-anchor-reconciliation/3",
+      "proposalLabelsNeedingAliasPlacement": [
+        "explanation",
+        "load-fit",
+        "handling"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "reefer",
+      "route": "/services/reefer",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/17",
+      "routeSourceRef": "source-page-16",
+      "opening": {
+        "id": "opening",
+        "heading": "Temperature-sensitive cargo starts with precise requirements.",
+        "eyebrow": "Services / Reefer containers",
+        "introSourceRef": "spec#/pages/17/hero/intro",
+        "sourceRef": "spec#/pages/17/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "split-photograph",
+        "sourceLayout": "split-ivory",
+        "assets": [
+          "services-reefer"
+        ],
+        "assetOwnerRoute": "/services/reefer",
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/17/hero/actions"
+        ],
+        "copyProposalRef": "proposed-copy:195"
+      },
+      "sections": [
+        {
+          "id": "understand",
+          "heading": "Understand the movement.",
+          "sourceRef": "spec#/pages/17/sections/0",
+          "layoutRef": "editorial-two-column",
+          "sourceLayout": "editorial-two-column",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/17/sections/0/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections",
+          "graphicRef": "motion-keyframes#/routeStories/reefer",
+          "graphicPlayback": "scroll-first-entry-once-no-replay",
+          "headingMotionRole": "narrative-scroll-reveal-once"
+        },
+        {
+          "id": "requirements",
+          "heading": "Information to include in your enquiry.",
+          "sourceRef": "spec#/pages/17/sections/1",
+          "layoutRef": "two-column-four",
+          "sourceLayout": "two-column-four",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/17/sections/1/links"
+          ],
+          "copyProposalRef": "proposed-copy:211",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "review",
+          "heading": "Before arrangements are confirmed.",
+          "sourceRef": "spec#/pages/17/sections/2",
+          "layoutRef": "navy-editorial",
+          "sourceLayout": "navy-editorial",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/17/sections/2/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "steps",
+          "heading": "From cargo brief to next steps.",
+          "sourceRef": "spec#/pages/17/sections/3",
+          "layoutRef": "three-numbered",
+          "sourceLayout": "three-numbered",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/17/sections/3/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "resources",
+          "heading": "Prepare a useful brief.",
+          "sourceRef": "spec#/pages/17/sections/4",
+          "layoutRef": "two-resource-links",
+          "sourceLayout": "two-resource-links",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/17/sections/4/links"
+          ],
+          "itemLinkSourceRef": "spec#/pages/17/sections/4/items",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Ready to discuss this movement?",
+          "sourceRef": "spec#/pages/17/sections/5",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/17/sections/5/links"
+          ],
+          "copyProposalRef": "proposed-copy:227",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "understand",
+        "requirements",
+        "review",
+        "steps",
+        "resources",
+        "cta"
+      ],
+      "copyMappingRef": "content-anchor-reconciliation/4",
+      "proposalLabelsNeedingAliasPlacement": [
+        "explanation",
+        "handovers"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "bonded",
+      "route": "/services/bonded",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/18",
+      "routeSourceRef": "source-page-16",
+      "opening": {
+        "id": "opening",
+        "heading": "Clarify the cargo status before the movement.",
+        "eyebrow": "Services / Bonded & non-bonded cargo",
+        "introSourceRef": "spec#/pages/18/hero/intro",
+        "sourceRef": "spec#/pages/18/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "split-photograph",
+        "sourceLayout": "split-ivory",
+        "assets": [
+          "services-bonded"
+        ],
+        "assetOwnerRoute": "/services/bonded",
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/18/hero/actions"
+        ],
+        "copyProposalRef": "proposed-copy:235"
+      },
+      "sections": [
+        {
+          "id": "understand",
+          "heading": "Understand the movement.",
+          "sourceRef": "spec#/pages/18/sections/0",
+          "layoutRef": "editorial-two-column",
+          "sourceLayout": "editorial-two-column",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/18/sections/0/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections",
+          "graphicRef": "motion-keyframes#/routeStories/bonded",
+          "graphicPlayback": "scroll-first-entry-once-no-replay",
+          "headingMotionRole": "narrative-scroll-reveal-once"
+        },
+        {
+          "id": "requirements",
+          "heading": "Information to include in your enquiry.",
+          "sourceRef": "spec#/pages/18/sections/1",
+          "layoutRef": "two-column-four",
+          "sourceLayout": "two-column-four",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/18/sections/1/links"
+          ],
+          "copyProposalRef": "proposed-copy:251",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "review",
+          "heading": "Before arrangements are confirmed.",
+          "sourceRef": "spec#/pages/18/sections/2",
+          "layoutRef": "navy-editorial",
+          "sourceLayout": "navy-editorial",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/18/sections/2/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "steps",
+          "heading": "From cargo brief to next steps.",
+          "sourceRef": "spec#/pages/18/sections/3",
+          "layoutRef": "three-numbered",
+          "sourceLayout": "three-numbered",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/18/sections/3/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "resources",
+          "heading": "Prepare a useful brief.",
+          "sourceRef": "spec#/pages/18/sections/4",
+          "layoutRef": "two-resource-links",
+          "sourceLayout": "two-resource-links",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/18/sections/4/links"
+          ],
+          "itemLinkSourceRef": "spec#/pages/18/sections/4/items",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Ready to discuss this movement?",
+          "sourceRef": "spec#/pages/18/sections/5",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/18/sections/5/links"
+          ],
+          "copyProposalRef": "proposed-copy:269",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "understand",
+        "requirements",
+        "review",
+        "steps",
+        "resources",
+        "cta"
+      ],
+      "copyMappingRef": "content-anchor-reconciliation/5",
+      "proposalLabelsNeedingAliasPlacement": [
+        "explanation",
+        "licensed-role",
+        "transit"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "import-export",
+      "route": "/services/import-export",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/19",
+      "routeSourceRef": "source-page-16",
+      "opening": {
+        "id": "opening",
+        "heading": "Prepare for the next port handover.",
+        "eyebrow": "Services / Import & export coordination",
+        "introSourceRef": "spec#/pages/19/hero/intro",
+        "sourceRef": "spec#/pages/19/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "split-photograph",
+        "sourceLayout": "split-ivory",
+        "assets": [
+          "services-import-export"
+        ],
+        "assetOwnerRoute": "/services/import-export",
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/19/hero/actions"
+        ],
+        "copyProposalRef": "proposed-copy:277"
+      },
+      "sections": [
+        {
+          "id": "understand",
+          "heading": "Understand the movement.",
+          "sourceRef": "spec#/pages/19/sections/0",
+          "layoutRef": "editorial-two-column",
+          "sourceLayout": "editorial-two-column",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/19/sections/0/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections",
+          "graphicRef": "motion-keyframes#/routeStories/import-export",
+          "graphicPlayback": "scroll-first-entry-once-no-replay",
+          "headingMotionRole": "narrative-scroll-reveal-once"
+        },
+        {
+          "id": "requirements",
+          "heading": "Information to include in your enquiry.",
+          "sourceRef": "spec#/pages/19/sections/1",
+          "layoutRef": "two-column-four",
+          "sourceLayout": "two-column-four",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/19/sections/1/links"
+          ],
+          "copyProposalRef": "proposed-copy:299",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "review",
+          "heading": "Before arrangements are confirmed.",
+          "sourceRef": "spec#/pages/19/sections/2",
+          "layoutRef": "navy-editorial",
+          "sourceLayout": "navy-editorial",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/19/sections/2/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "steps",
+          "heading": "From cargo brief to next steps.",
+          "sourceRef": "spec#/pages/19/sections/3",
+          "layoutRef": "three-numbered",
+          "sourceLayout": "three-numbered",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/19/sections/3/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "resources",
+          "heading": "Prepare a useful brief.",
+          "sourceRef": "spec#/pages/19/sections/4",
+          "layoutRef": "two-resource-links",
+          "sourceLayout": "two-resource-links",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/19/sections/4/links"
+          ],
+          "itemLinkSourceRef": "spec#/pages/19/sections/4/items",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Ready to discuss this movement?",
+          "sourceRef": "spec#/pages/19/sections/5",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/19/sections/5/links"
+          ],
+          "copyProposalRef": "proposed-copy:317",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "understand",
+        "requirements",
+        "review",
+        "steps",
+        "resources",
+        "cta"
+      ],
+      "copyMappingRef": "content-anchor-reconciliation/6",
+      "proposalLabelsNeedingAliasPlacement": [
+        "import",
+        "export",
+        "responsibilities",
+        "deadlines"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "dangerous-goods",
+      "route": "/services/dangerous-goods",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/20",
+      "routeSourceRef": "source-page-16",
+      "opening": {
+        "id": "opening",
+        "heading": "Cargo information first. Acceptance after review.",
+        "eyebrow": "Services / Dangerous goods",
+        "introSourceRef": "spec#/pages/20/hero/intro",
+        "sourceRef": "spec#/pages/20/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "split-photograph",
+        "sourceLayout": "split-ivory",
+        "assets": [
+          "services-dangerous"
+        ],
+        "assetOwnerRoute": "/services/dangerous-goods",
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/20/hero/actions"
+        ],
+        "copyProposalRef": "proposed-copy:325"
+      },
+      "sections": [
+        {
+          "id": "understand",
+          "heading": "Understand the movement.",
+          "sourceRef": "spec#/pages/20/sections/0",
+          "layoutRef": "editorial-two-column",
+          "sourceLayout": "editorial-two-column",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/20/sections/0/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections",
+          "graphicRef": "motion-keyframes#/routeStories/dangerous-goods",
+          "graphicPlayback": "scroll-first-entry-once-no-replay",
+          "headingMotionRole": "narrative-scroll-reveal-once"
+        },
+        {
+          "id": "requirements",
+          "heading": "Information to include in your enquiry.",
+          "sourceRef": "spec#/pages/20/sections/1",
+          "layoutRef": "two-column-four",
+          "sourceLayout": "two-column-four",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/20/sections/1/links"
+          ],
+          "copyProposalRef": "proposed-copy:341",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "review",
+          "heading": "Before arrangements are confirmed.",
+          "sourceRef": "spec#/pages/20/sections/2",
+          "layoutRef": "navy-editorial",
+          "sourceLayout": "navy-editorial",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/20/sections/2/links"
+          ],
+          "copyProposalRef": "proposed-copy:351",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "steps",
+          "heading": "From cargo brief to next steps.",
+          "sourceRef": "spec#/pages/20/sections/3",
+          "layoutRef": "three-numbered",
+          "sourceLayout": "three-numbered",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/20/sections/3/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "resources",
+          "heading": "Prepare a useful brief.",
+          "sourceRef": "spec#/pages/20/sections/4",
+          "layoutRef": "two-resource-links",
+          "sourceLayout": "two-resource-links",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "narrative-scroll-reveal-once",
+          "actionRefs": [
+            "spec#/pages/20/sections/4/links"
+          ],
+          "itemLinkSourceRef": "spec#/pages/20/sections/4/items",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Ready to discuss this movement?",
+          "sourceRef": "spec#/pages/20/sections/5",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/20/sections/5/links"
+          ],
+          "copyProposalRef": "proposed-copy:361",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "understand",
+        "requirements",
+        "review",
+        "steps",
+        "resources",
+        "cta"
+      ],
+      "copyMappingRef": "content-anchor-reconciliation/7",
+      "proposalLabelsNeedingAliasPlacement": [
+        "classification",
+        "packing"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "cargo-guide",
+      "route": "/resources/cargo-planning-guide",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/21",
+      "routeSourceRef": "source-page-17",
+      "opening": {
+        "id": "opening",
+        "heading": "Plan the brief before the movement.",
+        "eyebrow": "Resources / planning guide",
+        "introSourceRef": "spec#/pages/21/hero/intro",
+        "sourceRef": "spec#/pages/21/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "ivory-information",
+        "sourceLayout": "ivory",
+        "assets": [],
+        "assetOwnerRoute": null,
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/21/hero/actions"
+        ],
+        "copyProposalRef": "proposed-copy:589"
+      },
+      "sections": [
+        {
+          "id": "guide-nav",
+          "heading": "In this guide.",
+          "sourceRef": "spec#/pages/21/sections/0",
+          "layoutRef": "topic-links",
+          "sourceLayout": "topic-links",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/21/sections/0/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cargo",
+          "heading": "1. Describe the cargo.",
+          "sourceRef": "spec#/pages/21/sections/1",
+          "layoutRef": "guide-step",
+          "sourceLayout": "guide-step",
+          "type": "reading",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-reading",
+          "actionRefs": [
+            "spec#/pages/21/sections/1/links"
+          ],
+          "copyProposalRef": "proposed-copy:599",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "route",
+          "heading": "2. Define collection and delivery.",
+          "sourceRef": "spec#/pages/21/sections/2",
+          "layoutRef": "guide-step",
+          "sourceLayout": "guide-step",
+          "type": "reading",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-reading",
+          "actionRefs": [
+            "spec#/pages/21/sections/2/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "handling",
+          "heading": "3. Explain handling needs.",
+          "sourceRef": "spec#/pages/21/sections/3",
+          "layoutRef": "guide-step",
+          "sourceLayout": "guide-step",
+          "type": "reading",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-reading",
+          "actionRefs": [
+            "spec#/pages/21/sections/3/links"
+          ],
+          "copyProposalRef": "proposed-copy:611",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "timing",
+          "heading": "4. State the timing.",
+          "sourceRef": "spec#/pages/21/sections/4",
+          "layoutRef": "guide-step",
+          "sourceLayout": "guide-step",
+          "type": "reading",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-reading",
+          "actionRefs": [
+            "spec#/pages/21/sections/4/links"
+          ],
+          "copyProposalRef": "proposed-copy:617",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "documentation",
+          "heading": "5. Clarify documentation.",
+          "sourceRef": "spec#/pages/21/sections/5",
+          "layoutRef": "guide-step",
+          "sourceLayout": "guide-step",
+          "type": "reading",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-reading",
+          "actionRefs": [
+            "spec#/pages/21/sections/5/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "example",
+          "heading": "A useful brief brings the details together.",
+          "sourceRef": "spec#/pages/21/sections/6",
+          "layoutRef": "navy-example-brief",
+          "sourceLayout": "navy-example-brief",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "brief-example-graphic",
+          "actionRefs": [
+            "spec#/pages/21/sections/6/links"
+          ],
+          "copyProposalRef": "proposed-copy:639",
+          "spacingSourceRef": "layout::Content-sized following sections",
+          "graphicRef": "motion-keyframes#/routeStories/cargo-guide",
+          "graphicPlayback": "scroll-first-entry-once-no-replay",
+          "headingMotionRole": "narrative-scroll-reveal-once"
+        },
+        {
+          "id": "cta",
+          "heading": "Turn the brief into an enquiry.",
+          "sourceRef": "spec#/pages/21/sections/7",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/21/sections/7/links"
+          ],
+          "copyProposalRef": "proposed-copy:651",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "guide-nav",
+        "cargo",
+        "route",
+        "handling",
+        "timing",
+        "documentation",
+        "example",
+        "cta"
+      ],
+      "copyMappingRef": "content-anchor-reconciliation/11",
+      "proposalLabelsNeedingAliasPlacement": [
+        "locations",
+        "documents",
+        "special-cargo",
+        "next"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    },
+    {
+      "key": "quote-checklist",
+      "route": "/resources/quote-checklist",
+      "routeKind": "concrete",
+      "sourceRef": "spec#/pages/22",
+      "routeSourceRef": "source-page-17",
+      "opening": {
+        "id": "opening",
+        "heading": "The details behind a useful quote request.",
+        "eyebrow": "Resources / quote checklist",
+        "introSourceRef": "spec#/pages/22/hero/intro",
+        "sourceRef": "spec#/pages/22/hero",
+        "heightMode": "H",
+        "type": "opening",
+        "layoutRef": "ivory-information",
+        "sourceLayout": "ivory",
+        "assets": [],
+        "assetOwnerRoute": null,
+        "motionRole": "opening-word-entrance-if-early",
+        "actionRefs": [
+          "spec#/pages/22/hero/actions"
+        ],
+        "copyProposalRef": "proposed-copy:657"
+      },
+      "sections": [
+        {
+          "id": "contact",
+          "heading": "Your contact details.",
+          "sourceRef": "spec#/pages/22/sections/0",
+          "layoutRef": "static-checklist",
+          "sourceLayout": "static-checklist",
+          "type": "reading",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/22/sections/0/links"
+          ],
+          "copyProposalRef": "proposed-copy:665",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cargo",
+          "heading": "Your cargo.",
+          "sourceRef": "spec#/pages/22/sections/1",
+          "layoutRef": "static-checklist",
+          "sourceLayout": "static-checklist",
+          "type": "reading",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/22/sections/1/links"
+          ],
+          "copyProposalRef": "proposed-copy:671",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "locations",
+          "heading": "The collection and delivery points.",
+          "sourceRef": "spec#/pages/22/sections/2",
+          "layoutRef": "static-checklist",
+          "sourceLayout": "static-checklist",
+          "type": "reading",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/22/sections/2/links"
+          ],
+          "copyProposalRef": "proposed-copy:679",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "timing",
+          "heading": "The timing.",
+          "sourceRef": "spec#/pages/22/sections/3",
+          "layoutRef": "static-checklist",
+          "sourceLayout": "static-checklist",
+          "type": "reading",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/22/sections/3/links"
+          ],
+          "copyProposalRef": "proposed-copy:686",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "additional",
+          "heading": "Additional requirements.",
+          "sourceRef": "spec#/pages/22/sections/4",
+          "layoutRef": "static-checklist",
+          "sourceLayout": "static-checklist",
+          "type": "reading",
+          "heightMode": "F",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/22/sections/4/links"
+          ],
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "expectations",
+          "heading": "An enquiry starts a review.",
+          "sourceRef": "spec#/pages/22/sections/5",
+          "layoutRef": "navy-editorial",
+          "sourceLayout": "navy-editorial",
+          "type": "content-sized-narrative",
+          "heightMode": "N",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-reading",
+          "actionRefs": [
+            "spec#/pages/22/sections/5/links"
+          ],
+          "copyProposalRef": "proposed-copy:705",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        },
+        {
+          "id": "cta",
+          "heading": "Have the details ready?",
+          "sourceRef": "spec#/pages/22/sections/6",
+          "layoutRef": "cta-band",
+          "sourceLayout": "cta-band",
+          "type": "compact",
+          "heightMode": "C",
+          "assets": [],
+          "assetOwnerRoute": null,
+          "motionRole": "static-functional",
+          "actionRefs": [
+            "spec#/pages/22/sections/6/links"
+          ],
+          "copyProposalRef": "proposed-copy:709",
+          "spacingSourceRef": "layout::Content-sized following sections"
+        }
+      ],
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "literalAnchors": [
+        "contact",
+        "cargo",
+        "locations",
+        "timing",
+        "additional",
+        "expectations",
+        "cta"
+      ],
+      "copyMappingRef": "content-anchor-reconciliation/12",
+      "proposalLabelsNeedingAliasPlacement": [
+        "special"
+      ],
+      "motionTreatmentSourceRef": "motion-design::Graphic play-once lifecycle"
+    }
+  ],
+  "routes": [
+    {
+      "key": "home",
+      "route": "/",
+      "routeKind": "concrete",
+      "templateRef": "home",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "about",
+      "route": "/about",
+      "routeKind": "concrete",
+      "templateRef": "about",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "services",
+      "route": "/services",
+      "routeKind": "concrete",
+      "templateRef": "services",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "industries",
+      "route": "/industries",
+      "routeKind": "concrete",
+      "templateRef": "industries",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "coverage",
+      "route": "/coverage",
+      "routeKind": "concrete",
+      "templateRef": "coverage",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "safety",
+      "route": "/safety-compliance",
+      "routeKind": "concrete",
+      "templateRef": "safety",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "team",
+      "route": "/meet-the-team",
+      "routeKind": "concrete",
+      "templateRef": "team",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "resources",
+      "route": "/resources",
+      "routeKind": "concrete",
+      "templateRef": "resources",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "faqs",
+      "route": "/faqs",
+      "routeKind": "concrete",
+      "templateRef": "faqs",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "profile",
+      "route": "/company-profile",
+      "routeKind": "concrete",
+      "templateRef": "profile",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "careers",
+      "route": "/careers",
+      "routeKind": "concrete",
+      "templateRef": "careers",
+      "boundaryRef": null,
+      "defaultReviewState": "empty-vacancies-layout-fixture"
+    },
+    {
+      "key": "vacancy",
+      "route": "/careers/[id]",
+      "routeKind": "dynamic-template",
+      "templateRef": "vacancy",
+      "boundaryRef": null,
+      "defaultReviewState": "published-role-layout-placeholder"
+    },
+    {
+      "key": "contact",
+      "route": "/contact",
+      "routeKind": "concrete",
+      "templateRef": "contact",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "quote",
+      "route": "/request-a-quote",
+      "routeKind": "concrete",
+      "templateRef": "quote",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "legal-privacy",
+      "route": "/legal/privacy",
+      "routeKind": "concrete",
+      "templateRef": "legal",
+      "boundaryRef": null,
+      "defaultReviewState": "current-draft-reading",
+      "overrides": {
+        "heading": "Privacy policy",
+        "introSourceRef": "spec#/legalDocuments/privacy/intro",
+        "sourceRef": "spec#/legalDocuments/privacy",
+        "readingHeading": "Information we collect",
+        "readingGroupsSourceRef": "spec#/legalDocuments/privacy/sections",
+        "readingGroupIds": [
+          "legal-0",
+          "legal-1",
+          "legal-2",
+          "legal-3",
+          "legal-4"
+        ],
+        "relatedDocuments": [
+          "popia",
+          "terms",
+          "cookies",
+          "accessibility",
+          "paia"
+        ],
+        "motionRole": "static-reading",
+        "assets": []
+      },
+      "legalCopyProposalRef": "legal-research:146"
+    },
+    {
+      "key": "legal-popia",
+      "route": "/legal/popia",
+      "routeKind": "concrete",
+      "templateRef": "legal",
+      "boundaryRef": null,
+      "defaultReviewState": "current-draft-reading",
+      "overrides": {
+        "heading": "POPIA privacy notice",
+        "introSourceRef": "spec#/legalDocuments/popia/intro",
+        "sourceRef": "spec#/legalDocuments/popia",
+        "readingHeading": "Responsible party",
+        "readingGroupsSourceRef": "spec#/legalDocuments/popia/sections",
+        "readingGroupIds": [
+          "legal-0",
+          "legal-1",
+          "legal-2",
+          "legal-3",
+          "legal-4",
+          "legal-5"
+        ],
+        "relatedDocuments": [
+          "privacy",
+          "terms",
+          "cookies",
+          "accessibility",
+          "paia"
+        ],
+        "motionRole": "static-reading",
+        "assets": []
+      },
+      "legalCopyProposalRef": "legal-research:226"
+    },
+    {
+      "key": "legal-terms",
+      "route": "/legal/terms",
+      "routeKind": "concrete",
+      "templateRef": "legal",
+      "boundaryRef": null,
+      "defaultReviewState": "current-draft-reading",
+      "overrides": {
+        "heading": "Website terms and conditions",
+        "introSourceRef": "spec#/legalDocuments/terms/intro",
+        "sourceRef": "spec#/legalDocuments/terms",
+        "readingHeading": "Website use",
+        "readingGroupsSourceRef": "spec#/legalDocuments/terms/sections",
+        "readingGroupIds": [
+          "legal-0",
+          "legal-1",
+          "legal-2",
+          "legal-3",
+          "legal-4"
+        ],
+        "relatedDocuments": [
+          "privacy",
+          "popia",
+          "cookies",
+          "accessibility",
+          "paia"
+        ],
+        "motionRole": "static-reading",
+        "assets": []
+      },
+      "legalCopyProposalRef": "legal-research:252"
+    },
+    {
+      "key": "legal-cookies",
+      "route": "/legal/cookies",
+      "routeKind": "concrete",
+      "templateRef": "legal",
+      "boundaryRef": null,
+      "defaultReviewState": "current-draft-reading",
+      "overrides": {
+        "heading": "Cookie policy",
+        "introSourceRef": "spec#/legalDocuments/cookies/intro",
+        "sourceRef": "spec#/legalDocuments/cookies",
+        "readingHeading": "Essential cookies only",
+        "readingGroupsSourceRef": "spec#/legalDocuments/cookies/sections",
+        "readingGroupIds": [
+          "legal-0",
+          "legal-1",
+          "legal-2"
+        ],
+        "relatedDocuments": [
+          "privacy",
+          "popia",
+          "terms",
+          "accessibility",
+          "paia"
+        ],
+        "motionRole": "static-reading",
+        "assets": []
+      },
+      "legalCopyProposalRef": "legal-research:298",
+      "additionalAnchorProposal": {
+        "id": "cookie-settings",
+        "within": "reading",
+        "sourceRef": "interactions::Cookie settings",
+        "status": "required-proposal-not-implemented",
+        "originalIdsUnchanged": true
+      }
+    },
+    {
+      "key": "legal-accessibility",
+      "route": "/legal/accessibility",
+      "routeKind": "concrete",
+      "templateRef": "legal",
+      "boundaryRef": null,
+      "defaultReviewState": "current-draft-reading",
+      "overrides": {
+        "heading": "Accessibility statement",
+        "introSourceRef": "spec#/legalDocuments/accessibility/intro",
+        "sourceRef": "spec#/legalDocuments/accessibility",
+        "readingHeading": "Commitment",
+        "readingGroupsSourceRef": "spec#/legalDocuments/accessibility/sections",
+        "readingGroupIds": [
+          "legal-0",
+          "legal-1",
+          "legal-2",
+          "legal-3"
+        ],
+        "relatedDocuments": [
+          "privacy",
+          "popia",
+          "terms",
+          "cookies",
+          "paia"
+        ],
+        "motionRole": "static-reading",
+        "assets": []
+      },
+      "legalCopyProposalRef": "legal-research:330"
+    },
+    {
+      "key": "legal-paia",
+      "route": "/legal/paia",
+      "routeKind": "concrete",
+      "templateRef": "legal",
+      "boundaryRef": null,
+      "defaultReviewState": "current-draft-reading",
+      "overrides": {
+        "heading": "PAIA access guidance",
+        "introSourceRef": "spec#/legalDocuments/paia/intro",
+        "sourceRef": "spec#/legalDocuments/paia",
+        "readingHeading": "How to enquire",
+        "readingGroupsSourceRef": "spec#/legalDocuments/paia/sections",
+        "readingGroupIds": [
+          "legal-0",
+          "legal-1",
+          "legal-2"
+        ],
+        "relatedDocuments": [
+          "privacy",
+          "popia",
+          "terms",
+          "cookies",
+          "accessibility"
+        ],
+        "motionRole": "static-reading",
+        "assets": []
+      },
+      "legalCopyProposalRef": "legal-research:352"
+    },
+    {
+      "key": "containerised",
+      "route": "/services/containerised",
+      "routeKind": "concrete",
+      "templateRef": "containerised",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "break-bulk",
+      "route": "/services/break-bulk",
+      "routeKind": "concrete",
+      "templateRef": "break-bulk",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "reefer",
+      "route": "/services/reefer",
+      "routeKind": "concrete",
+      "templateRef": "reefer",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "bonded",
+      "route": "/services/bonded",
+      "routeKind": "concrete",
+      "templateRef": "bonded",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "import-export",
+      "route": "/services/import-export",
+      "routeKind": "concrete",
+      "templateRef": "import-export",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "dangerous-goods",
+      "route": "/services/dangerous-goods",
+      "routeKind": "concrete",
+      "templateRef": "dangerous-goods",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "cargo-guide",
+      "route": "/resources/cargo-planning-guide",
+      "routeKind": "concrete",
+      "templateRef": "cargo-guide",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "quote-checklist",
+      "route": "/resources/quote-checklist",
+      "routeKind": "concrete",
+      "templateRef": "quote-checklist",
+      "boundaryRef": null,
+      "defaultReviewState": "default"
+    },
+    {
+      "key": "login",
+      "route": "/login",
+      "routeKind": "public-access",
+      "templateRef": null,
+      "boundaryRef": "login",
+      "defaultReviewState": "idle"
+    },
+    {
+      "key": "not-found",
+      "route": "<unmatched-public-route>",
+      "routeKind": "public-error-boundary",
+      "templateRef": null,
+      "boundaryRef": "not-found",
+      "defaultReviewState": "not-found"
+    }
+  ],
+  "boundaries": [
+    {
+      "key": "login",
+      "route": "/login",
+      "routeKind": "public-access",
+      "sourceRef": "source-page-18::LoginPage",
+      "opening": {
+        "id": "opening",
+        "heading": "Login",
+        "eyebrow": "Private operations portal",
+        "intro": "Authorised staff and invited clients can sign in with their email and password.",
+        "sourceRef": "source-page-18::LoginPage",
+        "layoutRef": "access-opening",
+        "heightMode": "H",
+        "type": "opening",
+        "assets": [],
+        "assetOwnerRoute": null,
+        "motionRole": "static-functional",
+        "actionRefs": [
+          "login-form::LoginForm"
+        ]
+      },
+      "headerRef": "public-header",
+      "footerRef": "public-footer",
+      "protectedBehaviorUnchanged": true,
+      "robots": {
+        "index": false,
+        "follow": false
+      },
+      "nextPolicy": "Internal absolute path only, not //; default/operations.",
+      "stateRef": "login"
+    },
+    {
+      "key": "not-found",
+      "route": "<unmatched-public-route>",
+      "routeKind": "public-error-boundary",
+      "sourceRef": "source-not-found::NotFound",
+      "opening": {
+        "id": "opening",
+        "heading": "The page you are looking for is not here.",
+        "eyebrow": "Page not found",
+        "intro": "The address may be mistyped, or the page may have moved.",
+        "sourceRef": "source-not-found::NotFound",
+        "layoutRef": "error-opening",
+        "heightMode": "H",
+        "type": "opening",
+        "assets": [],
+        "assetOwnerRoute": null,
+        "motionRole": "static-functional",
+        "actionRefs": [
+          "source-not-found::NotFound"
+        ]
+      },
+      "headerRef": null,
+      "footerRef": "public-error-footer",
+      "protectedBehaviorUnchanged": true,
+      "statusCode": 404,
+      "recoveryAction": {
+        "label": "Back to home",
+        "href": "/"
+      },
+      "triggerCases": [
+        "unmatched route",
+        "unknown service slug",
+        "unknown resource slug",
+        "unknown legal document",
+        "invalid vacancy identifier"
+      ]
+    }
+  ],
+  "dynamicStates": {
+    "careers": {
+      "query": {
+        "table": "published_career_vacancies",
+        "fields": [
+          "id",
+          "title",
+          "location",
+          "employment_type",
+          "closing_date"
+        ],
+        "order": "published_at descending"
+      },
+      "states": [
+        {
+          "id": "published",
+          "condition": "published query returns one or more rows",
+          "followingSectionIds": [
+            "values",
+            "opportunities",
+            "process",
+            "region",
+            "cta"
+          ],
+          "contentMotion": "static for all live records",
+          "data": "Actual published records; review fixture remains explicitly layout-only and does not publish a role."
+        },
+        {
+          "id": "empty",
+          "condition": "successful query returns no rows",
+          "followingSectionIds": [
+            "values",
+            "opportunities",
+            "process",
+            "region",
+            "cta"
+          ],
+          "heading": "No public vacancies are listed right now.",
+          "body": "Check back for future opportunities.",
+          "actions": [
+            {
+              "label": "Contact the team",
+              "href": "/contact"
+            }
+          ]
+        },
+        {
+          "id": "unavailable",
+          "condition": "query or dependency fails",
+          "followingSectionIds": [
+            "values",
+            "opportunities",
+            "process",
+            "region",
+            "cta"
+          ],
+          "heading": "Vacancies are temporarily unavailable.",
+          "body": "Please try again shortly.",
+          "actions": []
+        }
+      ],
+      "sourceRef": "source-page-11::CareersPage / Opportunities"
+    },
+    "vacancy": {
+      "idGuard": "/^[0-9a-f-]{36}$/i (current source; visual work does not revise it)",
+      "query": {
+        "table": "published_career_vacancies",
+        "fields": [
+          "id",
+          "title",
+          "location",
+          "employment_type",
+          "description",
+          "requirements",
+          "closing_date"
+        ],
+        "match": "id"
+      },
+      "artworkMap": {},
+      "defaultArtwork": null,
+      "states": [
+        {
+          "id": "published",
+          "condition": "published record exists",
+          "openingHeightMode": "H",
+          "openingTitle": "From published vacancy.title",
+          "openingIntro": "From published vacancy.location and employment_type",
+          "openingDefaultLayout": "ivory-information",
+          "openingAsset": null,
+          "followingSectionIds": [
+            "role-facts",
+            "role",
+            "application",
+            "privacy"
+          ],
+          "applicationVisible": true,
+          "data": "Source-authoritative record; visual fixture labels are placeholders only. No database writes."
+        },
+        {
+          "id": "closed",
+          "condition": "well-formed ID, successful query returns no published record",
+          "openingHeightMode": "H",
+          "openingTitle": "This vacancy has closed.",
+          "openingIntro": "Applications are no longer being accepted.",
+          "openingAsset": null,
+          "followingSectionIds": [
+            "role",
+            "privacy"
+          ],
+          "roleHeading": "This vacancy has closed.",
+          "roleBody": "Applications are no longer being accepted.",
+          "actions": [
+            {
+              "label": "See current vacancies",
+              "href": "/careers"
+            }
+          ],
+          "applicationVisible": false
+        },
+        {
+          "id": "unavailable",
+          "condition": "well-formed ID, query or dependency fails",
+          "openingHeightMode": "H",
+          "openingTitle": "Vacancy details are temporarily unavailable.",
+          "openingIntro": "Please check again shortly or return to Careers.",
+          "openingAsset": null,
+          "followingSectionIds": [
+            "role"
+          ],
+          "roleHeading": "Vacancy details are temporarily unavailable.",
+          "roleBody": "Vacancy details are temporarily unavailable. Please check again shortly.",
+          "actions": [
+            {
+              "label": "See current vacancies",
+              "href": "/careers"
+            }
+          ],
+          "applicationVisible": false
+        },
+        {
+          "id": "invalid-id",
+          "condition": "identifier fails current format guard",
+          "boundaryRef": "not-found",
+          "applicationVisible": false,
+          "status": 404
+        }
+      ],
+      "sourceRef": "source-page-12::VacancyPage"
+    },
+    "faq": {
+      "questionCount": 11,
+      "nativeIndependentDetails": true,
+      "initiallyOpen": [
+        {
+          "sectionId": "services-cargo",
+          "itemIndex": 0
+        },
+        {
+          "sectionId": "quotes-enquiries",
+          "itemIndex": 0
+        }
+      ],
+      "otherQuestionsInitiallyClosed": true,
+      "heightAnimation": false
+    },
+    "login": {
+      "sourceRef": "login-form::LoginForm",
+      "states": [
+        {
+          "id": "idle"
+        },
+        {
+          "id": "signing-in",
+          "submitLabel": "Signing in…"
+        },
+        {
+          "id": "login-error"
+        },
+        {
+          "id": "unauthorised",
+          "message": "Your account does not have active staff access. Contact a portal administrator."
+        },
+        {
+          "id": "recovery-error",
+          "message": "The recovery link is invalid or expired. Request a new password recovery email."
+        },
+        {
+          "id": "requesting-reset",
+          "submitLabel": "Requesting…"
+        },
+        {
+          "id": "reset-response"
+        }
+      ],
+      "messageSourceRef": "login-actions"
+    }
+  },
+  "contentAnchorReconciliation": [
+    {
+      "route": "/about",
+      "literalIds": [
+        "approach",
+        "facts",
+        "principles",
+        "region",
+        "people",
+        "cta"
+      ],
+      "proposalPlacement": "approach → approach; working-principles → principles; services → subheading within approach; facts/region/cta remain; people keeps the existing Meet the team/Careers text and links",
+      "sourceRef": "content-research:107",
+      "editorialApproval": "pending"
+    },
+    {
+      "route": "/services",
+      "literalIds": [
+        "cargo-services",
+        "regulated",
+        "brief",
+        "help",
+        "cta"
+      ],
+      "proposalPlacement": "cargo-services → cargo-services; overlapping-requirements and acceptance → subheadings within regulated; brief/cta remain; help keeps Quote checklist/Who we help links",
+      "sourceRef": "content-research:108",
+      "editorialApproval": "pending"
+    },
+    {
+      "route": "/services/containerised",
+      "literalIds": [
+        "understand",
+        "requirements",
+        "review",
+        "steps",
+        "resources",
+        "cta"
+      ],
+      "proposalPlacement": "explanation → understand; requirements remains; handover and sea-export → subheadings within review; retain steps/resources and cta",
+      "sourceRef": "content-research:109",
+      "editorialApproval": "pending"
+    },
+    {
+      "route": "/services/break-bulk",
+      "literalIds": [
+        "understand",
+        "requirements",
+        "review",
+        "steps",
+        "resources",
+        "cta"
+      ],
+      "proposalPlacement": "explanation → understand; requirements remains; load-fit and handling → subheadings within review; retain steps/resources and cta",
+      "sourceRef": "content-research:110",
+      "editorialApproval": "pending"
+    },
+    {
+      "route": "/services/reefer",
+      "literalIds": [
+        "understand",
+        "requirements",
+        "review",
+        "steps",
+        "resources",
+        "cta"
+      ],
+      "proposalPlacement": "explanation → understand; requirements remains; handovers → review; retain steps/resources and cta",
+      "sourceRef": "content-research:111",
+      "editorialApproval": "pending"
+    },
+    {
+      "route": "/services/bonded",
+      "literalIds": [
+        "understand",
+        "requirements",
+        "review",
+        "steps",
+        "resources",
+        "cta"
+      ],
+      "proposalPlacement": "explanation → understand; requirements remains; licensed-role and transit → subheadings within review; retain steps/resources and cta",
+      "sourceRef": "content-research:112",
+      "editorialApproval": "pending"
+    },
+    {
+      "route": "/services/import-export",
+      "literalIds": [
+        "understand",
+        "requirements",
+        "review",
+        "steps",
+        "resources",
+        "cta"
+      ],
+      "proposalPlacement": "import and export → subheadings within understand; requirements remains; responsibilities and deadlines → subheadings within review; retain steps/resources and cta",
+      "sourceRef": "content-research:113",
+      "editorialApproval": "pending"
+    },
+    {
+      "route": "/services/dangerous-goods",
+      "literalIds": [
+        "understand",
+        "requirements",
+        "review",
+        "steps",
+        "resources",
+        "cta"
+      ],
+      "proposalPlacement": "classification → understand; requirements remains; review and packing → subheadings within review; retain steps/resources and cta",
+      "sourceRef": "content-research:114",
+      "editorialApproval": "pending"
+    },
+    {
+      "route": "/safety-compliance",
+      "literalIds": [
+        "checks",
+        "regulated",
+        "visibility",
+        "documents",
+        "cta"
+      ],
+      "proposalPlacement": "four-checks → checks; regulated-cargo → regulated; role-check → subheading within checks; visibility/documents/cta remain",
+      "sourceRef": "content-research:115",
+      "editorialApproval": "pending"
+    },
+    {
+      "route": "/coverage",
+      "literalIds": [
+        "scope",
+        "schematic",
+        "requirements",
+        "borders",
+        "cta"
+      ],
+      "proposalPlacement": "scope remains; route-brief → requirements; cross-border and handover → subheadings within borders; retain labelled planning schematic and cta",
+      "sourceRef": "content-research:116",
+      "editorialApproval": "pending"
+    },
+    {
+      "route": "/industries",
+      "literalIds": [
+        "needs",
+        "match",
+        "route",
+        "check",
+        "cta"
+      ],
+      "proposalPlacement": "needs/match/cta remain; handovers → subheading within route, retaining regional-availability text; check retains the existing load/location/timing summary",
+      "sourceRef": "content-research:117",
+      "editorialApproval": "pending"
+    },
+    {
+      "route": "/resources/cargo-planning-guide",
+      "literalIds": [
+        "guide-nav",
+        "cargo",
+        "route",
+        "handling",
+        "timing",
+        "documentation",
+        "example",
+        "cta"
+      ],
+      "proposalPlacement": "locations → route; documents → documentation; special-cargo → subheadings within documentation, linked to the service routes; next → subheading within example; guide-nav/cargo/handling/timing/example/cta remain",
+      "sourceRef": "content-research:119",
+      "editorialApproval": "pending"
+    },
+    {
+      "route": "/resources/quote-checklist",
+      "literalIds": [
+        "contact",
+        "cargo",
+        "locations",
+        "timing",
+        "additional",
+        "expectations",
+        "cta"
+      ],
+      "proposalPlacement": "special → additional; all other proposed blocks match existing literal IDs",
+      "sourceRef": "content-research:120",
+      "editorialApproval": "pending"
+    },
+    {
+      "route": "/resources",
+      "literalIds": [
+        "planning",
+        "library",
+        "how",
+        "cta"
+      ],
+      "proposalPlacement": "start → planning; cargo-guides and company-information → subheadings within library; official-guidance → how; cta remains",
+      "sourceRef": "content-research:121",
+      "editorialApproval": "pending"
+    },
+    {
+      "route": "/company-profile",
+      "literalIds": [
+        "facts",
+        "services",
+        "equipment",
+        "scope",
+        "document",
+        "cta"
+      ],
+      "proposalPlacement": "cargo-services → services; visibility → scope, retaining regional-focus wording; contact → subheading within cta; facts/equipment/document/cta remain",
+      "sourceRef": "content-research:122",
+      "editorialApproval": "pending"
+    },
+    {
+      "route": "/contact",
+      "literalIds": [
+        "contact",
+        "location",
+        "next",
+        "cta"
+      ],
+      "proposalPlacement": "channels → contact; enquiry-type → next; quote → cta; location remains",
+      "sourceRef": "content-research:123",
+      "editorialApproval": "pending"
+    },
+    {
+      "route": "/careers",
+      "literalIds": [
+        "values",
+        "opportunities",
+        "process",
+        "region",
+        "cta"
+      ],
+      "proposalPlacement": "applying → process; regional-focus → region; values/opportunities/cta remain; empty state is conditional on published vacancy data",
+      "sourceRef": "content-research:124",
+      "editorialApproval": "pending"
+    }
+  ],
+  "copyReviewStatus": "Proposed headings/reading blocks and mapped subheadings remain pending editorial/company/legal review. Baseline headings and sourceJSON pointers are preserved exactly; no DOM anchor renamed.",
+  "legacyServiceAnchors": [
+    {
+      "anchor": "containerised",
+      "href": "/services#containerised",
+      "detailRoute": "/services/containerised",
+      "mustRemainValid": true
+    },
+    {
+      "anchor": "bulk",
+      "href": "/services#bulk",
+      "detailRoute": "/services/break-bulk",
+      "mustRemainValid": true
+    },
+    {
+      "anchor": "reefer",
+      "href": "/services#reefer",
+      "detailRoute": "/services/reefer",
+      "mustRemainValid": true
+    },
+    {
+      "anchor": "bonded",
+      "href": "/services#bonded",
+      "detailRoute": "/services/bonded",
+      "mustRemainValid": true
+    },
+    {
+      "anchor": "import-export",
+      "href": "/services#import-export",
+      "detailRoute": "/services/import-export",
+      "mustRemainValid": true
+    },
+    {
+      "anchor": "dangerous",
+      "href": "/services#dangerous",
+      "detailRoute": "/services/dangerous-goods",
+      "mustRemainValid": true
+    }
+  ],
+  "boundaryAliases": [
+    {
+      "route": "/staff-login",
+      "behavior": "Redirect to/login preserving string query values",
+      "source": "/workspace/dynamic-solvents-platform/app/staff-login/page.tsx"
+    },
+    {
+      "routes": [
+        "/login/reset",
+        "/staff-login/reset"
+      ],
+      "behavior": "Same natural-height protected password reset component/actions; preserve pending/status/validation",
+      "source": "/workspace/dynamic-solvents-platform/app/staff-login/reset/page.tsx"
+    },
+    {
+      "route": "/login/mfa",
+      "behavior": "Protected admin MFA checks, redirects, QR/secret/code and actions unchanged; no real credentials in public references",
+      "source": "/workspace/dynamic-solvents-platform/app/login/mfa/page.tsx"
+    }
+  ],
+  "protectedBoundaries": [
+    "/operations/**",
+    "/client/**",
+    "/driver/**",
+    "/auth/**",
+    "/api/**",
+    "coming-soon production site"
+  ],
+  "referenceRevisionStatus": "Captured references are the prior variant; latest spacing/replay/menu/entry changes are planned, not rebuilt/recaptured."
+}

@@ -14,13 +14,49 @@ test("login uses password auth and does not expose public registration", async (
 
   assert.match(form, /type=["']email["']/i);
   assert.match(form, /<PasswordField/);
-  assert.match(fields, /type=\{shown \? "text" : "password"\}/);
+  assert.match(fields, /type=\{shown \? ["']text["'] : ["']password["']\}/i);
+  assert.match(fields, /aria-label=\{shown \? ["']Hide password["'] : ["']Show password["']\}/i);
   assert.match(actions, /signInWithPassword/);
   assert.match(actions, /resetPasswordForEmail/);
   assert.match(actions, /updateUser\(\{ password \}\)/);
-  assert.match(actions, /auth\/callback/);
-  assert.match(actions, /next=\/login\/reset/);
+  assert.match(actions, /flowType: "implicit"/);
+  assert.match(actions, /redirectTo: new URL\("\/login", siteUrl\)/);
   assert.doesNotMatch(`${page}\n${actions}`, /signUp\s*\(/);
+});
+
+test("login keeps workspace routing intact while using standard browser history", async () => {
+  const [form, actions, continuePage, securityPage, securityForm, shell, loginPage, authCss] = await Promise.all([
+    readFile(new URL("app/login/SignInForm.tsx", root), "utf8"),
+    readFile(new URL("app/staff-login/actions.ts", root), "utf8"),
+    readFile(new URL("app/login/continue/page.tsx", root), "utf8"),
+    readFile(new URL("app/account-security/page.tsx", root), "utf8"),
+    readFile(new URL("app/account-security/SecurityForms.tsx", root), "utf8"),
+    readFile(new URL("app/login/AuthShell.tsx", root), "utf8"),
+    readFile(new URL("app/login/page.tsx", root), "utf8"),
+    readFile(new URL("app/login/auth.css", root), "utf8"),
+  ]);
+
+  assert.match(form, /name="next" value=\{next\}/);
+  assert.doesNotMatch(form, /name="from"/);
+  assert.match(actions, /const requested = formData\.get\("next"\)/);
+  assert.match(actions, /safeWorkspaceReturnPath\(requested\)/);
+  assert.match(loginPage, /safeWorkspaceReturnPath\(params\.next\)/);
+  assert.match(continuePage, /workspaceDestination/);
+  assert.match(continuePage, /account-security\?next=\$\{encodeURIComponent\(next\)\}&intent=signin/);
+  assert.doesNotMatch(`${actions}\n${continuePage}\n${securityPage}`, /safePublicReturnPath|params\.from|formData\.get\("from"\)/);
+  assert.match(securityForm, /window\.location\.replace\(`\/login\/continue\?next=/);
+  // Sign-in screens use the approved Tideline auth shell: brand logo home link, no in-page back button.
+  assert.match(shell, /aria-label="Dynamic Solvents home"/);
+  assert.doesNotMatch(shell, /Private operations portal/);
+  assert.doesNotMatch(shell, /ArrowLeft|backButton|Return to the previous page/);
+  assert.doesNotMatch(shell, /PublicFrame/);
+  assert.match(loginPage, /<AuthShell side=\{SIGN_IN_SIDE\}>/);
+  assert.match(authCss, /\.au-page/);
+  assert.match(securityPage, /variant=\{hasFactor \? "signinMfa" : undefined\}/);
+  assert.match(securityPage, /Verify your sign-in/);
+  assert.match(securityPage, /Enter the 6-digit code from your authenticator app\./);
+  assert.match(securityForm, /You’ll go straight to your workspace after verification\./);
+  assert.match(securityForm, /className=\{authStyles\.visuallyHidden\}>Lost your authenticator/);
 });
 
 test("operations checks the user and active membership on the server", async () => {
@@ -32,23 +68,25 @@ test("operations checks the user and active membership on the server", async () 
   assert.match(page, /requireStaffMembership/);
   assert.doesNotMatch(page, /operations-data/);
   assert.doesNotMatch(page, /identityConfigured/);
-  assert.match(auth, /\/login\?next=\/operations/);
+  assert.match(auth, /account-security\?next=\$\{encodeURIComponent\(safeReturnPath\)\}/);
   assert.match(auth, /\/login\?error=unauthorised/);
+  assert.match(auth, /if \(!user\) redirect\(`\/login\?next=/);
+  assert.match(auth, /findPreMfaStaffMembership\(client, user\.id/);
 });
 
-test("staff invitations are administrator-only, generic, MFA-protected, and audited", async () => {
-  const [route, auth, adminAccess, migration] = await Promise.all([
+test("staff invitations use the verified administrator gate and reserved generation command", async () => {
+  const [route, auth, adminAccess] = await Promise.all([
     readFile(new URL("app/api/staff/invitations/route.ts", root), "utf8"),
     readFile(new URL("lib/supabase/auth.ts", root), "utf8"),
     readFile(new URL("lib/supabase/admin-access.ts", root), "utf8"),
-    readFile(new URL("supabase/migrations/20261204181900_d034_portal_roles.sql", root), "utf8"),
   ]);
 
-  assert.match(route, /requirePeopleAdmin/);
+  assert.match(route, /requirePortalAdmin/);
   assert.match(route, /headers\.get\(["']origin["']\)/);
   assert.match(route, /generateLink/);
-  assert.match(route, /grant_staff_membership/);
-  assert.match(migration, /staff_access_granted/);
+  assert.match(route, /reserve_invitation_generation/);
+  assert.match(route, /finalize_staff_invitation_generation/);
+  assert.match(route, /p_request_id: requestId/);
   assert.match(route, /We could not create that invitation/);
   assert.doesNotMatch(route, /SUPABASE_SERVICE_ROLE_KEY[^\n]+NEXT_PUBLIC/);
   assert.match(auth, /getAuthenticatorAssuranceLevel/);

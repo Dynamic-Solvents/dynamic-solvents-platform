@@ -3,6 +3,9 @@ import { fleetFreshness } from "../../../../lib/phase4/fleet";
 import { createSupabaseAdminClient } from "../../../../lib/supabase/admin";
 import { getStaffMembership, requirePortalAdmin } from "../../../../lib/supabase/auth";
 
+import { handleSubmission } from "../../../../lib/operations/submissions";
+import { DomainError } from "../../../../lib/operations/errors";
+
 const privateHeaders = { "cache-control": "private, no-store" };
 export async function GET() {
   const actor = await getStaffMembership();
@@ -24,13 +27,11 @@ export async function POST(request: Request) {
   if (request.headers.get("origin") !== new URL(request.url).origin) return NextResponse.json({ error: "Invalid request." }, { status: 403, headers: privateHeaders });
   const actor = await requirePortalAdmin();
   if (!actor) return NextResponse.json({ error: "Administrator access is required." }, { status: 403, headers: privateHeaders });
-  try {
-    if (Number(request.headers.get("content-length") ?? 0) > 4096) throw new Error("Too large.");
-    const value = await request.json() as { reference?: unknown; trackerIdentifier?: unknown };
-    const reference = String(value.reference ?? "").trim(), tracker = String(value.trackerIdentifier ?? "").trim();
-    if (reference.length < 2 || reference.length > 80 || tracker.length < 2 || tracker.length > 120) throw new Error("Invalid vehicle.");
-    const result = await createSupabaseAdminClient().rpc("register_fleet_vehicle", { p_actor: actor.membership.id, p_reference: reference, p_tracker: tracker });
-    if (result.error) throw result.error;
-    return NextResponse.json({ id: result.data }, { status: 201, headers: privateHeaders });
-  } catch { return NextResponse.json({ error: "Vehicle could not be registered." }, { status: 409, headers: privateHeaders }); }
+  return handleSubmission(request,{maxBytes:4096,resultKey:"id",failureMessage:"Vehicle registration conflicts with current records. Review the fleet before starting another submission.",parse(value:unknown){
+    if(!value||typeof value!=="object"||Array.isArray(value))throw new DomainError("INVALID_INPUT","Invalid vehicle.");
+    const input=value as Record<string,unknown>;if(typeof input.reference!=="string"||(input.trackerIdentifier!=null&&typeof input.trackerIdentifier!=="string"))throw new DomainError("INVALID_INPUT","Invalid vehicle.");
+    const reference=input.reference.trim(),tracker=String(input.trackerIdentifier??"").trim();
+    if(reference.length<2||reference.length>80||(tracker.length>0&&tracker.length<2)||tracker.length>120)throw new DomainError("INVALID_INPUT","Invalid vehicle.");
+    return {reference,trackerIdentifier:tracker||null};
+  },execute:(input,key)=>createSupabaseAdminClient().rpc("submit_workspace_registry",{p_actor:actor.membership.id,p_submission_id:key,p_kind:"fleet",p_input:input})});
 }

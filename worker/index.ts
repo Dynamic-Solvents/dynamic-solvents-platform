@@ -1,9 +1,8 @@
 /** Cloudflare Worker entry point for the vinext-starter template. */
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
-import { runEnquiryTick, type EnquirySchedulerEnv } from "./enquiry-scheduler";
 
-interface Env extends EnquirySchedulerEnv {
+interface Env {
   ASSETS?: Fetcher;
   DB: D1Database;
   IMAGES: {
@@ -27,11 +26,6 @@ interface ExecutionContext {
 // const imageConfig: ImageConfig = { dangerouslyAllowSVG: true };
 
 const worker = {
-  async scheduled(event: { cron: string }, env: Env): Promise<void> {
-    const result = await runEnquiryTick(event.cron, env);
-    if (result.failed) throw new Error("Enquiry tick completed with recorded queue errors");
-  },
-
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 

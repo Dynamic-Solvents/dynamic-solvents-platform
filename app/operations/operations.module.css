@@ -34,7 +34,24 @@
 @media(max-width:760px){.jobForm{grid-template-columns:1fr}.jobForm .wideField{grid-column:auto}}
 .executionLink{display:grid;gap:8px;margin:16px 0;font-weight:700}.executionLink input{width:100%;padding:12px;border:1px solid var(--line)}
 .staffGrant{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:18px 0}.staffGrant label,.staffActions label{display:grid;gap:5px;font-size:.7rem;font-weight:700}.staffGrant input,.staffGrant select,.staffActions select{min-height:40px;padding:8px;border:1px solid var(--line);background:#fff}.staffGrant button,.staffList button{min-height:40px;padding:8px 13px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:.7rem;font-weight:700;cursor:pointer}.staffGrant button:disabled,.staffList button:disabled{opacity:.5;cursor:not-allowed}.staffList{display:grid;gap:8px}.staffList article{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:14px;border:1px solid var(--line);background:#fff}.staffList strong,.staffList small{display:block}.staffList strong{font-size:.78rem;overflow-wrap:anywhere}.staffList small{margin-top:4px;color:var(--muted);font-size:.68rem;text-transform:capitalize}.staffActions,.staffActions form{display:flex;align-items:end;flex-wrap:wrap;gap:8px}.staffActions>button{background:#fff;color:#8f231f;border-color:#bd8782}
-/* Responsive guard: action rows wrap and cards never force a column wider than the screen. */
-.driverActions{flex-wrap:wrap}.driverActions>*{min-width:0;max-width:100%}.driverActions label{display:grid;gap:4px}.driverActions input{min-width:0;max-width:100%}
-.jobGrid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
-@media(max-width:760px){.sidebar nav a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;padding:0 10px}}
+
+.appShell{font-family:var(--workspace-font-family);font-size:var(--workspace-body-size);line-height:var(--workspace-body-line)}
+.sectionTitle .kicker{font-size:var(--workspace-meta-size);line-height:var(--workspace-table-head-line);font-weight:600;letter-spacing:.04em;text-transform:none}
+.jobLink strong{font-size:var(--workspace-record-size);line-height:var(--workspace-record-line);font-weight:600}
+.jobStatus,.tagList span{font-size:var(--workspace-meta-size);line-height:var(--workspace-table-head-line);font-weight:500;letter-spacing:0;text-transform:capitalize}
+.metricStrip strong{font-size:var(--workspace-kpi-size);line-height:var(--workspace-kpi-line);font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.jobForm fieldset label{font-size:var(--workspace-label-size);line-height:var(--workspace-label-line);font-weight:500}
+
+.executionPanel { --ink:#122233; --line:#dfe6ed; --muted:#526275; border-radius:10px; }
+.executionPanel > h3 { margin:28px 0 8px; }
+.executionPanel > p { margin:8px 0 16px; }
+.executionPanel > section { margin-top:16px; padding:16px; border:1px solid #dfe6ed; border-radius:8px; }
+.executionPanel > section h4 { margin:0 0 12px; font-size:15px; line-height:21px; }
+.executionPanel > section ol { display:grid; gap:16px; padding-left:22px; }
+.executionPanel > section li { padding-left:4px; }
+.executionPanel form:not(.jobForm) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:end; margin-top:12px; }
+.executionPanel form:not(.jobForm) label { display:grid; gap:6px; min-width:0; }
+.executionPanel form:not(.jobForm) :is(input,select) { width:100%; min-width:0; min-height:44px; padding:9px 11px; border:1px solid #bdccd8; background:#fff; }
+.executionPanel form:not(.jobForm) button { justify-self:start; min-height:44px; padding:9px 14px; border:1px solid #075ea8; background:#075ea8; color:#fff; }
+.executionPanel button:disabled { opacity:.55; cursor:not-allowed; }
+@media(max-width:760px) { .executionPanel form:not(.jobForm) { grid-template-columns:minmax(0,1fr); } }

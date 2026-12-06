@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { createSupabaseAdminClient } from "../../../../../lib/supabase/admin";
-import { createSupabaseServerClient } from "../../../../../lib/supabase/server";
 import { getClientScope, validUuid } from "../../../../../lib/operations/client-portal";
 
 export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
@@ -9,14 +8,13 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
   const { id } = await context.params;
   if (!validUuid(id)) return NextResponse.json({ error: "Not found." }, { status: 404 });
   const admin = createSupabaseAdminClient();
-  const client = await createSupabaseServerClient();
-  const { data: share } = await client.from("client_document_share_projection")
+  const { data: share } = await admin.from("client_document_shares")
     .select("document_id,job_id").eq("id", id).eq("operator_organization_id", scope.operatorId)
-    .eq("client_organization_id", scope.clientId).maybeSingle();
+    .eq("client_organization_id", scope.clientId).is("revoked_at", null).maybeSingle();
   if (!share) return NextResponse.json({ error: "Not found." }, { status: 404 });
   const [job, document, link] = await Promise.all([
-    client.from("wp8_client_shipments").select("id").eq("id", share.job_id).eq("operator_organization_id", scope.operatorId)
-      .eq("client_organization_id", scope.clientId).maybeSingle(),
+    admin.from("operations_jobs").select("id").eq("id", share.job_id).eq("organization_id", scope.operatorId)
+      .eq("client_organization_id", scope.clientId).neq("status", "draft").maybeSingle(),
     admin.from("source_documents").select("storage_bucket,storage_path,original_filename")
       .eq("id", share.document_id).eq("organization_id", scope.operatorId)
       .eq("status", "verified").eq("scan_status", "clean").maybeSingle(),

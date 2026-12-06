@@ -1,50 +1,61 @@
 import { redirect } from "next/navigation";
-import { PORTAL_SIGN_IN_ROLES } from "../domain/roles";
-import type { PortalRole } from "../domain/generated";
-import { canInviteStaff, isPortalAdminRole } from "./admin-access";
+import { canInviteStaff } from "./admin-access";
 import { createSupabaseServerClient } from "./server";
+import { hasStaffAccess, requiresStaffMfa } from "../account-security/policy";
+import { safeWorkspaceReturnPath } from "../account-security/policy";
 
 export type StaffMembership = {
   id: string;
   organization_id: string;
-  role: PortalRole;
+  role: string;
   display_name: string;
 };
 
 export type StaffIdentity = { userId: string; email: string; membership: StaffMembership };
 
-export async function getStaffMembership(): Promise<StaffIdentity | null> {
+export async function getPreMfaStaffMembership(): Promise<StaffIdentity | null> {
   const client = await createSupabaseServerClient();
   const { data: { user } } = await client.auth.getUser();
   if (!user) return null;
 
-  const { data: membership } = await client
-    .from("organization_memberships")
-    .select("id, organization_id, role, display_name")
-    .eq("user_id", user.id)
-    .eq("is_active", true)
-    .in("role", PORTAL_SIGN_IN_ROLES)
-    .limit(1)
-    .maybeSingle();
-  if (!membership) return null;
-  return { userId: user.id, email: user.email ?? "", membership };
+  return findPreMfaStaffMembership(client, user.id, user.email ?? "");
 }
 
-export async function requireStaffMembership(): Promise<StaffIdentity> {
-  const client = await createSupabaseServerClient();
-  const { data: { user } } = await client.auth.getUser();
-  if (!user) redirect("/login?next=/operations");
+async function findPreMfaStaffMembership(client: Awaited<ReturnType<typeof createSupabaseServerClient>>, userId: string, email: string): Promise<StaffIdentity | null> {
 
-  const { data: membership } = await client
+  const { data: memberships } = await client
     .from("organization_memberships")
     .select("id, organization_id, role, display_name")
-    .eq("user_id", user.id)
+    .eq("user_id", userId)
     .eq("is_active", true)
-    .in("role", PORTAL_SIGN_IN_ROLES)
-    .limit(1)
-    .maybeSingle();
-  if (!membership) redirect("/login?error=unauthorised");
-  return { userId: user.id, email: user.email ?? "", membership };
+    .in("role", ["administrator", "director", "coordinator"]);
+  const membership = memberships?.find(item => requiresStaffMfa(item.role)) ?? memberships?.[0];
+  if (!membership) return null;
+  return { userId, email, membership };
+}
+
+export async function getStaffMembership(): Promise<StaffIdentity | null> {
+  const identity = await getPreMfaStaffMembership();
+  if (!identity) return null;
+  if (!requiresStaffMfa(identity.membership.role)) return identity;
+  const client = await createSupabaseServerClient();
+  const { data, error } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
+  return !error && hasStaffAccess(identity.membership.role, data?.currentLevel) ? identity : null;
+}
+
+export async function requireStaffMembership(returnPath = "/operations"): Promise<StaffIdentity> {
+  const safeReturnPath = safeWorkspaceReturnPath(returnPath);
+  const client = await createSupabaseServerClient();
+  const { data: { user } } = await client.auth.getUser();
+  if (!user) redirect(`/login?next=${encodeURIComponent(safeReturnPath)}`);
+  const identity = await findPreMfaStaffMembership(client, user.id, user.email ?? "");
+  if (!identity) redirect("/login?error=unauthorised");
+  if (requiresStaffMfa(identity.membership.role)) {
+    const { data, error } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (error || !hasStaffAccess(identity.membership.role, data?.currentLevel))
+      redirect(`/account-security?next=${encodeURIComponent(safeReturnPath)}&intent=signin`);
+  }
+  return identity;
 }
 
 export async function requirePortalAdmin() {
@@ -52,11 +63,6 @@ export async function requirePortalAdmin() {
   if (!identity) return null;
   const client = await createSupabaseServerClient();
   const { data, error } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
-  if (error || !isPortalAdminRole(identity.membership.role) || data?.currentLevel !== "aal2") return null;
+  if (error || !canInviteStaff(identity.membership.role, data?.currentLevel)) return null;
   return identity;
-}
-
-export async function requirePeopleAdmin() {
-  const identity = await requirePortalAdmin();
-  return identity && canInviteStaff(identity.membership.role, "aal2") ? identity : null;
 }
