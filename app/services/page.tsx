@@ -38,6 +38,6 @@ export default function ServicesPage() {
           <ul className="ip-checks"><li><Check />Requirements reviewed by operations</li><li><Check />Route and timing confirmation</li><li><Check />Documentation aligned to the movement</li></ul>
           <Link className="ip-arrow" href="/request-a-quote">Quote this service <ArrowRight weight="bold" /></Link></div></article>)}</div></section>
     <section className="ip-band ip-coverage" data-reveal="zoom"><div className="ip-band-photo"><Picture asset={{ path: "/media/regional-road-v1-first", width: 1920, height: 1080, alt: "Illustrative aerial view of a regional road through open country" }} /></div>
-      <div className="ip-band-in ip-band-row"><div><p className="eyebrow">Regional delivery</p><h2>Road-freight movements across South Africa and <em>sub-Saharan Africa.</em></h2><p>Every request is subject to cargo, route and operational review.</p></div><Link className="button ip-pill-white" href="/contact">Discuss your route <ArrowRight weight="bold" /></Link></div></section>
+      <div className="ip-band-in ip-band-row"><div><p className="eyebrow">Regional delivery</p><h2>Road-freight movements across <em>Southern Africa.</em></h2><p>Every request is subject to cargo, route and operational review.</p></div><Link className="button ip-pill-white" href="/contact">Discuss your route <ArrowRight weight="bold" /></Link></div></section>
     <FinalCta /></main><SiteFooter /></PageTemplate>;
 }

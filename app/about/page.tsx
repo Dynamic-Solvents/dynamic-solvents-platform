@@ -12,7 +12,7 @@ const values = [
 ] as const;
 
 export default function AboutPage() {
-  return <PageTemplate><SiteHeader /><main className="ip-about"><PageHero crumb={["About"]} asset={media["ABT-01"]} mobile={media["ABT-01-portrait"]} eyebrow="About Dynamic Solvents" title="A logistics partner built around accountable delivery." body="Established in 2021, we help businesses move containerised, bulk, reefer and regulated cargo across South Africa and sub-Saharan Africa." />
+  return <PageTemplate><SiteHeader /><main className="ip-about"><PageHero crumb={["About"]} asset={media["ABT-01"]} mobile={media["ABT-01-portrait"]} eyebrow="About Dynamic Solvents" title="A logistics partner built around accountable delivery." body="Established in 2021, we help businesses move containerised, bulk, reefer and regulated cargo across Southern Africa." />
     <section className="ip-band ip-commit" data-reveal="zoom"><div className="ip-band-photo"><Picture asset={{ path: "/media/story-truck-branded-v3", width: 1122, height: 1402, alt: "Illustrative container truck with Dynamic Solvents branding on the cab" }} /></div>
       <div className="ip-band-in"><div><p className="eyebrow">Our commitment</p><h2>Operational discipline from <em>request to handover.</em></h2><p className="lead">Dynamic Solvents plans each movement around cargo requirements, route, documentation and delivery timing, with on-time and in-full delivery as the operating aim.</p></div>
         <ul className="ip-checks ip-glass"><li><Check /> Human-reviewed cargo requirements</li><li><Check /> Clear route and handling confirmation</li><li><Check /> Safety and documentation at every handover</li><li><Check /> Responsive communication throughout</li></ul></div></section>
