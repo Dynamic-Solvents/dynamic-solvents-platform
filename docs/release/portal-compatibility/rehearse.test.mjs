@@ -942,3 +942,144 @@ test('phase F: profile changes do not spend authorization; lifecycle or ledger r
  assert.equal(await count(),preCount);
  assert.equal((await q("select to_regclass('private.rehearsal_staff_source_revision') is null gone")).rows[0].gone,true);
 });
+
+test('phase G: approved verified staff provisioning grants and revokes atomically with no issuer overlap',archiveOption,async t=>{
+ const db=await archived(t),uuid=randomUUID,org=uuid(),other=uuid();
+ await reviewedEnumPlan(db);
+ const q=(s,p=[])=>db.query(s,p);
+ const actors={admin:{id:uuid(),user:uuid()},director:{id:uuid(),user:uuid()},outsider:{id:uuid(),user:uuid()},approver:{id:uuid(),user:uuid()}};
+ for(const [id,slug] of [[org,'synthetic-provisioning'],[other,'synthetic-provisioning-other']])await q('insert into public.organizations(id,name,slug) values($1,$2,$2)',[id,slug]);
+ for(const [name,a] of Object.entries(actors)){
+  await q('insert into auth.users(id,email) values($1,$2)',[a.user,name+'-sample@example.invalid']);
+  await q(`insert into public.organization_memberships(id,organization_id,user_id,role,display_name) values($1,$2,$3,$4,$5)`,
+    [a.id,name==='outsider'?other:org,a.user,name==='director'?'director':'administrator',name]);
+ }
+ const sqlState=`select p.proname,oidvectortypes(p.proargtypes) args,p.proacl::text,p.prosrc from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+   where n.nspname='public' and p.proname in ('grant_external_membership','finalize_external_invitation_generation','accept_external_invitation',
+      'read_external_task','accept_client_invitation','claim_client_invitation_delivery','claim_staff_invitation_delivery','grant_staff_membership')
+   order by 1,2`;
+ const known=await inspect(db),beforeCount=(await q('select count(*)::int n from public.audit_events')).rows[0].n;
+ function run(sql,args){return q(sql,args);}
+ async function as(name,aal,fn){
+   const who=actors[name]?.user||name;
+   await db.exec('set local role authenticated');
+   await q("select set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[who,JSON.stringify({aal})]);
+   const result=await fn();
+   await db.exec('reset role');return result;
+ }
+ async function refused(fn,error){
+   await db.exec('savepoint provision_refusal');
+   try{await assert.rejects(fn,error);}
+   finally{await db.exec('rollback to savepoint provision_refusal; release savepoint provision_refusal');}
+ }
+ const invoke=(actor,aal,action,input,seen,req=uuid(),group=org)=>as(actor,aal,async()=>
+   (await run('select private.rehearsal_staff_provision($1,$2,$3,$4,$5) r',[group,action,input,seen,req])).rows[0].r);
+ const state=async id=>(await q(`select user_id,role::text,origin,is_active,version,provenance from private.rehearsal_staff_v2_member where id=$1`,[id])).rows[0];
+ const events=async req=>(await q("select count(*)::int n from public.audit_events where request_id=$1 and event_type like 'rehearsal.staff_provision.%'",[req])).rows[0].n;
+ const newUser=async(label,confirmed=true)=>{
+   const id=uuid();
+   await q("insert into auth.users(id,email,email_confirmed_at) values($1,$2,case when $3 then now() end)",[id,label+'@example.invalid',confirmed]);
+   return id;
+ };
+ const approval=async(subject,{role='staff',group=org,approver=actors.admin.id,ttl='1 day',withReadiness=true,readinessTtl='12 hours',cancelled=false}={})=>{
+   const id=uuid();
+   await q(`insert into private.rehearsal_staff_provision_approval(organization_id,id,subject_id,role,approved_by,expires_at,cancelled_at)
+      values($1,$2,$3,$4,$5,now()+$6::interval,case when $7 then now() end)`,[group,id,subject,role,approver,ttl,cancelled]);
+   if(withReadiness)await q(`insert into private.rehearsal_staff_verified_readiness values($1,$2,$3,$4,now()-interval '1 day',now()+$5::interval)`,
+      [group,id,subject,uuid(),readinessTtl]);
+   return id;
+ };
+ const queueDigest=async()=> (await q(`select
+   (select count(*)::int from public.staff_invitation_delivery) staff_delivery,
+   (select count(*)::int from public.client_invitation_delivery) client_delivery,
+   (select count(*)::int from public.invitation_generation) external_generation,
+   (select count(*)::int from private.client_invitation_generation) client_generation`)).rows[0];
+ await db.exec('begin');
+ try {
+  await db.exec(await local('phase-d-staff-v2.sql'));
+  await db.exec(await local('phase-f-authz-revision.sql'));
+  await db.exec(await local('phase-e-owner-fence.sql'));
+  const ownerBefore=(await q('select * from private.rehearsal_staff_v2_owner_epoch')).rows[0];
+  const originalExternal=(await q(sqlState)).rows;
+  await db.exec(await local('phase-g-canonical-provision.sql'));
+  assert.deepEqual((await q(sqlState)).rows,originalExternal);
+  assert.deepEqual((await q('select * from private.rehearsal_staff_v2_owner_epoch')).rows[0],ownerBefore);
+  assert.equal(ownerBefore.new_staff_issuance_paused,true,'real platform Auth and sender provisioning are still paused');
+  const queues=await queueDigest();
+  const acl=(await q(`select has_table_privilege(r,'private.rehearsal_staff_provision_approval','INSERT,UPDATE,SELECT') approvals,
+   has_table_privilege(r,'private.rehearsal_staff_verified_readiness','INSERT,UPDATE,SELECT') readiness,
+   has_table_privilege(r,'private.rehearsal_staff_provision_receipt','SELECT') receipts
+   from unnest(array['anon','authenticated','service_role']) r`)).rows;
+  assert.ok(acl.every(x=>Object.values(x).every(v=>v===false)));
+  const memberUser=await newUser('new-staff-synthetic'),approved=await approval(memberUser);
+  const privUser=await newUser('new-admin-synthetic'),privileged=await approval(privUser,{role:'admin'});
+  await refused(()=>invoke('admin','aal1','grant',privileged,0),/Current MFA/);
+  await refused(()=>invoke('director','aal2','grant',privileged,0),/Current administrator/);
+  await refused(()=>invoke('outsider','aal2','grant',approved,0),/Current administrator/);
+  await refused(()=>invoke('admin','aal2','grant',uuid(),0),/approval is missing/);
+  await refused(()=>invoke('admin','aal2','grant',approved,1),/Invalid staff provisioning request/);
+
+  const unknown=await newUser('unverified-staff-synthetic',false),unverified=await approval(unknown);
+  const missing=await approval(await newUser('readiness-missing-synthetic'),{withReadiness:false});
+  const expiredReadiness=await approval(await newUser('readiness-expired-synthetic'),{readinessTtl:'-1 second'});
+  const expiredApproval=await approval(await newUser('approval-expired-synthetic'),{ttl:'-1 second'});
+  const cancelled=await approval(await newUser('approval-cancelled-synthetic'),{cancelled:true});
+  const expiredApprover=await approval(await newUser('approver-revoked-synthetic'),{approver:actors.approver.id});
+  // The fixture owner expires the approver lifecycle without enabling the fenced old staff issuer.
+  await q('update public.organization_memberships set is_active=false where id=$1',[actors.approver.id]);
+  for(const x of [unverified,missing,expiredReadiness])await refused(()=>invoke('admin','aal2','grant',x,0),/Verified onboarding readiness/);
+  for(const x of [expiredApproval,cancelled])await refused(()=>invoke('admin','aal2','grant',x,0),/approval is missing, expired or cancelled/);
+  await refused(()=>invoke('admin','aal2','grant',expiredApprover,0),/approval no longer has a current administrator/);
+
+  const driver=await newUser('driver-existing-synthetic'),partner=await newUser('partner-existing-synthetic'),client=await newUser('client-existing-synthetic');
+  await q(`insert into public.organization_memberships(id,organization_id,user_id,role,display_name,is_active)
+      values($1,$2,$3,'driver','Existing driver',true),($4,$2,$5,'subcontractor','Historical partner',false)`,[uuid(),org,driver,uuid(),partner]);
+  const clientOrg=uuid();
+  await q("insert into public.client_organizations(id,operator_organization_id,display_name) values($1,$2,'Existing client')",[clientOrg,other]);
+  await q("insert into public.client_memberships(operator_organization_id,client_organization_id,user_id,role,is_active) values($1,$2,$3,'viewer',true)",[other,clientOrg,client]);
+  for(const n of [driver,partner,client]){
+    const wrong=await approval(n);
+    await refused(()=>invoke('admin','aal2','grant',wrong,0),/existing or unresolved authority lane/);
+  }
+  const req=uuid();
+  // Late database error after insert/approval consumption: no grant, receipt or consumption is allowed to survive.
+  await db.exec('savepoint force_provision_audit_failure');
+  await db.exec(`create function private.rehearsal_staff_provision_audit_failure() returns trigger language plpgsql as $$
+     begin if new.event_type='rehearsal.staff_provision.grant' then raise exception 'Synthetic grant audit write failed';end if;return new;end $$;
+     create trigger rehearse_provision_audit_failure before insert on public.audit_events for each row execute function private.rehearsal_staff_provision_audit_failure()`);
+  await refused(()=>invoke('admin','aal2','grant',approved,0,req),/Synthetic grant audit write failed/);
+  assert.equal((await q('select consumed_request from private.rehearsal_staff_provision_approval where id=$1',[approved])).rows[0].consumed_request,null);
+  assert.equal((await q('select count(*)::int n from private.rehearsal_staff_v2_member where user_id=$1',[memberUser])).rows[0].n,0);
+  assert.equal((await q('select count(*)::int n from private.rehearsal_staff_provision_receipt where request_id=$1',[req])).rows[0].n,0);
+  await db.exec('rollback to savepoint force_provision_audit_failure; release savepoint force_provision_audit_failure');
+
+  const granted=await invoke('admin','aal2','grant',approved,0,req);
+  assert.deepEqual(await invoke('admin','aal2','grant',approved,0,req),{...granted,replayed:true});
+  assert.equal(await events(req),1);
+  assert.deepEqual(await state(granted.memberId),{user_id:memberUser,role:'staff',origin:'canonical',is_active:true,version:1,provenance:null});
+  assert.equal((await q('select count(*)::int n from public.organization_memberships where user_id=$1',[memberUser])).rows[0].n,0,'no legacy copy');
+  await refused(()=>invoke('admin','aal2','grant',approved,0),/approval already consumed/);
+  await refused(()=>invoke('admin','aal2','grant',privileged,0,req),/conflicts with its receipt/);
+  const repeatSubject=await approval(memberUser);
+  await refused(()=>invoke('admin','aal2','grant',repeatSubject,0),/existing or unresolved authority lane/);
+  const privReq=uuid(),newAdmin=await invoke('admin','aal2','grant',privileged,0,privReq);
+  assert.equal((await state(newAdmin.memberId)).role,'admin');
+  assert.equal(await events(privReq),1);
+  await refused(()=>invoke(privUser,'aal2','revoke',granted.memberId,1),/Current administrator/);
+  const revoke=uuid();
+  await refused(()=>invoke('director','aal2','revoke',newAdmin.memberId,1),/Current administrator/);
+  await refused(()=>invoke('admin','aal2','revoke',granted.memberId,2),/staff state changed/);
+  const ended=await invoke('admin','aal2','revoke',granted.memberId,1,revoke);
+  assert.equal(ended.currentlyActive,false);assert.equal(ended.recordedVersion,2);
+  assert.deepEqual(await invoke('admin','aal2','revoke',granted.memberId,1,revoke),{...ended,replayed:true});
+  assert.deepEqual(await invoke('admin','aal2','grant',approved,0,req),{...granted,currentlyActive:false,replayed:true});
+  assert.deepEqual(await state(granted.memberId),{user_id:memberUser,role:'staff',origin:'canonical',is_active:false,version:2,provenance:null});
+  assert.equal(await events(req),1);assert.equal(await events(revoke),1);
+  await refused(()=>invoke('admin','aal2','grant',repeatSubject,0),/existing or unresolved authority lane/);
+  assert.deepEqual(await queueDigest(),queues);
+  assert.deepEqual((await q(sqlState)).rows,originalExternal);
+ }finally{await db.exec('rollback');}
+ assert.equal((await q("select to_regclass('private.rehearsal_staff_provision_approval') is null as gone")).rows[0].gone,true);
+ assert.deepEqual(await inspect(db),known);
+ assert.equal((await q('select count(*)::int n from public.audit_events')).rows[0].n,beforeCount);
+});
