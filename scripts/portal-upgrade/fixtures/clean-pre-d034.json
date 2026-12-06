@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "environment": "synthetic-pglite-pre-d034",
+  "candidateCommit": "7832c4099b5243193028f132ae541bf174cce9f7",
+  "rehearsalCommit": "0e56c56be44440620a334ae1daad965c5b500600",
+  "sources": {
+    "format": "git-tree-v1",
+    "sha256": "b85f405bc4d94008f15c17fac08efc9e1e57162cc03d2051c8089666b72b7099",
+    "migrationCount": 17,
+    "sharesBridgeBlob": "ef67c27cbfcb83957e9823bba6cee09026ebddc2"
+  },
+  "catalog": {
+    "roles": "fc8ed7ed137ce5d866e839b65258f3b119d67cc54a7418f7639e661ce3734a40",
+    "typedColumns": "c8e6620cf50e76f1b1146d665cbe46075afb9be1887d5abba939f048ea3185fc",
+    "access": "55b44dd0db7110f8604c13558151ce2105fd220f991804682ea41d84556636e9",
+    "policies": "06f4fddf7d1864e34ff934cde23e36c2fd362dc549627622619091e884ebff8b",
+    "routines": "56a96b6257cf038479048789afc8c0a5a0a85348bf10a8da2b9a3274a583ec1a"
+  }
+}

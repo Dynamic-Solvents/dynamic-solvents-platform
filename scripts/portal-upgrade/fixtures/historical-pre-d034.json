@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "environment": "synthetic-pglite-pre-d034",
+  "candidateCommit": "7832c4099b5243193028f132ae541bf174cce9f7",
+  "rehearsalCommit": "0e56c56be44440620a334ae1daad965c5b500600",
+  "sources": {
+    "format": "archived-hash-list-v1",
+    "sha256": "68f6317a2b31436a35d9654f7ba4e86849aa058575176b20e94eff50b87f4205",
+    "migrationCount": 61,
+    "sharesBridgeBlob": "ef67c27cbfcb83957e9823bba6cee09026ebddc2"
+  },
+  "catalog": {
+    "roles": "5363775d9da0e1fb4131f4c4cf6686d3f26a9b4644b896ae88737819293e95c0",
+    "typedColumns": "61df8bfc9669c104da7a43d84bc36d6c4e000057c629c5d1bf17fa890d2a19fa",
+    "access": "93d8a171735c6dfe687e6c5ec872116d5cdfdf159a5bf8b720f72978d0d9fe2c",
+    "policies": "b5afacb96258fabc56098d7ef60efbcda43ece42908b19fb5879e08a94b99702",
+    "routines": "83e767a40b7fffc33a5dbb41081e78bc80da1b0f247dff43070f90cb905dc9d5"
+  }
+}
