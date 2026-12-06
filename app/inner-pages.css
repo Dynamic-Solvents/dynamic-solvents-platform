@@ -12,6 +12,9 @@
 .tideline .ip-legal-page .td-hero-copy{min-height:0;gap:clamp(24px,3vw,44px)}
 .tideline .ip-legal-page .td-hero h1{font-size:clamp(2.4rem,4.4vw,4.2rem)}
 
+/* Sideways reveals must never widen the page: clip (not scroll) any horizontal overflow inside main. */
+.tideline main{overflow-x:clip}
+
 /* Shared building blocks */
 .tideline :is(.ip-band,.ip-section,.ip-svc-layout,.ip-bento,.ip-strip,.ip-grid-3,.ip-grid-2,.ip-split,.ip-navy-section,.ip-faq,.ip-legal,.ip-hours,.ip-contact-layout){width:var(--td-width);margin:0 auto var(--td-gap)}
 .tideline .ip-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--td-gap)}
@@ -64,15 +67,12 @@
 .tideline .ip-commit{min-height:clamp(420px,40vw,580px)}
 .tideline .ip-commit .td-picture img{object-position:50% 70%}
 
-/* Services: sticky contents beside alternating photo + colour cards */
-.tideline .ip-svc-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:var(--td-gap);align-items:start}
-.tideline .ip-toc{position:sticky;top:var(--td-gap);background:var(--ds-white);border-radius:var(--ds-radius-panel);padding:24px}
-.tideline .ip-toc .eyebrow{margin:0 0 10px}
-.tideline .ip-toc ul{list-style:none;margin:0;padding:0}
-.tideline .ip-toc a{display:flex;align-items:center;min-height:44px;padding:4px 0 4px 16px;border-left:2px solid var(--ds-line);color:var(--ds-muted);text-decoration:none;font-size:.95rem;line-height:1.3}
-.tideline .ip-toc a:hover{color:var(--ds-ink);border-color:var(--ds-brand)}
-.tideline .ip-other{border-top:1px solid var(--ds-line);margin-top:16px;padding-top:14px;font-size:.9rem}
-.tideline .ip-other a{border:0;padding-left:0;color:var(--ds-link);text-decoration:underline;text-underline-offset:.18em}
+/* Services: alternating photo + colour cards, one full-width column (no sticky contents menu) */
+.tideline .ip-svc-layout{display:block}
+/* Legal: other policies, listed at the bottom of the document */
+.tideline .ip-other{background:var(--ds-white);border-radius:var(--ds-radius-hero);padding:clamp(22px,3vw,40px);font-size:.95rem}
+.tideline .ip-other ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 24px}
+.tideline .ip-other a{display:inline-flex;align-items:center;min-height:44px;color:var(--ds-link);text-decoration:underline;text-underline-offset:.18em}
 .tideline .ip-svc-list{display:grid;gap:var(--td-gap)}
 .tideline .ip-svc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--td-gap);scroll-margin-top:18px}
 .tideline .ip-svc[data-flip="true"] .ip-svc-photo{order:2}
@@ -175,7 +175,7 @@
 .tideline .ip-contact-layout>div.ip-navy-card{border:0;justify-content:flex-start;background:var(--ds-navy);padding:var(--td-pad)}
 .tideline .ip-contact-layout .contact-form{border:0;border-radius:var(--ds-radius-hero)}
 
-/* FAQs: numbered questions beside a sticky photo */
+/* FAQs: numbered questions beside a photo (not sticky: nothing depends on scroll position) */
 .tideline .ip-faq{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:var(--td-gap);align-items:start}
 .tideline .ip-faq-list{background:var(--ds-white);border-radius:var(--ds-radius-hero);padding:8px clamp(18px,3vw,40px);counter-reset:ip-faq}
 .tideline .ip-faq-list details{counter-increment:ip-faq;background:none;border:0;border-bottom:1px solid var(--ds-line);border-radius:0;margin:0;padding:18px 0}
@@ -186,7 +186,7 @@
 .tideline .ip-faq-list summary::after{content:"+";grid-column:3;width:36px;height:36px;border-radius:50%;border:1px solid var(--ds-control-border);display:grid;place-items:center;font:500 1.15rem/1 var(--ds-font-body)}
 .tideline .ip-faq-list details[open] summary::after{content:"−";background:var(--ds-brand);border-color:var(--ds-brand)}
 .tideline .ip-faq-list details p{margin:10px 0 0 58px;color:var(--ds-muted);max-width:60ch}
-.tideline .ip-faq-photo{position:sticky;top:var(--td-gap);height:520px;border-radius:var(--ds-radius-hero);overflow:hidden}
+.tideline .ip-faq-photo{position:relative;height:520px;border-radius:var(--ds-radius-hero);overflow:hidden}
 .tideline .ip-faq-photo .td-picture{position:absolute;inset:0}
 
 /* Company profile */
@@ -198,8 +198,8 @@
 .tideline .ip-profile-cards [data-tone="white"]{background:var(--ds-white)}
 .tideline .ip-profile-cards [data-tone="white"] p{color:var(--ds-muted)}
 
-/* Legal: contents menu beside a 68-character reading column */
-.tideline .ip-legal{display:grid;grid-template-columns:260px minmax(0,1fr);gap:var(--td-gap);align-items:start}
+/* Legal: one full-width column; the reading text keeps a 68-character measure */
+.tideline .ip-legal{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--td-gap)}
 .tideline .ip-legal .legal-copy{max-width:none;margin:0;border:0;border-radius:var(--ds-radius-hero);padding:clamp(22px,3.6vw,56px)}
 .tideline .ip-legal .legal-copy>section{scroll-margin-top:18px;padding:0;border:0}
 .tideline .ip-legal .legal-copy h2{font-size:clamp(1.35rem,1.8vw,1.65rem);margin:1.6em 0 .5em}
@@ -208,12 +208,11 @@
 .tideline .ip-legal .ip-draft svg{flex:none;width:20px;height:20px;margin-top:2px}
 
 @media(max-width:1100px){
-  .tideline .ip-svc-layout,.tideline .ip-legal{grid-template-columns:220px minmax(0,1fr)}
   .tideline .ip-faq{grid-template-columns:minmax(0,1fr) 280px}
 }
 @media(max-width:900px){
   .tideline .ip-hide-m{display:none}
-  .tideline .ip-svc-layout,.tideline .ip-legal,.tideline .ip-faq{grid-template-columns:1fr}
+  .tideline .ip-faq{grid-template-columns:1fr}
   .tideline .ip-band-in,.tideline .ip-split,.tideline .ip-contact-layout{grid-template-columns:1fr}
   .tideline .ip-band::after{background:linear-gradient(0deg,rgba(6,24,43,.92),rgba(6,24,43,.55))}
   .tideline .ip-commit{min-height:0}

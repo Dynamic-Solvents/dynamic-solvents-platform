@@ -12,7 +12,7 @@ const stripFragment=(html: string)=>normalize(html.replace(/<!--[\s\S]*?-->/g,""
 const extract=(html: string,tag: string)=>html.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`,"i"))?.[1]??"";
 const attribute=(tag: string,name: string)=>decode(tag.match(new RegExp(`\\s${name}="([^"]*)"`,"i"))?.[1]??"");
 // Board D (approved on PR #62) adds navigation labels only: the hero breadcrumb and the
-// "On this page" / contents menus. They are marked data-copy-exception and removed here, so
+// "Other policies" links at the foot of /legal/* documents. They are marked data-copy-exception and removed here, so
 // every other sentence, link and field is still checked against the original baseline.
 const exceptionPattern=/<(nav|aside)\b[^>]*\bdata-copy-exception="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/gi;
 function copyExceptions(source: string) {
@@ -109,14 +109,16 @@ test("all public routes render with unchanged copy, navigation, links and field 
       const actual = copyOf(html, path);
       const exceptions = copyExceptions(html);
       // Only the approved label kinds may be excluded, and only on Board D's inner pages.
-      for (const exception of exceptions) assert.ok(["breadcrumb", "on-this-page"].includes(exception.kind), `${path} unexpected copy exception ${exception.kind}`);
+      for (const exception of exceptions) assert.ok(["breadcrumb", "other-policies"].includes(exception.kind), `${path} unexpected copy exception ${exception.kind}`);
       if (path !== "/" && path !== "/request-a-quote" && !path.startsWith("/careers/")) {
         const crumb = exceptions.find(exception => exception.kind === "breadcrumb");
         assert.ok(crumb && crumb.text.startsWith("Home") && crumb.links[0] === "/", `${path} breadcrumb starts at Home`);
       } else assert.equal(exceptions.length, 0, `${path} has no Board D labels`);
-      for (const toc of exceptions.filter(exception => exception.kind === "on-this-page")) {
-        assert.ok(toc.text.startsWith("On this page"), `${path} contents label`);
-        for (const href of toc.links) assert.ok(href.startsWith("#") ? html.includes(`id="${href.slice(1)}"`) : href.startsWith("/legal/"), `${path} contents link ${href} has a target`);
+      const others = exceptions.filter(exception => exception.kind === "other-policies");
+      assert.equal(others.length, path.startsWith("/legal/") ? 1 : 0, `${path} other-policies block only on legal documents`);
+      for (const other of others) {
+        assert.ok(other.text.startsWith("Other policies") && other.links.length > 0, `${path} other policies label`);
+        for (const href of other.links) assert.ok(href.startsWith("/legal/") && href !== path, `${path} other policies link ${href} goes to another legal page`);
       }
       assert.match(html, /class="tideline"/, path);
       assert.ok(actual.text.every(Boolean), `${path} landmarks`);

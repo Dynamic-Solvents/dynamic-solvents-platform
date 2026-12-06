@@ -3,7 +3,7 @@
 import Image, { Picture, type PictureAsset } from "./site-image";
 import { Hero } from "./ds/marketing/Hero";
 import Link from "next/link";
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useId, useRef, useState } from "react";
 import { EnquiryForm } from "./enquiry-form";
 import {
   ArrowRight,
@@ -161,15 +161,6 @@ export function PageHero({ eyebrow, title, body, action = true, asset, mobile, c
   </Hero>;
 }
 
-/** Board D "On this page" / contents menu. Navigation labels only; the copy test strips it by its marker. */
-export function OnThisPage({ links, children, className = "" }: { links: [string, string][]; children?: ReactNode; className?: string }) {
-  return <aside className={`ip-toc ${className}`} data-copy-exception="on-this-page" aria-label="On this page">
-    <p className="eyebrow" aria-hidden="true">On this page</p>
-    <nav aria-label="Sections"><ul>{links.map(([href, label]) => <li key={href}><a href={href}>{label}</a></li>)}</ul></nav>
-    {children}
-  </aside>;
-}
-
 export const capabilities = [
   { icon: GlobeHemisphereEast, title: "Southern Africa", text: "Regional coverage" },
   { icon: ShieldCheck, title: "Bonded cargo", text: "Controlled handling" },
@@ -226,7 +217,7 @@ export function QuoteForm() {
 
 export function FinalCta() {
   return (
-    <section className="final-cta">
+    <section className="final-cta" data-reveal="up">
       <div className="shell final-cta-inner">
         <div><p className="eyebrow">Prepare your quote</p><h2>Send us your requirements. We’ll take it from there.</h2></div>
         <div className="cta-checks"><span><Check /> Cargo type and description</span><span><Check /> Collection and delivery</span><span><Check /> Timing and handling</span></div>
