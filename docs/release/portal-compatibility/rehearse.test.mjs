@@ -805,3 +805,140 @@ test('phase E: atomic staff write fence preserves old driver and shared dispatch
  assert.equal((await db.query('select count(*)::int n from public.staff_invitation_delivery')).rows[0].n,0);
  await reviewedEnumPlan(db);
 });
+
+test('phase F: profile changes do not spend authorization; lifecycle or ledger replacement never restores it',archiveOption,async t=>{
+ const db=await archived(t),uuid=randomUUID,org=uuid(),other=uuid();
+ await reviewedEnumPlan(db);
+ const accounts={};const units={
+  admin:['administrator',org],named:['coordinator',org],role:['coordinator',org],
+  revoked:['coordinator',org],identity:['coordinator',org],moved:['coordinator',org],key:['coordinator',org],
+  reissued:['coordinator',org],extra:['driver',org],foreign:['coordinator',other]
+ };
+ const q=(s,p=[])=>db.query(s,p);
+ for(const [id,slug] of [[org,'phase-f-synthetic'],[other,'phase-f-alternate']])await q('insert into public.organizations(id,name,slug) values($1,$2,$2)',[id,slug]);
+ for(const [n,[role,organization]] of Object.entries(units)){
+  const a=accounts[n]={member:uuid(),user:uuid(),email:n+'-phase-f@example.invalid'};
+  await q('insert into auth.users(id,email) values($1,$2)',[a.user,a.email]);
+  await q(`insert into public.organization_memberships(id,organization_id,user_id,role,display_name,updated_at)
+   values($1,$2,$3,$4,$5,'2025-01-01T00:00:00Z')`,[a.member,organization,a.user,role,n]);
+ }
+ const baseline=await inspect(db);
+ const count=async()=>(await q('select count(*)::int n from public.audit_events')).rows[0].n;
+ const preCount=await count();
+ const preparation=await local('phase-d-staff-v2.sql'),fence=await local('phase-e-owner-fence.sql'),revisions=await local('phase-f-authz-revision.sql');
+ const admin=accounts.admin.member;
+ const cmd="select private.rehearsal_staff_v2_change($1,$2,$3,$4,$5,$6) n";
+ const as=async (pgRole,fn)=>{
+  await db.exec('set local role '+pgRole);const result=await fn();await db.exec('reset role');return result;
+ };
+ async function actor(name,fn,aal='aal2'){
+  return as('authenticated',async()=>{
+   await q("select set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[accounts[name].user,JSON.stringify({aal})]);
+   return fn();
+  });
+ }
+ const allowed=(name,member=accounts[name].member,tenant=org)=>actor(name,async()=>
+   (await q('select private.rehearsal_staff_v2_can_read_enquiry($1,$2) ok',[tenant,member])).rows[0].ok);
+ const revision=async name=>(await q(`select r.revision,r.present,e.epoch from private.rehearsal_staff_source_revision r
+                                cross join private.rehearsal_staff_source_epoch e where membership_id=$1`,[accounts[name].member])).rows[0];
+ const compare=(old,now,present=true)=>{
+  assert.equal(now.epoch,old.epoch);assert.equal(now.present,present);assert.ok(Number(now.revision)>Number(old.revision));
+ };
+ const permSql=`select p.proname,p.proacl::text,p.prosecdef,p.proconfig from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+    where n.nspname='public' or n.nspname='private' and p.proname in ('rehearsal_staff_v2_change','rehearsal_staff_v2_can_read_enquiry') order by 1,2`;
+ const legacyBodiesSql=`select p.proname,p.prosrc,p.proacl::text from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public'
+    and p.proname in ('reserve_invitation_generation','grant_staff_membership','accept_staff_invitation','accept_external_invitation','finalize_external_invitation_generation','command_save_self_profile') order by 1`;
+ await db.exec('begin');
+ try {
+  await db.exec(preparation);
+  const permissions=(await q(permSql)).rows,legacyBodies=(await q(legacyBodiesSql)).rows;
+  await db.exec(revisions);
+  assert.deepEqual((await q(permSql)).rows,permissions);assert.deepEqual((await q(legacyBodiesSql)).rows,legacyBodies);
+  const addedAcl=(await q(`select has_table_privilege(r,'private.rehearsal_staff_source_revision','SELECT,UPDATE,DELETE') readable_or_writable,
+      has_table_privilege(r,'private.rehearsal_staff_source_epoch','SELECT,UPDATE,DELETE') epoch_access,
+      has_sequence_privilege(r,'private.rehearsal_staff_source_seq','USAGE,UPDATE') seq,
+      has_function_privilege(r,'private.rehearsal_staff_note_authz_change()','EXECUTE') direct_trigger,
+      has_function_privilege(r,'private.rehearsal_staff_source_is_current(uuid,uuid,bigint)','EXECUTE') direct_compare
+    from unnest(array['anon','authenticated','service_role']) r`)).rows;
+  assert.ok(addedAcl.every(x=>Object.values(x).every(n=>n===false)));
+  assert.equal(await allowed('extra'),false);assert.equal(await allowed('foreign'),false);
+  const yes=['named','role','revoked','identity','moved','key','reissued'];
+  for(const n of yes)assert.equal(await allowed(n),true,n+' prior');
+  // Legacy audited role and activation commands exercise the real source lifecycle hooks before fencing.
+  const role=accounts.role.member,rev=accounts.revoked.member;
+  const beforeRole=await revision('role'),beforeRev=await revision('revoked');
+  await as('service_role',async()=>{
+   await q("select public.manage_staff_membership($1,$2,'role','director',$3)",[admin,role,uuid()]);
+   await q("select public.manage_staff_membership($1,$2,'role','coordinator',$3)",[admin,role,uuid()]);
+   await q("select public.manage_staff_membership($1,$2,'revoke',null,$3)",[admin,rev,uuid()]);
+  });
+  compare(beforeRole,await revision('role'));compare(beforeRev,await revision('revoked'));
+  assert.equal(await allowed('role'),false,'role restore is not reauthorization');
+  assert.equal(await allowed('revoked'),false,'revocation spends authority');
+  const revokedNow=await revision('revoked');
+  // Operator-only synthetic mutations stand in for identity recovery/re-creation. They grant no role permissions.
+  await q('update public.organization_memberships set is_active=true where id=$1',[rev]);
+  compare(revokedNow,await revision('revoked'));assert.equal(await allowed('revoked'),false);
+  const identity=accounts.identity,backup=uuid();
+  await q("insert into auth.users(id,email) values($1,'synthetic-identity-swap@example.invalid')",[backup]);
+  const idBefore=await revision('identity');
+  await q('update public.organization_memberships set user_id=$2 where id=$1',[identity.member,backup]);
+  assert.equal(await allowed('identity'),false);
+  await q('update public.organization_memberships set user_id=$2 where id=$1',[identity.member,identity.user]);
+  compare(idBefore,await revision('identity'));assert.equal(await allowed('identity'),false);
+  const mBefore=await revision('moved'),moved=accounts.moved.member;
+  await q('update public.organization_memberships set organization_id=$2 where id=$1',[moved,other]);
+  assert.equal(await allowed('moved',moved,other),false);
+  await q('update public.organization_memberships set organization_id=$2 where id=$1',[moved,org]);
+  compare(mBefore,await revision('moved'));assert.equal(await allowed('moved'),false);
+  const kBefore=await revision('key'),originalKey=accounts.key.member,newKey=uuid();
+  await q('update public.organization_memberships set id=$2 where id=$1',[originalKey,newKey]);
+  compare(kBefore,await revision('key'),false);
+  await q('update public.organization_memberships set id=$2 where id=$1',[newKey,originalKey]);
+  compare(kBefore,await revision('key'));assert.equal(await allowed('key'),false);
+  const reissued=accounts.reissued,reBefore=await revision('reissued');
+  await q('delete from public.organization_memberships where id=$1',[reissued.member]);
+  compare(reBefore,await revision('reissued'),false);
+  await q(`insert into public.organization_memberships(id,organization_id,user_id,role,display_name,updated_at)
+   values($1,$2,$3,'coordinator','reissued','2025-01-01T00:00:00Z')`,[reissued.member,org,reissued.user]);
+  compare(reBefore,await revision('reissued'));assert.equal(await allowed('reissued'),false,'identical key, identity, role and timestamp are not an old grant');
+
+  // Install the same old-writer fence as E; do not enable new staff provisioning.
+  await db.exec(fence);
+  const scopeBefore=await revision('named'),name=accounts.named.member;
+  const ts=async()=> (await q('select updated_at::text from public.organization_memberships where id=$1',[name])).rows[0].updated_at;
+  const timeBefore=await ts();
+  await as('service_role',()=>q("update public.organization_memberships set display_name='Updated harmless name' where id=$1",[name]));
+  assert.notEqual(await ts(),timeBefore,'archived trigger really bumped updated_at');
+  assert.deepEqual(await revision('named'),scopeBefore);assert.equal(await allowed('named'),true);
+  await q('update public.organization_memberships set role=role,is_active=is_active where id=$1',[name]);
+  assert.deepEqual(await revision('named'),scopeBefore,'no-op authority writes do not spend a revision');
+  const req=uuid();
+  assert.equal((await actor('admin',()=>q(cmd,[org,name,1,'role','director',req]))).rows[0].n,2,'canonical role update still works after profile save');
+  assert.equal((await q("select count(*)::int n from public.audit_events where request_id=$1 and event_type='rehearsal.staff_v2.changed'",[req])).rows[0].n,1);
+  assert.equal(await allowed('named'),false,'the audited canonical change still invalidates stored scope');
+  const state=(await q('select new_staff_issuance_paused from private.rehearsal_staff_v2_owner_epoch')).rows[0];
+  assert.equal(state.new_staff_issuance_paused,true);
+  assert.equal(await allowed('admin',null),true);
+  const adminOld=await revision('admin');
+
+  // Operator-only rebuild model: a fresh private epoch invalidates even a deliberately reused numeric revision.
+  await db.exec('savepoint ledger_rebuild');
+  try {
+   await db.exec('drop table private.rehearsal_staff_source_revision');
+   await db.exec(`create table private.rehearsal_staff_source_revision(membership_id uuid primary key,revision bigint not null,present boolean not null);
+     alter table private.rehearsal_staff_source_revision enable row level security;
+     revoke all on private.rehearsal_staff_source_revision from public,anon,authenticated,service_role;
+     update private.rehearsal_staff_source_epoch set epoch=gen_random_uuid()`);
+   await q('insert into private.rehearsal_staff_source_revision values($1,$2,true)',[admin,adminOld.revision]);
+   const repaired=await revision('admin');
+   assert.equal(repaired.revision,adminOld.revision);assert.notEqual(repaired.epoch,adminOld.epoch);
+   assert.equal(await allowed('admin',null),false,'rebuilding a ledger cannot reuse an old grant');
+  }finally{await db.exec('rollback to savepoint ledger_rebuild; release savepoint ledger_rebuild');}
+  assert.equal(await allowed('admin',null),true);
+  assert.deepEqual(await revision('admin'),adminOld);
+ }finally{await db.exec('rollback');}
+ assert.deepEqual(await inspect(db),baseline);
+ assert.equal(await count(),preCount);
+ assert.equal((await q("select to_regclass('private.rehearsal_staff_source_revision') is null gone")).rows[0].gone,true);
+});
