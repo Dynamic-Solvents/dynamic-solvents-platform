@@ -8,13 +8,13 @@ Add `data-reveal` to any element. `RevealRoot` (`app/ds/RevealRoot.tsx`), which 
 
 | Variant | Use | Movement |
 |---|---|---|
-| `up` | Section headings, text blocks, final call to action | Rises 16 px and fades in |
-| `left` / `right` | Alternating cards and photo-and-text pairs: left column `left`, right column `right` | Drifts 32 px sideways and fades in |
-| `zoom` | Photos and photo bands | Scales from .96 to 1 and fades in |
-| `quiet` | Portal rows and panels only | Fades in over 250 ms, with a 50 ms stagger |
+| `up` | Section headings, text blocks, final call to action | Rises 28 px and fades in |
+| `left` / `right` | Alternating cards and photo-and-text pairs: left column `left`, right column `right` | Drifts 48 px sideways and fades in |
+| `zoom` | Photos and photo bands | Scales from .94 to 1 and fades in over 1.4 s |
+| `quiet` | Portal rows and panels only | Fades in over 400 ms, with a 70 ms stagger |
 
-- **Timing:** 700 ms with `--ds-ease` (`cubic-bezier(.2,.7,.2,1)`).
-- **Stagger:** set `--reveal-i: 0,1,2…` inline. Each step adds `--ds-stagger` (120 ms), or `--ds-row-stagger` (50 ms) for `quiet`.
+- **Timing:** 1100 ms with `--ds-reveal-ease` (`cubic-bezier(.22,1,.36,1)`), a slow glide with a soft landing. Each reveal waits `--ds-reveal-delay` (120 ms) first, and starts once the element is 12% clear of the bottom edge. The owner asked for slower, smoother motion with small pauses (Dec 2026).
+- **Stagger:** set `--reveal-i: 0,1,2…` inline. Each step adds `--ds-stagger` (180 ms), or `--ds-row-stagger` (70 ms) for `quiet`.
 - **Only opacity and transform change**, so nothing reflows and scrolling stays stable.
 - **Without JavaScript nothing is hidden.** The hidden starting state applies only under `html.reveal-ready`, which the script adds.
 - **Under reduced motion nothing is hidden or animated.** `RevealRoot` exits early, and the CSS forces the final state.
