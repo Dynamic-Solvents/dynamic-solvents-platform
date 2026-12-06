@@ -9,6 +9,7 @@ import "./globals.css";
 import "@fontsource/archivo/latin-600-italic.css";
 import "./ds/tokens.css";
 import "./inner-pages.css";
+import { RevealRoot } from "./ds/RevealRoot";
 
 const description = "Containerised, bulk, reefer, bonded and regulated cargo logistics across South Africa and Southern Africa.";
 
@@ -21,5 +22,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body>{children}<RevealRoot /></body></html>;
 }
