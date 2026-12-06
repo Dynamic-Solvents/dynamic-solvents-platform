@@ -108,3 +108,61 @@ test("enquiry validation names invalid fields, associates errors, and preserves 
   await expect(form.locator('[name="email"]')).toHaveValue("not-an-email");
   await expect(form.locator('[name="message"]')).toHaveValue("Short");
 });
+
+const boardDPublicRoutes = [
+  "/", "/about", "/services", "/industries", "/careers", "/contact", "/request-a-quote",
+  "/faqs", "/resources", "/safety-compliance", "/company-profile", "/legal/privacy",
+  "/legal/terms", "/legal/popia", "/legal/cookies", "/legal/accessibility", "/legal/paia",
+];
+
+async function localRequestsOnly(page, baseURL) {
+  const origin = new URL(baseURL).origin;
+  await page.route("**/*", route => new URL(route.request().url()).origin === origin
+    ? route.continue()
+    : route.abort());
+}
+
+for (const width of [390, 1440]) {
+  test(`Board D public URLs render the exact built Worker at ${width}px`, async ({ page, baseURL }) => {
+    test.setTimeout(90_000);
+    await localRequestsOnly(page, baseURL);
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of boardDPublicRoutes) {
+      const response = await page.goto(path, { waitUntil: "domcontentloaded" });
+      expect(response?.status(), path).toBe(200);
+      await expect(page).toHaveURL(new URL(path, baseURL).href);
+      await expect(page.locator("main h1").first(), path).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path).toBe(true);
+    }
+  });
+}
+
+test("Board D mobile menu opens and navigates by keyboard, with Escape returning focus", async ({ page, baseURL }) => {
+  await localRequestsOnly(page, baseURL);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const toggle = page.getByRole("button", { name: "Toggle navigation" });
+  for (let n = 0; n < 8; n++) {
+    await page.keyboard.press("Tab");
+    if (await toggle.evaluate(button => document.activeElement === button)) break;
+  }
+  await expect(toggle).toBeFocused();
+  await page.keyboard.press("Enter");
+  const navigation = page.getByRole("navigation", { name: "Mobile navigation" });
+  await expect(navigation).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(navigation.getByRole("link").first()).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await page.keyboard.press("Space");
+  await expect(navigation).toBeVisible();
+  const quote = navigation.getByRole("link", { name: "Request a quote" });
+  for (let n = 0; n < 14; n++) {
+    await page.keyboard.press("Tab");
+    if (await quote.evaluate(link => document.activeElement === link)) break;
+  }
+  await expect(quote).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(new URL("/request-a-quote", baseURL).href);
+});
