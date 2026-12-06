@@ -1,0 +1,11 @@
+import { createRoot } from "react-dom/client";
+import { WorkspaceShell } from "../../app/workspace/WorkspaceShell";
+import { JobDetail } from "../../app/operations/JobDetail";
+import { workspaceCapabilities } from "../../lib/profile/capabilities";
+import "../../app/globals.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "../../app/workspace/workspace-typography.css";
+import "./workspace-fixture.css";
+createRoot(document.getElementById("root")!).render(<WorkspaceShell identity={{ kind: "staff", userId: "fixture-user", email: "demo@example.test", fullName: "Demo Operator", phone: "", role: "administrator", organization: "Dynamic Solvents", capabilities: workspaceCapabilities("staff", "administrator", "aal2") }}><JobDetail jobId="job-import" /></WorkspaceShell>);

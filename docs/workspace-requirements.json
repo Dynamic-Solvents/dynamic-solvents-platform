@@ -1,0 +1,416 @@
+{
+  "projectId": "appgprj_6a52571252248191ae1882054fb6d504",
+  "baselineVersion": 28,
+  "baselineCommit": "f09a5169ebb07898744c62764d3a326eac89c978",
+  "statusVocabulary": [
+    "specified",
+    "implemented locally",
+    "behaviour verified",
+    "browser accepted",
+    "deployed",
+    "operationally verified",
+    "dependency gated"
+  ],
+  "requirements": [
+    {
+      "id": "G01",
+      "priorityOrigin": "P2 \u00b7 new role-home wiring gap",
+      "requirement": "Role-specific landing after login/MFA.",
+      "baselineEvidence": "`workspaceHome()` defines Administrator `/operations/overview` and Director `/operations/director`, but login continuation still defaults every staff role to `/operations`. The role home is used by the logo, not default authentication. [Continuation](/workspace/dynamic-solvents-platform/app/login/continue/page.tsx:28), [navigation](/workspace/dynamic-solvents-platform/lib/profile/navigation.ts).",
+      "status": "behaviour verified",
+      "verification": [
+        "Canonical role homes and authorised return destinations; tests/workspace-destination.test.ts."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G02",
+      "priorityOrigin": "P1 \u00b7 new notification wiring gap",
+      "requirement": "Return to the new inbox after signing in from a notification link.",
+      "baselineEvidence": "The safe-path policy accepts `/notifications/staff`, `/notifications/client` and `/notifications/driver`, but continuation only retains operations/settings, client/settings or assignments/driver/settings paths respectively. All three inbox return paths fall back to a different home. [Continuation](/workspace/dynamic-solvents-platform/app/login/continue/page.tsx:28), [policy](/workspace/dynamic-solvents-platform/lib/account-security/policy.ts:24).",
+      "status": "behaviour verified",
+      "verification": [
+        "Notification inbox return survives continuation and MFA; destination tests and auth contracts."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G03",
+      "priorityOrigin": "P2 \u00b7 changed discoverability",
+      "requirement": "Clear access to all retained operational tools and urgent alerts.",
+      "baselineEvidence": "Version 27 had direct staff links to Tools, Enquiries, Sources and Notifications. Version 28's locked role navigation is implemented, but equivalent contextual access is incomplete: Admin Enquiries is reached indirectly through Administration \u2192 Enquiry routing \u2192 Enquiries; Director Fleet is not in its primary navigation; critical alerts now require bell \u2192 inbox \u2192 critical alerts. Sources/tools remain accessible from Operations and several Admin links. These functions were not deleted. [Navigation](/workspace/dynamic-solvents-platform/lib/profile/navigation.ts), [Admin directory](/workspace/dynamic-solvents-platform/app/operations/administration/page.tsx), [inbox entry](/workspace/dynamic-solvents-platform/app/notifications/[workspace]/page.tsx).",
+      "status": "implemented locally",
+      "verification": [
+        "Contextual operational links, live unread/critical counts and scoped search. Browser navigation acceptance remains outstanding."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G04",
+      "priorityOrigin": "P1 \u00b7 canonical-role regression",
+      "requirement": "Canonical Director support in the deployed general alert/reminder worker.",
+      "baselineEvidence": "Local and freshly retrieved deployed `process-notifications` v5 both allow `director_manager` but omit `director` in `currentMemberEmail`. A canonical Director recipient is rejected as unavailable. New workspace-update workers use a different path; this finding concerns the general worker. No live email was sent to test it. [Worker allowlist](/workspace/dynamic-solvents-platform/supabase/functions/_shared/notification-worker.ts:102).",
+      "status": "behaviour verified",
+      "verification": [
+        "Canonical Director worker allowlist corrected and tested locally. Deployed worker remains unchanged."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G05",
+      "priorityOrigin": "P1 \u00b7 inherited disconnect exposed by role build",
+      "requirement": "Assign an existing Driver account in one operational step.",
+      "baselineEvidence": "The execution assignment inserts `driver_membership_id` but not `assignee_membership_id`. The signed-in assignment list joins the latter, and assignment email intentions require it. A separate account-link operation is exposed only through the Administrator manager, although the database link command permits operational roles. Thus a Coordinator's assignment does not itself populate the driver's signed-in list or queue their account email. Manual task links remain possible. [Assignment API](/workspace/dynamic-solvents-platform/app/api/operations/execution/route.ts:33), [manager restriction](/workspace/dynamic-solvents-platform/lib/external-access/server.ts:8), [list query](/workspace/dynamic-solvents-platform/supabase/migrations/20260924000500_external_accounts.sql:140), [email trigger](/workspace/dynamic-solvents-platform/supabase/migrations/20261017211900_workspace_update_email_delivery.sql:70).",
+      "status": "behaviour verified",
+      "verification": [
+        "Account association is atomic with an existing Driver assignment. No new user membership is granted. Assignment database regression passed."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G06",
+      "priorityOrigin": "P2 \u00b7 approved-reference omission",
+      "requirement": "Consolidated all-role invitation overview.",
+      "baselineEvidence": "Approved Admin images show staff, Driver and Client invitation rows with company, status, sent date and resend/view actions, plus a single invitation flow. The built overview embeds the three-role Staff Access panel; Driver and Client invites remain on different screens. Existing invitation mechanisms are present, but the consolidated experience is not. [Overview](/workspace/dynamic-solvents-platform/app/operations/overview/page.tsx:9), [staff roles](/workspace/dynamic-solvents-platform/app/operations/StaffAccessPanel.tsx:9).",
+      "status": "behaviour verified",
+      "verification": [
+        "Consolidated five-role invitation records and existing authorised grant flows; intent recovery tests."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G07",
+      "priorityOrigin": "P2 \u00b7 partial new pages",
+      "requirement": "A working People & organisations hub and richer Administration experience.",
+      "baselineEvidence": "These new destinations are directories of links, not consolidated people/company records with search, selected details and management context. Partner-contact review from the approved Admin overview is also only a link to another screen. [People](/workspace/dynamic-solvents-platform/app/operations/people/page.tsx), [Administration](/workspace/dynamic-solvents-platform/app/operations/administration/page.tsx). This is an experience gap; the underlying linked forms are not wholly absent.",
+      "status": "implemented locally",
+      "verification": [
+        "People hub, organisation/company context and Administration entry points. Authenticated visual acceptance remains outstanding."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G08",
+      "priorityOrigin": "P1 \u00b7 approved architecture/design not completed",
+      "requirement": "A genuine Coordinator action board.",
+      "baselineEvidence": "The reference has Needs action / Today / All work, with bookings, missing instructions, proof reviews and partner approvals in one queue. The implementation fetches only jobs, offers Open work / All work and status/owner/search filters, and derives generic actions from lifecycle status. It does not aggregate those different work types or rank their real issues. [Work queue](/workspace/dynamic-solvents-platform/app/operations/OperationsPortal.tsx), [action derivation](/workspace/dynamic-solvents-platform/lib/operations/job-list-query.ts:46).",
+      "status": "behaviour verified",
+      "verification": [
+        "Unified tenant-scoped action board, readiness provenance, current critical incidents in the full union before filters/pagination, SAST Today boundary and history beyond latest-N windows. Database regressions passed."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G09",
+      "priorityOrigin": "P2 \u00b7 reference omission",
+      "requirement": "Shipment-specific source/issues context in the queue.",
+      "baselineEvidence": "The right pane shows owners, generic next action and links. It does not show the actual missing reefer instruction, actionable readiness field, pending source rows or source-review count shown in the Coordinator PC/mobile references. Those details must be found elsewhere. [Queue context](/workspace/dynamic-solvents-platform/app/operations/OperationsPortal.tsx:134).",
+      "status": "implemented locally",
+      "verification": [
+        "Specific readiness gaps and source/proof review actions now available in the board and shipment detail. Complete source issue context still needs browser review."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G10",
+      "priorityOrigin": "P1 \u00b7 inherited functional gap",
+      "requirement": "Amend owners and perform operational handover; edit the actual route/instructions/equipment.",
+      "baselineEvidence": "Primary and backup owners are chosen at creation and displayed later. No normal command/UI to reassign these job owners was found. Job detail can add movements and amend cargo/trade classification, but lacks a complete versioned edit/reorder/correct flow for existing stops, addresses and container/equipment references. This matters when an owner goes absent or a blank/incorrect dispatch detail needs enrichment. [Job detail](/workspace/dynamic-solvents-platform/app/operations/JobDetail.tsx), [creation input](/workspace/dynamic-solvents-platform/lib/operations/job-input.ts), [classification](/workspace/dynamic-solvents-platform/app/operations/ClassificationForm.tsx).",
+      "status": "behaviour verified",
+      "verification": [
+        "Versioned operational handover, route permutation, stop corrections, equipment, planning and handling instructions. Stale edits rejected."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G11",
+      "priorityOrigin": "P1 \u00b7 inherited UI omission",
+      "requirement": "Cancellation through the workspace, with reason and impact review.",
+      "baselineEvidence": "The job parser/backend supports `cancel`; the exposed JobDetail action map contains accept, plan and close, and movement buttons cover readiness/dispatch/completion. No complete cancellation action/review/recovery UI is provided. [Job actions](/workspace/dynamic-solvents-platform/app/operations/JobDetail.tsx:28), [allowed commands](/workspace/dynamic-solvents-platform/lib/operations/job-input.ts:9).",
+      "status": "behaviour verified",
+      "verification": [
+        "Reasoned impact-reviewed pre-dispatch cancellation invalidates approval/access as appropriate. In-flight cancellation intentionally blocked pending an operational exception policy."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G12",
+      "priorityOrigin": "P1 \u00b7 inherited first-release gap",
+      "requirement": "Source-backed work-order-to-draft intake and reviewed document revisions.",
+      "baselineEvidence": "Operational upload requires an existing job. The extractor is for staged source reports; no recognised transport-work-order extraction into draft job fields or amended-work-order comparison was found. Generic private upload/hash deduplication and Navis report reconciliation exist, but do not fulfil PRD R01's full instruction intake/revision workflow. Mailbox ingestion is also not implemented and remains conditional on authorised mailbox access. [Document upload](/workspace/dynamic-solvents-platform/app/api/operations/documents/route.ts), [source processor](/workspace/dynamic-solvents-platform/scripts/process-source-reports.mjs), PRD R01.",
+      "status": "behaviour verified",
+      "verification": [
+        "Source-backed quarantined upload, clean-source extraction, human review, revision linking and exactly-once draft creation. Tested synthetic CPT work-order text; original CPT8006642 PDF fidelity is unverified. Worker is not activated live."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G13",
+      "priorityOrigin": "P1 \u00b7 partial operational model",
+      "requirement": "Structured handling and quantity fulfilment beyond basic classification.",
+      "baselineEvidence": "Job-level quantities/units and optional UN numbers were added. There is no per-movement/stop expected-versus-received quantity allocation, shortfall/damage reconciliation or structured required reefer setpoint/tolerance/check schedule. Reefer evidence is a reviewed readiness fact and typed/free-text instructions plus individual readings. The basic gates exist; a complete structured handling/partial-quantity workflow does not. [Cargo fields](/workspace/dynamic-solvents-platform/app/operations/CargoFields.tsx), [readiness](/workspace/dynamic-solvents-platform/lib/operations/readiness.ts), [movement input](/workspace/dynamic-solvents-platform/lib/operations/movement-input.ts). The exact cargo-specific operating rules still need business validation.",
+      "status": "behaviour verified",
+      "verification": [
+        "Structured reefer instructions, allocation and reviewed expected/received/damaged reconciliation. No inferred automatic Client publication. Driver quantity capture and end-to-end reconciliation still require acceptance review."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G14",
+      "priorityOrigin": "P2 \u00b7 incomplete historical access",
+      "requirement": "Search/pagination for retained staff histories and outsourcing records.",
+      "baselineEvidence": "Outsourcing loads only 100 partners/proposals/open jobs/documents with a warning and no way to page/search those lists. Execution loads the latest 500 grants/reports for the whole organisation and filters them in the browser, so an older selected shipment's proof can be absent. Enquiries and some document/client-handover lists also remain capped. Client top-level histories now have pagination; that improvement did not cover the whole workspace. [Outsourcing API](/workspace/dynamic-solvents-platform/app/api/operations/outsourcing/route.ts:6), [execution API](/workspace/dynamic-solvents-platform/app/api/operations/execution/route.ts:5), [enquiries](/workspace/dynamic-solvents-platform/app/api/operations/enquiries/route.ts:12).",
+      "status": "behaviour verified",
+      "verification": [
+        "Server-scoped keyset histories and pre-limit search/eligibility for Sources reports/rows/facts/references, execution grants/reports/leave, enquiries/events, documents and staff/partner/movement pickers. tests/staff-history.test.ts covers older records, revocations, tenant and role denial.",
+        "Selected-movement reports, independent leave history, reviewed-file and eligible-partner/movement pickers are mounted. Search cursor invalidation and stale document read protection applied; authenticated interaction acceptance remains pending."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G15",
+      "priorityOrigin": "P1 \u00b7 inherited reporting gap",
+      "requirement": "Actual overdue/timeliness and verified deadline-exposure reporting.",
+      "baselineEvidence": "Director view explicitly states that committed movement dates are not recorded. It has no real timeliness denominator or deadline-cost report; accepted partner commitments by currency are a different useful metric. Subcontracting entries are generic active-grant text rather than complete drill-down records. No full accounting/profit feature is required here. [Director report](/workspace/dynamic-solvents-platform/app/operations/director/page.tsx:51), [API](/workspace/dynamic-solvents-platform/app/api/operations/director/route.ts).",
+      "status": "dependency gated",
+      "verification": [
+        "Historical SAST date-range cohorts use audited pre-dispatch commitments and clean verified delivery-stop evidence across independent non-cancelled movements. Unknown history is reported explicitly; tests/director-timeliness.test.ts and tests/director-report.test.ts.",
+        "Monetary deadline exposure remains null with an explicit verified-rate/time-rule dependency; partner payables remain separate from client receivables."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G16",
+      "priorityOrigin": "P2 \u00b7 partial approved proposal reference",
+      "requirement": "Complete approval context and revision comparison.",
+      "baselineEvidence": "Exact-revision Director decisions exist. But the decision panel lacks structured route/type/proposer detail and a real previous-versus-current field diff as depicted; \u201cWhat changed\u201d is a manually supplied summary. The API's jobs projection lacks stops and its proposal projection lacks proposer detail; persisted history is not presented as a full revision comparison. [Proposal panel](/workspace/dynamic-solvents-platform/app/operations/outsourcing/OutsourcingPanel.tsx), [projection](/workspace/dynamic-solvents-platform/app/api/operations/outsourcing/route.ts:6).",
+      "status": "implemented locally",
+      "verification": [
+        "Proposal context and whitelisted exact field comparisons with previous revision, paginated history. Director-only exact-revision approval remains enforced. Authenticated browser review outstanding."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G17",
+      "priorityOrigin": "P1 \u00b7 approved Client flow missing",
+      "requirement": "Request clarification and let the client respond on the same booking.",
+      "baselineEvidence": "Staff can start review/decline with a public message. Clients can read that message, but cannot respond, amend the submitted request, attach requested instructions or use an \u201cInformation requested / Respond\u201d thread. The approved Client PC/mobile images explicitly show this action. [Booking review](/workspace/dynamic-solvents-platform/app/operations/enquiries/BookingReviewQueue.tsx:8), [request form](/workspace/dynamic-solvents-platform/app/client/request-form.tsx:9).",
+      "status": "behaviour verified",
+      "verification": [
+        "Company-scoped booking clarification/reply, pending-information acceptance guard and reviewed attachment flow; database tests."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G18",
+      "priorityOrigin": "P2 \u00b7 partial client projection/design",
+      "requirement": "Route, individual movements and quantified partial completion.",
+      "baselineEvidence": "Client board/detail show safe job summary, staff updates, ETA and shared files. They do not project/display route endpoints, per-movement progress or \u201c1 of 2 movements complete\u201d as shown in the references. Active/All filtering from the mobile reference is absent; only search/page size are supplied. A staff-written milestone can describe these facts, but the platform does not structure them in the client view. [Board projection](/workspace/dynamic-solvents-platform/app/client/ShipmentBoard.tsx:8), [detail](/workspace/dynamic-solvents-platform/app/client/jobs/[id]/page.tsx).",
+      "status": "behaviour verified",
+      "verification": [
+        "Explicit staff-published route, movement count and reviewed quantity snapshot; company isolation and strict projection tests. No raw operational feed."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G19",
+      "priorityOrigin": "P2 \u00b7 partial Driver reference",
+      "requirement": "Selected assignment detail inside the role workspace, with route/cargo/next stop and reporting actions.",
+      "baselineEvidence": "The signed-in list displays reference, vehicle, expiry and Open movement, then replaces the page with a separate static reporting app. That app has offline reporting and ordered stops, but the PC list/detail composition and mobile role-shell detail from the approved references are not implemented as shown. The PWA receives cargoItems but renders cargoSummary only, omitting structured expected quantity display. [Assignment list](/workspace/dynamic-solvents-platform/app/assignments/AssignmentList.tsx:8), [PWA render](/workspace/dynamic-solvents-platform/public/driver/app.mjs:46).",
+      "status": "implemented locally",
+      "verification": [
+        "Selected assignment workspace includes next confirmed stop, route, movement-scoped handover quantities, reviewed handling, contact and report/proof states with responsive PC/mobile CSS. tests/driver-workspace-view.test.tsx and tests/driver-planning-projection.test.ts.",
+        "Reporting handoff carries assignment identity and rejects foreign cached tasks/stops. No automatic report submission. Authenticated visual/device/offline acceptance remains pending; 12ui conversion did not complete."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G20",
+      "priorityOrigin": "P2 \u00b7 reference/usability omission",
+      "requirement": "Contextual Contact operations actions.",
+      "baselineEvidence": "The Client reference includes a support action; current Client board/detail has no equivalent contact path. Driver task renders the operations contact as text rather than a usable phone/contact action. This is distinct from the existing public Contact page. [Client board](/workspace/dynamic-solvents-platform/app/client/ShipmentBoard.tsx), [driver contact](/workspace/dynamic-solvents-platform/public/driver/index.html:13).",
+      "status": "implemented locally",
+      "verification": [
+        "Contextual verified email/call contact actions added for Clients."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G21",
+      "priorityOrigin": "P1 \u00b7 new delivery not activated",
+      "requirement": "Automated workspace-update email and formal partner offer/execution-link delivery.",
+      "baselineEvidence": "Both new Edge functions are deployed, but neither has a live database cron schedule; matching sender/invocation configuration remains unverified. The Site has a signing key, with a protected Vault copy, but worker parity has not been established. Staff can queue an offer, yet the normal email \u2192 partner acceptance \u2192 execution path cannot run automatically. Portal updates/read state are implemented. Fresh cron inspection found only public-enquiry and access-invitation schedules. No real email was sent in this audit.",
+      "status": "dependency gated",
+      "verification": [
+        "Existing outbox workers preserved and extended. No production sender/invocation/signing configuration, schedule or email drill changed or verified in this implementation."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G22",
+      "priorityOrigin": "P1 \u00b7 inherited automation/operations gap",
+      "requirement": "Reliable scans and source extraction on the production runner.",
+      "baselineEvidence": "GitHub still runs source `f872afb9\u2026`, 27 commits behind the Site release. Its workflow gates document processing on both WORKERS_ENABLED and RESEND_SENDER_VERIFIED. The five latest runs were skipped. Consequently there is no current evidence of an operating scheduled scan/extraction service; new proof, CV, source and quotation files can remain quarantined. Quarantine must stay in place. Exact variable values could not be read (403); skipped runs are confirmed, the setting/budget cause is not. [Current intended workflow](/workspace/dynamic-solvents-platform/.github/workflows/background-workers.yml), [worker docs](/workspace/dynamic-solvents-platform/docs/product/background-workers.md).",
+      "status": "dependency gated",
+      "verification": [
+        "Scanner enum-cast failure corrected and tested for clean/rejected transitions. Instruction processing is wired into the bounded document cycle independently of email. Production runner activation and real document processing remain unverified."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G23",
+      "priorityOrigin": "P1 \u00b7 inherited operational integration gap",
+      "requirement": "End-to-end critical exception creation and 15-minute owner \u2192 backup \u2192 duty-director escalation for current operational jobs.",
+      "baselineEvidence": "Critical alert tables/commands exist, but live cron has no general notification/escalation schedule and the duty roster has zero future rows. Existing critical alert creation is associated with the older shipment readiness flow; the current job UI does not offer a complete incident classification/critical-task path tied to its owner and backup. A passive inbox report is not that policy. Source wiring, duty coverage and a timed drill are all needed. [Alert UI](/workspace/dynamic-solvents-platform/app/operations/notifications/NotificationsPanel.tsx), [canonical commands](/workspace/dynamic-solvents-platform/supabase/migrations/20261017120100_canonical_workspace_access.sql), PRD R07/A10.",
+      "status": "behaviour verified",
+      "verification": [
+        "Current-job critical incident classification, current recipients, 15-minute owner/backup/Director escalation, acknowledgement/resolution, routing failure and explicit retry. Local database checks only; real duty coverage and timed live drill remain release gates."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G24",
+      "priorityOrigin": "P1 \u00b7 inherited planning gap",
+      "requirement": "Real fleet/equipment availability management and selection.",
+      "baselineEvidence": "Fleet offers registry/observations, not availability windows, unavailability reasons or an integrated scheduling/capacity board. Assignment uses a free-text vehicle reference, not a registered available vehicle selection. Existing driver leave and overlapping-grant checks are present; they are not a complete fleet availability model. Registration also requires a tracker ID in UI/API even though SQL permits no tracker, obstructing manual untracked inventory. [Fleet](/workspace/dynamic-solvents-platform/app/operations/fleet/FleetPanel.tsx:65), [fleet API](/workspace/dynamic-solvents-platform/app/api/operations/fleet/route.ts:23), [assignment](/workspace/dynamic-solvents-platform/app/operations/ExecutionPanel.tsx).",
+      "status": "behaviour verified",
+      "verification": [
+        "Untracked vehicle registry, maintenance windows and conflicting reservation checks; movement selection. Tracker is optional."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G25",
+      "priorityOrigin": "P2 \u00b7 dependency-gated, not regression",
+      "requirement": "Live Ezitrack and unattended Navis collection.",
+      "baselineEvidence": "Only the disabled Ezitrack adapter exists; live adapter controls are empty. Navis upload/review exists, unattended retrieval does not. Provider entitlement, secure permitted access, identifiers, cadence and report variants still require validation. These must be described as unavailable, not as working automation; do not enable them merely to fill a screen. [Adapter](/workspace/dynamic-solvents-platform/lib/phase4/fleet.ts), PRD R05/R06.",
+      "status": "dependency gated",
+      "verification": [
+        "No Ezitrack/Navis credentials, redistribution permission or collection configuration established. Existing manual reviewed source fallback remains."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G26",
+      "priorityOrigin": "P1 \u00b7 new queues omitted from existing monitor",
+      "requirement": "Automatic health/stalled-delivery monitoring for the new private email queues.",
+      "baselineEvidence": "The existing monitor enumerates older queues and invitations, but not private.workspace_email_delivery or private.outsourcing_delivery. Manual UI status exists. There is no verified scheduled heartbeat/watchdog for these new paths, so an indefinitely uninvoked queued offer is not reliably raised to an owner automatically. [Monitor](/workspace/dynamic-solvents-platform/scripts/monitor-worker-queues.mjs:6), [email status UI](/workspace/dynamic-solvents-platform/app/operations/notifications/NotificationsPanel.tsx:100).",
+      "status": "behaviour verified",
+      "verification": [
+        "Service-only aggregate health RPC covers private workspace/outsourcing delivery queues. Monitor tests and database access boundaries passed. Scheduled production watchdog remains unverified."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G27",
+      "priorityOrigin": "P1 \u00b7 uneven existing/new implementation",
+      "requirement": "Consistent durable command recovery/idempotency across the workspace.",
+      "baselineEvidence": "New create-job, proposals, booking reviews and publications have stable receipt paths. Several retained assignment/absence/readiness/transition/enquiry forms instead use version checks and reload-to-reconcile, without uniform replay receipts. Shared useSubmission retains uncertain staff intent in memory only; navigation/reload can discard it. This does not establish that all such operations duplicate\u2014the version guards often prevent that\u2014but a recoverable original result after response loss is not consistently provided. [Shared intent](/workspace/dynamic-solvents-platform/lib/operations/use-submission.ts:7), [execution API](/workspace/dynamic-solvents-platform/app/api/operations/execution/route.ts), [movement API](/workspace/dynamic-solvents-platform/app/api/operations/movements/route.ts).",
+      "status": "behaviour verified",
+      "verification": [
+        "Durable command receipts and scoped explicit retry cover job/movement, execution, enquiry, source review, document metadata/verification, fleet, duty, notification acknowledgement and retained staff/Client/Driver management. Tests: workspace-command-replay, remaining-source-document-recovery, workspace-registry-recovery, legacy-access-recovery, submission-recovery.",
+        "Current actor and resource fences apply before replay; changed commands conflict; old retries cannot undo later access decisions. Client revocation supersedes pending invitation generations. File retries require matching original bytes, keep quarantined storage and never persist file contents in retry metadata. Authenticated reload/lost-response acceptance remains pending."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G28",
+      "priorityOrigin": "P1 \u00b7 inherited privacy/recovery gap",
+      "requirement": "One safe sign-out flow covering account session and local driver data.",
+      "baselineEvidence": "Shell Sign out posts to an endpoint that signs out Supabase and clears driver cookies, without the PWA's clearDevice flow. The PWA has a separate logout/export experience. A shell logout therefore does not clear IndexedDB reports/cached task; offline refresh can read the saved task until expiry. A common flow must warn about/export unsent proof and clear local private data deliberately. No device exploit or data exposure was performed in this audit. [Shell](/workspace/dynamic-solvents-platform/app/workspace/WorkspaceShell.tsx:210), [logout](/workspace/dynamic-solvents-platform/app/api/auth/logout/route.ts:6), [offline fallback](/workspace/dynamic-solvents-platform/public/driver/app.mjs:94).",
+      "status": "behaviour verified",
+      "verification": [
+        "Shared sign-out protects unsent reports, clears local driver data and ends both sessions; offline marker retained until success. Actual multiple-tab/device acceptance remains outstanding."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G29",
+      "priorityOrigin": "P2 \u00b7 approved-reference omission",
+      "requirement": "Real global header search and unread/attention indicators.",
+      "baselineEvidence": "Approved PC images show header search and notification attention indicators. Current header has label, bell and avatar only; no global search or live unread badge. Per-page search exists in some areas, and the inbox itself shows a real unread count. Fake demo counts must not be restored. [Header](/workspace/dynamic-solvents-platform/app/workspace/WorkspaceShell.tsx:223).",
+      "status": "implemented locally",
+      "verification": [
+        "Role-scoped shipment/assignment header search, actual unread count, legacy/current critical attention indicator. Browser/keyboard acceptance remains outstanding."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G30",
+      "priorityOrigin": "P2 \u00b7 incomplete design/verification",
+      "requirement": "Consistent complete page/state design and verified motion/responsiveness.",
+      "baselineEvidence": "Major role composition gaps are listed above. Retained tools still use long mixed-purpose panels; enquiry triage renders outside WorkspaceShell; Settings/Account security were retained rather than redesigned as part of this release. Settings is functional (profile, security link, sidebar preference), not absent. Sidebar hover/toggle, mobile drawer, focus trap and reduced-motion CSS exist. Their viewport/zoom/focus/rapid-interaction behaviour and reference fidelity remain unverified, including the full 320px-to-wide-desktop matrix. No claim of a particular visual failure is made without browser capture. [Triage](/workspace/dynamic-solvents-platform/app/operations/enquiries/triage/page.tsx:11), [shell](/workspace/dynamic-solvents-platform/app/workspace/WorkspaceShell.tsx), [Settings](/workspace/dynamic-solvents-platform/app/settings/SettingsPanel.tsx), [motion specification](/workspace/dynamic-solvents-platform/docs/design/workspace-motion-spec.md).",
+      "status": "dependency gated",
+      "verification": [
+        "Existing approved visual components reused. No authenticated viewport, motion, keyboard, zoom or five-role visual acceptance claimed; supported browser unavailable and 12ui branch failed before generation due to sponsored-budget exhaustion."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G31",
+      "priorityOrigin": "P1 \u00b7 uncompleted launch gates, not fabricated bugs",
+      "requirement": "Operational setup, five-role authenticated acceptance and recovery/pilot proof.",
+      "baselineEvidence": "Live data contains one Administrator, zero jobs/movements/source reports/driver reports/fleet/client companies/client memberships and no future duty cover. No Director/Coordinator/Driver or client membership is currently set up to exercise the journeys. Empty state is not itself a bug. Approved onboarding, synthetic staging fixtures, real role/API/file revocation checks, device/offline and sender tests, monitored failure drills and timed backup restore/rollback remain necessary. Local isolated SQL replay and 208 passing tests are useful but do not close PRD A01\u2013A14 or prove customer readiness.",
+      "status": "dependency gated",
+      "verification": [
+        "No production migration, invitations, emails, duty scheduling, backup/restore drill or real pilot performed. Local replay/test evidence is separate from live acceptance."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    },
+    {
+      "id": "G32",
+      "priorityOrigin": "P2 \u00b7 specification/process gap",
+      "requirement": "A current reconciled specification and requirement-by-requirement acceptance record.",
+      "baselineEvidence": "Tracked plan/release documents still say authorization pending, version 27 or no hosted changes; actual publication is recorded only in ignored outputs. Older role/navigation docs contradict the later locked five-role plan, and the design-coverage map remains historical. There is no reconciled acceptance matrix marking every agreed feature delivered/partial/gated with evidence for version 28. This helped a partial implementation be described as complete. [Implementation plan](/workspace/dynamic-solvents-platform/docs/workspace-implementation-plan.md), [release candidate](/workspace/dynamic-solvents-platform/docs/workspace-release-candidate.md), [historical coverage](/workspace/dynamic-solvents-platform/docs/design/DESIGN-COVERAGE.md).",
+      "status": "implemented locally",
+      "verification": [
+        "All 32 audit findings retained with current implementation evidence, limitations and release gates in this ledger and completion review. No audit item silently removed."
+      ],
+      "browserAccepted": false,
+      "deployed": false
+    }
+  ],
+  "reviewedOn": "2026-10-18",
+  "releaseStatus": "Local implementation candidate; authenticated browser and operational release gates pending",
+  "remainingImplementation": [],
+  "remainingAcceptance": [
+    "G19/G30 approved-reference and authenticated responsive/motion/device acceptance",
+    "G31 production-shaped migration rehearsal, sender/worker setup, access and failure drills, restore/rollback and supervised pilot"
+  ],
+  "remainingDependencies": [
+    "G15 verified rate cards and time rules for monetary deadline exposure",
+    "Authorised Ezitrack/Navis/mailbox integration access and permitted use",
+    "Supported authenticated Browser and successful 12ui design comparison"
+  ]
+}

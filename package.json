@@ -10,8 +10,8 @@
     "build": "vinext build",
     "start": "wrangler dev --local --config dist/server/wrangler.json",
     "test": "npm run test:domain && npm run test:driver && npm run test:ui && npm run test:ds && npm run test:rendered",
-    "test:driver": "node --import tsx --test tests/driver-input.test.ts tests/driver-outbox.test.mjs tests/driver-database.test.ts tests/dispatch.test.ts tests/dispatch-database.test.ts tests/driver-offline.test.ts",
-    "test:phase-gates": "node --import tsx --test tests/careers.test.ts tests/phase4-report.test.ts tests/phase4-fleet.test.ts tests/phase4-database.test.ts tests/client-projection.test.ts tests/phase6-client-boundaries.test.ts tests/phase6-operations.test.ts tests/bounded-form.test.ts tests/staff-access-database.test.ts",
+    "test:driver": "node --import tsx --test tests/driver-input.test.ts tests/driver-outbox.test.mjs tests/driver-database.test.ts",
+    "test:phase-gates": "node --import tsx --test tests/careers.test.ts tests/phase4-report.test.ts tests/phase4-fleet.test.ts tests/phase4-database.test.ts tests/client-projection.test.ts tests/phase6-client-boundaries.test.ts tests/phase6-operations.test.ts tests/bounded-form.test.ts tests/staff-access-database.test.ts tests/enquiry-worker.test.ts",
     "scan:driver": "node scripts/scan-driver-evidence.mjs",
     "scan:operations": "node scripts/scan-operations-documents.mjs",
     "scan:careers": "node scripts/scan-career-cvs.mjs",
@@ -25,24 +25,36 @@
     "escalate:operations-alerts": "node scripts/escalate-operations-alerts.mjs",
     "test:production-smoke": "playwright test --config playwright.config.mjs",
     "test:operator-devices": "playwright test --config playwright.operator.config.mjs",
-    "test:domain": "node --import tsx --test tests/operations-domain.test.ts tests/operations-job.test.ts tests/external-events.test.ts tests/outbox.test.ts tests/auth-validation.test.ts tests/enquiries.test.ts tests/enquiry-worker.test.ts tests/enquiry-email.test.mjs tests/enquiry-access.test.ts tests/client-projection.test.ts tests/domain-types.test.ts tests/security-boundaries.test.ts tests/staff-roles.test.ts tests/model-consolidation.test.ts tests/enquiry-escalation.test.ts tests/scheduler.test.ts tests/director-view.test.ts tests/reassign.test.ts tests/client-isolation.test.ts tests/client-requests.test.ts",
-    "test:ui": "node --test tests/operations-ui.test.mjs tests/operations-phase-one-contract.test.mjs tests/public-refinements.test.mjs tests/portal-access-contract.test.mjs tests/transnet-automation-contract.test.mjs tests/auth-contract.test.mjs tests/enquiry-contract.test.mjs tests/media-assets.test.mjs",
-    "test:ds": "node --import tsx --test tests/ds.test.tsx tests/people-screen.test.tsx",
+    "test:domain": "node --import tsx --test --test-concurrency=2 tests/access-invitation-scheduler.test.ts tests/account-security-database.test.ts tests/account-security.test.ts tests/auth-confirm.test.ts tests/auth-invite-fragment.test.ts tests/auth-runtime-config.test.ts tests/auth-validation.test.ts tests/bounded-form.test.ts tests/careers.test.ts tests/client-invitation-database.test.ts tests/client-projection.test.ts tests/client-workflow.test.ts tests/driver-database.test.ts tests/driver-input.test.ts tests/enquiries.test.ts tests/enquiry-access.test.ts tests/enquiry-lifecycle-database.test.ts tests/enquiry-read-policy.test.ts tests/enquiry-worker.test.ts tests/external-access-input.test.ts tests/external-account-database.test.ts tests/external-events.test.ts tests/external-invitation-database.test.ts tests/job-list-query.test.ts tests/money.test.ts tests/operations-boundaries.test.ts tests/operations-domain.test.ts tests/operations-job.test.ts tests/outbox.test.ts tests/phase4-database.test.ts tests/phase4-fleet.test.ts tests/phase4-report.test.ts tests/phase6-client-boundaries.test.ts tests/phase6-operations.test.ts tests/profile-database.test.ts tests/profile-validation.test.ts tests/source-review-database.test.ts tests/staff-access-database.test.ts tests/staff-access.test.ts tests/submission-api.test.ts tests/submission-database.test.ts tests/submission-postgres.test.ts tests/supabase-worker.test.ts tests/totp-verification.test.ts tests/workspace-capabilities.test.ts tests/workspace-navigation.test.ts tests/role-navigation.test.ts tests/canonical-role-database.test.ts tests/outsourcing-input.test.ts tests/outsourcing-database.test.ts tests/outsourcing-offer-input.test.ts tests/outsourcing-delivery.test.mjs tests/outsourcing-offer-database.test.ts tests/partner-controls-database.test.ts tests/workspace-notifications-database.test.ts tests/workspace-notifications.test.ts tests/client-list-query.test.ts tests/cargo-classification.test.ts tests/workspace-update-email-database.test.ts tests/workspace-email-delivery.test.mjs tests/partner-commitments.test.ts tests/action-board.test.ts tests/planning-database.test.ts tests/planning-input.test.ts tests/people.test.ts tests/client-conversation-database.test.ts tests/client-conversation-progress.test.ts tests/client-conversation-attachments.test.ts tests/workspace-assignment-link.test.ts tests/workspace-destination.test.ts tests/intake-review.test.ts tests/workspace-command-replay.test.ts tests/director-report.test.ts tests/operational-incidents.test.ts tests/outsourcing-history.test.ts tests/submission-recovery.test.ts tests/logout-recovery.test.mjs tests/assignment-token.test.ts tests/director-timeliness.test.ts tests/workspace-registry-recovery.test.ts tests/staff-history.test.ts tests/remaining-source-document-recovery.test.ts tests/driver-workspace-view.test.tsx tests/driver-planning-projection.test.ts tests/legacy-access-recovery.test.ts tests/security-boundaries.test.ts tests/portal-pages.test.tsx",
+    "test:ui": "node --test tests/auth-contract.test.mjs tests/document-worker-orchestration.test.mjs tests/driver-outbox.test.mjs tests/enquiry-contract.test.mjs tests/enquiry-email.test.mjs tests/media-assets.test.mjs tests/operations-phase-one-contract.test.mjs tests/operations-ui.test.mjs tests/portal-access-contract.test.mjs tests/public-refinements.test.mjs tests/transnet-automation-contract.test.mjs",
+    "test:ds": "node --import tsx --test tests/ds.test.tsx",
     "test:rendered": "npm run build && node --test tests/rendered-html.test.mjs && node --import tsx --test tests/public-pages.test.ts",
-    "test:coverage": "c8 --all --extension .ts --include=lib/operations/**/*.ts --check-coverage --lines 80 --functions 80 --branches 80 --statements 80 --reporter=text node --import tsx --test tests/operations-domain.test.ts tests/external-events.test.ts tests/outbox.test.ts tests/operations-job.test.ts tests/bounded-form.test.ts tests/driver-input.test.ts tests/client-projection.test.ts tests/phase6-client-boundaries.test.ts tests/domain-types.test.ts tests/dispatch.test.ts",
+    "test:scroll": "node tests/scroll-stability-browser.mjs",
+    "test:coverage": "c8 --all --extension .ts --include=lib/operations/**/*.ts --check-coverage --lines 80 --functions 80 --branches 80 --statements 80 --reporter=text node --import tsx --test tests/operations-domain.test.ts tests/operations-job.test.ts tests/job-list-query.test.ts tests/external-events.test.ts tests/outbox.test.ts tests/auth-validation.test.ts tests/auth-confirm.test.ts tests/enquiries.test.ts tests/staff-access.test.ts tests/client-projection.test.ts tests/workspace-capabilities.test.ts tests/enquiry-worker.test.ts tests/bounded-form.test.ts tests/driver-input.test.ts tests/operations-boundaries.test.ts tests/submission-api.test.ts tests/workspace-navigation.test.ts tests/money.test.ts tests/client-workflow.test.ts",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "typecheck": "tsc --noEmit",
-    "gen:types": "node scripts/generate-domain-types.mjs",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "test:workspace-browser": "node --import tsx --test tests/client-workflow-browser.test.ts tests/totp-input-browser.test.ts tests/workspace-job-browser.test.ts tests/workspace-navigation-browser.test.ts tests/workspace-recovery-browser.test.ts",
+    "test:workspace-architecture": "node --import tsx --test --test-concurrency=2 tests/role-navigation.test.ts tests/canonical-role-database.test.ts tests/outsourcing-input.test.ts tests/outsourcing-database.test.ts tests/outsourcing-offer-input.test.ts tests/outsourcing-delivery.test.mjs tests/outsourcing-offer-database.test.ts tests/partner-controls-database.test.ts tests/workspace-notifications-database.test.ts tests/workspace-notifications.test.ts tests/client-list-query.test.ts tests/cargo-classification.test.ts tests/workspace-update-email-database.test.ts tests/workspace-email-delivery.test.mjs tests/partner-commitments.test.ts",
+    "test:outsourcing-lifecycle": "node --import tsx --test --test-concurrency=2 tests/outsourcing-offer-input.test.ts tests/outsourcing-delivery.test.mjs tests/outsourcing-offer-database.test.ts",
+    "send:outsourcing-notifications": "node scripts/send-outsourcing-notifications.mjs",
+    "test:partner-controls": "node --import tsx --test --test-concurrency=2 tests/outsourcing-input.test.ts tests/partner-controls-database.test.ts",
+    "test:workspace-notifications": "node --import tsx --test tests/workspace-notifications-database.test.ts",
+    "send:workspace-updates": "node scripts/send-workspace-updates.mjs",
+    "test:workspace-completion": "node --import tsx --test --test-concurrency=2 tests/action-board.test.ts tests/planning-database.test.ts tests/planning-input.test.ts tests/people.test.ts tests/client-conversation-database.test.ts tests/client-conversation-progress.test.ts tests/client-conversation-attachments.test.ts tests/workspace-assignment-link.test.ts tests/workspace-destination.test.ts tests/intake-review.test.ts tests/workspace-command-replay.test.ts tests/director-report.test.ts tests/operational-incidents.test.ts tests/outsourcing-history.test.ts tests/submission-recovery.test.ts tests/logout-recovery.test.mjs tests/document-worker-orchestration.test.mjs tests/assignment-token.test.ts tests/director-timeliness.test.ts tests/workspace-registry-recovery.test.ts tests/staff-history.test.ts tests/remaining-source-document-recovery.test.ts tests/driver-workspace-view.test.tsx tests/driver-planning-projection.test.ts tests/legacy-access-recovery.test.ts",
+    "process:instructions": "node --import tsx scripts/process-instructions.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter-tight": "5.3.0",
     "@fontsource/archivo": "^5.2.6",
+    "@fontsource/inter": "5.3.0",
     "@fontsource/inter-tight": "^5.2.6",
     "@phosphor-icons/react": "^2.1.10",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.116.0",
     "drizzle-orm": "0.45.2",
     "gsap": "^3.13.0",
+    "input-otp": "1.5.0",
     "next": "16.4.6",
     "react": "19.2.9",
     "react-dom": "19.2.9"
@@ -63,6 +75,7 @@
     "eslint": "9.39.4",
     "eslint-config-next": "16.4.6",
     "react-server-dom-webpack": "19.2.9",
+    "sharp": "0.35.5",
     "tailwindcss": "4.2.1",
     "tsx": "4.23.13",
     "typescript": "5.9.3",
@@ -86,7 +99,8 @@
     "miniflare": {
       "sharp": "0.35.5",
       "undici": "7.30.2"
-    }
+    },
+    "sharp": "$sharp"
   },
   "type": "module"
 }

@@ -1,6 +1,6 @@
 /* Cache only the public driver shell. Never cache API responses or evidence. */
-const DRIVER_CACHE = "ds-driver-shell-v2";
-const DRIVER_FILES = ["/driver/", "/driver/style.css", "/driver/app.mjs", "/driver/outbox.mjs", "/driver/store.mjs", "/driver/icon.svg", "/driver/manifest.webmanifest"];
+const DRIVER_CACHE = "ds-driver-shell-v8";
+const DRIVER_FILES = ["/dynamic-solvents-logo.webp", "/driver/", "/driver/style.css", "/driver/app.mjs", "/driver/outbox.mjs", "/driver/logout.mjs","/driver/report-intent.mjs", "/driver/store.mjs", "/driver/icon.svg", "/driver/manifest.webmanifest", "/driver/fonts/inter-tight-latin-400-normal.woff2", "/driver/fonts/inter-tight-latin-500-normal.woff2", "/driver/fonts/inter-tight-latin-600-normal.woff2", "/driver/fonts/inter-tight-latin-700-normal.woff2"];
 self.addEventListener("install", (event) => { event.waitUntil(caches.open(DRIVER_CACHE).then((cache) => cache.addAll(DRIVER_FILES))); });
 self.addEventListener("activate", (event) => { event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith("ds-driver-shell-") && key !== DRIVER_CACHE).map((key) => caches.delete(key)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", (event) => {

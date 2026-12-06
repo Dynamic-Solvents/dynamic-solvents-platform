@@ -1,33 +1,63 @@
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "../../../lib/supabase/server";
-import { escapedHtml } from "../../../lib/security/html";
 
-// "same-origin", not "no-referrer": with no-referrer browsers send `Origin: null` on the form post, which the origin check rejects.
-// same-origin still never sends the one-time link to another site.
+const headers = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'" };
+
+function trustedOrigin(request: Request) {
+  try { return new URL(process.env.NEXT_PUBLIC_SITE_URL ?? request.url).origin; }
+  catch { return new URL(request.url).origin; }
+}
+function validToken(value: string | null): value is string {
+  return Boolean(value && value.length <= 2048 && /^[A-Za-z0-9._-]+$/.test(value));
+}
+function invalid(request: Request) {
+  return NextResponse.redirect(new URL("/login?error=invite", trustedOrigin(request)), { status: 303, headers });
+}
+
+// Mail scanners commonly fetch GET links. Only an explicit same-origin form POST consumes the OTP.
 export async function GET(request: Request) {
   const url = new URL(request.url);
-  const tokenHash = url.searchParams.get("token_hash");
   const type = url.searchParams.get("type");
-  if (!tokenHash || tokenHash.length > 4096 || (type !== "invite" && type !== "recovery"))
-    return NextResponse.redirect(new URL("/login/forgot?expired=1", url.origin), 303);
-  const invite = type === "invite";
-  const html = escapedHtml`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${invite ? "Accept your invitation" : "Reset your password"} | Dynamic Solvents</title><link rel="stylesheet" href="/auth-confirm.css"></head><body><section class="blue" aria-label="Dynamic Solvents portal"><span class="eyebrow">${invite ? "Welcome" : "Account recovery"}</span><p class="hero">${invite ? "Welcome to the " : "Back on the "}<em>${invite ? "workspace." : "road."}</em></p></section><div class="photo"><img src="/hero-port-truck.png" alt=""></div><main><img src="/dynamic-solvents-logo.png" alt="Dynamic Solvents" width="424" height="299"><div class="body"><h1>${invite ? "Accept your invitation" : "Open your reset link"}</h1><p>${invite ? "Continue to set your password and finish your account." : "Continue to choose a new password."}</p><form method="post" action="/auth/confirm"><input type="hidden" name="token_hash" value="${tokenHash}"><input type="hidden" name="type" value="${type}"><button type="submit">Continue</button></form><p class="fine">This extra step stops email security scanners from using your one-time link before you do.</p></div></main></body></html>`;
-  return new Response(html, {
-    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store", "Referrer-Policy": "same-origin", "Content-Security-Policy": "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'" },
-  });
+  const tokenHash = url.searchParams.get("token_hash");
+  if ((type !== "invite" && type !== "recovery") || !validToken(tokenHash)) return invalid(request);
+  const intent = url.searchParams.get("intent") === "setup" ? "setup" : "reset";
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Confirm workspace access</title></head><body style="font:16px system-ui;max-width:36rem;margin:4rem auto;padding:1rem"><h1>Confirm workspace access</h1><p>Continue to set up your Dynamic Solvents account.</p><form method="post" action="/auth/confirm"><input type="hidden" name="token_hash" value="${tokenHash}"><input type="hidden" name="type" value="${type}"><input type="hidden" name="intent" value="${intent}"><button type="submit">Continue</button></form></body></html>`;
+  return new Response(html, { status: 200, headers: { ...headers, "Content-Type": "text/html; charset=utf-8" } });
 }
 
 export async function POST(request: Request) {
-  const trustedOrigin = process.env.NEXT_PUBLIC_SITE_URL ?? new URL(request.url).origin;
-  if (request.headers.get("origin") !== new URL(request.url).origin)
-    return NextResponse.redirect(new URL("/login/forgot?expired=1", trustedOrigin), 303);
-  const form = await request.formData().catch(() => null);
-  const tokenHash = form?.get("token_hash");
-  const type = form?.get("type");
-  if (typeof tokenHash === "string" && tokenHash.length <= 4096 && (type === "invite" || type === "recovery")) {
+  if (request.headers.get("origin") !== trustedOrigin(request)) return invalid(request);
+  if (Number(request.headers.get("content-length") ?? "0") > 4096) return invalid(request);
+  if (request.headers.get("content-type")?.split(";")[0] !== "application/x-www-form-urlencoded") return invalid(request);
+  let fields: URLSearchParams;
+  try {
+    if (!request.body) return invalid(request);
+    const reader = request.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > 4096) { await reader.cancel(); return invalid(request); }
+      chunks.push(value);
+    }
+    const bytes = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+    const body = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    fields = new URLSearchParams(body);
+  } catch { return invalid(request); }
+  const type = fields.get("type");
+  const tokenHash = fields.get("token_hash");
+  if ((type !== "invite" && type !== "recovery") || typeof tokenHash !== "string" || !validToken(tokenHash)) return invalid(request);
+  try {
     const client = await createSupabaseServerClient();
     const { error } = await client.auth.verifyOtp({ token_hash: tokenHash, type });
-    if (!error) return NextResponse.redirect(new URL("/login/reset", trustedOrigin), 303);
-  }
-  return NextResponse.redirect(new URL("/login/forgot?expired=1", trustedOrigin), 303);
+    if (!error) {
+      const path = type === "invite" || fields.get("intent") === "setup" ? "/login/setup" : "/login/reset";
+      return NextResponse.redirect(new URL(path, trustedOrigin(request)), { status: 303, headers });
+    }
+  } catch { /* Invalid and expired links share one safe recovery path. */ }
+  return invalid(request);
 }

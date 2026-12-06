@@ -1,0 +1,46 @@
+{
+  "retrievedAt": "2026-10-02",
+  "requestURL": "https://x.com/twoclipping/status/2103273003555402193?s=20",
+  "tool": "mcp__codex_apps__firecrawl_firecrawl_scrape",
+  "params": {
+    "formats": [
+      "markdown",
+      "links",
+      "screenshot"
+    ],
+    "onlyMainContent": false,
+    "maxAge": 0,
+    "waitFor": 2500,
+    "timeout": 45000,
+    "screenshotOptions": {
+      "fullPage": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    }
+  },
+  "result": {
+    "markdown": "# Post by @twoclipping\n\nAuthor: zero @twoclipping\nPosted: 2026\\-09\\-24T23:58:55\\.000Z\nURL: [https://x\\.com/twoclipping/status/2103273003555402193](https://x.com/twoclipping/status/2103273003555402193)\nLikes: 12,055 | Retweets: 695\n\n## Post\n\nopus 5.5 is f*cking cracked at motion design\n\nthis entire video is code, 0 after effects\n\nim open sourcing the prompt template for these motion designs\n\nsteal it to recreate these ↓\n\n&lt;inputs&gt;\nAsk me for: 8 to 12 UI states I want the shape to become (e.g. button, loader, player, slider, toggle, tabs, chart, command palette, toast), pure black and white or one accent color, and a royalty-free song around 120 BPM (e.g. Mixkit, free for commercial use).\n&lt;/inputs&gt;\n\n&lt;direction&gt;\nDribbble-level UI motion. One shape, never cut: every state is the same element morphing its size, radius and color while its content swaps with a short blur. A cursor drives every change with real clicks and drags. Light warm-gray canvas, black and white components, one clean UI font (Geist). Springs everywhere, a tiny overshoot at most. The camera zooms so each state fills the frame. The last frame is the first frame, so it loops.\nBanned: bouncy easing, particle bursts, glows, gradients on UI chrome, mismatched icon strokes, dead time, anything that looks like a template.\n&lt;/direction&gt;\n\n&lt;structure&gt;\n120 BPM, 7 bars, something happens on every beat.\nButton → loader → check → dynamic island → music player with a play/pause morph → scrub the progress bar → it becomes a volume slider that stretches when dragged past max → a toggle flips on the beat → the knob becomes a liquid tab indicator → the tabs open into a chart that draws itself, with a tooltip on hover → it collapses into ⌘K → type to filter → enter → toast → back to the button.\n&lt;/structure&gt;\n\n&lt;build&gt;\n1. One HTML file, square 1440x1440. Every style is computed from time inside seek(t): no CSS transitions, no timers, no state carried between frames.\n2. Springs are closed-form step responses. A value that changes target many times is the sum of one spring per change, so it stays a pure function of time.\n3. The tab indicator's two edges ride different springs, so the leading edge stretches ahead of the trailing one. Same trick for the toggle knob.\n4. Drags are direct manipulation: while the cursor is held, the value is computed from its position. On release it springs back from wherever it was.\n5. Analyze the song with numpy for the beat grid and start on a downbeat. Place every UI sound by its measured peak.\n6. Render with Playwright: 4 subframes per frame, blended with ffmpeg tmix for motion blur at 60fps.\n7. Render one frame per beat before the full render. Fix anything off the grid, cramped or hard to read.\n&lt;/build&gt;\n\n&lt;gotchas&gt;\nNever put will-change on anything the camera scales or the text renders blurry. Text that swaps inside a morphing container needs its own enter and exit timing or it overlaps. Make the last frame identical to the first, cursor position and speed included, or the loop stutters.\n&lt;/gotchas&gt;\n\n&lt;start&gt;\nAsk me for the inputs, then show me the state list on the beat grid before you write any code.\n&lt;/start&gt;\n\n## Top Comments\n\n### 1. @codeclawd\nAuthor: CodeClawd\nPosted: 2026\\-09\\-25T07:16:41\\.000Z\nURL: [https://x\\.com/codeclawd/status/2103383171379478940](https://x.com/codeclawd/status/2103383171379478940)\n\n> The first time someone on 𝕏 has shows a Opus 5.5 showcase and actually included the prompt.\n> As much as the final output impresses me I respect the fact that the prompt was given even more\n\nLikes: 317\n\n### 2. @Smrthnrula\nAuthor: Samarth Narula\nPosted: 2026\\-09\\-25T12:56:58\\.000Z\nURL: [https://x\\.com/Smrthnrula/status/2103468806278713381](https://x.com/Smrthnrula/status/2103468806278713381)\n\n> almost didn't believe but holy shit it works, put 0 effort btw.\n\nLikes: 132\n\n### 3. @YaredXY\nAuthor: Yared\nPosted: 2026\\-09\\-25T13:24:26\\.000Z\nURL: [https://x\\.com/YaredXY/status/2103475716947857559](https://x.com/YaredXY/status/2103475716947857559)\n\n> Single shot, exact prompt :)\n\nLikes: 38\n",
+    "links": [
+      "https://x.com/twoclipping/status/2103273003555402193",
+      "https://x.com/codeclawd/status/2103383171379478940",
+      "https://x.com/Smrthnrula/status/2103468806278713381",
+      "https://x.com/YaredXY/status/2103475716947857559"
+    ],
+    "metadata": {
+      "scrapeId": "01a0fcc8-9b4a-77c7-bef3-c0bad21dfcef",
+      "sourceURL": "https://x.com/twoclipping/status/2103273003555402193?s=20",
+      "url": "https://x.com/twoclipping/status/2103273003555402193",
+      "statusCode": 200,
+      "contentType": "text/html; charset=utf-8",
+      "proxyUsed": "basic",
+      "postprocessorsUsed": [
+        "x-twitter"
+      ],
+      "creditsUsed": 30,
+      "concurrencyLimited": false
+    },
+    "warning": "The engine used does not support the following features: screenshot, waitFor -- your scrape may be partial."
+  }
+}

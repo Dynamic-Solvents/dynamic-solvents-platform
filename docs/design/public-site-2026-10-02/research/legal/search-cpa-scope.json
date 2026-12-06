@@ -1,0 +1,45 @@
+{
+  "research_date": "2026-10-02",
+  "tool": "Firecrawl firecrawl_search",
+  "query": "Consumer Protection Act juristic threshold R2 million 2011 notice",
+  "includeDomains": [
+    "gov.za"
+  ],
+  "result": {
+    "agent_hints": [
+      "The connected Firecrawl account is low on credits. Let the user know they should add more credits.",
+      "All 4 web results are excerpts only (#1 \"https://www.gov.za/sites/default/files/gcis_document/201409/34181gon294.pdf\", #2 \"https://www.gov.za/sites/default/files/gcis_document/201409/33621898.pdf\", #3 \"https://www.thedtic.gov.za/wp-content/uploads/Consumer_Protection_Act.pdf\" and 1 more). If you need more than an excerpt, use firecrawl_scrape with {\"url\":\"<one of these URLs>\",\"formats\":[\"markdown\"]}. Retrieve only needed pages; do not re-scrape results that already contain the required content."
+    ],
+    "success": true,
+    "data": {
+      "web": [
+        {
+          "url": "https://www.gov.za/sites/default/files/gcis_document/201409/34181gon294.pdf",
+          "title": "[PDF] Determination of threshold applicable to size of juristic person",
+          "description": "the monetary threshold applicable to the size of the juristic person in terms of section 5 (2) (b) is R2 000 000.00 (Two Million Rands).",
+          "position": 1
+        },
+        {
+          "url": "https://www.gov.za/sites/default/files/gcis_document/201409/33621898.pdf",
+          "title": "[PDF] Consumer Protection Act: Determination of threshold",
+          "description": "that the monetary threshold applicable to the size of the juristic person in terms of section 5 (2) (b) is R3 Million. The afore-mentioned monetary.",
+          "position": 2
+        },
+        {
+          "url": "https://www.thedtic.gov.za/wp-content/uploads/Consumer_Protection_Act.pdf",
+          "title": "[PDF] CONSUMER PROTECTION ACT",
+          "description": "A consumer includes any business with a total annual turnover that is less than R2 million is also protected.",
+          "position": 3
+        },
+        {
+          "url": "https://www.gov.za/sites/default/files/gcis_document/201409/34426gen438.pdf",
+          "title": "[PDF] Guidelines for advisory opinions and clarifications",
+          "description": "value exceeding the R2 million threshold as determined in the regulations. • The fee is not based on the area of the Act, classification or the complexity of ...",
+          "position": 4
+        }
+      ]
+    },
+    "id": "01a0fccb-869d-723d-bd5b-6c33b63b92c3",
+    "creditsUsed": 2
+  }
+}

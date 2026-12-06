@@ -9,10 +9,12 @@ declare
 begin
   foreach expected_table in array array[
     'organizations', 'organization_memberships', 'locations', 'escalation_policies',
-    'source_documents', 'inbox_events', 'operations_jobs', 'operations_movements', 'operations_stops',
-    'deadline_clocks', 'operational_tasks', 'alerts', 'notification_outbox', 'notification_attempts', 'audit_events',
+    'source_documents', 'inbox_events', 'shipments', 'work_orders', 'equipment',
+    'milestones', 'deadline_clocks', 'operational_tasks', 'alerts',
+    'notification_outbox', 'notification_attempts', 'driver_access_tokens', 'audit_events',
     'client_organizations', 'client_memberships', 'client_invitations',
-    'client_document_shares', 'driver_contacts', 'movement_access'
+    'shipment_client_access', 'client_shipment_summaries', 'client_document_shares',
+    'driver_contacts', 'driver_assignments', 'driver_assignment_tokens'
   ] loop
     select c.relrowsecurity into rls_enabled
     from pg_class c
@@ -28,7 +30,7 @@ end $$;
 do $$
 declare
   membership_fk_present boolean;
-  document_scope text;
+  summary_policy text;
   document_policy text;
 begin
   select exists (
@@ -43,39 +45,49 @@ begin
     raise exception 'Client memberships are not constrained to client organizations';
   end if;
 
+  select qual into summary_policy
+  from pg_policies
+  where schemaname = 'public'
+    and tablename = 'client_shipment_summaries'
+    and policyname = 'client_shipment_summaries_member_read';
+
   select qual into document_policy
   from pg_policies
   where schemaname = 'public'
     and tablename = 'client_document_shares'
     and policyname = 'client_document_shares_member_read';
 
-  select pg_get_functiondef('private.can_read_client_document_share(uuid,uuid)'::regprocedure) into document_scope;
+  if summary_policy is null or summary_policy not like '%revoked_at IS NULL%' then
+    raise exception 'Revoked shipment grants do not hide client summaries';
+  end if;
+
   if document_policy is null
      or document_policy not like '%revoked_at IS NULL%'
-     or document_policy not like '%can_read_client_document_share%'
-     or document_scope not like '%scan_status%clean%'
-     or document_scope not like '%status%verified%' then
+     or document_policy not like '%scan_status%clean%'
+     or document_policy not like '%status%verified%' then
     raise exception 'Client document shares are not restricted to active, clean, verified grants';
   end if;
 
   if has_table_privilege('authenticated', 'public.client_invitations', 'select')
      or has_table_privilege('authenticated', 'public.client_invitations', 'insert')
      or has_table_privilege('authenticated', 'public.driver_contacts', 'select')
-     or has_table_privilege('authenticated', 'public.movement_access', 'select') then
+     or has_table_privilege('authenticated', 'public.driver_assignments', 'select')
+     or has_table_privilege('authenticated', 'public.driver_assignment_tokens', 'select') then
     raise exception 'Server-only invitation or driver tables are client accessible';
   end if;
 end $$;
 
 do $$
 begin
-  if exists(select from unnest(array['shipments','work_orders','equipment','milestones',
-      'shipment_client_access','client_shipment_summaries','driver_assignments','driver_access_tokens',
-      'driver_assignment_tokens']) as old(name)
-      where to_regclass('public.'||old.name) is not null) then
-    raise exception 'Retired shipment or driver tables still exist';
+  if has_table_privilege('anon', 'public.shipments', 'select')
+     or has_table_privilege('authenticated', 'public.shipments', 'insert')
+     or has_table_privilege('authenticated', 'public.shipments', 'update')
+     or has_table_privilege('authenticated', 'public.shipments', 'delete') then
+    raise exception 'Shipment grants are broader than the client contract';
   end if;
 
-  if has_table_privilege('authenticated', 'public.notification_outbox', 'select') then
+  if has_table_privilege('authenticated', 'public.notification_outbox', 'select')
+     or has_table_privilege('authenticated', 'public.driver_access_tokens', 'select') then
     raise exception 'Internal delivery/token tables are client-readable';
   end if;
 end $$;
@@ -116,8 +128,8 @@ begin
      or storage_read_qual not like '%status = ''verified''%'
      or storage_read_qual not like '%scan_status = ''clean''%'
      or storage_read_qual not like '%completion_evidence_document_id%'
-     or storage_read_qual not like '%deadline_clocks%' then
-    raise exception 'Staff storage reads are not limited to verified evidence documents';
+     or storage_read_qual not like '%verified_source_document_id%' then
+    raise exception 'Staff storage reads are not limited to verified shipment-linked documents';
   end if;
 end $$;
 
@@ -173,7 +185,57 @@ begin
   end if;
 end $$;
 
--- WP-3C readiness, stale versions, closure and audit use the canonical
--- operations model; model-consolidation.test.ts and phase6-operations.test.ts
--- exercise those commands with explicit before/after transaction fixtures.
+do $$
+declare
+  org_id uuid := gen_random_uuid();
+  shipment_id uuid := gen_random_uuid();
+  ready_blocked boolean := false;
+  closure_blocked boolean := false;
+begin
+  insert into public.organizations (id, name, slug)
+  values (org_id, 'Transition Gate Test', 'transition-gate-' || replace(org_id::text, '-', ''));
+
+  insert into public.shipments (id, organization_id, direction, reference_number)
+  values (shipment_id, org_id, 'import', 'GATE-' || shipment_id::text);
+
+  begin
+    update public.shipments set status = 'ready_for_action' where id = shipment_id;
+  exception when sqlstate '55000' then
+    ready_blocked := true;
+  end;
+
+  begin
+    update public.shipments set status = 'closed', closed_at = now(), closed_reason = 'test closure' where id = shipment_id;
+  exception when sqlstate '55000' then
+    closure_blocked := true;
+  end;
+
+  if not ready_blocked or not closure_blocked then
+    raise exception 'Ready and closure transitions must remain fail-closed without transactional commands';
+  end if;
+end $$;
+
+do $$
+declare
+  org_id uuid := gen_random_uuid();
+  shipment_id uuid := gen_random_uuid();
+  readiness_blocked boolean := false;
+begin
+  insert into public.organizations (id, name, slug)
+  values (org_id, 'Readiness Test', 'readiness-test-' || replace(org_id::text, '-', ''));
+
+  insert into public.shipments (id, organization_id, direction, reference_number)
+  values (shipment_id, org_id, 'import', 'READY-' || shipment_id::text);
+
+  begin
+    update public.shipments set status = 'ready_for_action' where id = shipment_id;
+  exception when sqlstate '55000' then
+    readiness_blocked := true;
+  end;
+
+  if not readiness_blocked then
+    raise exception 'Readiness transition was not fail-closed';
+  end if;
+end $$;
+
 rollback;

@@ -1,0 +1,16 @@
+{
+  "source": "User confirmation; no screenshot requested",
+  "independentCertificateClaimed": false,
+  "records": [
+    {
+      "width": 1440,
+      "height": 900,
+      "status": "passed"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "status": "passed"
+    }
+  ]
+}

@@ -85,7 +85,7 @@ export function SiteFooter() {
       <div className="footer-main shell">
         <div className="footer-brand">
           <Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" />
-          <p>Reliable containerised, bulk and reefer logistics across South Africa and Southern Africa.</p>
+          <p>Reliable containerised, bulk and reefer logistics across Southern Africa.</p>
           <span>Freight planning with care.</span>
         </div>
         <div>
@@ -139,16 +139,25 @@ export function SiteFooter() {
   );
 }
 
-export function PageHero({ eyebrow, title, body, action = true, asset, mobile }: {
+export function PageHero({ eyebrow, title, body, action = true, asset, mobile, crumb }: {
   eyebrow: string; title: string; body: string; action?: boolean; asset?: PictureAsset; mobile?: PictureAsset;
+  /** Board D breadcrumb trail after "Home", e.g. ["Legal", "Privacy policy"]. A navigation label, not page copy. */
+  crumb?: string[];
 }) {
   const titleId = useId();
   const lastSpace = title.lastIndexOf(" ");
-  return <Hero labelledBy={titleId} media={asset ? <Picture asset={asset} mobile={mobile} hero /> : undefined}>
+  const copy = <>
     <p className="eyebrow">{eyebrow}</p>
     <h1 id={titleId}>{lastSpace > 0 ? <>{title.slice(0, lastSpace + 1)}<em>{title.slice(lastSpace + 1)}</em></> : title}</h1>
     <p className="td-page-intro">{body}</p>
     {action && <Link className="button button-primary" href="/request-a-quote">Start an enquiry</Link>}
+  </>;
+  return <Hero labelledBy={titleId} media={asset ? <Picture asset={asset} mobile={mobile} hero /> : undefined}>
+    {crumb ? <>
+      <nav className="ip-crumb" aria-label="Breadcrumb" data-copy-exception="breadcrumb"><ol><li><Link href="/">Home</Link></li>
+        {crumb.map((label, index) => <li key={label} aria-current={index === crumb.length - 1 ? "page" : undefined}>{label}</li>)}</ol></nav>
+      <div className="ip-hero-body">{copy}</div>
+    </> : copy}
   </Hero>;
 }
 
@@ -162,7 +171,7 @@ export const capabilities = [
 ];
 
 export const services = [
-  { id: "containerised", icon: Package, title: "Containerised deliveries", body: "Container movements between ports, customers and depots across South and Southern Africa." },
+  { id: "containerised", icon: Package, title: "Containerised deliveries", body: "Container movements between ports, customers and depots across Southern Africa." },
   { id: "bulk", icon: Truck, title: "Bulk load deliveries", body: "Planned transport for bulk commodities and high-volume cargo, matched to route and handling requirements." },
   { id: "reefer", icon: Snowflake, title: "Reefer container deliveries", body: "Time-sensitive, temperature-controlled container transport for perishable and sensitive cargo." },
   { id: "bonded", icon: ShieldCheck, title: "Bonded & non-bonded cargo", body: "Controlled cargo movement supported by route, customs and documentation requirements." },
@@ -208,7 +217,7 @@ export function QuoteForm() {
 
 export function FinalCta() {
   return (
-    <section className="final-cta">
+    <section className="final-cta" data-reveal="up">
       <div className="shell final-cta-inner">
         <div><p className="eyebrow">Prepare your quote</p><h2>Send us your requirements. We’ll take it from there.</h2></div>
         <div className="cta-checks"><span><Check /> Cargo type and description</span><span><Check /> Collection and delivery</span><span><Check /> Timing and handling</span></div>

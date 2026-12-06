@@ -1,74 +1,74 @@
 "use client";
+
 import Link from "next/link";
-import { FormEvent, useEffect, useState } from "react";
-import styles from "./operations.module.css";
+import { FormEvent, useState } from "react";
+import { UsersThree } from "@phosphor-icons/react";
+import { clientMemberAccessLabel, clientStatusLabel } from "../../lib/operations/client-workflow";
+import { SubmissionRecovery } from "./SubmissionRecovery";
+import { ClientHandoverPanel } from "./ClientHandoverPanel";
+import { useClientMutation, useClientWorkflow } from "./client-workflow-state";
+import styles from "./client-workflow.module.css";
 
 type Job = { id: string; job_number: string; status: string };
-type Client = { id: string; display_name: string };
-type Request = { id: string; reference: string; details: string; status: string; client_organization_id: string };
+export function ClientOperationsPanel({ jobs, canManageClientAccounts, canViewDirectorOverview }: { jobs: Job[]; canManageClientAccounts: boolean; canViewDirectorOverview: boolean }) {
+  const workflow = useClientWorkflow();
+  const mutation = useClientMutation(workflow.load,"client-accounts");
+  const [clientId, setClientId] = useState("");
+  const [memberId, setMemberId] = useState("");
+  const [revokeConfirmed, setRevokeConfirmed] = useState(false);
+  const [reviewedAccess, setReviewedAccess] = useState(false);
+  const data = workflow.data;
+  const client = data?.clients.find(item => item.id === clientId);
+  const members = data?.members.filter(item => item.client_organization_id === clientId) ?? [];
+  const member = members.find(item => item.id === memberId);
+  const invitations = data?.invitations.filter(item => item.client_organization_id === clientId) ?? [];
+  const locked = mutation.locked || workflow.loading || Boolean(workflow.error);
 
-export function ClientOperationsPanel({ jobs, isDirector }: { jobs: Job[]; isDirector: boolean }) {
-  const [clients, setClients] = useState<Client[]>([]); const [requests, setRequests] = useState<Request[]>([]);
-  const [message, setMessage] = useState("");
-  useEffect(() => { void fetch("/api/operations/client", { cache: "no-store" }).then((response) => response.json() as Promise<{ clients?: Client[]; requests?: Request[] }>)
-    .then((data) => { setClients(data.clients ?? []); setRequests(data.requests ?? []); })
-    .catch(() => setMessage("Client data unavailable.")); }, []);
-  async function publish(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); const form = new FormData(event.currentTarget); const command = String(form.get("command"));
-    const body: Record<string, string> = { command, jobId: String(form.get("jobId")) };
-    for (const key of ["clientId","requestId","label","confirmedEtaAt","documentId","displayName","shareId"]) {
-      const value = form.get(key); if (value) body[key] = String(value);
-    }
-    if (body.confirmedEtaAt) body.confirmedEtaAt = new Date(body.confirmedEtaAt).toISOString();
-    const response = await fetch("/api/operations/client", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-    const result = await response.json().catch(() => ({})) as { error?: string };
-    setMessage(response.ok ? "Client publication saved." : result.error ?? "Could not save client publication.");
+  async function createClient(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setReviewedAccess(false);
+    const form = event.currentTarget;
+    const name = String(new FormData(form).get("name") ?? "").trim();
+    const saved = await mutation.run("/api/operations/client/organizations", { action: "create", name }, "Client organization created.", true, "organization");
+    if (saved) form.reset();
   }
-  async function invite(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); const form = new FormData(event.currentTarget);
-    const response = await fetch("/api/operations/client/invitations", { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ clientId: form.get("clientId"), email: form.get("email"), role: form.get("role") }) });
-    const result = await response.json().catch(() => ({})) as { error?: string };
-    setMessage(response.ok ? "Client invitation sent." : result.error ?? "Invitation failed.");
+  async function revoke(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setReviewedAccess(false);
+    if (!member || !revokeConfirmed) return;
+    const saved = await mutation.run("/api/operations/client/organizations", { action: "revoke_member", membershipId: member.id },
+      "Client member access revoked.", true, "revocation");
+    if (saved) { setMemberId(""); setRevokeConfirmed(false); }
   }
-  async function organizationAction(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); const form = new FormData(event.currentTarget);
-    const response = await fetch("/api/operations/client/organizations", { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify(Object.fromEntries(form)) });
-    const result = await response.json().catch(() => ({})) as { error?: string };
-    setMessage(response.ok ? "Client access updated. Refresh to see the change." : result.error ?? "Could not update client access.");
-  }
-  return <section className={styles.sectionBlock}><div className={styles.sectionTitle}><div><p className={styles.kicker}>Client access</p><h2>Requests and approved updates</h2></div></div>
-    {message && <p role="status">{message}</p>}
-    <p>Only accepted linked jobs appear to clients. Staff must approve each milestone, ETA and file.</p>
-    {requests.length ? <ul>{requests.map((request) => <li key={request.id}><strong>{request.reference}</strong> · {clients.find((c) => c.id === request.client_organization_id)?.display_name ?? "Client"} · {request.status}<p>{request.details}</p></li>)}</ul> : <p>No client requests.</p>}
-    {isDirector && <><form onSubmit={organizationAction} className={styles.driverActions}><input type="hidden" name="action" value="create" />
-      <label>Client organisation <input name="name" required minLength={2} maxLength={160} /></label><button type="submit">Create client</button></form>
-      <form onSubmit={organizationAction} className={styles.driverActions}><input type="hidden" name="action" value="revoke_member" />
-        <label>Client membership ID <input name="membershipId" required /></label><button type="submit">Revoke member access</button></form></>}
-    {isDirector && <form onSubmit={invite} className={styles.driverActions}>
-      <label>Client <select name="clientId" required>{clients.map((client) => <option key={client.id} value={client.id}>{client.display_name}</option>)}</select></label>
-      <label>Request <select name="requestId"><option value="">No request</option>{requests.filter((request) => request.status !== "accepted").map((request) => <option key={request.id} value={request.id}>{request.reference}</option>)}</select></label>
-      <label>Email <input name="email" type="email" required /></label>
-      <label>Access <select name="role"><option value="client_viewer">Viewer</option><option value="client_admin">Client administrator</option></select></label>
-      <button type="submit" disabled={!clients.length}>Invite client member</button></form>}
-    <form onSubmit={publish} className={styles.driverActions}><input type="hidden" name="command" value="link_job" />
-      <label>Job <select name="jobId" required>{jobs.map((job) => <option key={job.id} value={job.id}>{job.job_number}</option>)}</select></label>
-      <label>Client <select name="clientId" required>{clients.map((client) => <option key={client.id} value={client.id}>{client.display_name}</option>)}</select></label>
-      <button type="submit" disabled={!jobs.length || !clients.length}>Link job to client</button></form>
-    <form onSubmit={publish} className={styles.driverActions}><input type="hidden" name="command" value="milestone" />
-      <label>Linked job <select name="jobId" required>{jobs.map((job) => <option key={job.id} value={job.id}>{job.job_number}</option>)}</select></label>
-      <label>Public update <input name="label" minLength={2} maxLength={160} required /></label>
-      <label>Staff confirmed ETA <input name="confirmedEtaAt" type="datetime-local" /></label>
-      <button type="submit" disabled={!jobs.length}>Publish update</button></form>
-    <form onSubmit={publish} className={styles.driverActions}><input type="hidden" name="command" value="share" />
-      <label>Linked job <select name="jobId" required>{jobs.map((job) => <option key={job.id} value={job.id}>{job.job_number}</option>)}</select></label>
-      <label>Verified document ID <input name="documentId" required /></label>
-      <label>Client file name <input name="displayName" maxLength={160} required /></label>
-      <button type="submit" disabled={!jobs.length}>Share document</button></form>
-    <form onSubmit={publish} className={styles.driverActions}><input type="hidden" name="command" value="revoke_share" />
-      <label>Linked job <select name="jobId" required>{jobs.map((job) => <option key={job.id} value={job.id}>{job.job_number}</option>)}</select></label>
-      <label>Share ID <input name="shareId" required /></label><button type="submit" disabled={!jobs.length}>Revoke document share</button></form>
-    {isDirector && <p><Link href="/operations/director">Director overview</Link></p>}
-  </section>;
+
+  return <div className={styles.adminGrid} style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
+    <section className={styles.panel} aria-labelledby="client-requests-admin-title">
+      <div className={styles.heading}><div><p className={styles.kicker}>Client workflow</p><h2 id="client-requests-admin-title">Requests and client access</h2></div><UsersThree className={styles.headingIcon} aria-hidden="true" /></div>
+      {mutation.submissions.map((submission,index)=><SubmissionRecovery key={index} submission={submission} onRecovered={()=>{void mutation.recovered();}}/>)}
+      <p>Operations accepts each request and approves every update and file shared with a client.</p>
+      {workflow.loading && <p role="status" className={styles.notice}>Loading client requests and access…</p>}
+      {workflow.error && <div className={styles.error} role="alert"><p>{workflow.error}</p><button className={styles.secondary} type="button" disabled={workflow.loading || mutation.pending} onClick={() => void workflow.load()}>Retry loading clients</button></div>}
+      {mutation.message && <div className={mutation.saved ? styles.success : styles.error} role={mutation.saved ? "status" : "alert"}><p>{mutation.message}</p>{mutation.uncertain && <div className={styles.actions}>
+        {mutation.retryable ? <button className={styles.secondary} type="button" disabled={mutation.pending} onClick={() => void mutation.retry()}>{mutation.pending ? "Confirming…" : "Retry the same action"}</button> : <><button className={styles.secondary} type="button" disabled={workflow.loading} onClick={async () => setReviewedAccess(await workflow.load())}>Refresh access list</button><button className={styles.secondary} type="button" disabled={!reviewedAccess || workflow.loading || Boolean(workflow.error)} onClick={mutation.reviewed}>Continue after reviewing the list</button></>}
+      </div>}</div>}
+      {data && <>
+        <ul className={styles.records}>{data.requests.map(request => <li key={request.id}><div className={styles.recordDetails}><strong>{request.reference}</strong><small>{data.clients.find(item => item.id === request.client_organization_id)?.display_name ?? "Client outside this list"} · {clientStatusLabel(request.status)}</small><details><summary>Request details</summary><p>{request.details}</p></details>{request.status === "accepted" && request.job_id && <Link className={styles.link} href={"/operations/jobs/" + request.job_id}>Open accepted job</Link>}</div><time dateTime={request.created_at}>{new Date(request.created_at).toLocaleDateString("en-ZA")}</time></li>)}</ul>
+        {!data.requests.length && !workflow.error && <p className={styles.empty}>No client requests have been submitted.</p>}
+        {data.totals.requests > data.requests.length && <p className={styles.hint}>Showing the latest {data.requests.length} of {data.totals.requests} client requests.</p>}
+        {canManageClientAccounts && <div className={styles.adminGrid}>
+          <form className={styles.form} onSubmit={createClient}><h3>Create a client organization</h3><fieldset disabled={locked}><label>Organization name<input name="name" minLength={2} maxLength={160} required autoComplete="organization" /></label><button className={styles.primary} type="submit">{mutation.pending ? "Saving…" : "Create client"}</button></fieldset></form>
+          <div className={styles.form}><h3>Manage a client’s access</h3><label className={styles.field}>Client organization<select value={clientId} onChange={event => { setClientId(event.target.value); setMemberId(""); setRevokeConfirmed(false); }} disabled={mutation.locked || workflow.loading}><option value="">Choose a client</option>{data.clients.map(item => <option key={item.id} value={item.id}>{item.display_name}</option>)}</select></label>
+            {client && <>
+              <p><Link className={styles.link} href="/operations/people">Invite Client users in People &amp; access</Link></p>
+              <section className={styles.shareList}><h3>Pending invitations</h3>{invitations.length ? <ul>{invitations.map(item => <li key={item.id}><div><strong>{item.canonical_email}</strong><small>{"Client"} · {clientStatusLabel(item.status)} · expires {new Date(item.expires_at).toLocaleDateString("en-ZA")}</small></div></li>)}</ul> : <p className={styles.empty}>No pending invitations in this view.</p>}</section>
+              <section className={styles.shareList}><h3>Members &amp; access</h3>{members.length ? <><ul>{members.map(item => <li key={item.id}><div><strong>{item.display_name}</strong><small>{"Client"} · {clientMemberAccessLabel(item.access_status)}</small></div></li>)}</ul><form className={styles.form} onSubmit={revoke}><fieldset disabled={locked}><label>Member to revoke<select required value={memberId} onChange={event => { setMemberId(event.target.value); setRevokeConfirmed(false); }}><option value="">Choose a member</option>{members.map(item => <option key={item.id} value={item.id}>{item.display_name} · {clientMemberAccessLabel(item.access_status)}</option>)}</select></label>{member && <label className={styles.check}><input type="checkbox" required checked={revokeConfirmed} onChange={event => setRevokeConfirmed(event.target.checked)} />Remove {member.display_name}’s access to {client.display_name}, including any pending invitation.</label>}<button className={styles.danger} type="submit" disabled={!member || !revokeConfirmed}>{mutation.pending ? "Saving…" : "Confirm revoke access"}</button></fieldset></form></> : <p className={styles.empty}>No current memberships in this view.</p>}</section>
+            </>}
+          </div>
+        </div>}
+        {(data.totals.clients > data.clients.length || data.totals.members > data.members.length || data.totals.invitations > data.invitations.length) && <p className={styles.hint}>This view shows up to 200 clients, 100 current memberships and 100 pending invitations.</p>}
+      </>}
+      {canViewDirectorOverview && <p><Link className={styles.link} href="/operations/director">Director overview</Link></p>}
+    </section>
+    <ClientHandoverPanel jobs={jobs} onChanged={async () => { await workflow.load(); }} />
+  </div>;
 }

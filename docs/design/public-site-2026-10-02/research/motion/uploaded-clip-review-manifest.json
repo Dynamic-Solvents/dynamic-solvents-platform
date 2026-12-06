@@ -1,0 +1,239 @@
+{
+  "reviewedAt": "2026-10-02",
+  "reviewMethod": "Visual inspection of native overview/quarter-second contact sheets and selected full-resolution frames; ffprobe metadata; FFmpeg scene-difference candidates",
+  "implementationChanges": false,
+  "furtherUploadsRequired": false,
+  "clips": [
+    {
+      "key": "kylian",
+      "sourcePath": "/workspace/attachments/317fc60a-2471-4f2a-8f15-121380af3352/Kylian_-_Claude_Opus_5.5_is_insane_at_motion_design._One_prompt___this_motion_Y1XJKR.mp4",
+      "sourceSha256": "a41642e051ef5a55c689bc02de94881d27e6c6ad2fd5158ba061ea317aec4c2a",
+      "sourceBytes": 12988565,
+      "attribution": "Kylian filename; visible Molted branding",
+      "videoDurationSeconds": 19.2,
+      "containerDurationSeconds": 19.242667,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 60,
+      "nativeFrames": [
+        {
+          "timeSeconds": 2.25,
+          "sourceFrameIndexAt60fps": 135,
+          "file": "kylian-frames/02.250s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 2.5,
+          "sourceFrameIndexAt60fps": 150,
+          "file": "kylian-frames/02.500s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 3.75,
+          "sourceFrameIndexAt60fps": 225,
+          "file": "kylian-frames/03.750s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 8.25,
+          "sourceFrameIndexAt60fps": 495,
+          "file": "kylian-frames/08.250s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 9.0,
+          "sourceFrameIndexAt60fps": 540,
+          "file": "kylian-frames/09.000s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 11.25,
+          "sourceFrameIndexAt60fps": 675,
+          "file": "kylian-frames/11.250s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 14.5,
+          "sourceFrameIndexAt60fps": 870,
+          "file": "kylian-frames/14.500s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 16.5,
+          "sourceFrameIndexAt60fps": 990,
+          "file": "kylian-frames/16.500s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 17.5,
+          "sourceFrameIndexAt60fps": 1050,
+          "file": "kylian-frames/17.500s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 18.75,
+          "sourceFrameIndexAt60fps": 1125,
+          "file": "kylian-frames/18.750s.png",
+          "type": "native decoded source frame, no annotation"
+        }
+      ],
+      "contactSheets": [
+        {
+          "file": "kylian-overview-1s.jpg",
+          "samplingSeconds": 1.0,
+          "type": "annotated contact sheet; timestamp from PTS"
+        },
+        {
+          "file": "kylian-quarter-01.jpg",
+          "samplingSeconds": 0.25,
+          "type": "annotated contact sheet; timestamp from PTS"
+        },
+        {
+          "file": "kylian-quarter-02.jpg",
+          "samplingSeconds": 0.25,
+          "type": "annotated contact sheet; timestamp from PTS"
+        },
+        {
+          "file": "kylian-quarter-03.jpg",
+          "samplingSeconds": 0.25,
+          "type": "annotated contact sheet; timestamp from PTS"
+        },
+        {
+          "file": "kylian-quarter-04.jpg",
+          "samplingSeconds": 0.25,
+          "type": "annotated contact sheet; timestamp from PTS"
+        }
+      ],
+      "audioReview": "AAC stereo48kHz confirmed; musical beat sync and licensing not audited"
+    },
+    {
+      "key": "ajith",
+      "sourcePath": "/workspace/attachments/40953243-e74b-44ea-b931-13b89a7802e3/Ajith_-_WTF_Made_with_claude_OPUS_5.5_Prompt_make_a_dynamic_15-second_mot_oioUvn.mp4",
+      "sourceSha256": "3f133517739008875bc1ac0cf7d6f015103604ac9b53ea835fb79e1d8c6fd8d8",
+      "sourceBytes": 9463121,
+      "attribution": "Ajith filename; not verified as twoclipping",
+      "videoDurationSeconds": 15.0,
+      "containerDurationSeconds": 15.061333,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 60,
+      "nativeFrames": [
+        {
+          "timeSeconds": 0.5,
+          "sourceFrameIndexAt60fps": 30,
+          "file": "ajith-frames/00.500s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 2.5,
+          "sourceFrameIndexAt60fps": 150,
+          "file": "ajith-frames/02.500s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 4.5,
+          "sourceFrameIndexAt60fps": 270,
+          "file": "ajith-frames/04.500s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 5.25,
+          "sourceFrameIndexAt60fps": 315,
+          "file": "ajith-frames/05.250s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 7.75,
+          "sourceFrameIndexAt60fps": 465,
+          "file": "ajith-frames/07.750s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 8.0,
+          "sourceFrameIndexAt60fps": 480,
+          "file": "ajith-frames/08.000s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 8.5,
+          "sourceFrameIndexAt60fps": 510,
+          "file": "ajith-frames/08.500s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 8.75,
+          "sourceFrameIndexAt60fps": 525,
+          "file": "ajith-frames/08.750s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 9.0,
+          "sourceFrameIndexAt60fps": 540,
+          "file": "ajith-frames/09.000s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 10.25,
+          "sourceFrameIndexAt60fps": 615,
+          "file": "ajith-frames/10.250s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 12.0,
+          "sourceFrameIndexAt60fps": 720,
+          "file": "ajith-frames/12.000s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 12.75,
+          "sourceFrameIndexAt60fps": 765,
+          "file": "ajith-frames/12.750s.png",
+          "type": "native decoded source frame, no annotation"
+        },
+        {
+          "timeSeconds": 14.5,
+          "sourceFrameIndexAt60fps": 870,
+          "file": "ajith-frames/14.500s.png",
+          "type": "native decoded source frame, no annotation"
+        }
+      ],
+      "contactSheets": [
+        {
+          "file": "ajith-overview-1s.jpg",
+          "samplingSeconds": 1.0,
+          "type": "annotated contact sheet; timestamp from PTS"
+        },
+        {
+          "file": "ajith-quarter-01.jpg",
+          "samplingSeconds": 0.25,
+          "type": "annotated contact sheet; timestamp from PTS"
+        },
+        {
+          "file": "ajith-quarter-02.jpg",
+          "samplingSeconds": 0.25,
+          "type": "annotated contact sheet; timestamp from PTS"
+        },
+        {
+          "file": "ajith-quarter-03.jpg",
+          "samplingSeconds": 0.25,
+          "type": "annotated contact sheet; timestamp from PTS"
+        }
+      ],
+      "audioReview": "AAC stereo48kHz confirmed; musical beat sync and licensing not audited"
+    }
+  ],
+  "genuineLogo": {
+    "path": "/workspace/dynamic-solvents-platform/public/dynamic-solvents-logo.png",
+    "sha256": "42214f03dd487c6239e216f7709c73bcbb8155437d82f0e1570bbed23166bd64",
+    "size": [
+      424,
+      299
+    ],
+    "mode": "RGBA",
+    "proposalRule": "Preserve complete image, native aspect ratio, integrated name bar; stable during loading. Animate separate parcel and route only."
+  }
+}

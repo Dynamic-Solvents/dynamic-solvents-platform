@@ -1,10 +1,12 @@
-import { media } from "../../ds/marketing/media";
 import { PageTemplate } from "../../ds/marketing/PageTemplate";
 import { notFound } from "next/navigation";
-import { PageHero, SiteFooter, SiteHeader } from "../../site-components";
+import Link from "next/link";
+import { PageHero, SiteFooter, SiteHeader, Warning } from "../../site-components";
 
 type LegalDocument = { title: string; intro: string; sections: [string, string][] };
 const privacyEmail = "info@dynamicsolvents.co.za";
+// Contents-menu labels (Board D navigation exception), matching the footer's legal links.
+const otherPolicies: [string, string][] = [["privacy", "Privacy policy"], ["terms", "Terms & conditions"], ["popia", "POPIA / Privacy notice"], ["cookies", "Cookie policy"], ["accessibility", "Accessibility"], ["paia", "PAIA manual"]];
 
 const documents: Record<string, LegalDocument> = {
   privacy: { title: "Privacy policy", intro: "How personal information submitted through this website is handled.", sections: [
@@ -51,5 +53,9 @@ export default async function LegalPage({ params }: { params: Promise<{ document
   const { document } = await params;
   const page = documents[document];
   if (!page) notFound();
-  return <PageTemplate><SiteHeader /><main><PageHero asset={media["RES-01"]} mobile={media["RES-01-portrait"]} eyebrow="Legal & governance — draft" title={page.title} body={page.intro} action={false} /><section className="shell section-pad legal-copy"><p role="note">Draft for company and legal review. Information Officer registration, retention periods, approved operators, the PAIA manual and final legal wording remain approval gates.</p>{page.sections.map(([heading, body]) => <section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}</section></main><SiteFooter /></PageTemplate>;
+  const anchor = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return <PageTemplate><SiteHeader /><main className="ip-legal-page"><PageHero crumb={["Legal", page.title]} eyebrow="Legal & governance — draft" title={page.title} body={page.intro} action={false} />
+    <div className="ip-legal">
+    <section className="legal-copy"><p role="note" className="ip-draft"><Warning aria-hidden="true" /><span>Draft for company and legal review. Information Officer registration, retention periods, approved operators, the PAIA manual and final legal wording remain approval gates.</span></p>{page.sections.map(([heading, body]) => <section key={heading} id={anchor(heading)}><h2>{heading}</h2><p>{body}</p></section>)}</section>
+    <nav className="ip-other" aria-label="Other policies" data-copy-exception="other-policies"><b>Other policies</b><ul>{otherPolicies.filter(([slug]) => slug !== document).map(([slug, label]) => <li key={slug}><Link href={`/legal/${slug}`}>{label}</Link></li>)}</ul></nav></div></main><SiteFooter /></PageTemplate>;
 }

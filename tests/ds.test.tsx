@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
   Block, Button, Checklist, DataTable, DetailPanel, Field, Lanes, NavStrip, Pill, RankedList,
-  StateBlock, StatusPill, Toast, STATE_LABELS, STATUS_LABELS, type StatusTone,
+  StateBlock, StatusPill, Toast, STATE_LABELS, STATUS_LABELS, type StatusTone, ConfirmPopover,
 } from "../app/ds";
 import { TidelinePreview } from "../app/ds-preview/preview";
 
@@ -114,4 +114,24 @@ test("renders the data-free preview with the board, catalogue and motion samples
   for (const text of ["Component catalogue", "All examples are fictional", "Shape of the day", "ranked by risk", "Workspace states", "Motion samples"]) {
     assert.ok(html.includes(text), text);
   }
+});
+
+test("scroll reveal hides content only after the client marks html.reveal-ready, and never under reduced motion", () => {
+  assert.doesNotMatch(css, /(^|\n)\[data-reveal\][^{]*\{[^}]*opacity:\s*0/, "no hidden state without .reveal-ready");
+  assert.match(css, /\.reveal-ready \[data-reveal\] \{ opacity: 0;/);
+  for (const variant of ["up", "left", "right", "zoom", "quiet"]) assert.match(css, new RegExp(`\\[data-reveal="${variant}"\\]`), variant);
+  assert.match(css, /\.reveal-ready \[data-reveal\]\.is-revealed \{ opacity: 1; transform: none;/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.reveal-ready \[data-reveal\], \.ds-popover \{ animation: none; transition: none; transform: none; opacity: 1; \}/);
+  const root = readFileSync(new URL("../app/ds/RevealRoot.tsx", import.meta.url), "utf8");
+  assert.match(root, /prefers-reduced-motion: reduce/);
+  assert.match(root, /unobserve/);
+  const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
+  assert.match(layout, /<RevealRoot \/>/);
+});
+test("confirm popover renders a closed, labelled trigger with no panel until opened", () => {
+  const html = renderToStaticMarkup(<ConfirmPopover trigger="Sign out" title="Sign out?" confirmLabel="Sign out" onConfirm={() => {}} />);
+  assert.match(html, /<button[^>]*aria-haspopup="dialog"[^>]*aria-expanded="false"[^>]*>Sign out<\/button>/);
+  assert.doesNotMatch(html, /role="dialog"/);
+  assert.match(css, /\.ds-popover\[data-placement="top-start"\] \{ transform-origin: bottom left; \}/);
+  assert.match(css, /@keyframes ds-pop/);
 });

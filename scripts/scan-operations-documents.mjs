@@ -7,14 +7,15 @@ import { join, isAbsolute } from "node:path";
 import { spawnSync } from "node:child_process";
 
 if (process.argv.includes("--help")) {
-  console.log("Scan up to 20 quarantined operations documents. Requires NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and an absolute CLAMSCAN_PATH.");
+  console.log("Scan up to 3 quarantined operations documents. Requires NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and an absolute CLAMSCAN_PATH.");
 } else {
   const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY,scanner=process.env.CLAMSCAN_PATH;
   if (!url || !key || !scanner || !isAbsolute(scanner)) throw new Error("Scanner configuration missing.");
   const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
+  const limit=Math.min(3,Math.max(1,Number(process.env.DOCUMENT_BATCH_LIMIT)||3));
   const { data, error }=await client.from("source_documents").select("id,storage_bucket,storage_path,sha256_hex")
     .eq("source","upload").eq("scan_status","quarantined").like("idempotency_key","operations:%")
-    .order("created_at").limit(20);
+    .order("created_at").limit(limit);
   if (error) throw new Error("Could not read scan queue.");
   let scanned=0,failed=0;
   for (const document of data) {

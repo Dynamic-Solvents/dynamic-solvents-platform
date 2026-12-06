@@ -1,0 +1,49 @@
+{
+  "retrievedAt": "2026-10-02",
+  "requestURL": "https://x.com/charliejhills/status/2104859117471105244?s=20",
+  "tool": "mcp__codex_apps__firecrawl_firecrawl_scrape",
+  "params": {
+    "formats": [
+      "markdown",
+      "links",
+      "screenshot"
+    ],
+    "onlyMainContent": false,
+    "maxAge": 0,
+    "waitFor": 2500,
+    "timeout": 45000,
+    "screenshotOptions": {
+      "fullPage": false,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    }
+  },
+  "result": {
+    "markdown": "# Post by @charliejhills\n\nAuthor: Charlie Hills @charliejhills\nPosted: 2026\\-09\\-29T09:01:34\\.000Z\nURL: [https://x\\.com/charliejhills/status/2104859117471105244](https://x.com/charliejhills/status/2104859117471105244)\nLikes: 98 | Retweets: 5\n\n## Post\n\nOpus 5.5 can (actually) make (good) motion graphics.\n\nHere's how I set Claude up in 10 steps:\n\nFull guide:\n\nhttps://charliehills.substack.com/p/claude-code-motion-graphics\n\nRepost ♻️ to help someone in your network.\n\n## Thread\n\n### 1. Thread Post\nAuthor: @charliejhills\nPosted: 2026\\-09\\-27T13:40:45\\.000Z\nURL: [https://x\\.com/charliejhills/status/2104204601553777129](https://x.com/charliejhills/status/2104204601553777129)\n\n> https://x.com/i/article/2104184383989293056\n\nLikes: 143 | Retweets: 8\n\n## Top Comments\n\n### 1. @Dipanshu\\_AI\nAuthor: Dipanshu Kushwaha\nPosted: 2026\\-09\\-29T11:24:54\\.000Z\nURL: [https://x\\.com/Dipanshu\\_AI/status/2104895189534015530](https://x.com/Dipanshu_AI/status/2104895189534015530)\n\n> This is amazing! Thanks for sharing this guide. Excited to try it out.\n\nLikes: 2\n\n### 2. @aaliya\\_va\nAuthor: Aaliya\nPosted: 2026\\-09\\-29T09:23:19\\.000Z\nURL: [https://x\\.com/aaliya\\_va/status/2104864591801192628](https://x.com/aaliya_va/status/2104864591801192628)\n\n> I’d definitely save this guide for a future project.\n\nLikes: 1\n\n### 3. @AIbyMaryam\nAuthor: Maryam Asim\nPosted: 2026\\-09\\-29T11:59:03\\.000Z\nURL: [https://x\\.com/AIbyMaryam/status/2104903781666418924](https://x.com/AIbyMaryam/status/2104903781666418924)\n\n> No more “AI made this” and then 47 hours of manual cleanup? hehe\n\nLikes: 1\n",
+    "links": [
+      "https://x.com/charliejhills/status/2104859117471105244",
+      "https://charliehills.substack.com/p/claude-code-motion-graphics",
+      "https://x.com/charliejhills/status/2104204601553777129",
+      "https://x.com/i/article/2104184383989293056",
+      "https://x.com/Dipanshu_AI/status/2104895189534015530",
+      "https://x.com/aaliya_va/status/2104864591801192628",
+      "https://x.com/AIbyMaryam/status/2104903781666418924"
+    ],
+    "metadata": {
+      "scrapeId": "01a0fcc8-e7c4-761e-9506-508e18dfe24f",
+      "sourceURL": "https://x.com/charliejhills/status/2104859117471105244?s=20",
+      "url": "https://x.com/charliejhills/status/2104859117471105244",
+      "statusCode": 200,
+      "contentType": "text/html; charset=utf-8",
+      "proxyUsed": "basic",
+      "postprocessorsUsed": [
+        "x-twitter"
+      ],
+      "creditsUsed": 30,
+      "concurrencyLimited": false
+    },
+    "warning": "The engine used does not support the following features: screenshot, waitFor -- your scrape may be partial."
+  }
+}

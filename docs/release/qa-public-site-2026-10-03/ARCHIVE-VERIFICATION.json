@@ -1,0 +1,13 @@
+{
+  "archive": "/workspace/dynamic-solvents-sites-release/outputs/dynamic-solvents-public-release-2026-10-03.tar",
+  "sha256": "658bc95ab0818adbdde84ec5a6208deb320691a48442bc4d6351453446a3ee69",
+  "bytes": 41768960,
+  "files": 487,
+  "roots": [
+    ".openai",
+    "client",
+    "server"
+  ],
+  "credentialFindings": 0,
+  "workerEntry": "server/index.js"
+}

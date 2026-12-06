@@ -1,0 +1,21 @@
+{
+  "result": "passed",
+  "cases": [
+    {
+      "width": 320,
+      "cookieVisible": true,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 390,
+      "cookieVisible": true,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1440,
+      "cookieVisible": true,
+      "horizontalOverflow": false
+    }
+  ],
+  "pageErrors": []
+}

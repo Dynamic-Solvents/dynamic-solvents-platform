@@ -1,0 +1,19 @@
+
+> site-creator-vinext-starter@0.1.0 test:driver
+> node --import tsx --test tests/driver-input.test.ts tests/driver-outbox.test.mjs tests/driver-database.test.ts
+
+✔ driver SQL enforces scope, one-time links, replay, review, and reassignment (9146.970689ms)
+✔ reports retain observed time and require scoped stops and explicit temperature units (2.315604ms)
+✔ proof validation checks bytes, type, and bounded content (4.786402ms)
+✔ assignment validity is bounded and internal drivers require an identity (0.442416ms)
+✔ bearer secrets have 256-bit entropy and only their hashes are persisted (21.219191ms)
+✔ lost response retains stable identifier and proof; acknowledged retry removes local file (2.698591ms)
+✔ denied replay stops subsequent sends and never routes old assignment reports to new access (17.12872ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10534.633966

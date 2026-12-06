@@ -1,0 +1,14 @@
+{
+  "result": "passed",
+  "textModulesScanned": 135,
+  "findings": [],
+  "artifactRoots": [
+    ".openai",
+    "client",
+    "server"
+  ],
+  "secretScope": "Compiled deployment text; no private keys, provider credentials, repository tokens or service-role JWTs found",
+  "hostingProject": "appgprj_6a52571252248191ae1882054fb6d504",
+  "workerEntrypoint": "server/index.js",
+  "referenceAndSourceDirectoriesExcluded": true
+}

@@ -1,0 +1,45 @@
+{
+  "research_date": "2026-10-02",
+  "tool": "Firecrawl firecrawl_search",
+  "query": "cookies personal information consent POPIA Information Regulator",
+  "includeDomains": [
+    "inforegulator.org.za"
+  ],
+  "result": {
+    "agent_hints": [
+      "The connected Firecrawl account is low on credits. Let the user know they should add more credits.",
+      "All 4 web results are excerpts only (#1 \"https://inforegulator.org.za/\", #2 \"https://inforegulator.org.za/popia/\", #3 \"https://inforegulator.org.za/guidance-notes/\" and 1 more). If you need more than an excerpt, use firecrawl_scrape with {\"url\":\"<one of these URLs>\",\"formats\":[\"markdown\"]}. Retrieve only needed pages; do not re-scrape results that already contain the required content."
+    ],
+    "success": true,
+    "data": {
+      "web": [
+        {
+          "url": "https://inforegulator.org.za/",
+          "title": "Information Regulator",
+          "description": "The Protection of Personal Information Act, 2013 (POPIA) aims to promote the protection of personal information processed by public and private bodies",
+          "position": 1
+        },
+        {
+          "url": "https://inforegulator.org.za/popia/",
+          "title": "Who makes an application to process Special Personal Information? -",
+          "description": "## POPIA prescribes the eight (8) conditions for the lawful processing of personal information by or for a responsible party. These conditions are not applicable to the processing of personal information to the extent that such processing is exempted in terms of section 37 or 38, from one or more of the conditions concerned in relation to such processing.\n```\nThe responsible party must complete the application to process Special Personal Information which can be obtained from the Information Regulator SA website or as an attachment to a Guidance Note on Special Personal Information.\n```\n\nWe use cookies on our website to give you the most relevant experience by remembering your preferences and repeat visits. By clicking “Accept All”, you consent to the use of ALL the cookies. However, you may visit \"Cookie Settings\" to provide a controlled consent.\n\nCookie SettingsAccept All\n\n#### Privacy Overview\n| Cookie | Duration | Description |\n|-|-|-|\n| cookielawinfo-checkbox-analytics | 11 months | This cookie is set by GDPR Cookie Consent plugin. The cookie is used to store the user consent for the cookies in the category \"Analytics\". |\n| cookielawinfo-checkbox-functional | 11 months | The cookie is set by GDPR cookie consent to record the user consent for the cookies in the category \"Functional\". |\n| cookielawinfo-checkbox-necessary | 11 months | This cookie is set by GDPR Cookie Consent plugin. The cookies is used to store the user consent for the cookies in the category \"Necessary\". |\n| cookielawinfo-checkbox-others | 11 months | This cookie is set by GDPR Cookie Consent plugin. The cookie is used to store the user consent for the cookies in the category \"Other. |\n| cookielawinfo-checkbox-performance | 11 months | This cookie is set by GDPR Cookie Consent plugin. The cookie is used to store the user consent for the cookies in the category \"Performance\". |\n| viewed_cookie_policy | 11 months | The cookie is set by the GDPR Cookie Consent plugin and is used to store whether or not user has consented to the use of cookies. It does not store any personal data. |\n\nThese cookies help provide information on metrics the number of visitors, bounce rate, traffic source, etc.\n\nOther uncategorized cookies are those that are being analyzed and have not been classified into a category as yet.",
+          "position": 2
+        },
+        {
+          "url": "https://inforegulator.org.za/guidance-notes/",
+          "title": "Guidance Notes - - Information Regulator",
+          "description": "The purpose of this Guidance Note is to guide the responsible parties on how to comply with POPIA when processing personal information of data subjects for ...",
+          "position": 3
+        },
+        {
+          "url": "https://inforegulator.org.za/about-2/",
+          "title": "About - - Information Regulator",
+          "description": "The Protection of Personal Information Act, 2013 (POPIA) aims to promote the protection of personal information processed by public and private bodies",
+          "position": 4
+        }
+      ]
+    },
+    "id": "01a0fccb-22d6-725b-93d6-ffde59d0fa26",
+    "creditsUsed": 2
+  }
+}

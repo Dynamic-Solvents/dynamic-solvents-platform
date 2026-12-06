@@ -1,3 +1,4 @@
+import { routeClassification,parseCargoItems,type CargoItem } from "./cargo";
 import { DomainError } from "./errors";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -13,6 +14,9 @@ export type CreateJobInput = Readonly<{
   serviceType: "containerised" | "bulk" | "reefer" | "general_road";
   direction: "import" | "export" | "domestic" | "cross_border";
   cargoSummary: string;
+  geography?: "domestic"|"cross_border";
+  tradeProcess?: "import"|"export"|"none";
+  cargoItems?: readonly CargoItem[];
   containerReference?: string;
   handlingRequirements: readonly string[];
   primaryOwnerId: string;
@@ -68,6 +72,8 @@ export function parseCreateJobInput(value: unknown): CreateJobInput {
     serviceType: serviceType as CreateJobInput["serviceType"],
     direction: direction as CreateJobInput["direction"],
     cargoSummary: text(input.cargoSummary, "cargoSummary", 500),
+    ...routeClassification(input),
+    ...(input.cargoItems===undefined?{}:{cargoItems:parseCargoItems(input.cargoItems)}),
     containerReference: optionalText(input.containerReference, "containerReference", 32),
     handlingRequirements: Object.freeze(handlingRequirements), primaryOwnerId, backupOwnerId,
     stops: Object.freeze(stops),

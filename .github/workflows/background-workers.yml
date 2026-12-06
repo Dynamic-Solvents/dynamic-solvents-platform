@@ -1,4 +1,4 @@
-name: Background workers
+name: Document background workers
 
 on:
   schedule:
@@ -9,37 +9,47 @@ permissions:
   contents: read
 
 concurrency:
-  group: dynamic-solvents-background-workers
+  group: dynamic-solvents-document-workers
   cancel-in-progress: false
 
 jobs:
-  process:
-    if: vars.WORKERS_ENABLED == 'true' && vars.RESEND_SENDER_VERIFIED == 'true'
+  documents:
+    if: vars.WORKERS_ENABLED == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     environment: workers
     env:
       NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
-      NEXT_PUBLIC_PORTAL_URL: ${{ vars.NEXT_PUBLIC_PORTAL_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      EMAIL_PROVIDER_API_KEY: ${{ secrets.EMAIL_PROVIDER_API_KEY }}
-      EMAIL_FROM: no-reply@dynamicsolvents.co.za
       CLAMSCAN_PATH: /usr/bin/clamscan
       PDF_PYTHON_PATH: /usr/bin/python3
+      DOCUMENT_BATCH_LIMIT: '3'
+      SOURCE_REPORT_BATCH_LIMIT: '2'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Check document queues
+        id: queue
+        run: node scripts/check-document-queues.mjs
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        if: steps.queue.outputs.has_work == 'true'
         with:
           node-version: 22.13.0
           cache: npm
       - name: Install locked Node dependencies
+        if: steps.queue.outputs.has_work == 'true'
         run: npm ci
       - name: Install scanner and PDF extractor
+        if: steps.queue.outputs.has_work == 'true'
+        timeout-minutes: 10
         run: |
           sudo apt-get update
           sudo apt-get install -y clamav clamav-freshclam python3-pip
           sudo systemctl stop clamav-freshclam || true
           sudo freshclam
-          /usr/bin/python3 -m pip install --break-system-packages 'pdfplumber>=0.11,<0.12'
-      - name: Process and monitor bounded queues
-        run: npm run worker:cycle
+          /usr/bin/python3 -m pip install --break-system-packages 'pdfplumber==0.11.4'
+      - name: Process bounded document batches
+        if: steps.queue.outputs.has_work == 'true'
+        run: node scripts/run-worker-cycle.mjs
+      - name: Check aggregate queue health
+        if: always()
+        run: node scripts/monitor-worker-queues.mjs

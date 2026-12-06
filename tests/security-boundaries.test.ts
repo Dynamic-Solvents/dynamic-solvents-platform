@@ -23,17 +23,20 @@ test("email links require the configured origin, with loopback allowed for devel
   ]) assert.throws(() => trustedMailOrigin(origin, "https://unconfigured.example.invalid"), /canonical HTTPS/);
 });
 
-test("the staff email route and confirmation form use the encoding helper", async () => {
+test("the staff invitation route and confirmation form never interpolate untrusted HTML", async () => {
   const [invite, confirm, worker] = await Promise.all([
     readFile(new URL("../app/api/staff/invitations/route.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/auth/confirm/route.ts", import.meta.url), "utf8"),
     readFile(new URL("../scripts/run-worker-cycle.mjs", import.meta.url), "utf8"),
   ]);
-  assert.match(invite, /trustedMailOrigin\(process.env.NEXT_PUBLIC_SITE_URL/);
-  assert.match(invite, /html: escapedHtml/);
-  assert.match(confirm, /escapedHtml`<!doctype html>/);
+  // Invitation email is queued for the delivery worker; the route itself renders no HTML.
+  assert.doesNotMatch(invite, /html:|<!doctype/i);
+  assert.match(invite, /headers\.get\("origin"\) !== new URL\(request\.url\)\.origin/);
+  // The only values placed in the confirmation page are restricted to a safe token alphabet and fixed words.
+  assert.match(confirm, /\/\^\[A-Za-z0-9\._-\]\+\$\/\.test\(value\)/);
+  assert.match(confirm, /type !== "invite" && type !== "recovery"/);
   assert.match(confirm, /new Response\(html,/);
-  assert.match(confirm, /Referrer-Policy": "same-origin"/);
+  assert.match(confirm, /Referrer-Policy": "no-referrer"/);
   assert.match(confirm, /action="\/auth\/confirm"/);
   assert.match(worker, /shell: false/);
 });

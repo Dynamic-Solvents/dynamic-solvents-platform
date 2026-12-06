@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-04",
+  "timezone": "Africa/Johannesburg",
+  "baselineVersion": 17,
+  "status": "local checks passed; publication pending",
+  "checks": {
+    "typecheck": "passed",
+    "lint": {
+      "errors": 0,
+      "unchangedPrototypeWarnings": 11,
+      "changedFilesFindings": 0
+    },
+    "ui": {
+      "passed": 44,
+      "failed": 0
+    },
+    "domain": {
+      "passed": 67,
+      "failed": 0
+    },
+    "renderedWithBuild": {
+      "passed": 9,
+      "failed": 0
+    },
+    "browser": {
+      "passed": 41,
+      "pageErrors": []
+    },
+    "actualBrowserZoom": {
+      "passed": 7
+    },
+    "consentLoading": {
+      "passed": 23,
+      "errors": []
+    },
+    "artifact": {
+      "files": 487,
+      "findings": []
+    },
+    "designQa": "passed"
+  },
+  "operationalAcceptance": "Existing separate mail delivery, staff-MFA and company-domain tracks unchanged"
+}

@@ -1,9 +1,18 @@
-import type { PortalRole, ShipmentStatus } from "../domain/generated";
-
 export type ShipmentDirection = "import" | "export";
 
-export type { ShipmentStatus } from "../domain/generated";
-export type UserRole = PortalRole;
+export type ShipmentStatus =
+  | "received"
+  | "needs_verification"
+  | "planned"
+  | "awaiting_prerequisites"
+  | "ready_for_action"
+  | "transport_booked"
+  | "driver_dispatched"
+  | "collected_or_gate_confirmed"
+  | "delivered_or_returned"
+  | "closed";
+
+export type UserRole = "administrator" | "director" | "coordinator" | "driver" | "client";
 
 export interface VerifiedReadinessSource {
   readonly documentId: string;

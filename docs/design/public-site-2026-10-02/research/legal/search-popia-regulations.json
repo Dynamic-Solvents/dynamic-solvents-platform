@@ -1,0 +1,46 @@
+{
+  "research_date": "2026-10-02",
+  "tool": "Firecrawl firecrawl_search",
+  "query": "POPIA amendment regulations April 2025 forms information regulator",
+  "includeDomains": [
+    "inforegulator.org.za",
+    "gov.za"
+  ],
+  "result": {
+    "agent_hints": [
+      "The connected Firecrawl account is low on credits. Let the user know they should add more credits.",
+      "All 4 web results are excerpts only (#1 \"https://inforegulator.org.za/\", #2 \"https://inforegulator.org.za/popia/\", #3 \"https://inforegulator.org.za/wp-content/uploads/2025/08/2025-2026-Annual-Performance-Plan.pdf\" and 1 more). If you need more than an excerpt, use firecrawl_scrape with {\"url\":\"<one of these URLs>\",\"formats\":[\"markdown\"]}. Retrieve only needed pages; do not re-scrape results that already contain the required content."
+    ],
+    "success": true,
+    "data": {
+      "web": [
+        {
+          "url": "https://inforegulator.org.za/",
+          "title": "Information Regulator",
+          "description": "Information Act (POPIA) aims to promote the protection of personal information processed ・ of the POPIA Act. Regulations relating to the processing of a data ...",
+          "position": 1
+        },
+        {
+          "url": "https://inforegulator.org.za/popia/",
+          "title": "Who makes an application to process Special Personal Information? -",
+          "description": "## Protection of Personal Information (POPIA) Forms\n- **Form 1**: [Objection to the Processing of Personal Information](https://inforegulator.org.za/wp-content/uploads/2020/07/FORM-1-OBJECTION-TO-THE-PROCESSING-OF-PERSONAL-INFORMATION.pdf)\n- **Form 2**: [Request for Correction or Deletion of Personal Information or Destroying or Deletion of Record of Personal Information](https://inforegulator.org.za/wp-content/uploads/2020/07/FORM-2-REQUEST-FOR-CORRECTION-OR-DELETION-OF-PERSONAL-INFORMATION-OR.pdf)\n- **Form 3**: [Application for the Issue of a Code of Conduct](https://inforegulator.org.za/wp-content/uploads/2020/07/FORM-3-APPLICATION-FOR-THE-ISSUE-OF-A-CODE-OF-CONDUCT.pdf)\n- **Form 4:** [Application for the Consent of a Data Subject for the Processing of Personal Information for the Purpose of Direct Marketing](https://inforegulator.org.za/wp-content/uploads/2020/07/FORM-4-APPLICATION-FOR-THE-CONSENT-OF-A-DATA-SUBJECT-FOR-THE-PROCESSING-OF.pdf)\n- **Form 5:** [Complaint Regarding Interference with the Protection of Personal Information/Complaint Regarding Determination of an Adjudicator](https://inforegulator.org.za/wp-content/uploads/2020/07/FORM-5-COMPLAINT-REGARDING-INTERFERENCE-WITH-THE-PROTECTION-OF-AN-ADJUDICATOR.pdf)\n- **Form 20:** [Request for an Internal Review](https://inforegulator.org.za/wp-content/uploads/2020/07/20211012-InfoReg-RulesOfProcedure-HandlingPOPIAcomplaints-1.pdf) s in the rules of procedure relating to the manner in which a complaint must be submitted and handled by the Information Regulator\n\n## POPIA prescribes the eight (8) conditions for the lawful processing of personal information by or for a responsible party. These conditions are not applicable to the processing of personal information to the extent that such processing is exempted in terms of section 37 or 38, from one or more of the conditions concerned in relation to such processing.\n[**Form 2**](https://inforegulator.org.za/wp-content/uploads/2020/07/FORM-2-REQUEST-FOR-CORRECTION-OR-DELETION-OF-PERSONAL-INFORMATION-OR.pdf)\n\nThe responsible party If the responsible party fails to comply with the request within the reasonable time, the data subject must complete [Form 5](https://inforegulator.org.za/wp-content/uploads/2020/07/FORM-5-COMPLAINT-REGARDING-INTERFERENCE-WITH-THE-PROTECTION-OF-AN-ADJUDICATOR.pdf) and submit it to the Regulator POPIA prescribed email address.\n\nThis form is found in the [POPIA Regulations](https://inforegulator.org.za/popia/).\n\n[**Form 5**](https://inforegulator.org.za/wp-content/uploads/2020/07/FORM-5-COMPLAINT-REGARDING-INTERFERENCE-WITH-THE-PROTECTION-OF-AN-ADJUDICATOR.pdf)\n\n**[Form 11](https://inforegulator.org.za/wp-content/uploads/2025/10/Form-11-Request-For-An-Assessment-Section-89-20.pdf)**",
+          "position": 2
+        },
+        {
+          "url": "https://inforegulator.org.za/wp-content/uploads/2025/08/2025-2026-Annual-Performance-Plan.pdf",
+          "title": "[PDF] 2025/2026 Annual Performance Plan - Information Regulator",
+          "description": "## Part C\n| Outputs |  | Output indicators | Audited/Actual performance |  |  | Estimated Performance | MTEF Period |  |  |  |\n|-|-|-|-|-|-|-|-|-|-|-|\n| Outcome: Personal Information protected and Access to information promoted. |  |  |  |  |  |  |  |  |  |  |\n| 1.4 | Section 112(2)(c) of POPIA Regulations | Section 112(2)(c) of POPIA Regulations tabled and published. | N/A | N/A | Draft Regulations in terms of section 112(2)(c) of POPIA developed. | Regulations in terms of Section 112(2)(c) of POPIA approved. | Section 112(2)(c) of POPIA Regulations submitted for tabling and published. | N/A | N/A |  |\n| 1.5 | POPIA and PAIA amended | Number of legislations amended (POPIA and PAIA) | N/A | N/A | N/A | N/A | 2 Proposed legislative amendments to POPIA and PAIA submitted to the Minister. | N/A | N/A |  |\n\n# Programme 4: Education and Communication (EDUCOM)\n## Part C\n| No | Risk Description | Mitigation Plan |  | Due date for mitigation plan | Responsible person |\n|-|-|-|-|-|-|\n|  |  | 3.5. | Arrange working session with the Members to present the proposed amendments for approval. | 30 April 2025 | Chief Legal Officer |",
+          "position": 3
+        },
+        {
+          "url": "https://inforegulator.org.za/wp-content/uploads/2025/04/?SD",
+          "title": "of /wp-content/uploads/2025/04 - Information Regulator",
+          "description": "Index of /wp-content/uploads/2025/04/ ; File POPIA-2021-Regulations-FINAL-21-Jan-2025.pdf, 2025-04-02 10:22, 354k ; File ANIC-INTERPRETATION-SERVICES-SPEC.pdf ...",
+          "position": 4
+        }
+      ]
+    },
+    "id": "01a0fccb-2300-74de-b9ce-b7e4a62ecdbb",
+    "creditsUsed": 2
+  }
+}

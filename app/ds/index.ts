@@ -8,3 +8,6 @@ export type {
   LanesProps, NavStripProps, PillProps, RankedListProps, StateBlockProps, StatusPillProps,
   StatusTone, ToastProps,
 } from "./components";
+export { ConfirmPopover } from "./ConfirmPopover";
+export type { ConfirmPopoverProps } from "./ConfirmPopover";
+export { RevealRoot } from "./RevealRoot";

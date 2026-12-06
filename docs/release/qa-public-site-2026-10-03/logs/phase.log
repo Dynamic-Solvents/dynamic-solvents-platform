@@ -1,0 +1,27 @@
+
+> site-creator-vinext-starter@0.1.0 test:phase-gates
+> node --import tsx --test tests/careers.test.ts tests/phase4-report.test.ts tests/phase4-fleet.test.ts tests/phase4-database.test.ts tests/client-projection.test.ts tests/phase6-client-boundaries.test.ts tests/phase6-operations.test.ts tests/bounded-form.test.ts tests/staff-access-database.test.ts tests/enquiry-worker.test.ts
+
+✔ multipart upload is parsed within the byte limit (44.50286ms)
+✔ multipart upload stops an oversized stream without Content-Length (1.594838ms)
+✔ careers input and PDF validation (2.205659ms)
+✔ careers SQL keeps applicants private and serialises closure with submission (7050.568042ms)
+✔ client projection exposes only approved fields even when internal fields exist (2.553936ms)
+✔ enquiry outbox claims once, recovers expired leases, retries, and dead letters (4710.989266ms)
+✔ Phase 4 migration stages reports, guards matching and deduplicates fleet observations (3533.717852ms)
+✔ fleet observations expose unavailable and stale states honestly (1.203408ms)
+✔ source health does not turn failed or stale feeds into fresh data (0.280565ms)
+✔ strict report staging preserves markers and proves page/row completeness (3.135139ms)
+✔ matching requires context beyond container and detects ambiguity (0.48595ms)
+✔ supplied report layout preserves hold and uncertain date markers (3.038863ms)
+✔ client publication rejects cross-organisation links and private tables deny direct reads (3261.014246ms)
+✔ Phase 6 keeps sibling movements independent and rejects stale versions (3415.837421ms)
+✔ staff grants, role changes, and revocation respect organisation and last-admin rules (3163.331017ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29748.943258

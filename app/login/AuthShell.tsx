@@ -50,8 +50,10 @@ export function AuthShell({ side, children }: { side: AuthSide; children: ReactN
           <circle cx="200" cy="200" r="70" fill="none" stroke="#0B2A4A" />
         </svg>
         <div className="au-mtop">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/dynamic-solvents-logo.png" alt="Dynamic Solvents" width={424} height={299} />
+          <Link href="/" aria-label="Dynamic Solvents home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/dynamic-solvents-logo.png" alt="Dynamic Solvents" width={424} height={299} />
+          </Link>
           <Link href="/">Website</Link>
         </div>
         <span className="au-eyebrow">{side.eyebrow}</span>

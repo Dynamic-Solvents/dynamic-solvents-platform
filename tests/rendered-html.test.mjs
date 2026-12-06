@@ -70,3 +70,10 @@ test("stale image-optimizer requests fail safely without a hosting asset binding
   assert.equal(response.status, 404);
   assert.equal(response.headers.get("cache-control"), "no-store");
 });
+
+test("does not expose the local synthetic review workspace in production", async () => {
+  const response = await render("/local-review");
+  assert.equal(response.status, 404);
+  const html = await response.text();
+  assert.doesNotMatch(html, /Local review|Synthetic Reviewer|DS-SYN-/i);
+});
