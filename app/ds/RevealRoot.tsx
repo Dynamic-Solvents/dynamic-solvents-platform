@@ -18,7 +18,7 @@ export function RevealRoot() {
         entry.target.classList.add("is-revealed");
         observer.unobserve(entry.target);
       }
-    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: 0.15, rootMargin: "0px 0px -12% 0px" });
     const watch = (scope: Document | Element) => scope.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-revealed)").forEach((element) => {
       // Anything already on screen at start shows straight away, so the first view never flashes.
       const box = element.getBoundingClientRect();

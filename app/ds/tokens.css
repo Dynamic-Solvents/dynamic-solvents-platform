@@ -45,8 +45,8 @@
   --ds-ease: cubic-bezier(.2,.7,.2,1);
   --ds-rise-duration: 700ms;
   --ds-lift-duration: 350ms;
-  --ds-stagger: 120ms;
-  --ds-row-stagger: 50ms;
+  --ds-stagger: 180ms;
+  --ds-row-stagger: 70ms;
 }
 
 .ds-surface, .ds-button, .ds-pill, .ds-block, .ds-nav-strip, .ds-field, .ds-table, .ds-state, .ds-toast {
@@ -223,12 +223,12 @@
 .ds-motion-zoom { animation: ds-zoom 8s var(--ds-ease) both; }
 /* Scroll reveal (docs/design/tideline/MOTION.md). Hidden states apply only once RevealRoot
    has marked html.reveal-ready, so content is visible without JavaScript. */
-:root { --ds-reveal-duration: 700ms; --ds-reveal-drift: 32px; --ds-reveal-rise: 16px; --ds-reveal-quiet: 250ms; }
-.reveal-ready [data-reveal] { opacity: 0; transition: opacity var(--ds-reveal-duration) var(--ds-ease), transform var(--ds-reveal-duration) var(--ds-ease); transition-delay: calc(var(--reveal-i, 0) * var(--ds-stagger)); will-change: opacity, transform; }
+:root { --ds-reveal-duration: 1100ms; --ds-reveal-zoom-duration: 1400ms; --ds-reveal-ease: cubic-bezier(.22,1,.36,1); --ds-reveal-delay: 120ms; --ds-reveal-drift: 48px; --ds-reveal-rise: 28px; --ds-reveal-quiet: 400ms; }
+.reveal-ready [data-reveal] { opacity: 0; transition: opacity var(--ds-reveal-duration) var(--ds-reveal-ease), transform var(--ds-reveal-duration) var(--ds-reveal-ease); transition-delay: calc(var(--ds-reveal-delay) + var(--reveal-i, 0) * var(--ds-stagger)); will-change: opacity, transform; }
 .reveal-ready [data-reveal="up"] { transform: translateY(var(--ds-reveal-rise)); }
 .reveal-ready [data-reveal="left"] { transform: translateX(calc(-1 * var(--ds-reveal-drift))); }
 .reveal-ready [data-reveal="right"] { transform: translateX(var(--ds-reveal-drift)); }
-.reveal-ready [data-reveal="zoom"] { transform: scale(.96); }
+.reveal-ready [data-reveal="zoom"] { transform: scale(.94); transition-duration: var(--ds-reveal-zoom-duration); }
 .reveal-ready [data-reveal="quiet"] { transition-duration: var(--ds-reveal-quiet); transition-delay: calc(var(--reveal-i, 0) * var(--ds-row-stagger)); }
 .reveal-ready [data-reveal].is-revealed { opacity: 1; transform: none; will-change: auto; }
 /* Confirm popover: grows out of its trigger's corner. */
