@@ -119,7 +119,7 @@ export function SiteFooter() {
           <Link href="/resources">Insights & news</Link>
           <Link href="/resources">Case studies</Link>
           <Link href="/company-profile">Company profile</Link>
-          <Link href="/legal/paia">PAIA manual</Link>
+          <Link href="/legal/paia">PAIA access to records</Link>
         </div>
         <div>
           <h3>Contact</h3>
