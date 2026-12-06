@@ -1,0 +1,16 @@
+{
+  "canonical-pre-wp2": {
+    "roles": "fc8ed7ed137ce5d866e839b65258f3b119d67cc54a7418f7639e661ce3734a40",
+    "typedColumns": "c8e6620cf50e76f1b1146d665cbe46075afb9be1887d5abba939f048ea3185fc",
+    "access": "55b44dd0db7110f8604c13558151ce2105fd220f991804682ea41d84556636e9",
+    "policies": "06f4fddf7d1864e34ff934cde23e36c2fd362dc549627622619091e884ebff8b",
+    "routines": "56a96b6257cf038479048789afc8c0a5a0a85348bf10a8da2b9a3274a583ec1a"
+  },
+  "extended-pre-wp2": {
+    "roles": "5363775d9da0e1fb4131f4c4cf6686d3f26a9b4644b896ae88737819293e95c0",
+    "typedColumns": "61df8bfc9669c104da7a43d84bc36d6c4e000057c629c5d1bf17fa890d2a19fa",
+    "access": "93d8a171735c6dfe687e6c5ec872116d5cdfdf159a5bf8b720f72978d0d9fe2c",
+    "policies": "b5afacb96258fabc56098d7ef60efbcda43ece42908b19fb5879e08a94b99702",
+    "routines": "83e767a40b7fffc33a5dbb41081e78bc80da1b0f247dff43070f90cb905dc9d5"
+  }
+}

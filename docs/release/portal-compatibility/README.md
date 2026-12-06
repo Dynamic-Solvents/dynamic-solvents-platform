@@ -30,3 +30,16 @@ The local preflight classified two independent, synthetic pre-WP2 catalogues: ca
 ## Authority and boundaries
 
 [Architecture](../../architecture/ARCHITECTURE.md) governs access, tenant isolation and audit. See [release checklist](../deployment-checklist.md) and [WP-3C rollback](https://github.com/Dynamic-Solvents/dynamic-solvents-platform/pull/54). A no-write/empty fixture, automated CI or a successful prior staging email does not substitute for the cutover or business pilot. No production connection, DDL, DNS, real mail, account or secret change is part of this document.
+
+## Run the two offline contracts
+
+From a checkout of this branch with the repository's locked Node dependencies installed:
+
+```sh
+node --test docs/release/portal-compatibility/rehearse.test.mjs
+DS_HISTORICAL_SQL_DIR=/path/to/archived/schema-only-migrations node --test docs/release/portal-compatibility/rehearse.test.mjs
+```
+
+Without the archive, the clean-history test runs and the extended test is explicitly **skipped**, not passed. The second command requires the reviewed 61 historical SQL files, not an exported database or data directory. It checks every listed SHA-256 before executing any archived SQL. Both tests create a new, disposable in-memory PGlite; supply no DSN or keys. The local platform SQL only models the required interfaces; it does not run Auth, Storage, cron, or email. The clean-shape slice excludes the provider-specific October cron series; the historical slice omits the unavailable worker-observability migration and adapts one duplicated historical fixture column in memory. Exact reference hashes are for PGlite 0.5.8, not hosted catalogues; do not replace them with hashes derived from an unreviewed target.
+
+**Observed on 6 December:** both tests passed, zero skipped, using the archived synthetic schema. All 34 migration blobs in the local repository matched the tree at 7832c409. Five catalogue changes were detected (policy predicate, policy removal, role-bearing column, RLS setting and helper search path). A valid pending delivery initially passed; seven adverse states stopped the next local step: live and expired processing, residual lease on failed delivery, cross-company mismatch, revoked invitation, simultaneous deliveries, and an unsettled generator. The probe runs with a repeatable-read, read-only snapshot and returns hashes and aggregate counts. It neither drains mail nor proves successful migration. The fingerprint covers **selected** enquiry/invitation paths only, not arbitrary schema or permissions.
