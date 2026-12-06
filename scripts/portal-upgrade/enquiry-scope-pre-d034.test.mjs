@@ -177,3 +177,105 @@ test('archived enquiry compatibility changes the real policy and no issuer or ro
  assert.deepEqual((await q(queueState)).rows,before);await verify();
  assert.equal((await q("select to_regprocedure('private.rehearsal_archived_enquiry_scope_v1(uuid,uuid)') is null gone")).rows[0].gone,true);
 });
+
+test('retired and unmapped history has no staff mapping and cannot become active',options,async t=>{
+ const {db,bridge,expected}=await prepare(t);
+ const q=(s,p=[])=>db.query(s,p),org=uid(),other=uid();
+ const retired=await readFile(new URL('archived-retired-memberships.scratch.sql',local),'utf8');
+ const units={
+  admin:['administrator',org,true],director:['director',org,true],coordinator:['coordinator',org,true],driver:['driver',org,true],
+  outsideAdmin:['administrator',other,true],
+  finance:['finance_read_only',org,false],partner:['subcontractor',org,false],generic:['staff',org,false],
+  oldAdmin:['portal_admin',org,false],oldDirector:['director_manager',org,false],oldOps:['operations_controller',org,false],
+ };
+ const mapping={finance:'retired-preserved',partner:'external-history-preserved',generic:'unmapped-history-review',
+   oldAdmin:'unmapped-history-review',oldDirector:'unmapped-history-review',oldOps:'unmapped-history-review'};
+ const ids={};
+ for(const [id,name] of [[org,'synthetic-archival-history-a'],[other,'synthetic-archival-history-b']])await q('insert into public.organizations(id,name,slug) values($1,$2,$2)',[id,name]);
+ for(const [name,[role,team,active]] of Object.entries(units)){
+   const m=ids[name]={id:uid(),user:uid(),mail:name.toLowerCase()+'@example.invalid'};
+   await q('insert into auth.users(id,email) values($1,$2)',[m.user,m.mail]);
+   await q('insert into public.organization_memberships(id,organization_id,user_id,role,display_name,is_active) values($1,$2,$3,$4,$5,$6)',
+     [m.id,team,m.user,role,name,active]);
+ }
+ const enquiry=uid();
+ await q(`insert into public.enquiries(id,idempotency_key,payload_fingerprint,kind,name,email,subject,message,organization_id,assigned_membership_id,followup_at)
+   values($1,$2,repeat('b',64),'contact','Synthetic historical request','request-history@example.invalid','Archive enquiry','fixture',$3,$4,now()+interval '1 day')`,
+   [enquiry,uid(),org,ids.coordinator.id]);
+ for(const [n,state] of Object.entries(mapping)){
+  await q(`insert into public.enquiry_history(organization_id,enquiry_id,actor_membership_id,action,note,before_state,after_state)
+      values($1,$2,$3,'historical_fixture',$4,'{}','{}')`,[org,enquiry,ids[n].id,n]);
+  await q(`insert into public.audit_events(organization_id,actor_user_id,actor_membership_id,event_type,entity_type,entity_id,after_state)
+      values($1,$2,$3,'fixture.history','organization_membership',$3,jsonb_build_object('disposition',$4::text))`,[org,ids[n].user,ids[n].id,state]);
+  await q(`insert into public.staff_invitations(organization_id,canonical_email,invited_user_id,invited_by_membership_id,requested_role,status,expires_at)
+      values($1,$2,$3,$4,$5,'revoked',now()-interval '1 day')`,[org,ids[n].mail,ids[n].user,ids[n].id,units[n][0]]);
+ }
+ await q(`insert into public.escalation_policies(organization_id,name,escalation_steps,is_active)
+    values($1,'Archived policy definition','[{}]',false),($1,'Current policy definition','[{}]',true),($2,'Other team definition','[{}]',true)`,[org,other]);
+ const history=async()=> (await q(`select
+   (select md5(string_agg(md5(to_jsonb(x)::text),'' order by id)) from public.organization_memberships x) memberships,
+   (select md5(string_agg(md5(to_jsonb(x)::text),'' order by id)) from public.audit_events x) audit,
+   (select md5(string_agg(md5(to_jsonb(x)::text),'' order by id)) from public.enquiry_history x) enquiry_history,
+   (select md5(string_agg(md5(to_jsonb(x)::text),'' order by id)) from public.staff_invitations x) invite_history`)).rows[0];
+ const view=async(who,aal)=>{
+  await db.exec('set role authenticated');
+  await q("select set_config('request.jwt.claim.sub',$1,false),set_config('request.jwt.claims',$2,false)",[ids[who].user,JSON.stringify({aal})]);
+  try {
+    return {
+      audit:(await q("select count(*)::int n from public.audit_events where event_type='fixture.history'")).rows[0].n,
+      enquiry:(await q("select count(*)::int n from public.enquiry_history where action='historical_fixture'")).rows[0].n,
+      policies:(await q('select name from public.escalation_policies order by name')).rows.map(x=>x.name),
+    };
+  }finally{await db.exec('reset role');}
+ };
+ const review=async()=>{
+   const res={};
+   for(const who of Object.keys(units))for(const aal of ['aal1','aal2'])res[who+'/'+aal]=await view(who,aal);
+   return res;
+ };
+ const base=await history(),existingView=await review();
+ assert.deepEqual(existingView['director/aal2'],{audit:6,enquiry:6,policies:['Archived policy definition','Current policy definition']});
+ assert.deepEqual(existingView['director/aal1'],{audit:0,enquiry:0,policies:[]});
+ assert.deepEqual(existingView['coordinator/aal1'],{audit:0,enquiry:6,policies:['Archived policy definition','Current policy definition']});
+ assert.deepEqual(existingView['outsideAdmin/aal2'],{audit:0,enquiry:0,policies:['Other team definition']});
+ for(const who of [...Object.keys(mapping),'driver'])assert.deepEqual(existingView[who+'/aal2'],{audit:0,enquiry:0,policies:[]});
+ const active=()=>q("select id,role::text,is_active from public.organization_memberships where is_active order by id");
+ const oldActive=(await active()).rows;
+ const scoped=expected.filter(x=>!x.includes('policy enquiries_scoped_read on table enquiries'));
+ async function fails(fn,why){
+   await db.exec('savepoint local_retirement_stop');
+   try{await assert.rejects(fn,why);}
+   finally{await db.exec('rollback to savepoint local_retirement_stop; release savepoint local_retirement_stop');}
+ }
+ await db.exec('begin');
+ try {
+  await fails(()=>db.exec(retired),/expected the reviewed isolated archive/i);
+  await db.exec('create temp table rehearsal_archive_identity(rehearsal_commit text,archive_sha256 text) on commit drop');
+  await q('insert into rehearsal_archive_identity values($1,$2)',[pin,archivePin]);
+  await db.exec(bridge);await db.exec(retired);
+  const dispositions=(await q(`select d.legacy_membership_id,d.disposition,m.role::text,m.is_active
+    from private.rehearsal_archived_membership_dispositions d join public.organization_memberships m
+    on (m.organization_id,m.id)=(d.organization_id,d.legacy_membership_id) order by d.legacy_membership_id`)).rows;
+  assert.deepEqual(dispositions,Object.entries(mapping).map(([n,s])=>({legacy_membership_id:ids[n].id,disposition:s,role:units[n][0],is_active:false}))
+    .sort((a,b)=>a.legacy_membership_id.localeCompare(b.legacy_membership_id)));
+  assert.deepEqual((await active()).rows,oldActive);
+  for(const who of Object.keys(mapping)){
+    // Classify a reviewed proposed active state without weakening the real historical CHECK.
+    await fails(()=>q('select private.rehearsal_archived_membership_disposition($1,true)',[units[who][0]]),
+      e=>e.code==='23514'&&e.message.includes('separate reviewed disposition'));
+    await fails(()=>q('update public.organization_memberships set is_active=true where id=$1',[ids[who].id]),
+      e=>e.code==='23514'&&e.constraint==='memberships_active_canonical_role');
+  }
+  await fails(()=>q("select private.rehearsal_archived_membership_disposition('future_unmapped_sample',true)"),e=>e.code==='23514');
+  const acl=(await q(`select has_table_privilege(r,'private.rehearsal_archived_membership_dispositions','SELECT,INSERT,UPDATE,DELETE') records,
+    has_function_privilege(r,'private.rehearsal_archived_membership_disposition(text,boolean)','execute') classify
+    from unnest(array['anon','authenticated','service_role']) r`)).rows;
+  assert.ok(acl.every(r=>Object.values(r).every(v=>v===false)));
+  assert.deepEqual(await history(),base);
+  assert.deepEqual(await review(),existingView);
+  assert.deepEqual(norm((await q(catalogSql)).rows),scoped);
+ }finally{await db.exec('rollback');}
+ assert.deepEqual(await history(),base);assert.deepEqual(await review(),existingView);
+ assert.deepEqual(norm((await q(catalogSql)).rows),expected);
+ assert.equal((await q("select to_regclass('private.rehearsal_archived_membership_dispositions') is null gone")).rows[0].gone,true);
+});
