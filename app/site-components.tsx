@@ -85,7 +85,7 @@ export function SiteFooter() {
       <div className="footer-main shell">
         <div className="footer-brand">
           <Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" />
-          <p>Reliable containerised, bulk and reefer logistics across South Africa and Southern Africa.</p>
+          <p>Reliable containerised, bulk and reefer logistics across Southern Africa.</p>
           <span>Freight planning with care.</span>
         </div>
         <div>
@@ -171,7 +171,7 @@ export const capabilities = [
 ];
 
 export const services = [
-  { id: "containerised", icon: Package, title: "Containerised deliveries", body: "Container movements between ports, customers and depots across South and Southern Africa." },
+  { id: "containerised", icon: Package, title: "Containerised deliveries", body: "Container movements between ports, customers and depots across Southern Africa." },
   { id: "bulk", icon: Truck, title: "Bulk load deliveries", body: "Planned transport for bulk commodities and high-volume cargo, matched to route and handling requirements." },
   { id: "reefer", icon: Snowflake, title: "Reefer container deliveries", body: "Time-sensitive, temperature-controlled container transport for perishable and sensitive cargo." },
   { id: "bonded", icon: ShieldCheck, title: "Bonded & non-bonded cargo", body: "Controlled cargo movement supported by route, customs and documentation requirements." },

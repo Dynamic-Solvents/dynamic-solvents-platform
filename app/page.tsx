@@ -33,14 +33,14 @@ export default function Home() {
     <Hero labelledBy="home-hero-title"
       media={<Picture hero asset={asset("hero-regional-road-branded-v4", 1672, 941, "Illustrative truck on a coastal mountain highway")} mobile={asset("v2/HOME-02-9x16", 1200, 2133, "")} />}
       extras={<div className="td-hero-accent"><span className={tidelineMotion.wipe} aria-hidden="true" /><Picture asset={asset("v2/HOME-03-1x1", 1200, 1200, "Illustrative elevated view of a container yard at dawn")} /></div>}>
-      <p className="eyebrow">South &amp; Southern Africa logistics</p>
+      <p className="eyebrow">Southern Africa logistics</p>
       <h1 className={tidelineMotion.rise} id="home-hero-title">Freight that<br/><em>moves industry<i>.</i></em></h1>
       <div className="td-hero-bottom"><p className="hero-summary">Containerised, bulk and reefer logistics across Southern Africa.</p><strong>Careful planning. Clear handovers.</strong><Link className="button button-primary hero-quote" href="/request-a-quote">Request a quote <ArrowRight weight="bold"/></Link></div>
     </Hero>
 
     <PhotoBand media={<div className={tidelineMotion.zoom}><Picture asset={asset("v2/HOME-04-21x9", 2400, 1029, "Illustrative blue-hour view across a container terminal")} mobile={asset("v2/HOME-04-4x5", 1200, 1500, "")} /></div>}
       inset={<><figure><Picture asset={asset("vessel-overhead", 1536, 1024, "Illustrative overhead view of a container vessel")} /></figure><figure><Picture asset={asset("story-truck-branded-v3", 1122, 1402, "Illustrative container truck with Dynamic Solvents branding on the cab")} /></figure></>}>
-      <div className="td-photo-copy"><p className="kicker">Our story</p><h2>Your cargo.<br/>Our starting point.</h2><p>We help importers, exporters and businesses create clarity and control across complex cargo movements in South and Southern Africa.</p><Link href="/about">Our approach <ArrowRight/></Link></div>
+      <div className="td-photo-copy"><p className="kicker">Our story</p><h2>Your cargo.<br/>Our starting point.</h2><p>We help importers, exporters and businesses create clarity and control across complex cargo movements in Southern Africa.</p><Link href="/about">Our approach <ArrowRight/></Link></div>
     </PhotoBand>
 
     <section className="td-home-services shell">
