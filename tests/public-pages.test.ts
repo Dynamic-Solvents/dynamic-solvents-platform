@@ -97,7 +97,7 @@ type TestedNode = { type: "paragraph"; children: TestedInline[] } |
 type TestedDocument = { title: string; intro: string; version: string; status: string; updated: string; statusText: string;
   sections: { id: string; title: string; nodes: TestedNode[] }[] };
 const legalBytes = readFileSync(new URL("../app/legal/legal-copy.json", import.meta.url));
-const verifiedLegal = JSON.parse(legalBytes.toString("utf8")) as Record<string, TestedDocument>;
+const verifiedLegal = JSON.parse(new TextDecoder().decode(legalBytes)) as Record<string, TestedDocument>;
 const releasedCopyGitBlob = "9053143efaa384f9e29a6f37b0172cd1887c427d";
 const textFor = (spans: TestedInline[]) => spans.map(span => span.text).join("");
 
