@@ -32,7 +32,8 @@ function industriesBeforeOptionB(main: string) {
   return legacy;
 }
 // Owner-approved copy change (Dec 2026): "South Africa and Southern Africa", "South and Southern Africa" and
-// "South & Southern Africa" all became "Southern Africa". Each changed sentence is mapped back to its original
+// "South & Southern Africa" all became "Southern Africa", as did "South Africa and sub-Saharan Africa"
+// on About and the Services banner. Each changed sentence is mapped back to its original
 // wording, so the original baseline still proves nothing else on the page changed. The old wording must be gone.
 const southernAfrica: ReadonlyArray<readonly [string, string]> = [
   ["Reliable containerised, bulk and reefer logistics across Southern Africa.", "Reliable containerised, bulk and reefer logistics across South Africa and Southern Africa."],
@@ -40,8 +41,10 @@ const southernAfrica: ReadonlyArray<readonly [string, string]> = [
   ["Southern Africa logistics", "South & Southern Africa logistics"],
   ["cargo movements in Southern Africa.", "cargo movements in South and Southern Africa."],
   ["deliveries across Southern Africa, subject", "deliveries across South Africa and Southern Africa, subject"],
+  ["regulated cargo across Southern Africa.", "regulated cargo across South Africa and sub-Saharan Africa."],
+  ["Road-freight movements across Southern Africa.", "Road-freight movements across South Africa and sub-Saharan Africa."],
 ];
-const oldRegionWording = /South Africa and Southern Africa|South (?:and|&) Southern Africa/;
+const oldRegionWording = /South Africa and (?:Southern|sub-Saharan) Africa|South (?:and|&) Southern Africa/;
 function beforeSouthernAfrica(text: string) {
   assert.doesNotMatch(text, oldRegionWording, "old region wording is gone");
   return southernAfrica.reduce((value, [now, before]) => value.split(now).join(before), text);

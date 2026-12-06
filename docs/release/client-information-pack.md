@@ -12,7 +12,7 @@ The final-information form response and its four linked uploads have been review
 - Operating hours: Monday to Saturday, 08:00–17:00.
 - Public location remains Cape Town, South Africa; the street and banking details in the supplied roster are not public-site content.
 - Legal registration number: 2021/480980/07. The `2012/480980/07` value in the roster is treated as a source typo and must not be propagated.
-- Service area: South Africa and sub-Saharan Africa, subject to cargo, route and operational review.
+- Service area: Southern Africa, subject to cargo, route and operational review.
 - Approved company-profile service list: general break-bulk/consolidation, containerised, reefer, dangerous and bonded goods.
 - Approved company-profile equipment wording: flat-deck trailers, skeletal triaxles and heavy-duty trucks, with vehicle tracking monitored around the clock.
 - Director Chijioke Agina is the named owner for the Information Officer process. Registration completion and legal approval remain production gates.
