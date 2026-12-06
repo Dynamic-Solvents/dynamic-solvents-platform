@@ -31,9 +31,12 @@
 .sidebarFoot small { color: #647494; font-size: 12px; line-height: 18px; overflow-wrap: anywhere; }
 .avatar { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border-radius: 50%; background: #e3f1ff; color: #103963; font-size: 13px; font-weight: 650; text-decoration: none; }
 .signout { margin: 0; flex-shrink: 0; }
-.signout :is(button,a) { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 10px; border: 0; border-radius: 7px; background: transparent; color: #536580; font: inherit; font-size: 13px; cursor: pointer; }
-.signout :is(button,a):hover { background: #f2f7fc; color: #13224c; }
-.signout :is(button,a) svg { width: 20px; height: 20px; flex: 0 0 20px; }
+.signout :global(.ds-popover-wrap) { display: flex; width: 100%; }
+/* The sign-out confirm grows out of the sidebar or drawer; let it overlap the page while it is open. */
+:is(.sidebar, .drawer):has(:global(.ds-popover)) { overflow: visible; }
+.signoutTrigger { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 10px; border: 0; border-radius: 7px; background: transparent; color: #536580; font: inherit; font-size: 13px; cursor: pointer; }
+.signoutTrigger:hover { background: #f2f7fc; color: #13224c; }
+.signoutTrigger svg { width: 20px; height: 20px; flex: 0 0 20px; }
 .topbar { min-height: 76px; padding: 14px clamp(18px,3vw,44px); display: flex; align-items: center; gap: 16px; border-bottom: 1px solid #e2e9f1; background: #fff; }
 .pageLabel { font-size: 20px; line-height: 28px; font-weight: 600; }
 .topbarActions { display: flex; align-items: center; gap: 16px; margin-left: auto; }
@@ -45,12 +48,12 @@
 .collapsed:not(.preview) > .sidebar .brand { display: none; }
 .collapsed:not(.preview) > .sidebar .navigation { width: 100%; }
 .collapsed:not(.preview) > .sidebar .navGroup { justify-items: center; }
-.collapsed:not(.preview) > .sidebar .navGroup :is(p,a span), .collapsed:not(.preview) > .sidebar .signout :is(button,a) span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.collapsed:not(.preview) > .sidebar .navGroup :is(p,a span), .collapsed:not(.preview) > .sidebar .signoutTrigger span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .collapsed:not(.preview) > .sidebar .navGroup a { width: 48px; justify-content: center; padding: 10px; }
 .collapsed:not(.preview) > .sidebar .sidebarFoot { width: 100%; justify-content: center; }
 .collapsed:not(.preview) > .sidebar .sidebarFoot > div { display: none; }
 .collapsed:not(.preview) > .sidebar .signout { width: 44px; }
-.collapsed:not(.preview) > .sidebar .signout :is(button,a) { width: 44px; justify-content: center; }
+.collapsed:not(.preview) > .sidebar .signoutTrigger { width: 44px; justify-content: center; }
 .preview > .sidebar { width: 224px; box-shadow: 12px 0 28px rgb(18 34 51 / 10%); }
 @media (max-width: 760px) {
   .shell, .collapsed { display: block; }
@@ -84,7 +87,10 @@
   .sidebarFoot { padding-top:8px; }
 }
 
-.signout a { text-decoration:none; }
+.signoutProblem { margin: 6px 0 0; padding: 10px; border: 1px solid #e1b7b2; border-radius: 7px; background: #fff8f7; color: #772c25; font-size: 12px; line-height: 17px; }
+.signoutProblem p { margin: 0; }
+.signoutProblem p + p { margin-top: 6px; }
+.signoutProblem :is(a,button) { padding: 0; border: 0; background: none; color: #075a97; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
 
 .searchBox { position:relative; margin-left:auto; width:min(300px,30vw); min-width:0; z-index:45; }
 .searchLabel { display:block; font-size:0; }

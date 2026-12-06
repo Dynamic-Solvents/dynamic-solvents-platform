@@ -6,8 +6,9 @@ const owner = "a84bc821-79c9-4e31-8922-3fcb7b1c2e71";
 
 test("job listing defaults to the open queue and a bounded page", () => {
   assert.deepEqual(parseJobListQuery(new URLSearchParams()), {
-    view: "open", status: null, owner: null, search: null, page: 1, pageSize: 25,
+    view: "open", status: null, owner: null, search: null, page: 1, pageSize: 25, sort: "updated",
   });
+  for (const sort of ["updated", "created", "job", "client"]) assert.equal(parseJobListQuery(new URLSearchParams({ sort })).sort, sort);
 });
 
 test("job filters accept supported statuses, owners, search and pagination", () => {
@@ -21,7 +22,7 @@ test("job filters accept supported statuses, owners, search and pagination", () 
 });
 
 test("invalid filters fail closed instead of becoming database filter syntax", () => {
-  for (const query of ["status=unknown", "owner=not-a-uuid", "q=a%2Cb", "q=%25", "page=0", "page=1.5", "page=1000001", "pageSize=201", "view=closed"]) {
+  for (const query of ["status=unknown", "owner=not-a-uuid", "q=a%2Cb", "q=%25", "page=0", "page=1.5", "page=1000001", "pageSize=201", "view=closed", "sort=updated_at", "sort=job_number.desc"]) {
     assert.throws(() => parseJobListQuery(new URLSearchParams(query)), JobListQueryError, query);
   }
 });

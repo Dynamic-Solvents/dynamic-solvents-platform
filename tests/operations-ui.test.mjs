@@ -5,16 +5,21 @@ import test from "node:test";
 const operationsRoot = new URL("../app/operations/", import.meta.url);
 
 test("operations workspace requires server-verified staff membership", async () => {
-  const [page, portal] = await Promise.all([
+  const [page, portal, shipmentsPage, shipments] = await Promise.all([
     readFile(new URL("page.tsx", operationsRoot), "utf8"),
     readFile(new URL("OperationsPortal.tsx", operationsRoot), "utf8"),
+    readFile(new URL("shipments/page.tsx", operationsRoot), "utf8"),
+    readFile(new URL("shipments/ShipmentsList.tsx", operationsRoot), "utf8"),
   ]);
 
   assert.match(page, /requireStaffMembership/);
+  assert.match(shipmentsPage, /requireStaffMembership\(\)/);
+  assert.match(shipmentsPage, /getWorkspaceIdentity\("staff"\)/);
   assert.match(portal, /WorkspaceShell identity/);
-  assert.match(portal, /No open jobs/);
-  assert.match(portal, /No jobs match these filters/);
-  assert.doesNotMatch(portal, /Interface preview|fictional shipment/i);
+  assert.match(shipmentsPage, /WorkspaceShell identity/);
+  assert.match(shipments, /No shipments recorded yet/);
+  assert.match(shipments, /No shipments match this search/);
+  for (const source of [portal, shipments]) assert.doesNotMatch(source, /Interface preview|fictional shipment/i);
 });
 
 test("operations workspace exposes the phase-one job workflow", async () => {
@@ -44,7 +49,9 @@ test("job queue filtering, pagination and detail reads stay inside the active st
   assert.match(list, /parseJobListQuery/);
   assert.match(list, /count: "exact"/);
   assert.match(list, /\.range\(offset, offset \+ filters\.pageSize - 1\)/);
-  assert.match(list, /\.eq\("organization_id", identity\.membership\.organization_id\)/);
+  assert.match(list, /const organizationId = identity\.membership\.organization_id;/);
+  assert.match(list, /from\("operations_jobs"\)[^;]*\.eq\("organization_id", organizationId\)/);
+  assert.match(list, /from\("operations_source_refs"\)[^;]*\.eq\("organization_id", organizationId\)/);
   assert.match(detail, /\.eq\("organization_id", identity\.membership\.organization_id\)\.eq\("id", jobId\)/);
   assert.match(detail, /status: 404/);
   assert.match(detail, /operations_readiness_facts/);
@@ -97,7 +104,9 @@ test("workspace shell keeps identity in the sidebar and supports a keyboard-safe
   assert.doesNotMatch(shell, /identity\.email/);
   assert.match(css, /grid-template-columns:\s*224px minmax\(0,\s*1fr\)/);
   assert.match(css, /\.collapsed \{ grid-template-columns: 64px/);
-  assert.match(css, /\.signout :is\(button,a\) \{ width: 100%; min-height: 44px/);
+  assert.match(css, /\.signoutTrigger \{ width: 100%; min-height: 44px/);
+  assert.match(shell, /<ConfirmPopover/);
+  assert.doesNotMatch(shell, /href="\/logout"/);
   assert.match(css, /width:\s*min\(300px,86vw\)/);
   assert.match(css, /\.navigation \{[^}]*overflow-y: auto/);
   assert.match(css, /\.sidebar \{[^}]*overflow: hidden/);

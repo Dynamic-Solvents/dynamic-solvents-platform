@@ -4,8 +4,12 @@ import { parseCreateJobInput, parseJobCommand } from "../../../../lib/operations
 import { createSupabaseAdminClient } from "../../../../lib/supabase/admin";
 import { getStaffMembership } from "../../../../lib/supabase/auth";
 import { readLimitedJson } from "../../../../lib/enquiries/read-limited-json";
-import { OPERATIONS_JOB_SELECT, OPEN_JOB_STATUSES, JobListQueryError, parseJobListQuery } from "../../../../lib/operations/job-list-query";
+import { OPERATIONS_JOB_SELECT, OPEN_JOB_STATUSES, JobListQueryError, parseJobListQuery, type JobSort } from "../../../../lib/operations/job-list-query";
 import { handleSubmission, submissionKey } from "../../../../lib/operations/submissions";
+
+const SORT_ORDER = {
+  updated: ["updated_at", false], created: ["created_at", false], job: ["job_number", true], client: ["client_name", true],
+} as const satisfies Record<JobSort, readonly [string, boolean]>;
 
 const SAFE_ERROR = "The job could not be saved. Check the information and try again.";
 
@@ -27,16 +31,30 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: error instanceof JobListQueryError ? error.message : "Invalid job filters." }, { status: 400 });
   }
   const admin = createSupabaseAdminClient();
+  const organizationId = identity.membership.organization_id;
+  const [sortColumn, ascending] = SORT_ORDER[filters.sort];
   let jobsQuery = admin.from("operations_jobs").select(OPERATIONS_JOB_SELECT, { count: "exact" })
-    .eq("organization_id", identity.membership.organization_id).order("updated_at", { ascending: false });
+    .eq("organization_id", organizationId).order(sortColumn, { ascending });
+  if (sortColumn !== "updated_at") jobsQuery = jobsQuery.order("updated_at", { ascending: false });
   if (filters.view === "open") jobsQuery = jobsQuery.in("status", [...OPEN_JOB_STATUSES]);
   if (filters.status) jobsQuery = jobsQuery.eq("status", filters.status);
   if (filters.owner) jobsQuery = jobsQuery.eq("primary_owner_membership_id", filters.owner);
-  if (filters.search) jobsQuery = jobsQuery.or(`job_number.ilike.%${filters.search}%,client_name.ilike.%${filters.search}%`);
+  if (filters.search) {
+    // The parser only admits letters, numbers, spaces and ' & . / - so the value cannot add filter syntax.
+    const term = `%${filters.search}%`;
+    const { data: bookings, error: bookingError } = await admin.from("operations_source_refs").select("job_id")
+      .eq("organization_id", organizationId).ilike("booking_reference", term).limit(200);
+    if (bookingError) return NextResponse.json({ error: "Operations data is temporarily unavailable." }, { status: 503 });
+    const bookingJobs = [...new Set((bookings ?? []).map(row => row.job_id).filter((id): id is string => typeof id === "string"))];
+    jobsQuery = jobsQuery.or([
+      `job_number.ilike.${term}`, `client_name.ilike.${term}`, `customer_reference.ilike.${term}`, `container_reference.ilike.${term}`,
+      ...(bookingJobs.length ? [`id.in.(${bookingJobs.join(",")})`] : []),
+    ].join(","));
+  }
   const offset = (filters.page - 1) * filters.pageSize;
   const [{ data: jobs, error, count }, { data: members, error: memberError }] = await Promise.all([
     jobsQuery.range(offset, offset + filters.pageSize - 1),
-    admin.from("organization_memberships").select("id,display_name,role").eq("organization_id", identity.membership.organization_id).eq("is_active", true).order("display_name"),
+    admin.from("organization_memberships").select("id,display_name,role").eq("organization_id", organizationId).eq("is_active", true).order("display_name"),
   ]);
   if (error || memberError) return NextResponse.json({ error: "Operations data is temporarily unavailable." }, { status: 503 });
   const total = count ?? 0;

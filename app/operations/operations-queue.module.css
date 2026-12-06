@@ -220,3 +220,6 @@
 .heading h1 { font-size:30px; line-height:38px; color:#12204b; }
 @media(max-width:1100px) { .workColumns { grid-template-columns:1fr; } }
 @media(max-width:600px) { .context { padding:18px; } .heading { align-items:flex-start; gap:12px; } .heading h1 { font-size:27px; line-height:34px; } }
+/* Work queue footer: the operational tools as a wrapped row of links. */
+nav.supportLinks { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 20px; }
+nav.supportLinks h3 { flex-basis:100%; margin:0; font-size:14px; }

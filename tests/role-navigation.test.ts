@@ -14,11 +14,24 @@ test("five roles have purpose-specific destinations without account administrati
   }
 });
 test("query destinations and nested pages retain exactly the correct active navigation", () => {
-  assert.equal(workspaceLinkActive("/operations", "view=all", "/operations"), false);
-  assert.equal(workspaceLinkActive("/operations", "view=all", "/operations?view=all"), true);
+  assert.equal(workspaceLinkActive("/operations", "", "/operations"), true);
+  assert.equal(workspaceLinkActive("/operations", "", "/operations/shipments"), false);
+  assert.equal(workspaceLinkActive("/operations/shipments", "q=DS", "/operations/shipments"), true);
+  assert.equal(workspaceLinkActive("/operations/shipments", "", "/operations"), false);
   assert.equal(workspaceLinkActive("/operations/jobs/id", "", "/operations"), true);
+  assert.equal(workspaceLinkActive("/operations/jobs/id", "", "/operations/shipments"), false);
+  assert.equal(workspaceLinkActive("/operations/jobs/id", `returnTo=${encodeURIComponent("/operations/shipments?q=DS")}`, "/operations/shipments"), true);
+  assert.equal(workspaceLinkActive("/operations/jobs/id", `returnTo=${encodeURIComponent("/operations/shipments")}`, "/operations"), false);
   assert.equal(workspaceLinkActive("/client/jobs/id", "", "/client"), true);
   assert.equal(workspaceLinkActive("/client/bookings", "", "/client"), false);
   assert.equal(workspaceLinkActive("/assignments/submissions", "", "/assignments"), false);
   assert.equal(workspaceLinkActive("/operations/director", "", "/operations/director#reports"), false);
+});
+
+test("coordinators reach the Work queue and the separate Shipments page; no query-string destinations remain", () => {
+  const links = workspaceNavigation({ kind: "staff", role: "coordinator", capabilities: workspaceCapabilities("staff", "coordinator", "aal2") });
+  assert.equal(links.find(link => link.text === "Work queue")?.href, "/operations");
+  assert.equal(links.find(link => link.text === "Shipments")?.href, "/operations/shipments");
+  for (const role of ["administrator", "director", "coordinator"] as const)
+    assert.ok(workspaceNavigation({ kind: "staff", role, capabilities: workspaceCapabilities("staff", role, "aal2") }).every(link => !link.href.includes("?")), role);
 });

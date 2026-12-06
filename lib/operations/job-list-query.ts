@@ -1,6 +1,9 @@
 export const JOB_STATUSES = ["draft", "accepted", "planned", "ready", "dispatched", "partially_completed", "completed", "closed", "cancelled"] as const;
 export const OPEN_JOB_STATUSES = ["draft", "accepted", "planned", "ready", "dispatched", "partially_completed", "completed"] as const;
 export const JOB_PAGE_SIZES = [25, 50, 100, 200] as const;
+/** Shipment list orderings. "updated" (latest update first) is the default. */
+export const JOB_SORTS = ["updated", "created", "job", "client"] as const;
+export type JobSort = typeof JOB_SORTS[number];
 export const OPERATIONS_JOB_SELECT = "id,job_number,client_name,customer_reference,service_type,direction,status,cargo_summary,geography,trade_process,cargo_items,container_reference,handling_requirements,primary_owner_membership_id,backup_owner_membership_id,version,created_at,updated_at,operations_movements(id,sequence_number,status,version,service_type,direction,geography,trade_process,handling_requirements,container_reference,operations_stops(id,sequence_number,stop_type,name,address_text,progress_status,progress_report_id,exception_reason))";
 
 export class JobListQueryError extends Error {}
@@ -16,6 +19,7 @@ export type JobListQuery = Readonly<{
   search: string | null;
   page: number;
   pageSize: typeof JOB_PAGE_SIZES[number];
+  sort: JobSort;
 }>;
 
 export function parseJobListQuery(params: URLSearchParams): JobListQuery {
@@ -39,8 +43,11 @@ export function parseJobListQuery(params: URLSearchParams): JobListQuery {
   const pageSize = Number(rawPageSize);
   if (!(JOB_PAGE_SIZES as readonly number[]).includes(pageSize)) throw new JobListQueryError("Choose a valid page size.");
 
+  const sort = params.get("sort") ?? "updated";
+  if (!(JOB_SORTS as readonly string[]).includes(sort)) throw new JobListQueryError("Choose a valid sort order.");
+
   return Object.freeze({ view, status: rawStatus as JobListQuery["status"], owner: owner || null,
-    search: rawSearch || null, page, pageSize: pageSize as JobListQuery["pageSize"] });
+    search: rawSearch || null, page, pageSize: pageSize as JobListQuery["pageSize"], sort: sort as JobSort });
 }
 
 export function nextJobAction(job: { status: string; operations_movements?: { status: string }[] }): string {

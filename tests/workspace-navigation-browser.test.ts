@@ -13,7 +13,7 @@ test("navigation previews without moving work, pins only on demand, and supports
   const output = await mkdtemp(join(tmpdir(), "ds-workspace-browser-"));
   const browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ?? (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined) });
   try {
-    await build({ configFile: false, plugins: [react()], define: { "process.env.NODE_ENV": JSON.stringify("production") }, logLevel: "error",
+    await build({ configFile: false, publicDir: false, plugins: [react()], define: { "process.env.NODE_ENV": JSON.stringify("production") }, logLevel: "error",
       resolve: { alias: Object.fromEntries(["next/link", "next/image", "next/navigation"].map(name => [name, new URL("./fixtures/workspace-next.tsx", import.meta.url).pathname])) },
       build: { outDir: output, emptyOutDir: true, lib: { entry: new URL("./fixtures/workspace.tsx", import.meta.url).pathname, name: "WorkspaceFixture", formats: ["iife"] } } });
     const files = await readdir(output);
@@ -35,7 +35,8 @@ test("navigation previews without moving work, pins only on demand, and supports
     await page.goto("https://workspace.test/operations");
     await page.addStyleTag({ content: await readFile(join(output, files.find(file => file.endsWith(".css"))!), "utf8") });
     await page.addScriptTag({ path: join(output, files.find(file => file.endsWith(".js"))!) });
-    await page.getByText("DS-2041", { exact: true }).waitFor();
+    await page.getByRole("heading", { name: "Action board", exact: true }).waitFor();
+    assert.equal(await page.locator("[data-shipments-list]").count(), 0, "the Work queue does not repeat the shipment list");
     const sidebar = page.locator("[data-workspace] > aside");
     const main = page.locator("[data-workspace] > div").first();
     assert.equal(Math.round((await sidebar.boundingBox())!.width), 224);
@@ -77,7 +78,17 @@ test("navigation previews without moving work, pins only on demand, and supports
     assert.equal(await dialog.evaluate(element => getComputedStyle(element).transitionDuration), "0s");
     assert.equal(await page.getByRole("button", { name: "Close navigation", exact: true }).evaluate(element => element === document.activeElement), true);
     await page.keyboard.press("Shift+Tab");
-    assert.equal(await dialog.getByRole("button", { name: "Sign out", exact: true }).evaluate(element => element === document.activeElement), true);
+    const drawerSignOut = dialog.getByRole("button", { name: "Sign out", exact: true });
+    assert.equal(await drawerSignOut.evaluate(element => element === document.activeElement), true);
+    await page.keyboard.press("Enter");
+    const confirm = dialog.getByRole("dialog", { name: "Sign out?", exact: true });
+    await confirm.waitFor();
+    assert.match(await confirm.innerText(), /You'll return to the Dynamic Solvents home page\./);
+    assert.equal(await confirm.getByRole("button", { name: "Sign out", exact: true }).evaluate(element => element === document.activeElement), true, "focus moves to the confirm button");
+    await page.keyboard.press("Escape");
+    await confirm.waitFor({ state: "detached" });
+    assert.equal(await dialog.isVisible(), true, "Escape closes the confirm before the drawer");
+    assert.equal(await drawerSignOut.evaluate(element => element === document.activeElement), true, "focus returns to the trigger");
     await page.keyboard.press("Tab");
     assert.equal(await page.getByRole("button", { name: "Close navigation", exact: true }).evaluate(element => element === document.activeElement), true);
     await page.keyboard.press("Escape");
@@ -88,9 +99,16 @@ test("navigation previews without moving work, pins only on demand, and supports
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, "mobile page must not overflow horizontally");
     await page.screenshot({ path: "/tmp/dynamic-solvents-workspace-mobile.png", fullPage: true });
     await page.setViewportSize({ width: 1440, height: 960 });
-    await page.getByRole("button", { name: "New shipment", exact: true }).click();
+    const createToggle = page.getByRole("button", { name: "New shipment", exact: true });
+    const plusIcon = await createToggle.locator("svg").innerHTML();
+    await createToggle.click();
+    const closeToggle = page.getByRole("button", { name: "Close form", exact: true });
+    assert.notEqual(await closeToggle.locator("svg").innerHTML(), plusIcon, "Close form shows an X, not a plus");
+    await page.locator('select[name="primaryOwnerId"] option[value="member-demo"]').waitFor({ state: "attached" });
     await page.getByLabel("Client name", { exact: true }).fill("Lost response client");
     await page.getByLabel("Cargo summary", { exact: true }).fill("One container with reviewed cargo");
+    await page.getByLabel("Item 1", { exact: true }).fill("Reviewed cargo");
+    await page.getByLabel("Quantity", { exact: true }).fill("1");
     await page.locator('select[name="primaryOwnerId"]').selectOption("member-demo");
     await page.locator('select[name="backupOwnerId"]').selectOption("member-backup");
     for (const [label, value] of [["Pickup name", "Example terminal"], ["Pickup address", "Example terminal road"], ["Delivery name", "Example warehouse"], ["Delivery address", "Example warehouse road"]]) await page.getByLabel(label, { exact: true }).fill(value);
@@ -104,7 +122,7 @@ test("navigation previews without moving work, pins only on demand, and supports
     await page.getByRole("button", { name: "Stay and confirm", exact: true }).click();
     await leaveDialog.waitFor({ state: "hidden" });
     assert.equal(await page.getByLabel("Client name", { exact: true }).inputValue(), "Lost response client");
-    await page.getByRole("button", { name: "Create job", exact: true }).click();
+    await page.getByRole("button", { name: "Retry original submission", exact: true }).click();
     await page.waitForFunction(() => (window as unknown as { fixtureNavigation: string }).fixtureNavigation?.startsWith("/operations/jobs/created-job"));
     assert.equal(postAttempts.length, 2);
     assert.deepEqual(postAttempts[1], postAttempts[0], "lost response retry preserves the exact submission UUID and body");

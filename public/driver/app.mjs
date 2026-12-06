@@ -114,7 +114,7 @@ async function refresh() {
     if(localStorage.getItem("ds-driver-logout")) {
       await clearDevice();
       await finishLogout();
-      location.replace("/login");return;
+      location.replace("/");return;
     }
     const response=await api("task");
     if(response.ok) {savedCopy=false;task=response;await saveTask(task);el("access").hidden=true;renderTask();say("Assignment loaded. Reports are reviewed by operations.");await sync();}
@@ -152,9 +152,16 @@ el("report").addEventListener("submit",async(event)=>{
 el("sync").addEventListener("click",()=>refresh().catch(()=>say("Retry failed. Your saved reports remain on this device.")));
 el("export").addEventListener("click",async()=>{const rows=(await allReports()).filter(r=>r.state!=="synced");const url=URL.createObjectURL(new Blob([JSON.stringify({exportedAt:new Date().toISOString(),reports:rows},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="pending-driver-reports.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);say("Export contains private reports. Share it only with operations using your agreed secure channel.");});
 el("logout").addEventListener("click",async()=>{
- // This static offline app has no Next.js router.
- // eslint-disable-next-line @next/next/no-location-assign-relative-destination
- if(navigator.onLine){location.assign("/logout");return;}
+ if(navigator.onLine){
+  // Same clean-up as the workspace sign-out: warn about unsent reports, clear the device, end both sessions, go home.
+  const unsent=(await allReports().catch(()=>[])).filter(r=>r.state!=="synced").length;
+  if(!confirm(unsent?`${unsent} reports have not been received by operations. Export them first if operations needs them. Clear this device and sign out?`:"Sign out? You'll return to the Dynamic Solvents home page."))return;
+  el("logout").disabled=true;
+  try{await clearForLogout();task=null;token="";renderTask();for(let i=sessionStorage.length-1;i>=0;i--){const key=sessionStorage.key(i);if(key?.startsWith("ds-submission:")||key?.startsWith("dynamic-solvents-client-request:")||key?.startsWith("ds-invite:"))sessionStorage.removeItem(key);}await finishLogout();location.replace("/");}
+  catch(error){say(error instanceof Error?error.message:"Sign-out is incomplete. Reconnect and retry.");}
+  finally{el("logout").disabled=false;}
+  return;
+ }
  if(!confirm("You are offline. Export unsent reports first. Clear saved tasks/reports now and finish signing out on reconnect?"))return;
  try{await clearForLogout();task=null;token="";renderTask();await renderQueue();say("Local data cleared. Reconnect to finish signing out of your account.");}
  catch{task=null;renderTask();say("Sign-out is incomplete. Keep this device secure and retry when connected.");}

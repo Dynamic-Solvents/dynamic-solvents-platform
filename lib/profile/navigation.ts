@@ -31,7 +31,7 @@ export function workspaceNavigation(identity: NavigationIdentity): WorkspaceLink
   if (identity.role === "coordinator") return [
     { href: "/operations", text: "Work queue" },
     { href: "/operations/enquiries", text: "Bookings & enquiries" },
-    { href: "/operations?view=all", text: "Shipments" },
+    { href: "/operations/shipments", text: "Shipments" },
     { href: "/operations/outsourcing", text: "Outsourcing" },
     { href: "/operations/fleet", text: "Fleet" },
   ];
@@ -46,8 +46,11 @@ export function workspaceHome(identity: NavigationIdentity): string {
 export function workspaceLinkActive(pathname: string, search: string, href: string): boolean {
   const target = new URL(href, "https://workspace.invalid");
   if (target.hash) return false;
-  if (target.search) return pathname === target.pathname && new URLSearchParams(search).get("view") === target.searchParams.get("view");
-  if (target.pathname === "/operations") return (pathname === "/operations" && new URLSearchParams(search).get("view") !== "all") || pathname.startsWith("/operations/jobs/");
+  const jobRecord = pathname.startsWith("/operations/jobs/");
+  // A job record opened from the Shipments list keeps Shipments highlighted; otherwise it belongs to the Work queue.
+  const fromShipments = new URLSearchParams(search).get("returnTo")?.startsWith("/operations/shipments") ?? false;
+  if (target.pathname === "/operations") return pathname === "/operations" || (jobRecord && !fromShipments);
+  if (target.pathname === "/operations/shipments") return pathname === "/operations/shipments" || (jobRecord && fromShipments);
   if (target.pathname === "/client") return pathname === "/client" || pathname.startsWith("/client/jobs/");
   if (target.pathname === "/assignments") return pathname === "/assignments";
   return pathname === target.pathname || pathname.startsWith(`${target.pathname}/`);
