@@ -116,7 +116,9 @@ jobs:
       - name: Start isolated local Supabase
         run: |
           [ -f supabase/config.toml ] || supabase init
-          supabase start
+          # The database checks need Postgres, auth, the API gateway and storage only. Skipping the
+          # dashboard, image resizer and log services keeps their images off the runner's limited disk.
+          supabase start -x studio,imgproxy,logflare,vector
 
       - name: Reset the local database twice
         run: |
