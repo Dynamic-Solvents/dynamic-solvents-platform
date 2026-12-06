@@ -559,3 +559,141 @@ test('phase C split handoff: settle both senders, keep client v1 replay, and pre
   assert.equal((await service(reserve,clientOld)).rows[0].result.state,'replayed');
  }finally {await db.exec('rollback');}
 });
+
+test('phase D versioned staff adapter makes audited state changes without switching old authority',archiveOption,async t=>{
+ const db=await archived(t),uuid=randomUUID,org=uuid(),other=uuid();
+ const say=(sql,args=[])=>db.query(sql,args);
+ const roles={admin:['administrator',org,true],director:['director',org,true],staff:['coordinator',org,true],
+   cover:['coordinator',org,true],driver:['driver',org,true],partner:['subcontractor',org,false],
+   dormant:['coordinator',org,false],outside:['coordinator',other,true]};
+ const roster=Object.fromEntries(Object.keys(roles).map(n=>[n,{id:uuid(),user:uuid()}]));
+ for(const [id,slug] of [[org,'phase-d-synthetic'],[other,'phase-d-other']])await say('insert into public.organizations(id,name,slug) values($1,$2,$2)',[id,slug]);
+ for(const [name,[role,team,active]] of Object.entries(roles)){
+  const one=roster[name];
+  await say('insert into auth.users(id,email) values($1,$2)',[one.user,name+'-v2@example.invalid']);
+  await say(`insert into public.organization_memberships(id,organization_id,user_id,role,is_active,display_name,updated_at)
+    values($1,$2,$3,$4,$5,$6,'2025-01-01T00:00:00Z')`,[one.id,team,one.user,role,active,name]);
+ }
+ await say(`insert into public.enquiry_triage_config(organization_id,primary_membership_id,backup_membership_id,cover_membership_id,cover_from,cover_until)
+   values($1,$2,$3,$3,now()-interval '1 day',now()+interval '1 day')`,[org,roster.staff.id,roster.cover.id]);
+ const old=await inspect(db),known=await reviewedEnumPlan(db);
+ const phase=await local('phase-d-staff-v2.sql');
+ async function apply(){await reviewedEnumPlan(db);await db.exec(phase);}
+ const baselineState=async()=> (await say(`select
+   (select md5(string_agg(md5(to_jsonb(x)::text),'' order by id)) from public.organization_memberships x) membership,
+   (select md5(string_agg(md5(to_jsonb(x)::text),'' order by id)) from public.staff_invitations x) invitations,
+   (select md5(string_agg(md5(to_jsonb(x)::text),'' order by request_id)) from public.invitation_generation x) generation,
+   (select md5(string_agg(md5(to_jsonb(x)::text),'' order by request_id)) from public.staff_invitation_delivery x) delivery`)).rows[0];
+ const initial=await baselineState(),inspectIssuer=`select p.proname,p.proacl::text,p.prosrc from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+  where n.nspname='public' and p.proname in('accept_external_invitation','accept_staff_invitation','grant_external_membership','issue_movement_access','read_external_task','manage_staff_membership') order by p.proname`;
+ const issuer=(await say(inspectIssuer)).rows;
+ const exists=async()=> (await say("select to_regclass('private.rehearsal_staff_v2_member') is not null ok")).rows[0].ok;
+ const queuing=async next=>say(`insert into public.invitation_generation(organization_id,canonical_email,request_id,requested_role,status,lease_token,lease_until)
+  values($1,'phase-d-generator@example.invalid',$2,'coordinator','generating',$3,now()+$4::interval)`,[org,uuid(),uuid(),next]);
+ for(const [fixture,error] of [
+   [()=>db.exec("create table public.synthetic_catalogue_drift(role public.portal_role)"),/enum dependency or definition drift/],
+   [()=>queuing('2 minutes'),/invitation generator is unresolved/],
+   [()=>queuing('-2 minutes'),/invitation generator is unresolved/],
+   [()=>say(`insert into public.staff_invitation_delivery(organization_id,request_id,canonical_email,requested_role,invited_user_id,account_confirmed,
+     token_hash,link_type,delivery_status,lease_token,lease_until) values($1,$2,'phase-d-sender@example.invalid','coordinator',$3,false,
+     'synthetic-noncredential','invite','processing',$4,now()-interval '5 minutes')`,[org,uuid(),roster.dormant.user,uuid()]),/invitation sender is unresolved/],
+   [()=>say(`insert into public.staff_invitations(organization_id,canonical_email,requested_role,invited_user_id,invited_by_membership_id,status,expires_at)
+     values($1,'phase-d-pending@example.invalid','coordinator',$2,$3,'pending',now()+interval '1 day')`,[org,roster.dormant.user,roster.admin.id]),/legacy issuer still owns a pending invitation/],
+ ]){
+   await db.exec('begin');
+   try {await fixture();await assert.rejects(apply,error);}
+   finally {await db.exec('rollback');}
+   assert.equal(await exists(),false);assert.deepEqual(await baselineState(),initial);assert.deepEqual(await reviewedEnumPlan(db),known);
+ }
+
+ await db.exec('begin');
+ async function as(name,aal,fn){
+   await db.exec('set local role authenticated');
+   await say("select set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[roster[name].user,JSON.stringify({aal})]);
+   const result=await fn(); // A refused command rolls this role change back at the enclosing savepoint.
+   await db.exec('reset role');return result;
+ }
+ async function refused(fn,message){
+  await db.exec('savepoint v2_refusal');
+  try{await assert.rejects(fn,message);}
+  finally{await db.exec('rollback to savepoint v2_refusal; release savepoint v2_refusal');}
+ }
+ try {
+  await apply();
+  const v2=async who=>(await say(`select role::text,is_active,provenance,version from private.rehearsal_staff_v2_member where id=$1`,[roster[who].id])).rows[0];
+  assert.deepEqual(await v2('admin'),{role:'admin',is_active:true,provenance:'privileged',version:1});
+  assert.deepEqual(await v2('director'),{role:'director',is_active:true,provenance:'privileged',version:1});
+  assert.deepEqual(await v2('staff'),{role:'staff',is_active:true,provenance:'assigned_or_cover',version:1});
+  for(const n of ['driver','partner','dormant'])assert.equal(await v2(n),undefined);
+  const acl=(await say(`select has_table_privilege('authenticated','private.rehearsal_staff_v2_member','UPDATE') direct_app_write,
+   has_table_privilege('service_role','private.rehearsal_staff_v2_receipt','SELECT') worker_private_receipts`)).rows[0];
+  assert.deepEqual(acl,{direct_app_write:false,worker_private_receipts:false});
+  const read=(name,aal,assigned,tenant=org)=>as(name,aal,async()=>
+    (await say('select private.rehearsal_staff_v2_can_read_enquiry($1,$2) allowed',[tenant,assigned])).rows[0].allowed);
+  const expected=[
+   ['admin','aal2',null,org,true],['admin','aal1',null,org,false],['director','aal2',null,org,true],['director','aal1',null,org,false],
+   ['staff','aal1',roster.staff.id,org,true],['staff','aal1',null,org,false],['cover','aal1',null,org,true],
+   ['driver','aal2',null,org,false],['partner','aal2',null,org,false],['dormant','aal2',null,org,false],['outside','aal1',null,org,false]
+  ];
+  for(const [name,aal,assignment,team,wanted] of expected)assert.equal(await read(name,aal,assignment,team),wanted,name+' '+aal);
+  const change=(who,aal,target,version,action,newRole,request=uuid(),tenant=org)=>as(who,aal,async()=>
+    (await say('select private.rehearsal_staff_v2_change($1,$2,$3,$4,$5,$6) v',[tenant,roster[target].id,version,action,newRole,request])).rows[0].v);
+  const nEvents=async r=>(await say("select count(*)::int n from public.audit_events where request_id=$1 and event_type='rehearsal.staff_v2.changed'",[r])).rows[0].n;
+  const snapshot=await v2('staff');
+  await refused(()=>change('admin','aal1','staff',1,'role','director'),/MFA is required/);
+  await refused(()=>change('director','aal2','staff',1,'role','admin'),/Only admin/);
+  await refused(()=>change('admin','aal2','admin',1,'revoke',null),/last administrator/);
+  await refused(()=>change('admin','aal2','outside',1,'revoke',null),/membership unavailable/);
+  await refused(()=>change('admin','aal2','driver',1,'role','director'),/membership unavailable/);
+  assert.deepEqual(await v2('staff'),snapshot);
+
+  // Fail the audit write after the model UPDATE. The statement and enclosing savepoint must undo both.
+  await db.exec('savepoint inject_audit_failure');
+  await db.exec(`create function private.rehearsal_staff_v2_simulate_audit_failure() returns trigger
+      language plpgsql as $$ begin
+       if new.event_type='rehearsal.staff_v2.changed' then raise exception 'Synthetic audit unavailable'; end if;
+       return new; end $$;
+     create trigger rehearsal_staff_v2_audit_failure before insert on public.audit_events
+      for each row execute function private.rehearsal_staff_v2_simulate_audit_failure()`);
+  const failed=uuid();
+  await refused(()=>change('admin','aal2','staff',1,'role','director',failed),/Synthetic audit unavailable/);
+  assert.deepEqual(await v2('staff'),snapshot);assert.equal(await nEvents(failed),0);
+  const didRecord=(await say('select count(*)::int n from private.rehearsal_staff_v2_receipt where request_id=$1',[failed])).rows[0].n;
+  assert.equal(didRecord,0);
+  await db.exec('rollback to savepoint inject_audit_failure; release savepoint inject_audit_failure');
+
+  const changed=uuid(),reverted=uuid(),removed=uuid();
+  assert.equal(await change('admin','aal2','staff',1,'role','director',changed),2);
+  assert.equal(await change('admin','aal2','staff',1,'role','director',changed),2);
+  assert.equal(await nEvents(changed),1);
+  assert.deepEqual(await v2('staff'),{role:'director',is_active:true,provenance:null,version:2});
+  assert.equal(await read('staff','aal2',roster.staff.id),false,'promotion does not manufacture privileged scope');
+  await refused(()=>change('staff','aal2','cover',1,'revoke',null),/manager required/);
+  await refused(()=>change('admin','aal2','staff',2,'role','staff',changed),/different inputs/);
+  await refused(()=>change('admin','aal2','staff',1,'role','staff'),/state changed/);
+  assert.equal(await change('admin','aal2','staff',2,'role','staff',reverted),3);
+  assert.equal(await read('staff','aal1',roster.staff.id),false,'setting original role does not restore prior provenance');
+  assert.equal(await nEvents(reverted),1);
+  assert.equal(await change('director','aal2','staff',3,'revoke',null,removed),4);
+  assert.equal(await change('director','aal2','staff',3,'revoke',null,removed),4);
+  assert.equal(await nEvents(removed),1);
+  assert.deepEqual(await v2('staff'),{role:'staff',is_active:false,provenance:null,version:4});
+  await db.exec("update public.enquiry_triage_config set cover_from=now()-interval '2 days',cover_until=now()-interval '1 day'");
+  assert.equal(await read('cover','aal1',null),false);
+  assert.deepEqual(await baselineState(),initial,'all legacy staff, external and queue rows remained authoritative and unchanged');
+  assert.deepEqual((await say(inspectIssuer)).rows,issuer);
+  assert.deepEqual(await reviewedEnumPlan(db),known);
+  // A later audited legacy lifecycle change invalidates an unchanged v2 row; restoring the string is not a regrant.
+  await db.exec('savepoint legacy_observation');
+  await db.exec('set local role service_role');
+  await say("select public.manage_staff_membership($1,$2,'role','director',$3)",[roster.admin.id,roster.cover.id,uuid()]);
+  await say("select public.manage_staff_membership($1,$2,'role','coordinator',$3)",[roster.admin.id,roster.cover.id,uuid()]);
+  await db.exec('reset role');
+  assert.equal(await read('cover','aal1',roster.cover.id),false,'legacy state version changed although the role string returned');
+  await db.exec('rollback to savepoint legacy_observation; release savepoint legacy_observation');
+ }finally{await db.exec('rollback');}
+ assert.equal(await exists(),false);
+ assert.deepEqual(await inspect(db),old);assert.deepEqual(await baselineState(),initial);
+ assert.deepEqual((await say(inspectIssuer)).rows,issuer);
+ assert.equal((await say("select count(*)::int n from public.audit_events where event_type='rehearsal.staff_v2.changed'")).rows[0].n,0);
+});
