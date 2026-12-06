@@ -33,7 +33,7 @@ test("navigation previews without moving work, pins only on demand, and supports
       return route.fulfill({ contentType: "text/html", body: '<main id="root"></main>' });
     });
     await page.goto("https://workspace.test/operations");
-    await page.addStyleTag({ content: await readFile(join(output, files.find(file => file.endsWith(".css"))!), "utf8") });
+    await page.addStyleTag({ content: (await Promise.all(files.filter(file => file.endsWith(".css")).sort().map(file => readFile(join(output, file), "utf8")))).join("\n") });
     await page.addScriptTag({ path: join(output, files.find(file => file.endsWith(".js"))!) });
     await page.getByRole("heading", { name: "Action board", exact: true }).waitFor();
     assert.equal(await page.locator("[data-shipments-list]").count(), 0, "the Work queue does not repeat the shipment list");

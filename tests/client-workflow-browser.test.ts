@@ -24,7 +24,7 @@ test("client requests and handovers confirm durable receipts, retain frozen retr
       build: { outDir: output, emptyOutDir: true, lib: { entry: new URL("./fixtures/client-workflow.tsx", import.meta.url).pathname, name: "ClientWorkflowFixture", formats: ["iife"] } } });
     const files = await readdir(output);
     const script = join(output, files.find(file => file.endsWith(".js"))!);
-    const css = await readFile(join(output, files.find(file => file.endsWith(".css"))!), "utf8");
+    const css = (await Promise.all(files.filter(file => file.endsWith(".css")).sort().map(file => readFile(join(output, file), "utf8")))).join("\n");
     async function mount(page: Page, query = "") {
       await page.goto("https://workspace.test/" + query);
       await page.addStyleTag({ content: css });

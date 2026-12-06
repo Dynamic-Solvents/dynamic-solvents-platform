@@ -17,7 +17,7 @@ test("six MFA slots auto-submit once, clear errors and allow another factor with
     const files = await readdir(output);
     const page = await browser.newPage();
     await page.setContent('<main id="root"></main>');
-    await page.addStyleTag({ content: await readFile(join(output, files.find(file => file.endsWith(".css"))!), "utf8") });
+    await page.addStyleTag({ content: (await Promise.all(files.filter(file => file.endsWith(".css")).sort().map(file => readFile(join(output, file), "utf8")))).join("\n") });
     await page.addScriptTag({ path: join(output, files.find(file => file.endsWith(".js"))!) });
     const input = page.getByLabel("Six digit code", { exact: true });
     await input.fill("01234");

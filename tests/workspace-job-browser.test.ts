@@ -34,7 +34,7 @@ test("selected movement drives readiness and progress; client handover names onl
       return route.fulfill({ contentType: "text/html", body: '<main id="root"></main>' });
     });
     await page.goto("https://workspace.test/operations/jobs/job-import?returnTo=%2Foperations%3Fstatus%3Ddispatched");
-    await page.addStyleTag({ content: await readFile(join(output, files.find(file => file.endsWith(".css"))!), "utf8") });
+    await page.addStyleTag({ content: (await Promise.all(files.filter(file => file.endsWith(".css")).sort().map(file => readFile(join(output, file), "utf8")))).join("\n") });
     await page.addScriptTag({ path: join(output, files.find(file => file.endsWith(".js"))!) });
     await page.getByRole("heading", { name: "Review movement readiness", exact: true }).waitFor();
     assert.equal(await page.getByRole("link", { name: "Back to jobs" }).getAttribute("href"), "/operations?status=dispatched");
