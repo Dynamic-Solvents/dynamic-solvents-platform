@@ -256,3 +256,6 @@
 
 /* About: frame the walking team (heads and trucks) in the shorter mobile hero crop. Same image and alt text. */
 @media(max-width:900px){.tideline .ip-about .td-hero-photo .td-picture img{object-position:50% 38%}}
+
+/* Careers: keep the driver's head and the cab step in the shorter mobile hero crop. Same image and alt text. */
+@media(max-width:900px){.tideline .ip-careers-page .td-hero-photo .td-picture img{object-position:50% 25%}}
