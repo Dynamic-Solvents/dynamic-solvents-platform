@@ -11,7 +11,7 @@ import "./ds/tokens.css";
 import "./inner-pages.css";
 import { RevealRoot } from "./ds/RevealRoot";
 
-const description = "Containerised, bulk, reefer, bonded and regulated cargo logistics across South Africa and Southern Africa.";
+const description = "Containerised, bulk, reefer, bonded and regulated cargo logistics across Southern Africa.";
 
 export const metadata: Metadata = {
   title: { default: "Dynamic Solvents | Southern Africa Logistics", template: "%s | Dynamic Solvents" },

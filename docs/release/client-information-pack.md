@@ -39,7 +39,7 @@ Please return the following through an approved private channel. Do not paste pa
 
 ## Confirmed from the discovery response
 
-- Dynamic Solvents is presented as a logistics company serving South Africa and Southern Africa.
+- Dynamic Solvents is presented as a logistics company serving Southern Africa.
 - Current public service direction: containerised deliveries to ports, customers and depots; bulk deliveries; reefer containers; bonded and non-bonded cargo; import/export container movements; dangerous-goods requests subject to review.
 - The site is intended to attract larger clients and convey trust, safety, professionalism, reliability, speed, scale, premium service and innovation.
 - Quote intake must collect cargo type plus collection and delivery addresses. Pricing, acceptance and equipment availability remain subject to human confirmation.

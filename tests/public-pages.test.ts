@@ -32,6 +32,21 @@ function industriesBeforeOptionB(main: string) {
   for (const card of industryCards) { assert.ok(legacy.includes(card),card); legacy=legacy.replace(card,`${card}${industriesSentence}`); }
   return legacy;
 }
+// Owner-approved copy change (Dec 2026): "South Africa and Southern Africa", "South and Southern Africa" and
+// "South & Southern Africa" all became "Southern Africa". Each changed sentence is mapped back to its original
+// wording, so the original baseline still proves nothing else on the page changed. The old wording must be gone.
+const southernAfrica: ReadonlyArray<readonly [string, string]> = [
+  ["Reliable containerised, bulk and reefer logistics across Southern Africa.", "Reliable containerised, bulk and reefer logistics across South Africa and Southern Africa."],
+  ["depots across Southern Africa.", "depots across South and Southern Africa."],
+  ["Southern Africa logistics", "South & Southern Africa logistics"],
+  ["cargo movements in Southern Africa.", "cargo movements in South and Southern Africa."],
+  ["deliveries across Southern Africa, subject", "deliveries across South Africa and Southern Africa, subject"],
+];
+const oldRegionWording = /South Africa and Southern Africa|South (?:and|&) Southern Africa/;
+function beforeSouthernAfrica(text: string) {
+  assert.doesNotMatch(text, oldRegionWording, "old region wording is gone");
+  return southernAfrica.reduce((value, [now, before]) => value.split(now).join(before), text);
+}
 function copyOf(source: string, path = "") {
   const html=source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,"").replace(exceptionPattern,"");
   const regions=["header","main","footer"].map(tag=>extract(html,tag));
@@ -39,7 +54,7 @@ function copyOf(source: string, path = "") {
   regions[2]=regions[2].replace(/(<a\b[^>]*\bhref="\/legal\/paia"[^>]*>)PAIA access to records(<\/a>)/g,"$1PAIA manual$2");
   return {
     title: normalize(extract(html,"title")),
-    text:regions.map(stripFragment).map((text,index)=>path==="/industries"&&index===1?industriesBeforeOptionB(text):text),
+    text:regions.map(stripFragment).map(beforeSouthernAfrica).map((text,index)=>path==="/industries"&&index===1?industriesBeforeOptionB(text):text),
     links:regions.flatMap(region=>[...region.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/gi)].map(([,a,b])=>[attribute(a,"href"),stripFragment(b)])),
     fields:[...regions[1].matchAll(/<(?:input|select|textarea)\b[^>]*>/gi)].map(([tag])=>["name","type","placeholder","autocomplete","minlength","maxlength","accept"].map(a=>attribute(tag,a)).concat(/\srequired[\s=>]/i.test(tag)?"required":"optional")),
   };
