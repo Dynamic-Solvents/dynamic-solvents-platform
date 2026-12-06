@@ -11,7 +11,7 @@ Decision record: PR #62 (Board D approved, Industries option B).
 | Check | Result |
 |---|---|
 | Copy, links and form fields (`tests/public-pages.test.ts`) | Original baseline hashes unchanged for every route |
-| Approved exceptions | Breadcrumb and "On this page" / contents menus (marked `data-copy-exception`, kinds limited to `breadcrumb` and `on-this-page`); Industries sentence shown once below the five cards, verified by rebuilding the old placement and matching the original hash |
+| Approved exceptions | Breadcrumb and the "Other policies" links on /legal/* (marked `data-copy-exception`, kinds limited to `breadcrumb` and `other-policies`; the "On this page" menu was removed); Industries sentence shown once below the five cards, verified by rebuilding the old placement and matching the original hash |
 | Copy diff against `main` | Only `/industries` main text differs (the approved option B change) |
 | Horizontal overflow at 1440 and 390 | None on any of the 10 page types |
 | Keyboard | Every focusable element shows a focus ring; FAQ questions open with Enter |
