@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 
 const entities: Record<string, string> ={amp:"&",lt:"<",gt:">",quot:'"',apos:"'",nbsp:" "};
 const decode=(text: string)=>text.replace(/&(#(?:x[0-9a-f]+|[0-9]+)|[a-z]+);/gi,(raw,key)=>{
@@ -34,6 +35,8 @@ function industriesBeforeOptionB(main: string) {
 function copyOf(source: string, path = "") {
   const html=source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,"").replace(exceptionPattern,"");
   const regions=["header","main","footer"].map(tag=>extract(html,tag));
+  // The only shared copy change is the PAIA anchor: it links to guidance, not a completed manual.
+  regions[2]=regions[2].replace(/(<a\b[^>]*\bhref="\/legal\/paia"[^>]*>)PAIA access to records(<\/a>)/g,"$1PAIA manual$2");
   return {
     title: normalize(extract(html,"title")),
     text:regions.map(stripFragment).map((text,index)=>path==="/industries"&&index===1?industriesBeforeOptionB(text):text),
@@ -82,17 +85,51 @@ const baseline = {
   "/resources": "273a1a72c73c3698223c7a86fa39540bcfbf477ea8880131ca260dd36606a7f1",
   "/safety-compliance": "35e29ecb0c52d25c08e8164f6783c7aaaa9c5b6ee0d7ee1a163311db6763e901",
   "/company-profile": "ff73d68cbd86212509638307c00236f1479bce20dbace9bc33f83846b6a2a5fc",
-  "/legal/privacy": "58c63c87d39d251c206b5e707f96be930ea4680d8c148fe329ffcf601be9afeb",
-  "/legal/terms": "dffb51317940a13ae9b6d13dc5aa2c63573b986676721f3f598961526ddb5c10",
-  "/legal/popia": "a6a38dc5f94ba0f3179f36dd23077b5e151b7ca4ef602e41e26e954737abfd0b",
-  "/legal/cookies": "e7dc55f59f419359d62783d2656329388d6ec36076711393841b4af48b784dac",
-  "/legal/accessibility": "bce461c696a94fd67d56beb89d9b3e7b3dd9b28bbae17aa5a920bcb38d62e54b",
-  "/legal/paia": "0b6a0e9382ab28d292e4607960b701e0d800f65156d6b982de6d725142d11820",
   "/careers/00000000-0000-4000-8000-000000000001": "caac295bb20a8f8e4a67193b425f898068feb7ce8ef99d35dcb5d6f015566742",
   "/careers/00000000-0000-4000-8000-000000000002": "e202ac66d951261f6924e26654755aa97470103a40eee653cc1aeb28cb64329b"
 };
 
-test("all public routes render with unchanged copy, navigation, links and field contracts", async () => {
+// Only the six legal document bodies replace their draft snapshot. The checked-in JSON is byte-for-byte
+// the previously approved/published reference, not new company, regulator or operator approval.
+type TestedInline = { type: string; text: string; href?: string };
+type TestedNode = { type: "paragraph"; children: TestedInline[] } |
+  { type: "list"; ordered: boolean; items: TestedInline[][] };
+type TestedDocument = { title: string; intro: string; version: string; status: string; updated: string; statusText: string;
+  sections: { id: string; title: string; nodes: TestedNode[] }[] };
+const legalBytes = readFileSync(new URL("../app/legal/legal-copy.json", import.meta.url));
+const verifiedLegal = JSON.parse(legalBytes.toString("utf8")) as Record<string, TestedDocument>;
+const releasedCopyGitBlob = "9053143efaa384f9e29a6f37b0172cd1887c427d";
+const textFor = (spans: TestedInline[]) => spans.map(span => span.text).join("");
+
+function assertPreservedLegal(html: string, path: string) {
+  const key = path.split("/").at(-1) ?? "";
+  const document = verifiedLegal[key];
+  assert.ok(document, path);
+  const article = extract(html, "article");
+  assert.ok(article.length, `${path} legal article`);
+  assert.ok(html.includes(`data-legal-version="${document.version}"`), `${path} policy version`);
+  assert.ok(stripFragment(article).includes(normalize(`${document.status} reference · Updated ${document.updated} · Version ${document.version}`)), `${path} citation metadata`);
+  assert.ok(stripFragment(article).includes(normalize(document.statusText)), `${path} limitations`);
+  const actualSections = [...article.matchAll(/<section id="([^"]+)">([\s\S]*?)<\/section>/g)];
+  assert.deepEqual(actualSections.map(([,id]) => id), document.sections.map(section => section.id), `${path} section order`);
+  for (const [index,section] of document.sections.entries()) {
+    const text = section.title + section.nodes.map(node => node.type === "paragraph" ? textFor(node.children) : node.items.map(textFor).join("")).join("");
+    const sectionHtml = actualSections[index][2];
+    assert.equal(stripFragment(sectionHtml), normalize(text), `${path} approved section ${section.id}`);
+    const links = section.nodes.flatMap(node => node.type === "paragraph" ? node.children : node.items.flat())
+      .filter(node => node.type === "link").map(node => [node.href, node.text]);
+    const renderedLinks = [...sectionHtml.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/g)].map(([,a,b]) => [attribute(a,"href"),stripFragment(b)]);
+    assert.deepEqual(renderedLinks, links, `${path} approved links in ${section.id}`);
+  }
+  assert.ok(stripFragment(extract(html, "main")).includes(normalize(document.title)), `${path} title`);
+  assert.ok(stripFragment(extract(html, "main")).includes(normalize(document.intro)), `${path} intro`);
+  assert.match(extract(html,"footer"), /href="\/legal\/paia"[^>]*>PAIA access to records<\/a>/);
+  assert.doesNotMatch(article, /Draft for company and legal review/);
+  if (key === "cookies") assert.match(stripFragment(article), /Cookie settings and the current browser-storage inventory have not been carried forward/);
+  if (key === "paia") assert.match(stripFragment(article), /not certify completion of a separate section 51 manual/i);
+}
+
+test("public pages keep their snapshot and legal pages render the approved versioned copy", async () => {
   const restore = isolateCareerData();
   try {
     // The bundle is built by test:rendered. Do not load it before installing the fixture.
@@ -100,7 +137,10 @@ test("all public routes render with unchanged copy, navigation, links and field 
     const { default: worker } = await import(workerFile);
     const assets = { fetch: async () => new Response("Not found", { status: 404 }) };
     const context = { waitUntil() {}, passThroughOnException() {} };
-    for (const [path, expected] of Object.entries(baseline)) {
+    assert.equal(createHash("sha1").update(`blob ${legalBytes.length}\0`).update(legalBytes).digest("hex"), releasedCopyGitBlob);
+    assert.deepEqual(Object.keys(verifiedLegal), ["privacy","popia","terms","cookies","accessibility","paia"]);
+    const cases = [...Object.entries(baseline), ...Object.keys(verifiedLegal).map(key => [`/legal/${key}`, null] as const)];
+    for (const [path, expected] of cases) {
       const result: Response = await worker.fetch(new Request(`https://tideline.invalid${path}`, {
         headers: { accept: "text/html" },
       }), { ASSETS: assets }, context);
@@ -120,7 +160,8 @@ test("all public routes render with unchanged copy, navigation, links and field 
       }
       assert.match(html, /class="tideline"/, path);
       assert.ok(actual.text.every(Boolean), `${path} landmarks`);
-      assert.equal(fingerprint(actual), expected, `${path} copy, navigation or form contracts changed`);
+      if (expected === null) assertPreservedLegal(html, path);
+      else assert.equal(fingerprint(actual), expected, `${path} copy, navigation or form contracts changed`);
       // Line breaks in this heading are hidden by CSS, so the words need real spaces for screen readers.
       if (path === "/") assert.match(html, /Logistics <span>with<\/span> care/, "home heading words need real separators");
       assert.equal((html.match(/<img[^>]*fetchpriority="high"/gi) ?? []).length, /<picture\b/.test(html) && path !== "/request-a-quote" ? 1 : 0, `${path} hero priority`);
