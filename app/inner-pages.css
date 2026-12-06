@@ -135,7 +135,8 @@
 .tideline .ip-resources [data-tone="blue"]{background:var(--ds-brand)}
 .tideline .ip-resources [data-tone="blue"]::before{color:var(--ds-navy)}
 .tideline .ip-resources [data-tone="white"]{background:var(--ds-white);padding:0;overflow:hidden}
-.tideline .ip-resources [data-tone="white"]::before{position:absolute;opacity:0}
+.tideline .ip-resources [data-tone="white"]::before{content:none}
+.tideline .ip-resources [data-tone="white"]>div:last-child::before{content:counter(ip-res,decimal-leading-zero);font-size:.82rem;font-weight:700;color:var(--ds-link)}
 .tideline .ip-resources [data-tone="white"]>div:last-child{padding:24px 28px 28px;display:flex;flex-direction:column;flex:1}
 .tideline .ip-resources [data-tone="white"] p{color:var(--ds-muted)}
 .tideline .ip-res-photo{position:relative;height:170px;width:100%}
@@ -252,3 +253,6 @@
 @media(max-width:600px){.tideline main:not(.td-home) .td-hero-copy::before{width:220px;height:220px;right:-80px;top:-80px}}
 .tideline .ip-contact-tiles>div[data-tone] small{color:inherit}
 .tideline .ip-contact-layout>div.ip-navy-card p:not(.eyebrow){color:var(--ds-blue-100)}
+
+/* About: frame the walking team (heads and trucks) in the shorter mobile hero crop. Same image and alt text. */
+@media(max-width:900px){.tideline .ip-about .td-hero-photo .td-picture img{object-position:50% 38%}}

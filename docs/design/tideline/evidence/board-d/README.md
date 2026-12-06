@@ -2,6 +2,8 @@
 
 Each image shows the approved Board D design (left) beside the built page (right), at desktop 1440 px (`*-desktop.jpg`) and mobile 390 px (`*-mobile.jpg`). Built pages were captured from the production Worker build (`npm run start`) with reduced motion on.
 
+**Careers** is captured in the approved empty state ("No public vacancies are listed right now." with Contact the team). The local Worker read vacancies from a throwaway local fake of the `published_career_vacancies` view on `127.0.0.1:54321`, with synthetic data only. No application code or real vacancy data was involved.
+
 Decision record: PR #62 (Board D approved, Industries option B).
 
 ## Checks
@@ -14,6 +16,9 @@ Decision record: PR #62 (Board D approved, Industries option B).
 | Horizontal overflow at 1440 and 390 | None on any of the 10 page types |
 | Keyboard | Every focusable element shows a focus ring; FAQ questions open with Enter |
 | Reduced motion | No running animations under `prefers-reduced-motion: reduce` |
+| Careers states (synthetic fake) | Empty: heading and Contact the team link shown. Populated (two synthetic vacancies): "Current opportunities" lists both, and `/careers/<id>` returns 200 with the vacancy. Unavailable (fake returns 500): "Vacancies are temporarily unavailable." |
+| About mobile hero | Same image (`ABT-01-portrait`) and alt text, reframed on `/about` only (`object-position: 50% 38%` under 900 px) so the walking team and trucks show |
+| Resources card 02 | The decorative counter now sits in the text area below the photo, as on the board |
 | Routes, logo, forms | Unchanged: same routes, header and footer, `EnquiryForm` fields, validation and endpoint |
 
 ## Differences from the board, and why
