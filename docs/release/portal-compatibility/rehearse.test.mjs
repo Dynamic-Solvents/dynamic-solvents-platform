@@ -9,6 +9,9 @@ import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto';
 const here=new URL('./',import.meta.url),migrations=new URL('../../../supabase/migrations/',here);
 const local=p=>readFile(new URL(p,here),'utf8');
 const extended=process.env.DS_HISTORICAL_SQL_DIR;
+if(process.env.DS_RELEASE_STRICT==='1'&&(!extended||!process.env.DS_HISTORICAL_APP_DIR)){
+ throw new Error('Strict release rehearsal requires both offline historical SQL and archived app source directories. It never accepts a database URL.');
+}
 const d034='20261204181900_d034_portal_roles.sql',shares='20261204135746_consolidate_client_document_shares.sql';
 const sql=`select
   (select count(*)::int from public.invitation_generation where status='generating') generation_unsettled,
@@ -1082,4 +1085,113 @@ test('phase G: approved verified staff provisioning grants and revokes atomicall
  assert.equal((await q("select to_regclass('private.rehearsal_staff_provision_approval') is null as gone")).rows[0].gone,true);
  assert.deepEqual(await inspect(db),known);
  assert.equal((await q('select count(*)::int n from public.audit_events')).rows[0].n,beforeCount);
+});
+
+test('release checkpoint: ordered staff, client and driver handoff restores a separate old-lineage database',archiveOption,async t=>{
+ const db=await archived(t),uuid=randomUUID,org=uuid(),other=uuid(),adminUid=uuid(),admin=uuid();
+ const staff={user:uuid(),email:'pre-cutover-staff@example.invalid',request:uuid()},client={user:uuid(),email:'pre-cutover-client@example.invalid',request:uuid(),id:uuid()},
+   driver={user:uuid(),email:'post-cutover-driver@example.invalid',request:uuid()},newStaff={user:uuid(),email:'post-cutover-staff@example.invalid',request:uuid(),approval:uuid()};
+ const q=(sql,args=[])=>db.query(sql,args);
+ for(const [o,n] of [[org,'isolated-release-fixture'],[other,'separate-operator-fixture']])await q('insert into public.organizations(id,name,slug) values($1,$2,$2)',[o,n]);
+ for(const {user,email} of [{user:adminUid,email:'release-admin@example.invalid'},staff,client,driver,newStaff])
+   await q('insert into auth.users(id,email) values($1,$2)',[user,email]);
+ await q("insert into public.organization_memberships(id,organization_id,user_id,role,display_name) values($1,$2,$3,'administrator','Release admin')",[admin,org,adminUid]);
+ await q("insert into public.client_organizations(id,operator_organization_id,display_name) values($1,$2,'Synthetic client'),($3,$4,'Other client')",[client.id,org,uuid(),other]);
+ let restored;
+ t.after(async()=>{if(restored)await restored.close();});
+ const base=await inspect(db),catalogue=await reviewedEnumPlan(db);
+ assert.equal(base.status,'READY_FOR_NEXT_LOCAL_TEST_ONLY');
+ const sourceBackup=await db.dumpDataDir('gzip');
+ assert.ok(sourceBackup.size>0);
+ const counts=async d=>(await d.query(`select
+   (select count(*)::int from public.organization_memberships) staff,
+   (select count(*)::int from public.client_memberships) clients,
+   (select count(*)::int from public.client_invitation_delivery) client_outbox,
+   (select count(*)::int from public.staff_invitation_delivery) old_outbox,
+   (select count(*)::int from public.audit_events) audit`)).rows[0];
+ const expectedBase=await counts(db);
+ async function sql(rel){await db.exec(await local(rel));}
+ async function role(pgRole,fn,who,aal){
+   await db.exec('set local role '+pgRole);
+   if(who)await q("select set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[who,JSON.stringify({aal})]);
+   const result=await fn();await db.exec('reset role');return result;
+ }
+ const rpc=(s,p=[])=>role('service_role',()=>q(s,p));
+ async function refuses(fn,why){await db.exec('savepoint release_probe');try{await assert.rejects(fn,why);}finally{await db.exec('rollback to savepoint release_probe; release savepoint release_probe');}}
+ const reserve="select public.reserve_invitation_generation($1,$2,$3,$4,$5) r";
+ const clientReserve="select public.reserve_client_invitation_generation($1,$2,$3,$4,$5) r";
+ async function settled(lane){
+   assert.match(lane,/^(client|staff)$/);
+   const claimed=(await rpc('select id,lease_token from public.claim_'+lane+'_invitation_delivery(1)')).rows;
+   assert.equal(claimed.length,1);
+   await rpc("select public.finish_"+lane+"_invitation_delivery($1,$2,true,'synthetic-release-sink')", [claimed[0].id,claimed[0].lease_token]);
+ }
+ async function verify(user){
+   await q("update auth.users set email_confirmed_at=now(),encrypted_password='fixture-not-a-password' where id=$1",[user]);
+ }
+ const staffAccess=async(user,assigned,aal='aal1')=>role('authenticated',async()=>
+   (await q('select private.rehearsal_staff_v2_can_read_enquiry($1,$2) ok',[org,assigned])).rows[0].ok,user,aal);
+ await db.exec('begin');
+ try{
+   const lease=(await rpc(reserve,[admin,staff.email,'coordinator',null,staff.request])).rows[0].r;
+   await rpc("select public.finalize_staff_invitation_generation($1,$2,$3,'coordinator',false,$4,'synthetic-staff-noncredential','invite',$5)",
+     [admin,staff.user,staff.email,staff.request,lease.lease]);
+   const cl=(await rpc(clientReserve,[admin,client.request,client.id,client.email,'viewer'])).rows[0].r;
+   await rpc("select public.finalize_client_invitation_generation($1,$2,$3,$4,'viewer',$5,false,'synthetic-client-noncredential','invite',$6)",
+     [admin,client.request,client.id,client.email,client.user,cl.lease]);
+   // Refuse the transition on unverified sends; receipts are made by the historical fixture worker, not a provider.
+   await refuses(()=>sql('phase-c-split-client.sql'),/unresolved invitation delivery/);
+   await settled('staff');await settled('client');
+   await verify(staff.user);
+   assert.equal((await rpc("select public.accept_staff_invitation($1,$2) n",[staff.user,staff.email])).rows[0].n,1);
+   const oldStaff=(await q('select id from public.organization_memberships where user_id=$1',[staff.user])).rows[0].id;
+   await sql('phase-c-split-client.sql');
+   assert.equal((await rpc(clientReserve,[admin,client.request,client.id,client.email,'client_viewer'])).rows[0].r.state,'replayed');
+   await sql('phase-d-staff-v2.sql');await sql('phase-f-authz-revision.sql');
+   await db.exec('revoke execute on function private.rehearsal_staff_v2_change(uuid,uuid,integer,text,private.rehearsal_staff_v2_role,uuid) from authenticated');
+   await sql('phase-e-owner-fence.sql');await sql('phase-g-canonical-provision.sql');
+   assert.equal(await staffAccess(staff.user,oldStaff),true);
+   assert.equal(await staffAccess(staff.user,null),false);
+   assert.equal(await staffAccess(adminUid,null),false);
+   assert.equal(await staffAccess(adminUid,null,'aal2'),true);
+   await rpc("update public.organization_memberships set display_name='Synthetic revised profile' where id=$1",[oldStaff]);
+   assert.equal(await staffAccess(staff.user,oldStaff),true);
+
+   await verify(newStaff.user);
+   await q("insert into private.rehearsal_staff_provision_approval(organization_id,id,subject_id,role,approved_by,expires_at) values($1,$2,$3,'staff',$4,now()+interval '1 hour')",[org,newStaff.approval,newStaff.user,admin]);
+   await q("insert into private.rehearsal_staff_verified_readiness values($1,$2,$3,$4,now(),now()+interval '1 hour')",[org,newStaff.approval,newStaff.user,uuid()]);
+   const canonical=()=>role('authenticated',async()=>(await q("select private.rehearsal_staff_provision($1,'grant',$2,0,$3) r",
+      [org,newStaff.approval,newStaff.request])).rows[0].r,adminUid,'aal2');
+   const granted=await canonical();assert.equal(granted.currentlyActive,true);
+   assert.deepEqual(await canonical(),{...granted,replayed:true});
+   assert.equal(await staffAccess(newStaff.user,granted.memberId),false,'new grants do not imply legacy scope/login');
+   assert.equal((await q("select count(*)::int n from public.audit_events where request_id=$1 and event_type='rehearsal.staff_provision.grant'",[newStaff.request])).rows[0].n,1);
+   await refuses(()=>rpc(reserve,[admin,'old-staff-lane@example.invalid','coordinator',null,uuid()]),/Legacy staff reservation is fenced/);
+
+   const dl=(await rpc(reserve,[admin,driver.email,'driver','Synthetic driver',driver.request])).rows[0].r;
+   await rpc("select public.finalize_external_invitation_generation($1,$2,$3,'driver','Synthetic driver',false,$4,'synthetic-driver-noncredential','invite',$5)",
+     [admin,driver.user,driver.email,driver.request,dl.lease]);await settled('staff');await verify(driver.user);
+   assert.equal((await rpc('select public.accept_external_invitation($1,$2) n',[driver.user,driver.email])).rows[0].n,1);
+   assert.equal((await rpc('select public.accept_staff_invitation($1,$2) n',[driver.user,driver.email])).rows[0].n,0);
+   await role('authenticated',async()=>assert.equal((await q('select public.accept_client_invitation() n')).rows[0].n,0),driver.user,'aal1');
+   assert.equal(await staffAccess(driver.user,null),false);
+
+   await verify(client.user);
+   await role('authenticated',async()=>{
+     assert.equal((await q('select public.accept_client_invitation() n')).rows[0].n,1);
+     assert.deepEqual((await q('select id from public.client_organizations')).rows,[{id:client.id}]);
+   },client.user,'aal1');
+   assert.equal(await staffAccess(client.user,null),false);
+   assert.equal((await q("select new_staff_issuance_paused from private.rehearsal_staff_v2_owner_epoch")).rows[0].new_staff_issuance_paused,true);
+ }finally{await db.exec('rollback');}
+ assert.deepEqual(await inspect(db),base);assert.deepEqual(await counts(db),expectedBase);
+ restored=new PGlite({extensions:{pgcrypto},loadDataDir:sourceBackup});
+ await restored.waitReady;
+ assert.deepEqual(await inspect(restored),base);
+ assert.deepEqual(await reviewedEnumPlan(restored),catalogue);
+ assert.deepEqual(await counts(restored),expectedBase);
+ assert.equal((await restored.query("select to_regclass('private.rehearsal_staff_v2_owner_epoch') is null as old_issuer")).rows[0].old_issuer,true);
+ await restored.query("insert into public.organizations(id,name,slug) values($1,'Synthetic recovery canary','synthetic-recovery-canary')",[uuid()]);
+ assert.equal((await q("select count(*)::int n from public.organizations where slug='synthetic-recovery-canary'")).rows[0].n,0);
+ assert.equal((await restored.query("select count(*)::int n from public.organizations where slug='synthetic-recovery-canary'")).rows[0].n,1);
 });

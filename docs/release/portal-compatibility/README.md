@@ -1,5 +1,7 @@
 # Private portal release: existing-schema compatibility
 
+For the decision, one strict command, acceptance order, recovery gates and concrete integration owners, see [Release runbook](RELEASE-RUNBOOK.md). The converged offline suite passed 11 tests with no skips.
+
 **Candidate:** [main 7832c409](https://github.com/Dynamic-Solvents/dynamic-solvents-platform/commit/7832c4099b5243193028f132ae541bf174cce9f7). **Disposition: NO-GO for a live portal cutover.** This note does not approve the public website or any infrastructure change.
 
 ## What the current evidence buys
