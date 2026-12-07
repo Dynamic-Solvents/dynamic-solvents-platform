@@ -122,7 +122,8 @@ for (const viewport of [{ width: 820, height: 1180 }, { width: 1024, height: 136
       try {
         const page = await context.newPage();
         expect((await page.goto(new URL("/services", baseURL).href))?.status()).toBe(200);
-        await page.evaluate(() => document.fonts.ready);
+        // Poll from Playwright rather than await an in-page promise in a script-disabled context.
+        await expect.poll(() => page.evaluate(() => document.fonts.status)).toBe("loaded");
         await expect(page.getByText("On this page", { exact: true })).toHaveCount(0);
         const cards = page.locator(".ip-svc-list > article");
         await expect(cards).toHaveCount(6);
@@ -132,10 +133,10 @@ for (const viewport of [{ width: 820, height: 1180 }, { width: 1024, height: 136
         let last = 0;
         let bottom = false;
         for (let step = 0; step < 65; step++) {
-          await page.evaluate(() => new Promise(resolve => {
-            window.scrollBy({ top: 300, behavior: "instant" });
-            requestAnimationFrame(() => requestAnimationFrame(resolve));
-          }));
+          await page.evaluate(() => { window.scrollBy({ top: 300, behavior: "instant" }); });
+          // The browser can scroll and paint with scripts disabled, but it may never invoke an
+          // in-page animation-frame callback. Yield from the test runner instead.
+          await page.waitForTimeout(45);
           const m = await page.evaluate(() => ({
             y: window.scrollY,
             width: document.documentElement.scrollWidth,
