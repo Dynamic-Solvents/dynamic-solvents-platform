@@ -64,8 +64,8 @@
 .tideline .ip-commit{min-height:clamp(420px,40vw,580px)}
 .tideline .ip-commit .td-picture img{object-position:50% 70%}
 
-/* Services: sticky contents beside alternating photo + colour cards */
-.tideline .ip-svc-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:var(--td-gap);align-items:start}
+/* Services: full-width alternating photo and colour cards. */
+.tideline .ip-svc-layout{display:block}
 .tideline .ip-toc{position:sticky;top:var(--td-gap);background:var(--ds-white);border-radius:var(--ds-radius-panel);padding:24px}
 .tideline .ip-toc .eyebrow{margin:0 0 10px}
 .tideline .ip-toc ul{list-style:none;margin:0;padding:0}
@@ -213,12 +213,12 @@
 .tideline .ip-legal .ip-draft svg{flex:none;width:20px;height:20px;margin-top:2px}
 
 @media(max-width:1100px){
-  .tideline .ip-svc-layout,.tideline .ip-legal{grid-template-columns:220px minmax(0,1fr)}
+  .tideline .ip-legal{grid-template-columns:220px minmax(0,1fr)}
   .tideline .ip-faq{grid-template-columns:minmax(0,1fr) 280px}
 }
 @media(max-width:900px){
   .tideline .ip-hide-m{display:none}
-  .tideline .ip-svc-layout,.tideline .ip-legal,.tideline .ip-faq{grid-template-columns:1fr}
+  .tideline .ip-legal,.tideline .ip-faq{grid-template-columns:1fr}
   .tideline .ip-band-in,.tideline .ip-split,.tideline .ip-contact-layout{grid-template-columns:1fr}
   .tideline .ip-band::after{background:linear-gradient(0deg,rgba(6,24,43,.92),rgba(6,24,43,.55))}
   .tideline .ip-commit{min-height:0}
@@ -261,3 +261,18 @@
 
 /* About: frame the walking team (heads and trucks) in the shorter mobile hero crop. Same image and alt text. */
 @media(max-width:900px){.tideline .ip-about .td-hero-photo .td-picture img{object-position:50% 38%}}
+
+/* Careers: keep the driver's head and the cab step in the shorter mobile hero crop. Same image and alt text. */
+@media(max-width:900px){.tideline .ip-careers-page .td-hero-photo .td-picture img{object-position:50% 25%}}
+
+
+/* One-time motion never changes flow or hides content before hydration. */
+@keyframes ip-service-arrive {
+  from { opacity: .78; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tideline .ip-svc-arrived:not(:focus-within):not(:target) > :is(.ip-svc-photo,.ip-svc-copy) {
+    animation: ip-service-arrive var(--ds-rise-duration) var(--ds-ease) both;
+  }
+}
