@@ -30,7 +30,7 @@ export default function ServicesPage() {
     return () => observer.disconnect();
   }, []);
 
-  return <PageTemplate><SiteHeader /><main><PageHero crumb={["Services"]} asset={{ path: "/media/hero-regional-road", width: 1672, height: 941, alt: "Illustrative elevated view of regional road freight" }} eyebrow="Logistics services" title="The right controls for every cargo movement." body="From port containers and bulk loads to reefers and regulated goods, we assess the route and handling requirements before dispatch." />
+  return <PageTemplate><SiteHeader /><main><PageHero asset={{ path: "/media/hero-regional-road", width: 1672, height: 941, alt: "Illustrative elevated view of regional road freight" }} eyebrow="Logistics services" title="The right controls for every cargo movement." body="From port containers and bulk loads to reefers and regulated goods, we assess the route and handling requirements before dispatch." />
     <section className="ip-svc-layout">
       <div className="ip-svc-list" ref={list}>{services.map(({ title, body, id }, index) => <article id={id} key={id} className="ip-svc" data-tone={["white", "blue", "navy"][index % 3]} data-flip={index % 2 === 1}>
         <div className="ip-svc-photo"><Picture asset={photos[index]} /></div>

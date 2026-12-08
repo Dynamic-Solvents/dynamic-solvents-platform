@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { PageTemplate } from "./ds/marketing/PageTemplate";
 import { Hero } from "./ds/marketing/Hero";
@@ -33,9 +34,10 @@ export default function Home() {
     <Hero labelledBy="home-hero-title"
       media={<Picture hero asset={asset("hero-regional-road-branded-v4", 1672, 941, "Illustrative truck on a coastal mountain highway")} mobile={asset("v2/HOME-02-9x16", 1200, 2133, "")} />}
       extras={<div className="td-hero-accent"><span className={tidelineMotion.wipe} aria-hidden="true" /><Picture asset={asset("v2/HOME-03-1x1", 1200, 1200, "Illustrative elevated view of a container yard at dawn")} /></div>}>
-      <p className="eyebrow">Southern Africa logistics</p>
-      <h1 className={tidelineMotion.rise} id="home-hero-title">Freight that<br/><em>moves industry<i>.</i></em></h1>
-      <div className="td-hero-bottom"><p className="hero-summary">Containerised, bulk and reefer logistics across Southern Africa.</p><strong>Careful planning. Clear handovers.</strong><Link className="button button-primary hero-quote" href="/request-a-quote">Request a quote <ArrowRight weight="bold"/></Link></div>
+      <p className="eyebrow mx-seq" style={{ "--s": 0 } as CSSProperties}>Southern Africa logistics</p>
+      <h1 className="mx-seq" style={{ "--s": 1 } as CSSProperties} id="home-hero-title">Freight that<br/><em>moves industry<i>.</i></em></h1>
+      <span className="mx-bar" aria-hidden="true" />
+      <div className="td-hero-bottom mx-seq" style={{ "--s": 2 } as CSSProperties}><p className="hero-summary">Containerised, bulk and reefer logistics across Southern Africa.</p><strong>Careful planning. Clear handovers.</strong><Link className="button button-primary hero-quote" href="/request-a-quote">Request a quote <ArrowRight weight="bold"/></Link></div>
     </Hero>
 
     <PhotoBand media={<div className={tidelineMotion.zoom}><Picture asset={asset("v2/HOME-04-21x9", 2400, 1029, "Illustrative blue-hour view across a container terminal")} mobile={asset("v2/HOME-04-4x5", 1200, 1500, "")} /></div>}
