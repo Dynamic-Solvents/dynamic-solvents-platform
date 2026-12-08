@@ -16,7 +16,7 @@ const attribute=(tag: string,name: string)=>decode(tag.match(new RegExp(`\\s${na
 // menus. The hero breadcrumb was removed in the Mix design; the header marks the current section. They are marked data-copy-exception and removed here, so
 // every other sentence, link and field is still checked against the original baseline.
 const primarySections=["/about","/services","/industries","/safety-compliance","/resources","/careers","/contact"];
-const sectionFor=(path: string)=>{const root=`/${path.split("/")[1]}`;const section=({"/faqs":"/resources","/company-profile":"/resources"} as Record<string,string>)[root]??root;return primarySections.includes(section)?section:undefined;};
+const sectionFor=(path: string)=>{const root=`/${path.split("/")[1]}`;const section=({"/company-profile":"/resources"} as Record<string,string>)[root]??root;return primarySections.includes(section)?section:undefined;};
 const exceptionPattern=/<(nav|aside)\b[^>]*\bdata-copy-exception="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/gi;
 function copyExceptions(source: string) {
   return [...source.matchAll(exceptionPattern)].map(([,,kind,inner])=>({kind,text:stripFragment(inner),links:[...inner.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/gi)].map(([,a])=>attribute(a,"href"))}));
@@ -57,6 +57,12 @@ function copyOf(source: string, path = "") {
   const regions=["header","main","footer"].map(tag=>extract(html,tag));
   // The only shared copy change is the PAIA anchor: it links to guidance, not a completed manual.
   regions[2]=regions[2].replace(/(<a\b[^>]*\bhref="\/legal\/paia"[^>]*>)PAIA access to records(<\/a>)/g,"$1PAIA manual$2");
+  // FAQs moved onto the homepage (owner request). Undo exactly that move so every other sentence
+  // and link is still checked against the original baseline; the "FAQs on home" test checks the new copy.
+  regions[0]=regions[0].replace(/<a\b[^>]*\bhref="\/#faqs"[^>]*>FAQs<\/a>/g,"");
+  for (const index of [1,2]) regions[index]=regions[index].replace(/(<a\b[^>]*\bhref=")\/#faqs(")/g,"$1/faqs$2");
+  if (path==="/") regions[1]=regions[1].replace(/<section\b[^>]*\bid="faqs"[\s\S]*?<\/section>/,"").replace(/<section\b[^>]*\bclass="final-cta"[\s\S]*?<\/section>/,"");
+  if (path==="/resources") regions[1]=regions[1].replace(/<section\b[^>]*\bid="more-answers"[\s\S]*?<\/section>/,"");
   return {
     title: normalize(extract(html,"title")),
     text:regions.map(stripFragment).map(beforeSouthernAfrica).map((text,index)=>path==="/industries"&&index===1?industriesBeforeOptionB(text):text),
@@ -101,7 +107,6 @@ const baseline = {
   "/careers": "667384613b733b981a9c7cdd93a09742c712923fdcd5ffc391e1d1dd1da0c28e",
   "/contact": "b6649c6dbf62f507fa4202ee548cda4c4d6e51bffe0a0f929e7b6b525fa195a5",
   "/request-a-quote": "b26cbe69910e30f3dd3d02c65a8a4f280e026799d905187e368ce66094710957",
-  "/faqs": "e74b69e65a31daa7e46934ccb2514563fafca5b133009f6e92741da6fbc3d7eb",
   "/resources": "273a1a72c73c3698223c7a86fa39540bcfbf477ea8880131ca260dd36606a7f1",
   "/safety-compliance": "35e29ecb0c52d25c08e8164f6783c7aaaa9c5b6ee0d7ee1a163311db6763e901",
   "/company-profile": "ff73d68cbd86212509638307c00236f1479bce20dbace9bc33f83846b6a2a5fc",
@@ -186,6 +191,49 @@ test("public pages keep their snapshot and legal pages render the approved versi
       // Line breaks in this heading are hidden by CSS, so the words need real spaces for screen readers.
       if (path === "/") assert.match(html, /Logistics <span>with<\/span> care/, "home heading words need real separators");
       assert.equal((html.match(/<img[^>]*fetchpriority="high"/gi) ?? []).length, /<picture\b/.test(html) && path !== "/request-a-quote" ? 1 : 0, `${path} hero priority`);
+    }
+  } finally {
+    restore();
+  }
+});
+
+test("FAQs live on the homepage, the nav and footer jump there, and /faqs redirects", async () => {
+  const restore = isolateCareerData();
+  try {
+    const { homeFaqs, moreFaqs } = await import("../app/faq-content");
+    const workerFile = new URL("../dist/server/index.js", import.meta.url).href;
+    const { default: worker } = await import(workerFile);
+    const assets = { fetch: async () => new Response("Not found", { status: 404 }) };
+    const context = { waitUntil() {}, passThroughOnException() {} };
+    const get = (path: string) => worker.fetch(new Request(`https://tideline.invalid${path}`, { headers: { accept: "text/html" }, redirect: "manual" }), { ASSETS: assets }, context) as Promise<Response>;
+    const answersIn = (html: string) => [...html.matchAll(/<details\b[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)].map(([,q,a]) => [stripFragment(q), stripFragment(a)]);
+
+    const old = await get("/faqs");
+    assert.equal(old.status, 308, "/faqs is a permanent redirect");
+    assert.equal(old.headers.get("location"), "/#faqs");
+
+    assert.ok(homeFaqs.length >= 4 && homeFaqs.length <= 5, "four or five questions on the homepage");
+    const home = await (await get("/")).text();
+    const main = extract(home, "main");
+    const faqs = main.match(/<section\b[^>]*\bid="faqs"[\s\S]*?<\/section>/)?.[0] ?? "";
+    assert.ok(faqs, "home has a #faqs section");
+    assert.match(faqs, /aria-labelledby="faqs-title"/);
+    assert.deepEqual(answersIn(faqs), homeFaqs.map(([q, a]) => [normalize(q), normalize(a)]), "home FAQ copy");
+    const after = main.slice(main.indexOf(faqs) + faqs.length);
+    assert.match(after, /^\s*<section\b[^>]*class="final-cta"/, "the quote band follows the FAQs");
+
+    const resources = await (await get("/resources")).text();
+    const more = resources.match(/<section\b[^>]*\bid="more-answers"[\s\S]*?<\/section>/)?.[0] ?? "";
+    assert.deepEqual(answersIn(more), moreFaqs.map(([q, a]) => [normalize(q), normalize(a)]), "answers moved to Resources");
+    assert.equal(homeFaqs.length + moreFaqs.length, 7, "all six original FAQs kept, plus the urgent-contact answer built from published contact details");
+
+    for (const path of ["/", "/about", "/services", "/resources", "/contact", "/legal/privacy"]) {
+      const html = await (await get(path)).text();
+      const navLinks = [...extract(html, "header").matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/g)].filter(([, , label]) => stripFragment(label) === "FAQs").map(([, a]) => attribute(a, "href"));
+      assert.deepEqual(navLinks, ["/#faqs"], `${path} header FAQs link`);
+      const footer = extract(html, "footer");
+      assert.doesNotMatch(footer, /href="\/faqs"/, `${path} footer has no old /faqs link`);
+      assert.equal((footer.match(/href="\/#faqs"/g) ?? []).length, 2, `${path} footer FAQs links`);
     }
   } finally {
     restore();

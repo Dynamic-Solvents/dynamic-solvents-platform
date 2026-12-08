@@ -7,7 +7,7 @@ const { chromium } = require("playwright");
 
 const base = process.env.BASE_URL ?? "http://localhost:4174";
 const viewports = [{ width: 1024, height: 1366 }, { width: 820, height: 1180 }];
-const paths = ["/services", "/legal/privacy", "/faqs", "/about"];
+const paths = ["/services", "/legal/privacy", "/about"];
 const failures = [];
 const browser = await chromium.launch();
 try {

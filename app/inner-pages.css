@@ -330,3 +330,20 @@
 .mobile-nav a[aria-current="page"],.tideline .mobile-nav>a[aria-current="page"]:not(.button){background:#0B2A4A;color:#fff;font-weight:700}
 
 @media (prefers-reduced-motion: reduce){.mx-seq,.mx-bar,.tideline .td-hero-photo img{animation:none;opacity:1;transform:none;clip-path:none}}
+
+/* ---------------------------------------------------------------------------
+   FAQs on the homepage (owner request): intro on the left, the shared
+   accordion on the right, just above the quote band. The nav jumps here via /#faqs,
+   so the heading keeps clear of the header with scroll-margin.
+   --------------------------------------------------------------------------- */
+.tideline .td-home-faqs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--td-gap);align-items:start;margin:0 auto var(--td-gap);padding:clamp(32px,5vw,72px) 0;scroll-margin-top:24px}
+.tideline .td-home-faqs-intro{display:flex;flex-direction:column;gap:18px;align-items:flex-start;position:relative}
+.tideline .td-home-faqs-intro h2{margin:0;font-size:clamp(2rem,3.6vw,3.4rem);line-height:1.02;letter-spacing:-.03em;max-width:13ch}
+.tideline .td-home-faqs-intro p:not(.eyebrow){margin:0;color:var(--ds-muted);max-width:44ch}
+.tideline .td-home-faqs .faq-list{max-width:none}
+.tideline .ip-more-answers{width:var(--td-width);margin:0 auto var(--td-gap);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--td-gap);align-items:start;scroll-margin-top:24px}
+.tideline .ip-more-answers h2{margin:8px 0 0}
+.tideline .ip-faq-list summary:focus-visible{outline:3px solid var(--ds-link);outline-offset:4px;border-radius:8px}
+@media (max-width:900px){
+  .tideline .td-home-faqs,.tideline .ip-more-answers{grid-template-columns:1fr;padding-block:24px}
+}
