@@ -4,6 +4,7 @@ import Image, { Picture, type PictureAsset } from "./site-image";
 import { Hero } from "./ds/marketing/Hero";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { flushSync } from "react-dom";
 import { useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { EnquiryForm } from "./enquiry-form";
 import {
@@ -29,7 +30,7 @@ import {
 } from "@phosphor-icons/react";
 
 /** Pages reached from the footer that belong to a primary section, so the header still shows where you are. */
-const sectionOf: Record<string, string> = { "/faqs": "/resources", "/company-profile": "/resources" };
+const sectionOf: Record<string, string> = { "/company-profile": "/resources" };
 
 function currentSection(pathname: string | null) {
   if (!pathname) return undefined;
@@ -43,6 +44,7 @@ const nav = [
   ["Industries", "/industries"],
   ["Safety & Compliance", "/safety-compliance"],
   ["Resources", "/resources"],
+  ["FAQs", "/#faqs"],
   ["Careers", "/careers"],
   ["Contact", "/contact"],
 ];
@@ -53,6 +55,9 @@ export function SiteHeader({ overlayForHomeHero = false }: { overlayForHomeHero?
   const menuToggle = useRef<HTMLButtonElement>(null);
   const section = currentSection(usePathname());
   const current = (href: string) => (href === section ? "page" : undefined);
+  // Collapse the phone menu before the link scrolls: closing it afterwards would shift a same-page
+  // target such as /#faqs up and out of view.
+  const closeMenu = () => flushSync(() => setOpen(false));
 
   return (
     <header className={`site-header${overlayForHomeHero ? " site-header-home-overlay" : ""}`} onKeyDown={event => {
@@ -81,10 +86,10 @@ export function SiteHeader({ overlayForHomeHero = false }: { overlayForHomeHero?
       {open && (
         <nav id={menuId} className="mobile-nav" aria-label="Mobile navigation">
           {nav.map(([label, href]) => (
-            <Link key={href} href={href} aria-current={current(href)} onClick={() => setOpen(false)}>{label}</Link>
+            <Link key={href} href={href} aria-current={current(href)} onClick={closeMenu}>{label}</Link>
           ))}
-          <Link href="/login" onClick={() => setOpen(false)}>Login</Link>
-          <Link className="button button-primary" href="/request-a-quote" onClick={() => setOpen(false)}>Request a quote</Link>
+          <Link href="/login" onClick={closeMenu}>Login</Link>
+          <Link className="button button-primary" href="/request-a-quote" onClick={closeMenu}>Request a quote</Link>
         </nav>
       )}
     </header>
@@ -121,13 +126,13 @@ export function SiteFooter() {
           <Link href="/about">About</Link>
           <Link href="/safety-compliance">Safety & compliance</Link>
           <Link href="/company-profile">Company profile</Link>
-          <Link href="/faqs">FAQs</Link>
+          <Link href="/#faqs">FAQs</Link>
           <Link href="/careers">Careers</Link>
           <Link href="/contact">Contact</Link>
         </div>
         <div>
           <h3>Resources</h3>
-          <Link href="/faqs">FAQs</Link>
+          <Link href="/#faqs">FAQs</Link>
           <Link href="/resources">Insights & news</Link>
           <Link href="/resources">Case studies</Link>
           <Link href="/company-profile">Company profile</Link>
@@ -229,6 +234,12 @@ export function QuoteForm() {
           <p className="form-note"><ShieldCheck /> Your details are used only to assess and respond to this enquiry.</p>
     </EnquiryForm>
   );
+}
+
+/** Native details/summary accordion: keyboard and screen-reader support come from the browser. */
+export function FaqList({ faqs, openFirst = 0 }: { faqs: readonly (readonly [string, string])[]; openFirst?: number }) {
+  return <div className="faq-list ip-faq-list">{faqs.map(([question, answer], index) =>
+    <details key={question} open={index < openFirst} data-reveal="up" style={{ "--reveal-i": index } as CSSProperties}><summary>{question}</summary><p>{answer}</p></details>)}</div>;
 }
 
 export function FinalCta() {

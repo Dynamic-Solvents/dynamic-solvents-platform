@@ -6,7 +6,8 @@ import { PhotoBand } from "./ds/marketing/PhotoBand";
 import { PhotoStrip } from "./ds/marketing/PhotoStrip";
 import { Bento } from "./ds/marketing/Bento";
 import { Picture, type PictureAsset } from "./site-image";
-import { ArrowRight, SiteFooter, SiteHeader } from "./site-components";
+import { ArrowRight, FaqList, FinalCta, SiteFooter, SiteHeader } from "./site-components";
+import { homeFaqs } from "./faq-content";
 import { tidelineMotion } from "./motion-effects";
 import { BackgroundVideo } from "./background-video";
 
@@ -66,5 +67,11 @@ export default function Home() {
     <section className="portal-introduction shell" data-reveal="up"><p className="kicker">Operations portal</p><h2>Protected staff access.</h2><p>The staff-only workspace is available to authorised accounts. Shipment records will remain empty until operational data is approved and enabled.</p><Link className="text-link" href="/login">Login</Link></section>
 
     <section className="cape-band" data-reveal="zoom"><Picture asset={asset("cape-town", 1672, 941, "Illustrative coastal landscape inspired by Cape Town")} /><div className="shell"><p>Based in</p><h2>Cape Town<i>.</i></h2><span>South Africa</span></div></section>
+
+    <section id="faqs" className="td-home-faqs shell" aria-labelledby="faqs-title">
+      <div className="td-home-faqs-intro" data-reveal="up"><p className="eyebrow">Frequently asked questions</p><h2 id="faqs-title">Clear answers before your cargo moves.</h2><p>Start here, then send the details of your route and cargo for a confirmed response.</p><Link className="text-link" href="/resources#more-answers">More answers in Resources <ArrowRight/></Link></div>
+      <FaqList faqs={homeFaqs} openFirst={1} />
+    </section>
+    <FinalCta />
   </main><SiteFooter/></PageTemplate>;
 }
