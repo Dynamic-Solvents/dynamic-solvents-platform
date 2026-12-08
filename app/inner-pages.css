@@ -1,3 +1,6 @@
+/* Sideways reveals must never widen the page: clip (not scroll) any horizontal overflow inside main. */
+.tideline main{overflow-x:clip}
+
 /* Board D: public inner pages (approved on PR #62, Industries option B).
    Layout only: every sentence, link and form field is the page's existing copy.
    Classes are prefixed ip- so they do not collide with the home page or portal styles. */
@@ -175,7 +178,7 @@
 .tideline .ip-contact-layout>div.ip-navy-card{border:0;justify-content:flex-start;background:var(--ds-navy);padding:var(--td-pad)}
 .tideline .ip-contact-layout .contact-form{border:0;border-radius:var(--ds-radius-hero)}
 
-/* FAQs: numbered questions beside a sticky photo */
+/* FAQs: numbered questions beside a photo (not sticky: nothing depends on scroll position) */
 .tideline .ip-faq{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:var(--td-gap);align-items:start}
 .tideline .ip-faq-list{background:var(--ds-white);border-radius:var(--ds-radius-hero);padding:8px clamp(18px,3vw,40px);counter-reset:ip-faq}
 .tideline .ip-faq-list details{counter-increment:ip-faq;background:none;border:0;border-bottom:1px solid var(--ds-line);border-radius:0;margin:0;padding:18px 0}
@@ -186,7 +189,7 @@
 .tideline .ip-faq-list summary::after{content:"+";grid-column:3;width:36px;height:36px;border-radius:50%;border:1px solid var(--ds-control-border);display:grid;place-items:center;font:500 1.15rem/1 var(--ds-font-body)}
 .tideline .ip-faq-list details[open] summary::after{content:"−";background:var(--ds-brand);border-color:var(--ds-brand)}
 .tideline .ip-faq-list details p{margin:10px 0 0 58px;color:var(--ds-muted);max-width:60ch}
-.tideline .ip-faq-photo{position:sticky;top:var(--td-gap);height:520px;border-radius:var(--ds-radius-hero);overflow:hidden}
+.tideline .ip-faq-photo{position:relative;height:520px;border-radius:var(--ds-radius-hero);overflow:hidden}
 .tideline .ip-faq-photo .td-picture{position:absolute;inset:0}
 
 /* Company profile */

@@ -12,7 +12,7 @@ The final-information form response and its four linked uploads have been review
 - Operating hours: Monday to Saturday, 08:00–17:00.
 - Public location remains Cape Town, South Africa; the street and banking details in the supplied roster are not public-site content.
 - Legal registration number: 2021/480980/07. The `2012/480980/07` value in the roster is treated as a source typo and must not be propagated.
-- Service area: South Africa and sub-Saharan Africa, subject to cargo, route and operational review.
+- Service area: Southern Africa, subject to cargo, route and operational review.
 - Approved company-profile service list: general break-bulk/consolidation, containerised, reefer, dangerous and bonded goods.
 - Approved company-profile equipment wording: flat-deck trailers, skeletal triaxles and heavy-duty trucks, with vehicle tracking monitored around the clock.
 - Director Chijioke Agina is the named owner for the Information Officer process. Registration completion and legal approval remain production gates.
@@ -39,7 +39,7 @@ Please return the following through an approved private channel. Do not paste pa
 
 ## Confirmed from the discovery response
 
-- Dynamic Solvents is presented as a logistics company serving South Africa and Southern Africa.
+- Dynamic Solvents is presented as a logistics company serving Southern Africa.
 - Current public service direction: containerised deliveries to ports, customers and depots; bulk deliveries; reefer containers; bonded and non-bonded cargo; import/export container movements; dangerous-goods requests subject to review.
 - The site is intended to attract larger clients and convey trust, safety, professionalism, reliability, speed, scale, premium service and innovation.
 - Quote intake must collect cargo type plus collection and delivery addresses. Pricing, acceptance and equipment availability remain subject to human confirmation.

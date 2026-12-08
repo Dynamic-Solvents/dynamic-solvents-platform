@@ -129,6 +129,12 @@ export function TidelinePreview() {
           <Button className="ds-motion-lift" onClick={() => setToast("Lift previewed.")}>Lift on focus or hover</Button>
           <div className="ds-preview-motion-tile ds-motion-zoom">Slow zoom<small>One gentle scale</small></div>
         </div>
+        <div className="ds-preview-grid">
+          <div className="ds-preview-motion-tile" data-reveal="left">Drift from left<small>Scroll reveal</small></div>
+          <div className="ds-preview-motion-tile" data-reveal="up" style={{ ["--reveal-i" as string]: 1 }}>Rise on scroll<small>Staggered</small></div>
+          <div className="ds-preview-motion-tile" data-reveal="right" style={{ ["--reveal-i" as string]: 2 }}>Drift from right<small>Scroll reveal</small></div>
+          <div className="ds-preview-motion-tile" data-reveal="quiet">Quiet fade<small>Workspace rows</small></div>
+        </div>
       </Block>
     </div>
   </main>;
