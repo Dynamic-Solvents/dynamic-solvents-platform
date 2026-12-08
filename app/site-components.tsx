@@ -3,7 +3,7 @@
 import Image, { Picture, type PictureAsset } from "./site-image";
 import { Hero } from "./ds/marketing/Hero";
 import Link from "next/link";
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import { EnquiryForm } from "./enquiry-form";
 import {
   ArrowRight,
@@ -139,17 +139,35 @@ export function SiteFooter() {
   );
 }
 
-export function PageHero({ eyebrow, title, body, action = true, asset, mobile }: {
+export function PageHero({ eyebrow, title, body, action = true, asset, mobile, crumb }: {
   eyebrow: string; title: string; body: string; action?: boolean; asset?: PictureAsset; mobile?: PictureAsset;
+  /** Board D breadcrumb trail after "Home", e.g. ["Legal", "Privacy policy"]. A navigation label, not page copy. */
+  crumb?: string[];
 }) {
   const titleId = useId();
   const lastSpace = title.lastIndexOf(" ");
-  return <Hero labelledBy={titleId} media={asset ? <Picture asset={asset} mobile={mobile} hero /> : undefined}>
+  const copy = <>
     <p className="eyebrow">{eyebrow}</p>
     <h1 id={titleId}>{lastSpace > 0 ? <>{title.slice(0, lastSpace + 1)}<em>{title.slice(lastSpace + 1)}</em></> : title}</h1>
     <p className="td-page-intro">{body}</p>
     {action && <Link className="button button-primary" href="/request-a-quote">Start an enquiry</Link>}
+  </>;
+  return <Hero labelledBy={titleId} media={asset ? <Picture asset={asset} mobile={mobile} hero /> : undefined}>
+    {crumb ? <>
+      <nav className="ip-crumb" aria-label="Breadcrumb" data-copy-exception="breadcrumb"><ol><li><Link href="/">Home</Link></li>
+        {crumb.map((label, index) => <li key={label} aria-current={index === crumb.length - 1 ? "page" : undefined}>{label}</li>)}</ol></nav>
+      <div className="ip-hero-body">{copy}</div>
+    </> : copy}
   </Hero>;
+}
+
+/** Board D "On this page" / contents menu. Navigation labels only; the copy test strips it by its marker. */
+export function OnThisPage({ links, children, className = "" }: { links: [string, string][]; children?: ReactNode; className?: string }) {
+  return <aside className={`ip-toc ${className}`} data-copy-exception="on-this-page" aria-label="On this page">
+    <p className="eyebrow" aria-hidden="true">On this page</p>
+    <nav aria-label="Sections"><ul>{links.map(([href, label]) => <li key={href}><a href={href}>{label}</a></li>)}</ul></nav>
+    {children}
+  </aside>;
 }
 
 export const capabilities = [

@@ -5,8 +5,19 @@ import { PageTemplate } from "../ds/marketing/PageTemplate";
 import { Picture } from "../site-image";
 import { FinalCta, PageHero, SiteFooter, SiteHeader, Check } from "../site-components";
 
+const values = [
+  ["01", "Reliability", "Plans and communication built around the realities of your cargo and route.", media["ABT-02"]],
+  ["02", "Safety", "Handling and documentation requirements reviewed before movement.", media["ABT-03"]],
+  ["03", "Professionalism", "A responsive, accountable partner for procurement and operations teams.", media["ABT-04"]],
+] as const;
+
 export default function AboutPage() {
-  return <PageTemplate><SiteHeader /><main><PageHero asset={media["ABT-01"]} mobile={media["ABT-01-portrait"]} eyebrow="About Dynamic Solvents" title="A logistics partner built around accountable delivery." body="Established in 2021, we help businesses move containerised, bulk, reefer and regulated cargo across South Africa and sub-Saharan Africa." />
-    <section className="two-column shell section-pad"><div><p className="eyebrow">Our commitment</p><h2>Operational discipline from request to handover.</h2><p className="lead">Dynamic Solvents plans each movement around cargo requirements, route, documentation and delivery timing, with on-time and in-full delivery as the operating aim.</p><ul className="check-list"><li><Check /> Human-reviewed cargo requirements</li><li><Check /> Clear route and handling confirmation</li><li><Check /> Safety and documentation at every handover</li><li><Check /> Responsive communication throughout</li></ul></div><div className="rounded-image"><Picture asset={{ path: "/media/story-truck-branded-v3", width: 1122, height: 1402, alt: "Illustrative container truck with Dynamic Solvents branding on the cab" }} /></div></section>
-    <section className="values-section"><div className="shell"><p className="eyebrow">What guides us</p><h2>Trust is earned in the details.</h2><div className="value-grid"><article><div className="td-card-photo"><Picture asset={media["ABT-02"]} /></div><span>01</span><h3>Reliability</h3><p>Plans and communication built around the realities of your cargo and route.</p></article><article><div className="td-card-photo"><Picture asset={media["ABT-03"]} /></div><span>02</span><h3>Safety</h3><p>Handling and documentation requirements reviewed before movement.</p></article><article><div className="td-card-photo"><Picture asset={media["ABT-04"]} /></div><span>03</span><h3>Professionalism</h3><p>A responsive, accountable partner for procurement and operations teams.</p></article></div></div></section><FinalCta /></main><SiteFooter /></PageTemplate>;
+  return <PageTemplate><SiteHeader /><main className="ip-about"><PageHero crumb={["About"]} asset={media["ABT-01"]} mobile={media["ABT-01-portrait"]} eyebrow="About Dynamic Solvents" title="A logistics partner built around accountable delivery." body="Established in 2021, we help businesses move containerised, bulk, reefer and regulated cargo across South Africa and sub-Saharan Africa." />
+    <section className="ip-band ip-commit"><div className="ip-band-photo"><Picture asset={{ path: "/media/story-truck-branded-v3", width: 1122, height: 1402, alt: "Illustrative container truck with Dynamic Solvents branding on the cab" }} /></div>
+      <div className="ip-band-in"><div><p className="eyebrow">Our commitment</p><h2>Operational discipline from <em>request to handover.</em></h2><p className="lead">Dynamic Solvents plans each movement around cargo requirements, route, documentation and delivery timing, with on-time and in-full delivery as the operating aim.</p></div>
+        <ul className="ip-checks ip-glass"><li><Check /> Human-reviewed cargo requirements</li><li><Check /> Clear route and handling confirmation</li><li><Check /> Safety and documentation at every handover</li><li><Check /> Responsive communication throughout</li></ul></div></section>
+    <section className="ip-section"><div className="ip-sec-head"><p className="eyebrow">What guides us</p><h2>Trust is earned <em>in the details.</em></h2></div>
+      <div className="ip-route ip-grid-3">{values.map(([number, title, body, asset]) => <article key={title} className="ip-route-step"><span className="ip-dot">{number}</span>
+        <div className="ip-photo-card ip-tall"><Picture asset={asset} /><div className="ip-ov"><h3>{title}</h3><p>{body}</p></div></div></article>)}</div></section>
+    <FinalCta /></main><SiteFooter /></PageTemplate>;
 }
