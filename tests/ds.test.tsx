@@ -115,3 +115,16 @@ test("renders the data-free preview with the board, catalogue and motion samples
     assert.ok(html.includes(text), text);
   }
 });
+
+test("scroll reveal hides content only after the client marks html.reveal-ready, and never under reduced motion", () => {
+  assert.doesNotMatch(css, /(^|\n)\[data-reveal\][^{]*\{[^}]*opacity:\s*0/, "no hidden state without .reveal-ready");
+  assert.match(css, /\.reveal-ready \[data-reveal\] \{ opacity: 0;/);
+  for (const variant of ["up", "left", "right", "zoom", "quiet"]) assert.match(css, new RegExp(`\\[data-reveal="${variant}"\\]`), variant);
+  assert.match(css, /\.reveal-ready \[data-reveal\]\.is-revealed \{ opacity: 1; transform: none;/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.reveal-ready \[data-reveal\] \{ animation: none; transition: none; transform: none; opacity: 1; \}/);
+  const root = readFileSync(new URL("../app/ds/RevealRoot.tsx", import.meta.url), "utf8");
+  assert.match(root, /prefers-reduced-motion: reduce/);
+  assert.match(root, /unobserve/);
+  const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
+  assert.match(layout, /<RevealRoot \/>/);
+});

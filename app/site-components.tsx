@@ -226,7 +226,7 @@ export function QuoteForm() {
 
 export function FinalCta() {
   return (
-    <section className="final-cta">
+    <section className="final-cta" data-reveal="up">
       <div className="shell final-cta-inner">
         <div><p className="eyebrow">Prepare your quote</p><h2>Send us your requirements. We’ll take it from there.</h2></div>
         <div className="cta-checks"><span><Check /> Cargo type and description</span><span><Check /> Collection and delivery</span><span><Check /> Timing and handling</span></div>

@@ -8,3 +8,4 @@ export type {
   LanesProps, NavStripProps, PillProps, RankedListProps, StateBlockProps, StatusPillProps,
   StatusTone, ToastProps,
 } from "./components";
+export { RevealRoot } from "./RevealRoot";
