@@ -18,7 +18,6 @@ Decision record: PR #62 (Board D approved, Industries option B).
 | Reduced motion | No running animations under `prefers-reduced-motion: reduce` |
 | Careers states (synthetic fake) | Empty: heading and Contact the team link shown. Populated (two synthetic vacancies): "Current opportunities" lists both, and `/careers/<id>` returns 200 with the vacancy. Unavailable (fake returns 500): "Vacancies are temporarily unavailable." |
 | About mobile hero | Same image (`ABT-01-portrait`) and alt text, reframed on `/about` only (`object-position: 50% 38%` under 900 px) so the walking team and trucks show |
-| Careers mobile hero | Same image (`CAR-01-portrait`) and alt text, reframed on `/careers` only (`object-position: 50% 25%` under 900 px) so the driver's head and the cab show |
 | Resources card 02 | The decorative counter now sits in the text area below the photo, as on the board |
 | Routes, logo, forms | Unchanged: same routes, header and footer, `EnquiryForm` fields, validation and endpoint |
 
