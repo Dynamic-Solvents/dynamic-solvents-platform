@@ -108,3 +108,58 @@ test("enquiry validation names invalid fields, associates errors, and preserves 
   await expect(form.locator('[name="email"]')).toHaveValue("not-an-email");
   await expect(form.locator('[name="message"]')).toHaveValue("Short");
 });
+
+for (const viewport of [{ width: 820, height: 1180 }, { width: 1024, height: 1366 }]) {
+  for (const mode of ["normal", "reduce", "no-script"]) {
+    test(`Services scrolls cleanly on an ${viewport.width}px touch viewport (${mode})`, async ({ browser, baseURL }) => {
+      const context = await browser.newContext({
+        viewport,
+        hasTouch: true,
+        isMobile: true,
+        javaScriptEnabled: mode !== "no-script",
+        reducedMotion: mode === "reduce" ? "reduce" : "no-preference",
+      });
+      try {
+        const page = await context.newPage();
+        expect((await page.goto(new URL("/services", baseURL).href))?.status()).toBe(200);
+        // Poll from Playwright rather than await an in-page promise in a script-disabled context.
+        await expect.poll(() => page.evaluate(() => document.fonts.status)).toBe("loaded");
+        await expect(page.getByText("On this page", { exact: true })).toHaveCount(0);
+        const cards = page.locator(".ip-svc-list > article");
+        await expect(cards).toHaveCount(6);
+        const anchors = await cards.evaluateAll(elements => elements.map(element => element.id));
+        expect(anchors.every(Boolean) && new Set(anchors).size === 6).toBe(true);
+
+        let last = 0;
+        let bottom = false;
+        for (let step = 0; step < 65; step++) {
+          await page.evaluate(() => { window.scrollBy({ top: 300, behavior: "instant" }); });
+          // The browser can scroll and paint with scripts disabled, but it may never invoke an
+          // in-page animation-frame callback. Yield from the test runner instead.
+          await page.waitForTimeout(45);
+          const m = await page.evaluate(() => ({
+            y: window.scrollY,
+            width: document.documentElement.scrollWidth,
+            viewport: window.innerWidth,
+            atEnd: window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2,
+          }));
+          expect(m.y).toBeGreaterThanOrEqual(last - 1);
+          expect(m.width).toBeLessThanOrEqual(m.viewport + 1);
+          last = m.y;
+          if (m.atEnd) { bottom = true; break; }
+        }
+        expect(bottom).toBe(true);
+        if (mode === "normal") {
+          await expect.poll(() => page.locator(".ip-svc-arrived").count()).toBeGreaterThan(0);
+        } else {
+          expect(await page.locator(".ip-svc-copy").evaluateAll(nodes => nodes.every(node => {
+            const style = getComputedStyle(node);
+            return style.opacity === "1" && style.animationName === "none";
+          }))).toBe(true);
+        }
+      } finally {
+        await context.close();
+      }
+    });
+  }
+}

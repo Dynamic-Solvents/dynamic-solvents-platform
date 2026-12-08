@@ -1,17 +1,38 @@
 "use client";
+import { useEffect, useRef } from "react";
 import { Picture } from "../site-image";
 
 import { media } from "../ds/marketing/media";
 import { PageTemplate } from "../ds/marketing/PageTemplate";
 import Link from "next/link";
-import { ArrowRight, Check, FinalCta, OnThisPage, PageHero, SiteFooter, SiteHeader, services } from "../site-components";
+import { ArrowRight, Check, FinalCta, PageHero, SiteFooter, SiteHeader, services } from "../site-components";
 
 const photos = [media["SVC-01"], media["SVC-02"], media["SVC-03"], media["SVC-04"], media["SVC-05"], media["SVC-06"]] as const;
 
 export default function ServicesPage() {
+  const list = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const articles = list.current?.querySelectorAll<HTMLElement>(".ip-svc");
+    if (!articles || typeof IntersectionObserver === "undefined" ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("ip-svc-arrived");
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.12 });
+    for (const article of articles) {
+      // Never hide first paint, a targeted anchor, or a card already visible.
+      if (article.getBoundingClientRect().top >= window.innerHeight) observer.observe(article);
+    }
+    return () => observer.disconnect();
+  }, []);
+
   return <PageTemplate><SiteHeader /><main><PageHero crumb={["Services"]} asset={{ path: "/media/hero-regional-road", width: 1672, height: 941, alt: "Illustrative elevated view of regional road freight" }} eyebrow="Logistics services" title="The right controls for every cargo movement." body="From port containers and bulk loads to reefers and regulated goods, we assess the route and handling requirements before dispatch." />
-    <section className="ip-svc-layout"><OnThisPage className="ip-hide-m" links={services.map(({ id, title }) => [`#${id}`, title])} />
-      <div className="ip-svc-list">{services.map(({ title, body, id }, index) => <article id={id} key={id} className="ip-svc" data-tone={["white", "blue", "navy"][index % 3]} data-flip={index % 2 === 1}>
+    <section className="ip-svc-layout">
+      <div className="ip-svc-list" ref={list}>{services.map(({ title, body, id }, index) => <article id={id} key={id} className="ip-svc" data-tone={["white", "blue", "navy"][index % 3]} data-flip={index % 2 === 1}>
         <div className="ip-svc-photo"><Picture asset={photos[index]} /></div>
         <div className="ip-svc-copy"><span className="ip-num">0{index + 1}</span><h2>{title}</h2><p>{body}</p>
           <ul className="ip-checks"><li><Check />Requirements reviewed by operations</li><li><Check />Route and timing confirmation</li><li><Check />Documentation aligned to the movement</li></ul>
