@@ -37,3 +37,19 @@ Used for: workspace **Sign out** (confirm, then go to `/`).
 
 ## Existing classes (unchanged)
 `ds-motion-rise`, `-wipe`, `-lift` and `-zoom`, and the public `td-*` map in `app/motion-effects.tsx`, are one-time entrances when a page loads. Scroll reveals use `data-reveal`.
+
+## Hero sequence (Mix design, owner-approved)
+
+Every public hero plays one unhurried sequence on load, then stays still:
+
+| Step | Element | Motion | Starts | Length |
+|---|---|---|---|---|
+| 0 | Photo | settles from 108% to 100% | 0 ms | 2400 ms |
+| 1 | Eyebrow | rises 32 px and fades in | 200 ms | 1200 ms |
+| 2 | Headline | rises | 420 ms | 1200 ms |
+| 3 | Blue bar | wipes left to right | 700 ms | 1400 ms |
+| 4 | Intro | rises | 640 ms | 1200 ms |
+| 5 | Button | rises | 860 ms | 1200 ms |
+
+Classes: `.mx-seq` with `--s` for the order and `.mx-bar` for the wipe. With reduced motion everything shows at once.
+The hero has no breadcrumb. The header marks the current section with `aria-current="page"`: a solid underline on desktop and a navy row in the phone menu. FAQs and Company profile count as Resources.

@@ -43,7 +43,7 @@ export default async function LegalPage({ params }: { params: Promise<{ document
   const page = documents[document];
 
   return <PageTemplate><SiteHeader /><main className="ip-legal-page">
-    <PageHero crumb={["Legal", page.title]} eyebrow="Legal & governance" title={page.title} body={page.intro} action={false} />
+    <PageHero eyebrow="Legal & governance" title={page.title} body={page.intro} action={false} />
     <div className="ip-legal">
       <OnThisPage className="ip-hide-m" links={page.sections.map(section => [`#${section.id}`, section.title])}>
         <div className="ip-other"><b>Other policies</b><ul>{related.filter(([slug]) => slug !== document)

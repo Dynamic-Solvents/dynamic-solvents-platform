@@ -3,7 +3,8 @@
 import Image, { Picture, type PictureAsset } from "./site-image";
 import { Hero } from "./ds/marketing/Hero";
 import Link from "next/link";
-import { useId, useRef, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { EnquiryForm } from "./enquiry-form";
 import {
   ArrowRight,
@@ -27,6 +28,15 @@ import {
   X,
 } from "@phosphor-icons/react";
 
+/** Pages reached from the footer that belong to a primary section, so the header still shows where you are. */
+const sectionOf: Record<string, string> = { "/faqs": "/resources", "/company-profile": "/resources" };
+
+function currentSection(pathname: string | null) {
+  if (!pathname) return undefined;
+  const root = `/${pathname.split("/")[1] ?? ""}`;
+  return sectionOf[root] ?? root;
+}
+
 const nav = [
   ["About", "/about"],
   ["Services", "/services"],
@@ -41,6 +51,8 @@ export function SiteHeader({ overlayForHomeHero = false }: { overlayForHomeHero?
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const menuToggle = useRef<HTMLButtonElement>(null);
+  const section = currentSection(usePathname());
+  const current = (href: string) => (href === section ? "page" : undefined);
 
   return (
     <header className={`site-header${overlayForHomeHero ? " site-header-home-overlay" : ""}`} onKeyDown={event => {
@@ -55,7 +67,7 @@ export function SiteHeader({ overlayForHomeHero = false }: { overlayForHomeHero?
         </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
           {nav.map(([label, href]) => (
-            <Link key={href} href={href}>{label}</Link>
+            <Link key={href} href={href} aria-current={current(href)}>{label}</Link>
           ))}
         </nav>
         <Link className="staff-link" href="/login">Login</Link>
@@ -69,7 +81,7 @@ export function SiteHeader({ overlayForHomeHero = false }: { overlayForHomeHero?
       {open && (
         <nav id={menuId} className="mobile-nav" aria-label="Mobile navigation">
           {nav.map(([label, href]) => (
-            <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
+            <Link key={href} href={href} aria-current={current(href)} onClick={() => setOpen(false)}>{label}</Link>
           ))}
           <Link href="/login" onClick={() => setOpen(false)}>Login</Link>
           <Link className="button button-primary" href="/request-a-quote" onClick={() => setOpen(false)}>Request a quote</Link>
@@ -139,25 +151,20 @@ export function SiteFooter() {
   );
 }
 
-export function PageHero({ eyebrow, title, body, action = true, asset, mobile, crumb }: {
+export function PageHero({ eyebrow, title, body, action = true, asset, mobile }: {
   eyebrow: string; title: string; body: string; action?: boolean; asset?: PictureAsset; mobile?: PictureAsset;
-  /** Board D breadcrumb trail after "Home", e.g. ["Legal", "Privacy policy"]. A navigation label, not page copy. */
-  crumb?: string[];
 }) {
   const titleId = useId();
   const lastSpace = title.lastIndexOf(" ");
-  const copy = <>
-    <p className="eyebrow">{eyebrow}</p>
-    <h1 id={titleId}>{lastSpace > 0 ? <>{title.slice(0, lastSpace + 1)}<em>{title.slice(lastSpace + 1)}</em></> : title}</h1>
-    <p className="td-page-intro">{body}</p>
-    {action && <Link className="button button-primary" href="/request-a-quote">Start an enquiry</Link>}
-  </>;
+  const step = (s: number) => ({ "--s": s } as CSSProperties);
   return <Hero labelledBy={titleId} media={asset ? <Picture asset={asset} mobile={mobile} hero /> : undefined}>
-    {crumb ? <>
-      <nav className="ip-crumb" aria-label="Breadcrumb" data-copy-exception="breadcrumb"><ol><li><Link href="/">Home</Link></li>
-        {crumb.map((label, index) => <li key={label} aria-current={index === crumb.length - 1 ? "page" : undefined}>{label}</li>)}</ol></nav>
-      <div className="ip-hero-body">{copy}</div>
-    </> : copy}
+    <div className="ip-hero-body">
+      <p className="eyebrow mx-seq" style={step(0)}>{eyebrow}</p>
+      <h1 id={titleId} className="mx-seq" style={step(1)}>{lastSpace > 0 ? <>{title.slice(0, lastSpace + 1)}<em>{title.slice(lastSpace + 1)}</em></> : title}</h1>
+      <span className="mx-bar" aria-hidden="true" />
+      <p className="td-page-intro mx-seq" style={step(2)}>{body}</p>
+      {action && <Link className="button button-primary mx-seq" style={step(3)} href="/request-a-quote">Start an enquiry</Link>}
+    </div>
   </Hero>;
 }
 

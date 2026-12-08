@@ -12,9 +12,11 @@ const normalize=(text: string)=>decode(text).replace(/\s+/g," ").trim();
 const stripFragment=(html: string)=>normalize(html.replace(/<!--[\s\S]*?-->/g,"").replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi,"").replace(/<br\b[^>]*>/gi," ").replace(/<(?:[^>'"]|"[^"]*"|'[^']*')*>/g,""));
 const extract=(html: string,tag: string)=>html.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`,"i"))?.[1]??"";
 const attribute=(tag: string,name: string)=>decode(tag.match(new RegExp(`\\s${name}="([^"]*)"`,"i"))?.[1]??"");
-// Board D (approved on PR #62) adds navigation labels only: the hero breadcrumb and the
-// "On this page" / contents menus. They are marked data-copy-exception and removed here, so
+// Board D (approved on PR #62) adds navigation labels only: the "On this page" / contents
+// menus. The hero breadcrumb was removed in the Mix design; the header marks the current section. They are marked data-copy-exception and removed here, so
 // every other sentence, link and field is still checked against the original baseline.
+const primarySections=["/about","/services","/industries","/safety-compliance","/resources","/careers","/contact"];
+const sectionFor=(path: string)=>{const root=`/${path.split("/")[1]}`;const section=({"/faqs":"/resources","/company-profile":"/resources"} as Record<string,string>)[root]??root;return primarySections.includes(section)?section:undefined;};
 const exceptionPattern=/<(nav|aside)\b[^>]*\bdata-copy-exception="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/gi;
 function copyExceptions(source: string) {
   return [...source.matchAll(exceptionPattern)].map(([,,kind,inner])=>({kind,text:stripFragment(inner),links:[...inner.matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/gi)].map(([,a])=>attribute(a,"href"))}));
@@ -167,11 +169,12 @@ test("public pages keep their snapshot and legal pages render the approved versi
       const actual = copyOf(html, path);
       const exceptions = copyExceptions(html);
       // Only the approved label kinds may be excluded, and only on Board D's inner pages.
-      for (const exception of exceptions) assert.ok(["breadcrumb", "on-this-page"].includes(exception.kind), `${path} unexpected copy exception ${exception.kind}`);
-      if (path !== "/" && path !== "/request-a-quote" && !path.startsWith("/careers/")) {
-        const crumb = exceptions.find(exception => exception.kind === "breadcrumb");
-        assert.ok(crumb && crumb.text.startsWith("Home") && crumb.links[0] === "/", `${path} breadcrumb starts at Home`);
-      } else assert.equal(exceptions.length, 0, `${path} has no Board D labels`);
+      for (const exception of exceptions) assert.ok(["on-this-page"].includes(exception.kind), `${path} unexpected copy exception ${exception.kind}`);
+      assert.doesNotMatch(html, /aria-label="Breadcrumb"/, `${path} has no hero breadcrumb`);
+      const section = sectionFor(path);
+      const marked = [...extract(html, "header").matchAll(/<a\b[^>]*aria-current="page"[^>]*>/gi)].map(([tag]) => attribute(tag, "href"));
+      if (section) assert.ok(marked.length >= 1 && marked.every(href => href === section), `${path} header marks ${section} as the current section`);
+      else assert.equal(marked.length, 0, `${path} marks no header section`);
       for (const toc of exceptions.filter(exception => exception.kind === "on-this-page")) {
         assert.ok(toc.text.startsWith("On this page"), `${path} contents label`);
         for (const href of toc.links) assert.ok(href.startsWith("#") ? html.includes(`id="${href.slice(1)}"`) : href.startsWith("/legal/"), `${path} contents link ${href} has a target`);
