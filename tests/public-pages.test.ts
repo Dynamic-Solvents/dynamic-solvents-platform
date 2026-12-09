@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { browserStorage } from "../app/legal/storage-inventory";
 
 const entities: Record<string, string> ={amp:"&",lt:"<",gt:">",quot:'"',apos:"'",nbsp:" "};
 const decode=(text: string)=>text.replace(/&(#(?:x[0-9a-f]+|[0-9]+)|[a-z]+);/gi,(raw,key)=>{
@@ -57,6 +58,8 @@ function copyOf(source: string, path = "") {
   const regions=["header","main","footer"].map(tag=>extract(html,tag));
   // The only shared copy change is the PAIA anchor: it links to guidance, not a completed manual.
   regions[2]=regions[2].replace(/(<a\b[^>]*\bhref="\/legal\/paia"[^>]*>)PAIA access to records(<\/a>)/g,"$1PAIA manual$2");
+  // Launch: the footer gains the "Cookie settings" control the approved cookie policy describes.
+  regions[2]=regions[2].replace(/<a\b[^>]*\bdata-cookie-settings[^>]*>Cookie settings<\/a>/g,"");
   // FAQs moved onto the homepage (owner request). Undo exactly that move so every other sentence
   // and link is still checked against the original baseline; the "FAQs on home" test checks the new copy.
   regions[0]=regions[0].replace(/<a\b[^>]*\bhref="\/#faqs"[^>]*>FAQs<\/a>/g,"");
@@ -121,6 +124,24 @@ type TestedNode = { type: "paragraph"; children: TestedInline[] } |
   { type: "list"; ordered: boolean; items: TestedInline[][] };
 type TestedDocument = { title: string; intro: string; version: string; status: string; updated: string; statusText: string;
   sections: { id: string; title: string; nodes: TestedNode[] }[] };
+// Every storage name in the cookie table must exist in the code, so the table cannot drift.
+const storageSources: Record<string, [string, string]> = {
+  "ds.cookie-choice.v1": ["app/cookie-preferences.tsx", "ds.cookie-choice.v1"],
+  "sb-…-auth-token and related sign-in cookies": ["lib/supabase/server.ts", "@supabase/ssr"],
+  "ds-recovery-email (session storage)": ["app/login/SignInForm.tsx", "ds-recovery-email"],
+  "ds_driver_session": ["lib/operations/driver-input.ts", "ds_driver_session"],
+  "ds-driver-v1 (IndexedDB)": ["public/driver/store.mjs", "ds-driver-v1"],
+  "ds-driver-shell-v2 (Cache Storage)": ["public/driver/sw.js", "ds-driver-shell-v2"],
+  "ds-driver-logout (local storage)": ["public/driver/app.mjs", "ds-driver-logout"],
+};
+test("cookie storage table names only storage the code really uses", () => {
+  for (const row of browserStorage) {
+    if (row.name.startsWith("__cf_bm")) continue; // Set by the hosting platform, not this code.
+    const source = storageSources[row.name];
+    assert.ok(source, `${row.name} has a known source`);
+    assert.ok(readFileSync(new URL(`../${source[0]}`, import.meta.url), "utf8").includes(source[1]), `${row.name} appears in ${source[0]}`);
+  }
+});
 const legalBytes = readFileSync(new URL("../app/legal/legal-copy.json", import.meta.url));
 const verifiedLegal = JSON.parse(new TextDecoder().decode(legalBytes)) as Record<string, TestedDocument>;
 const releasedCopyGitBlob = "9053143efaa384f9e29a6f37b0172cd1887c427d";
@@ -133,7 +154,9 @@ function assertPreservedLegal(html: string, path: string) {
   const article = extract(html, "article");
   assert.ok(article.length, `${path} legal article`);
   assert.ok(html.includes(`data-legal-version="${document.version}"`), `${path} policy version`);
-  assert.ok(stripFragment(article).includes(normalize(`${document.status} reference · Updated ${document.updated} · Version ${document.version}`)), `${path} citation metadata`);
+  assert.ok(stripFragment(article).includes(normalize(`${document.status} · Updated ${document.updated} · Version ${document.version}`)), `${path} citation metadata`);
+  // Launch: the owner signed off the legal pages, so the preview disclaimer is gone.
+  assert.doesNotMatch(article, /This preview preserves|ip-draft/, `${path} has no preview notice`);
   assert.ok(stripFragment(article).includes(normalize(document.statusText)), `${path} limitations`);
   const actualSections = [...article.matchAll(/<section id="([^"]+)">([\s\S]*?)<\/section>/g)];
   assert.deepEqual(actualSections.map(([,id]) => id), document.sections.map(section => section.id), `${path} section order`);
@@ -150,7 +173,12 @@ function assertPreservedLegal(html: string, path: string) {
   assert.ok(stripFragment(extract(html, "main")).includes(normalize(document.intro)), `${path} intro`);
   assert.match(extract(html,"footer"), /href="\/legal\/paia"[^>]*>PAIA access to records<\/a>/);
   assert.doesNotMatch(article, /Draft for company and legal review/);
-  if (key === "cookies") assert.match(stripFragment(article), /Cookie settings and the current browser-storage inventory have not been carried forward/);
+  if (key === "cookies") {
+    // The policy promises a storage table and Cookie settings; both must be on the page.
+    const table = article.match(/<table\b[^>]*class="storage-table"[\s\S]*?<\/table>/)?.[0] ?? "";
+    assert.deepEqual([...table.matchAll(/<th scope="row">([\s\S]*?)<\/th>/g)].map(([, name]) => stripFragment(name)), browserStorage.map(row => row.name), "cookie storage table rows");
+    assert.match(article, /<section\b[^>]*id="cookie-settings"/, "cookie policy has a Cookie settings section");
+  }
   if (key === "paia") assert.match(stripFragment(article), /not certify completion of a separate section 51 manual/i);
 }
 

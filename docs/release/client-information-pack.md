@@ -58,11 +58,11 @@ Please return the following through an approved private channel. Do not paste pa
 ## Second: truthful service and media approvals
 
 - Exact ports, terminals, routes/countries, cargo limits and service exclusions beyond the confirmed regional/service direction.
-- Owned fleet versus subcontracted/partner transport; permission to show illustrative branded trucks.
+- Owned fleet versus subcontracted/partner transport; permission to show illustrative branded trucks. *Approved by the owner 9 December 2026: illustrative branded trucks may be shown.*
 - Reefer, bulk, bonded and dangerous-goods scope, exclusions and required acceptance checks.
 - Verifiable compliance/insurance/B-BBEE/certification documents, including expiry dates and permission to publish.
 - Approved client logos/testimonials/metrics only; none should be invented.
-- Real approved equipment/PPE/operations photos and rights to use them, or confirmation that illustrative generated media is acceptable.
+- Real approved equipment/PPE/operations photos and rights to use them, or confirmation that illustrative generated media is acceptable. *Confirmed by the owner 9 December 2026: illustrative generated media is acceptable for launch.*
 
 ## Third: shipment control workshop inputs
 

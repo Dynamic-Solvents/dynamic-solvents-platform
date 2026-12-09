@@ -31,6 +31,7 @@
     "test:rendered": "npm run build && node --test tests/rendered-html.test.mjs && node --import tsx --test tests/public-pages.test.ts",
     "test:scroll": "node tests/scroll-stability-browser.mjs",
     "test:faqs": "node tests/faq-links-browser.mjs",
+    "test:cookies": "node tests/cookie-notice-browser.mjs",
     "test:coverage": "c8 --all --extension .ts --include=lib/operations/**/*.ts --check-coverage --lines 80 --functions 80 --branches 80 --statements 80 --reporter=text node --import tsx --test tests/operations-domain.test.ts tests/external-events.test.ts tests/outbox.test.ts tests/operations-job.test.ts tests/bounded-form.test.ts tests/driver-input.test.ts tests/client-projection.test.ts tests/phase6-client-boundaries.test.ts tests/domain-types.test.ts tests/dispatch.test.ts",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "typecheck": "tsc --noEmit",
@@ -88,6 +89,10 @@
     "miniflare": {
       "sharp": "0.35.5",
       "undici": "7.30.2"
+    },
+    "test-exclude": {
+      "glob": "14.0.9",
+      "minimatch": "11.0.12"
     }
   },
   "type": "module"

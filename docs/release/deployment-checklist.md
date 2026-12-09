@@ -2,10 +2,10 @@
 
 ## Release readiness
 
-- [ ] Resolve the remaining full dependency-audit blockers: two high-severity `image-size` advisories through Vinext and four moderate `esbuild` advisories through Drizzle Kit. Current automated fixes are breaking changes and require a dedicated upgrade/verification branch; runtime dependencies currently audit clean.
+- [x] Resolve the dependency-audit blockers (9 December 2026, public launch PR). The earlier high-severity `image-size` and `esbuild` advisories no longer appear. Non-breaking fixes and two pins for the coverage tool (`test-exclude` → `glob` 14.0.9, `minimatch` 11.0.12) cut the full audit from 15 moderate findings to 3, and runtime dependencies audit clean. The 3 left (`vinext` → `@vercel/og` → `satori`) only matter for on-the-fly OG images, which this codebase never imports (no `next/og` or `ImageResponse`); the fix is a major `vinext` upgrade, left for a dedicated branch.
 - [ ] Upgrade the GitHub organisation plan or approve an equivalent protected-review control for the private repository. GitHub currently rejects the requested private-repository branch ruleset with HTTP 403; do not make the repository public as a workaround.
-- [ ] Dynamic Solvents has approved factual copy, legal pages, contact details, services, claims, imagery, and logo use.
-- [ ] Privacy notice, website terms, cookie notice/consent behaviour, PAIA manual or access link, POPIA contact details, and accessibility statement have legal approval.
+- [x] Dynamic Solvents has approved factual copy, legal pages, contact details, services, claims, imagery, and logo use. Owner approval was recorded 9 December 2026 in the build session; the illustrative generated imagery, including the branded trucks, is approved for use as-is.
+- [x] Privacy notice, website terms, cookie notice/consent behaviour, PAIA manual or access link, POPIA contact details, and accessibility statement have legal approval. The owner signed off on 9 December 2026. The cookie notice, its footer Cookie settings control and the storage table the policy describes are restored in the new design, so the published text matches the site; the preview disclaimer is removed.
 - [ ] `npm ci`, lint, tests, coverage gate, production build, dependency audit, and CodeQL checks pass on the release commit.
 - [ ] Desktop and mobile visual review covers navigation, header/footer logos, legal links, forms, videos, image crops, keyboard use, contrast, and reduced motion.
 - [ ] No secret, personal information, customer record, or real shipment document is present in Git history, build artifacts, logs, fixtures, or browser bundles.
