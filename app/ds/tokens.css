@@ -223,14 +223,16 @@
 .ds-motion-zoom { animation: ds-zoom 8s var(--ds-ease) both; }
 /* Scroll reveal (docs/design/tideline/MOTION.md). Hidden states apply only once RevealRoot
    has marked html.reveal-ready, so content is visible without JavaScript. */
-:root { --ds-reveal-duration: 1100ms; --ds-reveal-zoom-duration: 1400ms; --ds-reveal-ease: cubic-bezier(.22,1,.36,1); --ds-reveal-delay: 120ms; --ds-reveal-drift: 48px; --ds-reveal-rise: 28px; --ds-reveal-quiet: 400ms; }
-.reveal-ready [data-reveal] { opacity: 0; transition: opacity var(--ds-reveal-duration) var(--ds-reveal-ease), transform var(--ds-reveal-duration) var(--ds-reveal-ease); transition-delay: calc(var(--ds-reveal-delay) + var(--reveal-i, 0) * var(--ds-stagger)); will-change: opacity, transform; }
+:root { --ds-reveal-duration: 260ms; --ds-reveal-zoom-duration: 300ms; --ds-reveal-ease: cubic-bezier(.22,1,.36,1); --ds-reveal-delay: 0ms; --ds-reveal-drift: 24px; --ds-reveal-rise: 16px; --ds-reveal-quiet: 200ms; --ds-reveal-stagger: 50ms; }
+.reveal-ready [data-reveal] { opacity: 0; transition: opacity var(--ds-reveal-duration) var(--ds-reveal-ease), transform var(--ds-reveal-duration) var(--ds-reveal-ease); transition-delay: calc(var(--ds-reveal-delay) + var(--reveal-i, 0) * var(--ds-reveal-stagger)); will-change: opacity, transform; }
 .reveal-ready [data-reveal="up"] { transform: translateY(var(--ds-reveal-rise)); }
 .reveal-ready [data-reveal="left"] { transform: translateX(calc(-1 * var(--ds-reveal-drift))); }
 .reveal-ready [data-reveal="right"] { transform: translateX(var(--ds-reveal-drift)); }
-.reveal-ready [data-reveal="zoom"] { transform: scale(.94); transition-duration: var(--ds-reveal-zoom-duration); }
+.reveal-ready [data-reveal="zoom"] { transform: scale(.97); transition-duration: var(--ds-reveal-zoom-duration); }
 .reveal-ready [data-reveal="quiet"] { transition-duration: var(--ds-reveal-quiet); transition-delay: calc(var(--reveal-i, 0) * var(--ds-row-stagger)); }
 .reveal-ready [data-reveal].is-revealed { opacity: 1; transform: none; will-change: auto; }
+/* Keyboard focus is never inside something still fading in. */
+.reveal-ready [data-reveal]:focus-within { opacity: 1; transform: none; transition: none; }
 @keyframes ds-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes ds-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes ds-zoom { from { transform: scale(.97); } to { transform: scale(1); } }

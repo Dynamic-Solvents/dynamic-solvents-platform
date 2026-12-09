@@ -42,10 +42,12 @@ test("homepage uses optimized regional-road hero still while the remaining appro
   assert.doesNotMatch(home, /data-parallax/);
   assert.equal((home.match(/<BackgroundVideo/g) ?? []).length, 1);
   const player = await read("background-video.tsx");
-  for (const contract of ["IntersectionObserver", "visibilitychange", "prefers-reduced-motion", "saveData", "onEnded", "onError", "playsInline", "muted", "preload=\"none\"", "aria-label", "Pause", "Resume"]) {
+  // Click-to-play: nothing video-related is requested until the visitor presses Play.
+  for (const contract of ["IntersectionObserver", "visibilitychange", "onEnded", "onError", "playsInline", "muted", "aria-label", "Play", "Pause", "Resume", "Replay", "requested && !failed"]) {
     assert.ok(player.includes(contract), `Missing playback contract: ${contract}`);
   }
   assert.doesNotMatch(player, /\bloop[ =]/);
+  assert.doesNotMatch(player, /poster=|-first\.webp|-last\.webp/);
   const css = await read("globals.css");
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /\.td-hero-photo \.td-picture img\{object-position:50% 75%\}/);
