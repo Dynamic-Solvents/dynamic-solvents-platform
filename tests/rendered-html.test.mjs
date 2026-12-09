@@ -78,8 +78,8 @@ test("server-renders the Services phone crop without changing the desktop hero",
   const picture = (html.match(/<picture\b[^>]*>[\s\S]*?<\/picture>/g) ?? [])
     .find(value => value.includes("/media/hero-regional-road-phone"));
   assert.ok(picture, "Services must include the phone crop");
-  assert.match(picture, /<source[^>]+media="\(max-width: 600px\)"[^>]+srcset="[^"]*hero-regional-road-phone[^"]*\.avif/);
-  assert.match(picture, /<source[^>]+media="\(max-width: 600px\)"[^>]+srcset="[^"]*hero-regional-road-phone[^"]*\.webp/);
+  assert.match(picture, /<source[^>]+media="\(max-width: 600px\)"[^>]+srcset="[^"]*hero-regional-road-phone[^"]*\.avif/i);
+  assert.match(picture, /<source[^>]+media="\(max-width: 600px\)"[^>]+srcset="[^"]*hero-regional-road-phone[^"]*\.webp/i);
   assert.match(picture, /<img[^>]+src="\/media\/hero-regional-road\.webp"/i);
   assert.match(picture, /fetchpriority="high"/i);
   assert.match(picture, /loading="eager"/);
