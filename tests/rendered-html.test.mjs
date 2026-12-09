@@ -37,7 +37,7 @@ test("server-renders the Dynamic Solvents homepage and primary navigation", asyn
     assert.match(html, new RegExp(`href="${href}"`));
 
   assert.match(html, /Request a quote/);
-  assert.match(html, /src="\/dynamic-solvents-logo\.png"/);
+  assert.match(html, /src="\/dynamic-solvents-logo\.webp"/);
   assert.doesNotMatch(html, /\/_vinext\/image/);
   assert.doesNotMatch(html, /Your site is taking shape|Codex is working|react-loading-skeleton/i);
 });
@@ -62,11 +62,25 @@ test("renders the branded not-found page with a clear route home", async () => {
   assert.match(html, /This page is<br\/?>\s*<em>off the route\.<\/em>/i);
   assert.match(html, /address may be mistyped|page has moved/i);
   assert.match(html, /href="\/"[^>]*>Back to home<\/a>/i);
-  assert.match(html, /src="\/dynamic-solvents-logo\.png"[^>]*alt="Dynamic Solvents"/i);
+  assert.match(html, /src="\/dynamic-solvents-logo\.webp"[^>]*alt="Dynamic Solvents"/i);
 });
 
 test("stale image-optimizer requests fail safely without a hosting asset binding", async () => {
   const response = await render("/_vinext/image?url=%2Fhero-port-truck.png&w=640&q=75", {});
   assert.equal(response.status, 404);
   assert.equal(response.headers.get("cache-control"), "no-store");
+});
+
+test("server-renders the Services phone crop without changing the desktop hero", async () => {
+  const response = await render("/services");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  const picture = (html.match(/<picture\b[^>]*>[\s\S]*?<\/picture>/g) ?? [])
+    .find(value => value.includes("/media/hero-regional-road-phone"));
+  assert.ok(picture, "Services must include the phone crop");
+  assert.match(picture, /<source[^>]+media="\(max-width: 600px\)"[^>]+srcset="[^"]*hero-regional-road-phone[^"]*\.avif/);
+  assert.match(picture, /<source[^>]+media="\(max-width: 600px\)"[^>]+srcset="[^"]*hero-regional-road-phone[^"]*\.webp/);
+  assert.match(picture, /<img[^>]+src="\/media\/hero-regional-road\.webp"/i);
+  assert.match(picture, /fetchpriority="high"/i);
+  assert.match(picture, /loading="eager"/);
 });

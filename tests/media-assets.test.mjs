@@ -69,3 +69,17 @@ test("supporting pages reuse approved illustrative assets and social metadata", 
   assert.match(await read("safety-compliance/page.tsx"), /path: "\/media\/compliance"/);
   assert.match(await read("layout.tsx"), /\/media\/social-sharing\.png/);
 });
+
+test("lightweight logo and Services phone variants stay within asset budgets", async () => {
+  for (const [path, budget] of [
+    ["dynamic-solvents-logo.webp", 20_000],
+    ["dynamic-solvents-icon.png", 5_000],
+    ["media/hero-regional-road-phone-640w.avif", 30_000],
+    ["media/hero-regional-road-phone-640w.webp", 50_000],
+    ["media/hero-regional-road-phone.avif", 65_000],
+    ["media/hero-regional-road-phone.webp", 120_000],
+  ]) {
+    const { size } = await stat(new URL(`../public/${path}`, import.meta.url));
+    assert.ok(size > 1_000 && size <= budget, `${path}: ${size} bytes`);
+  }
+});
