@@ -1,8 +1,10 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { PageTemplate } from "../../ds/marketing/PageTemplate";
-import { OnThisPage, PageHero, SiteFooter, SiteHeader, Warning } from "../../site-components";
+import { OnThisPage, PageHero, SiteFooter, SiteHeader } from "../../site-components";
+import { cookieNoticeCopy, essentialStorageCopy } from "../../cookie-copy";
+import { browserStorage } from "../storage-inventory";
 import approvedCopy from "../legal-copy.json";
 
 type InlineNode = { type: string; text: string; href?: string };
@@ -37,6 +39,18 @@ function renderCopy(nodes: CopyNode[]) {
   });
 }
 
+/** The storage table the cookie policy refers to: a real table on wide screens, labelled cards on phones. */
+function StorageTable() {
+  return <div className="storage-table-wrap">
+    <table className="storage-table"><caption>Storage for the notice and requested secure features</caption>
+      <thead><tr><th scope="col">Storage</th><th scope="col">Purpose and trigger</th><th scope="col">Duration and browser controls</th></tr></thead>
+      <tbody>{browserStorage.map(row => <tr key={row.name}><th scope="row">{row.name}</th><td><p>{row.purpose}</p><p>Created by: {row.trigger}.</p></td><td><p>{row.duration}</p><p>{row.effect}</p></td></tr>)}</tbody>
+    </table>
+    <div className="storage-cards">{browserStorage.map(row => <div key={row.name}><h3>{row.name}</h3><dl>
+      <dt>Purpose</dt><dd>{row.purpose}</dd><dt>Created by</dt><dd>{row.trigger}</dd><dt>Duration</dt><dd>{row.duration}</dd><dt>Browser controls</dt><dd>{row.effect}</dd></dl></div>)}</div>
+  </div>;
+}
+
 export default async function LegalPage({ params }: { params: Promise<{ document: string }> }) {
   const { document } = await params;
   if (!Object.hasOwn(documents, document)) notFound();
@@ -50,16 +64,19 @@ export default async function LegalPage({ params }: { params: Promise<{ document
           .map(([slug, label]) => <li key={slug}><Link href={`/legal/${slug}`}>{label}</Link></li>)}</ul></div>
       </OnThisPage>
       <article className="legal-copy" data-legal-document={document} data-legal-version={page.version}>
-        <p><strong>{page.status} reference</strong> · Updated {page.updated} · Version {page.version}</p>
+        <p><strong>{page.status}</strong> · Updated {page.updated} · Version {page.version}</p>
         {page.statusText && <p>{page.statusText}</p>}
-        <p role="note" className="ip-draft"><Warning aria-hidden="true" /><span>
-          This preview preserves the company’s published policy text for review. References to deployed services describe
-          the published baseline, not a verification of this preview’s providers or settings.
-          {document === "cookies" && " Cookie settings and the current browser-storage inventory have not been carried forward in this preview; references to them below describe the published site."}
-        </span></p>
-        {page.sections.map(section => <section key={section.id} id={section.id}>
-          <h2>{section.title}</h2>{renderCopy(section.nodes)}
-        </section>)}
+        {page.sections.map((section, index) => <Fragment key={section.id}>
+          <section id={section.id}><h2>{section.title}</h2>{renderCopy(section.nodes)}</section>
+          {document === "cookies" && index === 1 && <StorageTable />}
+        </Fragment>)}
+        {document === "cookies" && <section id="cookie-settings" className="cookie-policy-settings">
+          <h2>Cookie settings</h2>
+          {cookieNoticeCopy.map(text => <p key={text}>{text}</p>)}
+          <details><summary>Essential functions — always active when needed</summary><p>{essentialStorageCopy}</p></details>
+          <p>No optional cookies are enabled. Use Cookie settings in the footer to change your notice choice.</p>
+          <noscript><p>You can manage cookies in your browser settings. Blocking essential cookies may affect sign-in and secure features.</p></noscript>
+        </section>}
       </article>
     </div></main><SiteFooter /></PageTemplate>;
 }

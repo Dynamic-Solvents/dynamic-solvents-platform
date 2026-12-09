@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { flushSync } from "react-dom";
 import { useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { EnquiryForm } from "./enquiry-form";
+import { CookiePreferences } from "./cookie-preferences";
 import {
   ArrowRight,
   Buildings,
@@ -97,7 +98,7 @@ export function SiteHeader({ overlayForHomeHero = false }: { overlayForHomeHero?
 }
 
 export function SiteFooter() {
-  return (
+  return (<>
     <footer className="site-footer">
       <div className="footer-main shell">
         <div className="footer-brand">
@@ -150,10 +151,11 @@ export function SiteFooter() {
       </div>
       <div className="footer-bottom shell">
         <span>© 2026 Dynamic Solvents (Pty) Ltd. · Company Reg. No. 2021/480980/07</span>
-        <nav aria-label="Legal"><Link href="/legal/privacy">Privacy policy</Link><Link href="/legal/terms">Terms & conditions</Link><Link href="/legal/popia">POPIA / Privacy notice</Link><Link href="/legal/cookies">Cookie policy</Link><Link href="/legal/accessibility">Accessibility</Link></nav>
+        <nav aria-label="Legal"><Link href="/legal/privacy">Privacy policy</Link><Link href="/legal/terms">Terms & conditions</Link><Link href="/legal/popia">POPIA / Privacy notice</Link><Link href="/legal/cookies">Cookie policy</Link><Link href="/legal/accessibility">Accessibility</Link><Link href="/legal/cookies#cookie-settings" data-cookie-settings>Cookie settings</Link></nav>
       </div>
     </footer>
-  );
+    <CookiePreferences />
+  </>);
 }
 
 export function PageHero({ eyebrow, title, body, action = true, asset, mobile }: {
