@@ -9,10 +9,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: source-security-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   source-security:
     name: Static security and secret scanning
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
     timeout-minutes: 15
     env:
       SEMGREP_SEND_METRICS: "off"
