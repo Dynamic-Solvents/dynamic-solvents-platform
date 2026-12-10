@@ -1,6 +1,12 @@
-import type { CSSProperties } from "react";
+import NextImage from "next/image";
+import type { ComponentProps, CSSProperties } from "react";
 import { imageVariants } from "./image-variants";
 import { imagePlaceholders } from "./image-placeholders";
+
+/** Direct local asset delivery until the hosting image pipeline is configured. */
+export default function SiteImage(props: ComponentProps<typeof NextImage>) {
+  return <NextImage {...props} unoptimized />;
+}
 
 export type PictureAsset = {
   path: string;
