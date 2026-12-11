@@ -316,13 +316,13 @@
 .tideline .final-cta{background:#EAF1F8;color:#0C1118;border-top:0}
 .tideline .final-cta h2{color:#0C1118;font-size:clamp(2rem,3.6vw,3.4rem)}
 .tideline .final-cta h2 em{color:#1C82E0}
-.tideline .final-cta .eyebrow{color:#1C82E0}
+.tideline .final-cta .eyebrow{color:var(--ds-link)}
 .tideline .final-cta-inner{padding:88px 0}
 .tideline .final-cta .cta-checks span{background:#fff;color:#0C1118;border-radius:999px;padding:10px 16px;font-weight:600;border:0}
 .tideline .final-cta .cta-checks svg{color:#1C82E0}
 
 /* Current section in the header: a solid underline on desktop, a filled row in the phone menu. */
-.desktop-nav a[aria-current="page"]{color:#1C82E0}
+.desktop-nav a[aria-current="page"]{color:var(--ds-link)}
 .desktop-nav a[aria-current="page"]::after{width:100%;height:3px;border-radius:2px;background:#56AEFF}
 .site-header-home-overlay .desktop-nav a[aria-current="page"]{color:#8CC8FF}
 .mobile-nav a[aria-current="page"],.tideline .mobile-nav>a[aria-current="page"]:not(.button){background:#0B2A4A;color:#fff;font-weight:700}
