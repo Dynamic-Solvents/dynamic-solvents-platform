@@ -1,0 +1,372 @@
+[
+  {
+    "enum_name": "client_membership_role",
+    "qualified_description": "private.column requested_role of table private.client_invitation_generation",
+    "object_name": "column requested_role of table private.client_invitation_generation",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "aa27c10391abd7c037954ae99e8a35d755b28834b69eb0d5f2f91f778448cebf",
+    "disposition": "preserve",
+    "contract": "Preserve identity/organization, nullability and states; rehearse viewer label rename without rewriting user records."
+  },
+  {
+    "enum_name": "client_membership_role",
+    "qualified_description": "public.column requested_role of table client_invitation_delivery",
+    "object_name": "column requested_role of table client_invitation_delivery",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "aa27c10391abd7c037954ae99e8a35d755b28834b69eb0d5f2f91f778448cebf",
+    "disposition": "preserve",
+    "contract": "Preserve identity/organization, nullability and states; rehearse viewer label rename without rewriting user records."
+  },
+  {
+    "enum_name": "client_membership_role",
+    "qualified_description": "public.column requested_role of table client_invitations",
+    "object_name": "column requested_role of table client_invitations",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "0b70fe84410d7a4024b48810625d0f281f31afdb67c814db6832562a74b8f2d3",
+    "disposition": "preserve",
+    "contract": "Preserve identity/organization, nullability and states; rehearse viewer label rename without rewriting user records."
+  },
+  {
+    "enum_name": "client_membership_role",
+    "qualified_description": "public.column role of table client_memberships",
+    "object_name": "column role of table client_memberships",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "0b70fe84410d7a4024b48810625d0f281f31afdb67c814db6832562a74b8f2d3",
+    "disposition": "preserve",
+    "contract": "Preserve identity/organization, nullability and states; rehearse viewer label rename without rewriting user records."
+  },
+  {
+    "enum_name": "client_membership_role",
+    "qualified_description": "public.default value for column requested_role of table client_invitations",
+    "object_name": "default value for column requested_role of table client_invitations",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "66ecd24cc27f49393fca0c4030960a8b71a3a2094fb6d9ef759e4d4fe0954ed8",
+    "disposition": "preserve",
+    "contract": "Keep least-privilege default semantics under the new viewer label; never default to client_admin."
+  },
+  {
+    "enum_name": "client_membership_role",
+    "qualified_description": "public.default value for column role of table client_memberships",
+    "object_name": "default value for column role of table client_memberships",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "66ecd24cc27f49393fca0c4030960a8b71a3a2094fb6d9ef759e4d4fe0954ed8",
+    "disposition": "preserve",
+    "contract": "Keep least-privilege default semantics under the new viewer label; never default to client_admin."
+  },
+  {
+    "enum_name": "client_membership_role",
+    "qualified_description": "public.function finalize_client_invitation_generation(uuid,uuid,uuid,text,client_membership_role,uuid,boolean,text,text,uuid)",
+    "object_name": "function finalize_client_invitation_generation(uuid,uuid,uuid,text,client_membership_role,uuid,boolean,text,text,uuid)",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "5d43587acfc3ba9e561e19cd24865b14b9c0a24756dafe8e5dd642549db555e3",
+    "disposition": "stop",
+    "contract": "Verify invitation lease, legacy v1 fingerprint and conditional audit/client scope together before switching the caller."
+  },
+  {
+    "enum_name": "client_membership_role",
+    "qualified_description": "public.function reserve_client_invitation_generation(uuid,uuid,uuid,text,client_membership_role)",
+    "object_name": "function reserve_client_invitation_generation(uuid,uuid,uuid,text,client_membership_role)",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "ef31380be0f888df4f962a9741e163bce613d522d1a9346c85e21edbcfe59308",
+    "disposition": "stop",
+    "contract": "Verify invitation lease, legacy v1 fingerprint and conditional audit/client scope together before switching the caller."
+  },
+  {
+    "enum_name": "client_membership_role",
+    "qualified_description": "public.type client_membership_role[]",
+    "object_name": "type client_membership_role[]",
+    "dependency_type": "i",
+    "via": "enum",
+    "fingerprint": "b7d99065a8258d3dbd01c2a2c50b3fa396be04793a4a5a4f733a518a8d8e44bc",
+    "disposition": "preserve",
+    "contract": "Rename label conservatively; retain the derived client array type unless conversion design changes."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "private.function private.has_org_role(uuid,portal_role[])",
+    "object_name": "function private.has_org_role(uuid,portal_role[])",
+    "dependency_type": "n",
+    "via": "array",
+    "fingerprint": "adf1836a28cecc477fde468b65869c84023e54ac5aecd1ab9c2352d0efd7909a",
+    "disposition": "preserve",
+    "contract": "Explicitly carry active tenant context and AAL2 in the capability helper; changing its signature must not alter scope."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.column requested_role of table invitation_generation",
+    "object_name": "column requested_role of table invitation_generation",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "61ea74e343586928ab27c26286d0bf01a6fdadb86765baa5ddd0c25b41f897e0",
+    "disposition": "convert",
+    "contract": "Atomic typed value transition coordinated across the four storage columns and consumers; preserve lifecycle state."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.column requested_role of table staff_invitation_delivery",
+    "object_name": "column requested_role of table staff_invitation_delivery",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "61ea74e343586928ab27c26286d0bf01a6fdadb86765baa5ddd0c25b41f897e0",
+    "disposition": "convert",
+    "contract": "Atomic typed value transition coordinated across the four storage columns and consumers; preserve lifecycle state."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.column requested_role of table staff_invitations",
+    "object_name": "column requested_role of table staff_invitations",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "42918b7ffa4b08ebca6ca093b784846d8ae52a060527b157137edbaf3c728439",
+    "disposition": "convert",
+    "contract": "Atomic typed value transition coordinated across the four storage columns and consumers; preserve lifecycle state."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.column role of table organization_memberships",
+    "object_name": "column role of table organization_memberships",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "4774e950b3ed6f9377c3cf7a5ea4876d3d878b45e0c2184b3aff3249d8afda84",
+    "disposition": "convert",
+    "contract": "Atomic typed value transition coordinated across the four storage columns and consumers; preserve lifecycle state."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.function finalize_external_invitation_generation(uuid,uuid,text,portal_role,text,boolean,uuid,text,text,uuid)",
+    "object_name": "function finalize_external_invitation_generation(uuid,uuid,text,portal_role,text,boolean,uuid,text,text,uuid)",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "5825381643418fba5732b1be3a65ecb03f24bc84e27ec691ff9a5e0e2a63820c",
+    "disposition": "stop",
+    "contract": "Resolve separate staff vs external/driver authority and unfinished lease disposition before any signature switch."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.function finalize_staff_invitation_generation(uuid,uuid,text,portal_role,boolean,uuid,text,text,uuid)",
+    "object_name": "function finalize_staff_invitation_generation(uuid,uuid,text,portal_role,boolean,uuid,text,text,uuid)",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "18b3c1c45d000f1ce506bcf8b78758572577867a182a281179241a77e5d99335",
+    "disposition": "convert",
+    "contract": "Replace signature atomically with the bound columns; retain original replay, tenant, actor, last-admin and audit contracts where applicable."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.function grant_and_queue_external_invitation(uuid,uuid,text,portal_role,text,boolean,uuid,text,text)",
+    "object_name": "function grant_and_queue_external_invitation(uuid,uuid,text,portal_role,text,boolean,uuid,text,text)",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "bbccf484bda9c0c9e5e9418f87f74c24f5550690601948b5e5d6d84515ffb7a0",
+    "disposition": "stop",
+    "contract": "Resolve separate staff vs external/driver authority and unfinished lease disposition before any signature switch."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.function grant_and_queue_staff_invitation(uuid,uuid,text,portal_role,boolean,uuid,text,text)",
+    "object_name": "function grant_and_queue_staff_invitation(uuid,uuid,text,portal_role,boolean,uuid,text,text)",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "738a74077796cfd86cb8b59658ac085c3c62b8e273c7df4ddfea95ccdf4ee447",
+    "disposition": "convert",
+    "contract": "Replace signature atomically with the bound columns; retain original replay, tenant, actor, last-admin and audit contracts where applicable."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.function grant_external_membership(uuid,uuid,text,portal_role,text,boolean,uuid)",
+    "object_name": "function grant_external_membership(uuid,uuid,text,portal_role,text,boolean,uuid)",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "740f0762a887b58b6b326f4d521267c44bc7dd4fe72603403c869d233d12783b",
+    "disposition": "stop",
+    "contract": "Resolve separate staff vs external/driver authority and unfinished lease disposition before any signature switch."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.function grant_staff_membership(uuid,uuid,text,portal_role,boolean,uuid)",
+    "object_name": "function grant_staff_membership(uuid,uuid,text,portal_role,boolean,uuid)",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "0097089e381cda8ea06f915d6fd7868bdf412fb88d046ee9ba2a8cd723c27f05",
+    "disposition": "convert",
+    "contract": "Replace signature atomically with the bound columns; retain original replay, tenant, actor, last-admin and audit contracts where applicable."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.function manage_staff_membership(uuid,uuid,text,portal_role,uuid)",
+    "object_name": "function manage_staff_membership(uuid,uuid,text,portal_role,uuid)",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "4c70337634dfca8649de7f7967f51470d4aae82ec05ad2c23ceeb5cd28ed4c01",
+    "disposition": "convert",
+    "contract": "Replace signature atomically with the bound columns; retain original replay, tenant, actor, last-admin and audit contracts where applicable."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.function reserve_invitation_generation(uuid,text,portal_role,text,uuid)",
+    "object_name": "function reserve_invitation_generation(uuid,text,portal_role,text,uuid)",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "07e0c5a61cfd79da615e83b0548a3ec1b9a48edb72b5eaff0d79f6c10f6364b6",
+    "disposition": "stop",
+    "contract": "Resolve separate staff vs external/driver authority and unfinished lease disposition before any signature switch."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.policy audit_privileged_read on table audit_events",
+    "object_name": "policy audit_privileged_read on table audit_events",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "e3bdaa873cc1828c578624df7a017632058cb9d9b8922d84caf1430d64428a9c",
+    "disposition": "preserve",
+    "contract": "Rewrite only as needed for new type; preserve existing tenant, MFA, role, and scope semantics."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.policy deadlines_operations_read on table deadline_clocks",
+    "object_name": "policy deadlines_operations_read on table deadline_clocks",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "89abc0727ebbffffeed9a92f48b609cdeb79afc6e3fa8e2a361123d9e8d8e38e",
+    "disposition": "preserve",
+    "contract": "Rewrite only as needed for new type; preserve existing tenant, MFA, role, and scope semantics."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.policy documents_shipment_access_read on table source_documents",
+    "object_name": "policy documents_shipment_access_read on table source_documents",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "d84bf096f821b06a3057c6b71643cc730d211a3ded1a5bfba6becae139a367dc",
+    "disposition": "preserve",
+    "contract": "Rewrite only as needed for new type; preserve existing tenant, MFA, role, and scope semantics."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.policy enquiries_scoped_read on table enquiries",
+    "object_name": "policy enquiries_scoped_read on table enquiries",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "ef3a0303f47476ebbcd584aabbd63c3fd324399a0b407d78554edfad6cebd93f",
+    "disposition": "preserve",
+    "contract": "Keep assignment/current cover, same-organization active membership, AAL2 and inherited history; do not use a broad policy alias."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.policy escalation_policy_operations_read on table escalation_policies",
+    "object_name": "policy escalation_policy_operations_read on table escalation_policies",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "89abc0727ebbffffeed9a92f48b609cdeb79afc6e3fa8e2a361123d9e8d8e38e",
+    "disposition": "preserve",
+    "contract": "Rewrite only as needed for new type; preserve existing tenant, MFA, role, and scope semantics."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.policy external_events_operations_read on table external_events",
+    "object_name": "policy external_events_operations_read on table external_events",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "89abc0727ebbffffeed9a92f48b609cdeb79afc6e3fa8e2a361123d9e8d8e38e",
+    "disposition": "preserve",
+    "contract": "Rewrite only as needed for new type; preserve existing tenant, MFA, role, and scope semantics."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.policy locations_member_read on table locations",
+    "object_name": "policy locations_member_read on table locations",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "a9a1bb37f3045d9aed827434c26180deb383d1fadd01712d173fb8492a9bf4b4",
+    "disposition": "preserve",
+    "contract": "Rewrite only as needed for new type; preserve existing tenant, MFA, role, and scope semantics."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.policy memberships_self_or_operations_read on table organization_memberships",
+    "object_name": "policy memberships_self_or_operations_read on table organization_memberships",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "85f301ac34ad2276b7754698e2757150b8e67778372ac4cedd1f7e4f07ae7ad2",
+    "disposition": "preserve",
+    "contract": "Rewrite only as needed for new type; preserve existing tenant, MFA, role, and scope semantics."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.policy operations_jobs_staff_read on table operations_jobs",
+    "object_name": "policy operations_jobs_staff_read on table operations_jobs",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "89abc0727ebbffffeed9a92f48b609cdeb79afc6e3fa8e2a361123d9e8d8e38e",
+    "disposition": "preserve",
+    "contract": "Rewrite only as needed for new type; preserve existing tenant, MFA, role, and scope semantics."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.policy operations_movements_staff_read on table operations_movements",
+    "object_name": "policy operations_movements_staff_read on table operations_movements",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "89abc0727ebbffffeed9a92f48b609cdeb79afc6e3fa8e2a361123d9e8d8e38e",
+    "disposition": "preserve",
+    "contract": "Rewrite only as needed for new type; preserve existing tenant, MFA, role, and scope semantics."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.policy operations_stops_staff_read on table operations_stops",
+    "object_name": "policy operations_stops_staff_read on table operations_stops",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "89abc0727ebbffffeed9a92f48b609cdeb79afc6e3fa8e2a361123d9e8d8e38e",
+    "disposition": "preserve",
+    "contract": "Rewrite only as needed for new type; preserve existing tenant, MFA, role, and scope semantics."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.policy organizations_member_read on table organizations",
+    "object_name": "policy organizations_member_read on table organizations",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "78223415b75b97e87383b00c687af81bc8c6e529b05d2450a78f662b04a64509",
+    "disposition": "preserve",
+    "contract": "Rewrite only as needed for new type; preserve existing tenant, MFA, role, and scope semantics."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.policy reconciliation_exceptions_operations_read on table reconciliation_exceptions",
+    "object_name": "policy reconciliation_exceptions_operations_read on table reconciliation_exceptions",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "89abc0727ebbffffeed9a92f48b609cdeb79afc6e3fa8e2a361123d9e8d8e38e",
+    "disposition": "preserve",
+    "contract": "Rewrite only as needed for new type; preserve existing tenant, MFA, role, and scope semantics."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "public.type portal_role[]",
+    "object_name": "type portal_role[]",
+    "dependency_type": "i",
+    "via": "enum",
+    "fingerprint": "be6b97f14ceae506424b405c375fc78b742f867df2b684cb58b14a1aedf70c91",
+    "disposition": "convert",
+    "contract": "Retire derived old enum array only after every direct and array dependency is replaced."
+  },
+  {
+    "enum_name": "portal_role",
+    "qualified_description": "storage.policy shipment_objects_staff_read on table storage.objects",
+    "object_name": "policy shipment_objects_staff_read on table storage.objects",
+    "dependency_type": "n",
+    "via": "enum",
+    "fingerprint": "f8db93ad274e10f5c01ca6cc46de922fc271ca6676ab0a9f98a697d2f450aa4d",
+    "disposition": "preserve",
+    "contract": "Rewrite only as needed for new type; preserve existing tenant, MFA, role, and scope semantics."
+  }
+]

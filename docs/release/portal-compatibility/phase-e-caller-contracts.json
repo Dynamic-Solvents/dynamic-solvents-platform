@@ -1,0 +1,104 @@
+{
+  "archivedApplicationFingerprints": {
+    "app/staff-login/actions.ts": "b251878325f291f39e57412aa6bcf3e9976f32d10a52c4a27e067666cb66d21d",
+    "app/api/staff/invitations/route.ts": "87b218dd8425cf5a8634a085c3a6269f7a4f94cbefeaf9c3ce029e3f719a3d9c",
+    "app/api/staff/access/route.ts": "c0bc33e2b2d526e5f549948f52a5b4111a2a4ebad8c6e9932946069d4ff7ac27",
+    "app/api/operations/external-access/route.ts": "0b28140d27a87387920a676ae552807356cb97019208898bf8f1fa0cb3c6c638",
+    "supabase/functions/_shared/notification-worker.ts": "1fc333cac40dd8d010ef165ed7269942f92fb6c4ca9651c127444dc589aa728c"
+  },
+  "archiveDirectWriterInventory": [
+    {
+      "nspname": "public",
+      "proname": "accept_external_invitation"
+    },
+    {
+      "nspname": "public",
+      "proname": "accept_staff_invitation"
+    },
+    {
+      "nspname": "public",
+      "proname": "claim_staff_invitation_delivery"
+    },
+    {
+      "nspname": "public",
+      "proname": "command_save_self_profile"
+    },
+    {
+      "nspname": "public",
+      "proname": "finalize_external_invitation_generation"
+    },
+    {
+      "nspname": "public",
+      "proname": "finalize_staff_invitation_generation"
+    },
+    {
+      "nspname": "public",
+      "proname": "finish_staff_invitation_delivery"
+    },
+    {
+      "nspname": "public",
+      "proname": "grant_and_queue_external_invitation"
+    },
+    {
+      "nspname": "public",
+      "proname": "grant_and_queue_staff_invitation"
+    },
+    {
+      "nspname": "public",
+      "proname": "grant_external_membership"
+    },
+    {
+      "nspname": "public",
+      "proname": "grant_staff_membership"
+    },
+    {
+      "nspname": "public",
+      "proname": "manage_staff_membership"
+    },
+    {
+      "nspname": "public",
+      "proname": "reserve_invitation_generation"
+    },
+    {
+      "nspname": "public",
+      "proname": "revoke_external_membership"
+    }
+  ],
+  "mainSourceCommit": "7832c4099b5243193028f132ae541bf174cce9f7",
+  "mainObservedCallSites": [
+    {
+      "path": "app/staff-login/actions.ts",
+      "lines": [
+        83
+      ],
+      "available": true
+    },
+    {
+      "path": "app/api/staff/invitations/route.ts",
+      "lines": [
+        58
+      ],
+      "available": true
+    },
+    {
+      "path": "app/api/staff/access/route.ts",
+      "lines": [
+        25,
+        26
+      ],
+      "available": true
+    },
+    {
+      "path": "app/api/operations/external-access/route.ts",
+      "lines": null,
+      "available": false
+    },
+    {
+      "path": "supabase/functions/_shared/notification-worker.ts",
+      "lines": [
+        132
+      ],
+      "available": true
+    }
+  ]
+}
