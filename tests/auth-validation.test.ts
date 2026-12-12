@@ -53,3 +53,80 @@ test("invitation input rejects invalid email and roles", () => {
   assert.equal(parseInvitation({ email: "admin@example.com", role: "administrator" }), null);
   assert.equal(parseInvitation({ email: "a@b.com", role: "staff", extra: true }), null);
 });
+
+test("workspace proxy fails closed and preserves ordinary handlers when explicitly open", async (t) => {
+  const { NextRequest } = await import("next/server");
+  const { config, proxy } = await import("../proxy");
+  const site = "https://preview.example.test";
+  const pages = [
+    "/login", "/login/reset", "/staff-login", "/operations", "/operations/people",
+    "/portal", "/portal/invitation", "/client", "/client/jobs/fixture", "/staff", "/staff/today",
+    "/auth/callback", "/auth/confirm",
+  ];
+  const apis = [
+    "/api/operations", "/api/operations/jobs", "/api/client", "/api/client/jobs/fixture",
+    "/api/staff", "/api/staff/invitations",
+  ];
+  const makeRequest = (path: string, method = "GET") => new NextRequest(site + path, { method });
+  t.mock.method(globalThis, "fetch", () => {
+    throw new Error("Workspace proxy test must not reach a network");
+  });
+
+  const saved = { switch: process.env.WORKSPACE_ACCESS_ENABLED, url: process.env.NEXT_PUBLIC_SUPABASE_URL,
+    key: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY };
+  try {
+    delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+    delete process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+    for (const setting of [undefined, "0", "true"]) {
+      if (setting === undefined) delete process.env.WORKSPACE_ACCESS_ENABLED;
+      else process.env.WORKSPACE_ACCESS_ENABLED = setting;
+
+      for (const path of pages) {
+        const response = await proxy(makeRequest(path + "?example=discard"));
+        assert.equal(response.status, 303, path);
+        assert.equal(response.headers.get("location"), site + "/workspace-closed", path);
+        assert.equal(response.headers.get("cache-control"), "private, no-store", path);
+        assert.equal(response.headers.get("referrer-policy"), "no-referrer", path);
+      }
+      const callback = await proxy(makeRequest("/auth/confirm", "POST"));
+      assert.equal(callback.status, 303);
+
+      for (const path of apis) {
+        for (const method of ["GET", "POST"]) {
+          const response = await proxy(makeRequest(path, method));
+          assert.equal(response.status, 503, path);
+          assert.equal(response.headers.get("cache-control"), "private, no-store", path);
+          assert.match(await response.text(), /temporarily unavailable/);
+        }
+      }
+      // The independent token-based driver flow can still load.
+      assert.equal((await proxy(makeRequest("/driver/task"))).headers.get("x-middleware-next"), "1");
+    }
+
+    process.env.WORKSPACE_ACCESS_ENABLED = "1";
+    process.env.NEXT_PUBLIC_SUPABASE_URL = "https://supabase.example.test";
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "local-test-placeholder";
+
+    for (const path of [...pages, ...apis, "/driver/task"]) {
+      const response = await proxy(makeRequest(path));
+      assert.equal(response.headers.get("x-middleware-next"), "1", path);
+      assert.equal(response.headers.get("location"), null, path);
+    }
+  } finally {
+    for (const [key, value] of Object.entries({
+      WORKSPACE_ACCESS_ENABLED: saved.switch,
+      NEXT_PUBLIC_SUPABASE_URL: saved.url,
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: saved.key,
+    })) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
+  assert.ok(config.matcher.includes("/staff/:path*"));
+  assert.ok(config.matcher.includes("/driver/:path*"));
+  for (const path of ["/", "/contact", "/request-a-quote", "/api/enquiries", "/api/careers/applications", "/workspace-closed"]) {
+    assert.ok(!config.matcher.some((matcher) => path === matcher ||
+      (matcher.endsWith("/:path*") && (path === matcher.slice(0, -7) || path.startsWith(matcher.slice(0, -6))))), path);
+  }
+});

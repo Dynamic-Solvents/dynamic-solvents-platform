@@ -33,7 +33,7 @@ For a later migration, first rehearse with synthetic data and a timed restore. P
 | P2 | Cloudflare → Workers & Pages → `dynamic-solvents-public` → Deployments. Copy the **active version ID** into your notes as `ROLLBACK_VERSION` | You have an ID written down. This is what you go back to |
 | P3 | Verify a recoverable backup and record the rollback owner | Recovery point and restore rehearsal accepted privately |
 | P4 | Record the current version’s binding **names and types only** using the checks below | Existing October routing and protected bindings confirmed by the owner |
-| P5 | Same screen: these must be missing or not `1`: `STAFF_WORKSPACE_ENABLED`, `DISPATCH_WORKSPACE_ENABLED`, `ENQUIRY_WORKSPACE_ENABLED`, `DIRECTOR_WORKSPACE_ENABLED`, `DRIVER_WORKSPACE_ENABLED`, `CLIENT_INVITATION_EMAIL_ENABLED`, `ENQUIRY_CRON_ENABLED` | None is `1` |
+| P5 | Same screen: these must be missing or not `1`: `WORKSPACE_ACCESS_ENABLED` (server-only; leave unset to close staff and client access), `STAFF_WORKSPACE_ENABLED`, `DISPATCH_WORKSPACE_ENABLED`, `ENQUIRY_WORKSPACE_ENABLED`, `DIRECTOR_WORKSPACE_ENABLED`, `DRIVER_WORKSPACE_ENABLED`, `CLIENT_INVITATION_EMAIL_ENABLED`, `ENQUIRY_CRON_ENABLED` | None is `1` |
 | P6 | Worker → Settings → Domains & Routes | `dynamicsolvents.co.za` and `www.dynamicsolvents.co.za` both listed, certificates active. Nothing in DNS changes on the day |
 | P7 | Use the locked CLI in an approved private owner session after G1 | Correct account and Worker confirmed privately |
 | P8 | Verify build inputs, preview protection and synthetic rehearsal | No runtime secrets in the build, no production test traffic |
