@@ -7,5 +7,5 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request." }, { status: 403 });
   const client = await createSupabaseServerClient();
   await client.auth.signOut();
-  return NextResponse.redirect(new URL("/staff-login", request.url), 303);
+  return NextResponse.redirect(new URL("/", request.url), 303);
 }
