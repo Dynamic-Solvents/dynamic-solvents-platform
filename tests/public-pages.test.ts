@@ -65,6 +65,8 @@ function copyOf(source: string, path = "") {
   regions[0]=regions[0].replace(/<a\b[^>]*\bhref="\/#faqs"[^>]*>FAQs<\/a>/g,"");
   for (const index of [1,2]) regions[index]=regions[index].replace(/(<a\b[^>]*\bhref=")\/#faqs(")/g,"$1/faqs$2");
   if (path==="/") regions[1]=regions[1].replace(/<section\b[^>]*\bid="faqs"[\s\S]*?<\/section>/,"").replace(/<section\b[^>]*\bclass="final-cta"[\s\S]*?<\/section>/,"");
+  // Image performance: the road footage is now click-to-play, so its control is server-rendered.
+  if (path==="/") regions[1]=regions[1].replace(/<button\b[^>]*\bclass="video-toggle"[^>]*>[\s\S]*?<\/button>/,"");
   if (path==="/resources") regions[1]=regions[1].replace(/<section\b[^>]*\bid="more-answers"[\s\S]*?<\/section>/,"");
   return {
     title: normalize(extract(html,"title")),

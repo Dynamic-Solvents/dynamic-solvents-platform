@@ -8,13 +8,14 @@ Add `data-reveal` to any element. `RevealRoot` (`app/ds/RevealRoot.tsx`), which 
 
 | Variant | Use | Movement |
 |---|---|---|
-| `up` | Section headings, text blocks, final call to action | Rises 28 px and fades in |
-| `left` / `right` | Alternating cards and photo-and-text pairs: left column `left`, right column `right` | Drifts 48 px sideways and fades in |
-| `zoom` | Photos and photo bands | Scales from .94 to 1 and fades in over 1.4 s |
-| `quiet` | Portal rows and panels only | Fades in over 400 ms, with a 70 ms stagger |
+| `up` | Section headings, text blocks, final call to action | Rises 16 px and fades in |
+| `left` / `right` | Alternating cards and photo-and-text pairs: left column `left`, right column `right` | Drifts 24 px sideways and fades in |
+| `zoom` | Photos and photo bands | Scales from .97 to 1 and fades in over 300 ms |
+| `quiet` | Portal rows and panels only | Fades in over 200 ms, with a 70 ms stagger |
 
-- **Timing:** 1100 ms with `--ds-reveal-ease` (`cubic-bezier(.22,1,.36,1)`), a slow glide with a soft landing. Each reveal waits `--ds-reveal-delay` (120 ms) first, and starts once the element is 12% clear of the bottom edge. The owner asked for slower, smoother motion with small pauses (Dec 2026).
-- **Stagger:** set `--reveal-i: 0,1,2…` inline. Each step adds `--ds-stagger` (180 ms), or `--ds-row-stagger` (70 ms) for `quiet`.
+- **Timing:** 260 ms with `--ds-reveal-ease` (`cubic-bezier(.22,1,.36,1)`), with no delay. A reveal starts when the element is 15% of a screen *below* the bottom edge, so it has finished by the time it is seen, even when scrolling fast. (9 Dec 2026: shortened from 1.1–1.4 s plus a 120 ms wait, because photos looked unloaded after they had arrived.)
+- **Stagger:** set `--reveal-i: 0,1,2…` inline. Each step adds `--ds-reveal-stagger` (50 ms), or `--ds-row-stagger` (70 ms) for `quiet`.
+- **Keyboard focus shows at once.** Anything containing the focused element jumps to its final state.
 - **Only opacity and transform change**, so nothing reflows and scrolling stays stable.
 - **Without JavaScript nothing is hidden.** The hidden starting state applies only under `html.reveal-ready`, which the script adds.
 - **Under reduced motion nothing is hidden or animated.** `RevealRoot` exits early, and the CSS forces the final state.
@@ -40,16 +41,18 @@ Used for: workspace **Sign out** (confirm, then go to `/`).
 
 ## Hero sequence (Mix design, owner-approved)
 
-Every public hero plays one unhurried sequence on load, then stays still:
+Every public hero plays one short sequence on load, then stays still. The photo is visible from the first frame; only its scale changes:
 
 | Step | Element | Motion | Starts | Length |
 |---|---|---|---|---|
-| 0 | Photo | settles from 108% to 100% | 0 ms | 2400 ms |
-| 1 | Eyebrow | rises 32 px and fades in | 200 ms | 1200 ms |
-| 2 | Headline | rises | 420 ms | 1200 ms |
-| 3 | Blue bar | wipes left to right | 700 ms | 1400 ms |
-| 4 | Intro | rises | 640 ms | 1200 ms |
-| 5 | Button | rises | 860 ms | 1200 ms |
+| 0 | Photo | settles from 104% to 100% | 0 ms | 1600 ms |
+| 1 | Eyebrow | rises 16 px and fades in | 0 ms | 360 ms |
+| 2 | Headline | rises | 60 ms | 360 ms |
+| 3 | Blue bar | wipes left to right | 180 ms | 420 ms |
+| 4 | Intro | rises | 120 ms | 360 ms |
+| 5 | Button | rises | 180 ms | 360 ms |
+
+The whole sequence is finished within about 0.6 s (it was 2 s).
 
 Classes: `.mx-seq` with `--s` for the order and `.mx-bar` for the wipe. With reduced motion everything shows at once.
 The hero has no breadcrumb. The header marks the current section with `aria-current="page"`: a solid underline on desktop and a navy row in the phone menu. FAQs and Company profile count as Resources.

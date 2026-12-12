@@ -269,7 +269,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .tideline .ip-svc-arrived:not(:focus-within):not(:target) > :is(.ip-svc-photo,.ip-svc-copy) {
-    animation: ip-service-arrive var(--ds-rise-duration) var(--ds-ease) both;
+    animation: ip-service-arrive var(--ds-reveal-duration) var(--ds-ease) both;
   }
 }
 
@@ -283,7 +283,7 @@
 .tideline .td-hero{position:relative;display:block;width:100%;margin:0 0 var(--td-gap);min-height:640px;overflow:hidden;background:#0B2A4A}
 .tideline .td-hero-visual{position:absolute;inset:0;display:block}
 .tideline .td-hero-photo,.tideline main:not(.td-home) .td-hero .td-hero-photo{position:absolute;inset:0;border-radius:0;min-height:0;width:auto;max-width:none;max-height:none;aspect-ratio:auto}
-.tideline .td-hero-photo img{animation:mx-settle 2400ms var(--ds-reveal-ease) both}
+.tideline .td-hero-photo img{animation:mx-settle 1600ms var(--ds-reveal-ease) both}
 .tideline .td-hero-accent{display:none}
 .tideline main:not(.td-home) .td-hero-copy:before{display:none}
 .tideline .td-hero-copy{position:relative;z-index:1;min-height:640px;box-sizing:border-box;border-radius:0;max-width:none;
@@ -294,11 +294,11 @@
 .tideline .td-hero h1 em,.tideline .td-hero h1 i{color:#8CC8FF}
 .tideline .td-hero .hero-summary,.tideline .td-hero .td-page-intro,.tideline .td-hero-bottom strong{color:#EAF1F8}
 .tideline .ip-hero-body{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
-.mx-bar{display:block;width:220px;max-width:60%;height:6px;border-radius:3px;background:#56AEFF;animation:mx-wipe 1400ms var(--ds-reveal-ease) 700ms both}
-.mx-seq{animation:mx-rise 1200ms var(--ds-reveal-ease) both;animation-delay:calc(200ms + var(--s,0) * 220ms)}
-@keyframes mx-rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+.mx-bar{display:block;width:220px;max-width:60%;height:6px;border-radius:3px;background:#56AEFF;animation:mx-wipe 420ms var(--ds-reveal-ease) 180ms both}
+.mx-seq{animation:mx-rise 360ms var(--ds-reveal-ease) both;animation-delay:calc(var(--s,0) * 60ms)}
+@keyframes mx-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes mx-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes mx-settle{from{transform:scale(1.08)}to{transform:none}}
+@keyframes mx-settle{from{transform:scale(1.04)}to{transform:none}}
 .tideline .td-entrance{animation:none}
 
 /* Phones: the fade runs top to bottom so the full-width copy stays readable. */
@@ -316,13 +316,13 @@
 .tideline .final-cta{background:#EAF1F8;color:#0C1118;border-top:0}
 .tideline .final-cta h2{color:#0C1118;font-size:clamp(2rem,3.6vw,3.4rem)}
 .tideline .final-cta h2 em{color:#1C82E0}
-.tideline .final-cta .eyebrow{color:#1C82E0}
+.tideline .final-cta .eyebrow{color:var(--ds-link)}
 .tideline .final-cta-inner{padding:88px 0}
 .tideline .final-cta .cta-checks span{background:#fff;color:#0C1118;border-radius:999px;padding:10px 16px;font-weight:600;border:0}
 .tideline .final-cta .cta-checks svg{color:#1C82E0}
 
 /* Current section in the header: a solid underline on desktop, a filled row in the phone menu. */
-.desktop-nav a[aria-current="page"]{color:#1C82E0}
+.desktop-nav a[aria-current="page"]{color:var(--ds-link)}
 .desktop-nav a[aria-current="page"]::after{width:100%;height:3px;border-radius:2px;background:#56AEFF}
 .site-header-home-overlay .desktop-nav a[aria-current="page"]{color:#8CC8FF}
 .mobile-nav a[aria-current="page"],.tideline .mobile-nav>a[aria-current="page"]:not(.button){background:#0B2A4A;color:#fff;font-weight:700}

@@ -193,7 +193,7 @@ test("homepage follows the selected Tideline concept and retains approved logo a
   assert.match(home, /vessel-overhead/);
   assert.match(css, /\.td-hero-copy[^}]*var\(--ds-brand\)/);
   assert.match(css, /\.tideline \.site-header[^}]*var\(--ds-radius-hero\)/);
-  assert.match(shared, /src="\/dynamic-solvents-logo\.png"/);
+  assert.match(shared, /src="\/dynamic-solvents-logo\.webp"/);
 
   const mediaCatalog = JSON.parse(await readFile(new URL("../docs/media/generated-assets.json", import.meta.url), "utf8"));
   for (const name of ["hero-regional-road-branded-v4", "story-truck-branded-v3"]) {

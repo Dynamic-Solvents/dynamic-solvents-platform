@@ -30,15 +30,17 @@ export function StatePage({ code, eyebrow, title, children, photo, caption, quic
         <div className="sp-body"><h1 id="sp-title">{title}</h1>{children}</div>
         {brokenRoute && <BrokenRoute />}
       </section>
-      {/* Decorative photo; a plain img keeps the error page free of the image optimizer. */}
+      {/* Decorative photo; a plain img keeps the error page free of the image optimizer.
+          Lazy so React never hoists a preload of it into every page that carries
+          the not-found boundary. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <figure className="sp-photo"><img src={photo} alt="" /><figcaption>{caption}</figcaption></figure>
+      <figure className="sp-photo"><img src={photo} alt="" loading="lazy" decoding="async" /><figcaption>{caption}</figcaption></figure>
     </main>
     {quickLinks && <nav aria-label="Popular pages"><ul className="sp-quick">{QUICK.map(item =>
       <li key={item.href}><Link href={item.href}><b>{item.title}</b><span>{item.body}</span><i>{item.cta} →</i></Link></li>)}</ul></nav>}
     <footer className="sp-foot">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/dynamic-solvents-logo.png" alt="Dynamic Solvents" width={424} height={299} />
+      <img src="/dynamic-solvents-logo.webp" alt="Dynamic Solvents" width={424} height={299} loading="lazy" decoding="async" />
       <span>© 2026 Dynamic Solvents (Pty) Ltd · Cape Town, South Africa</span>
       <nav aria-label="Legal"><Link href="/legal/privacy">Privacy</Link>·<Link href="/legal/terms">Terms</Link>·
         <Link href="/legal/popia">POPIA</Link>·<Link href="/legal/accessibility">Accessibility</Link></nav>
