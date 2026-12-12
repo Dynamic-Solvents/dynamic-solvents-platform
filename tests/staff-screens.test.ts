@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import test from "node:test";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { StaffBoard } from "../app/staff/StaffBoard";
+import { StaffBoard, todayHeadline } from "../app/staff/StaffBoard";
 import { STAFF_SCREENS, deadlineState, rankWork, matchesQueue, matchesSearch, ownershipGap, staffQueuePage, type StaffWorkspaceItem } from "../lib/operations/staff-workspace";
 
 const now=Date.parse("2026-12-05T09:00:00+02:00");
@@ -185,4 +185,12 @@ test("port deadlines show a table with free-until, owner and backup, and never g
   assert.match(html,/T\. Dlamini · L\. Mokoena/);
   assert.doesNotMatch(html,/ds-lanes/);
   assert.equal((html.match(/aria-pressed="true"[^>]*>Open/g)??[]).length,1);
+});
+
+test("today greets by SAST time of day and counts what needs the person",()=>{
+  assert.equal(todayHeadline(Date.parse("2026-12-05T07:42:00+02:00"),9),"Good morning. 9 things need you today.");
+  assert.equal(todayHeadline(Date.parse("2026-12-05T13:00:00+02:00"),1),"Good afternoon. 1 thing needs you today.");
+  assert.equal(todayHeadline(Date.parse("2026-12-05T19:30:00+02:00"),0),"Good evening. Nothing needs you right now.");
+  const html=renderToStaticMarkup(createElement(StaffBoard,{screen:"today",items:[item],initialNow:now,role:"staff",staffId:"staff",readOnly:true}));
+  assert.match(html,/<h2>Good morning\. 1 thing needs you today\.<\/h2>/);
 });
