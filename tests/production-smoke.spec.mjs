@@ -192,6 +192,17 @@ test("public launch shows a workspace closure page and keeps public entry points
     }
   }
 
+  for (const [path, method] of [
+    ["/api/careers/admin", "GET"], ["/api/careers/admin", "PATCH"],
+    ["/api/careers/admin/cv/00000000-0000-4000-8000-000000000001", "GET"],
+    ["/api/careers/vacancies", "POST"],
+  ]) {
+    const response = await request.fetch(path, { method, maxRedirects: 0 });
+    expect(response.status(), path).toBe(503);
+    expect(response.headers()["cache-control"]).toContain("no-store");
+    expect(await response.json()).toEqual({ error: "Workspace access is temporarily unavailable." });
+  }
+
   for (const path of ["/contact", "/request-a-quote", "/careers", "/driver/"]) {
     expect((await request.get(path)).status(), path).toBe(200);
   }

@@ -130,3 +130,45 @@ test("workspace proxy fails closed and preserves ordinary handlers when explicit
       (matcher.endsWith("/:path*") && (path === matcher.slice(0, -7) || path.startsWith(matcher.slice(0, -6))))), path);
   }
 });
+
+test("careers closure takes precedence over an existing administrator session", async (t) => {
+  const { NextRequest } = await import("next/server");
+  const { config, proxy } = await import("../proxy");
+  assert.ok(config.matcher.includes("/api/careers/admin/:path*"));
+  assert.ok(config.matcher.includes("/api/careers/vacancies/:path*"));
+  t.mock.method(globalThis, "fetch", () => { throw new Error("Unexpected network request"); });
+  const previous = process.env.WORKSPACE_ACCESS_ENABLED;
+  const vacancies = "/api/careers/vacancies";
+  const admin = "/api/careers/admin";
+  const guarded = [
+    [admin, "GET"], [admin, "PATCH"], [admin + "/cv/" + crypto.randomUUID(), "GET"],
+    ...["POST", "PUT", "PATCH", "DELETE"].map(method => [vacancies, method]),
+  ];
+  const site = "https://preview.example.test";
+  const request = (path: string, method: string) => new NextRequest(site + path, {
+    method, headers: { origin: site, cookie: "session=synthetic-admin-aal2" },
+  });
+  try {
+    for (const setting of [undefined, "0", "1"]) {
+      if (setting === undefined) delete process.env.WORKSPACE_ACCESS_ENABLED;
+      else process.env.WORKSPACE_ACCESS_ENABLED = setting;
+      for (const [path, method] of guarded) {
+        const response = await proxy(request(path, method));
+        if (setting === "1") {
+          assert.equal(response.headers.get("x-middleware-next"), "1", path);
+        } else {
+          assert.equal(response.status, 503, path);
+          assert.equal(response.headers.get("cache-control"), "private, no-store");
+          assert.equal(response.headers.get("x-middleware-next"), null);
+        }
+      }
+      for (const method of ["GET", "HEAD"]) {
+        const response = await proxy(new NextRequest(site + vacancies, { method }));
+        assert.equal(response.headers.get("x-middleware-next"), "1");
+      }
+    }
+  } finally {
+    if (previous === undefined) delete process.env.WORKSPACE_ACCESS_ENABLED;
+    else process.env.WORKSPACE_ACCESS_ENABLED = previous;
+  }
+});

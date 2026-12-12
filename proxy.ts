@@ -14,10 +14,16 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const driverPath = inFamily(pathname, "/driver");
 
+  // Careers handlers already enforce their own administrator and MFA checks.
+  // Published vacancies must remain readable without starting a staff session.
+  const careerAdmin = inFamily(pathname, "/api/careers/admin");
+  const vacancies = inFamily(pathname, "/api/careers/vacancies");
+  const vacancyWrite = vacancies && request.method !== "GET" && request.method !== "HEAD";
+
   // This is a server runtime allow switch, not authentication or a client flag.
   // Leave authorization and session refresh in place when it is open.
   if (process.env.WORKSPACE_ACCESS_ENABLED !== "1") {
-    if (workspaceApis.some((root) => inFamily(pathname, root))) {
+    if (careerAdmin || vacancyWrite || workspaceApis.some((root) => inFamily(pathname, root))) {
       return NextResponse.json(
         { error: "Workspace access is temporarily unavailable." },
         { status: 503, headers: unavailableHeaders },
@@ -31,6 +37,8 @@ export async function proxy(request: NextRequest) {
       });
     }
   }
+
+  if (careerAdmin || vacancies) return NextResponse.next();
 
   // Login and link handlers already own their own authentication. The driver
   // shell is also used offline and must still load without Supabase in previews.
@@ -47,6 +55,7 @@ export const config = {
   matcher: [
     "/login/:path*", "/staff-login/:path*", "/operations/:path*", "/staff/:path*",
     "/portal/:path*", "/client/:path*", "/driver/:path*",
+    "/api/careers/admin/:path*", "/api/careers/vacancies/:path*",
     "/auth/callback", "/auth/confirm",
     "/api/operations/:path*", "/api/client/:path*", "/api/staff/:path*",
   ],
