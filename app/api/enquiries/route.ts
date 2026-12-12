@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
-import { fingerprintEnquiry, hmacSha256Hex } from "@/lib/enquiries/fingerprint";
+import { verifySubmission } from "@/lib/public-form-guard";
+import { fingerprintEnquiry } from "@/lib/enquiries/fingerprint";
 import { createEnquiryNotification } from "@/lib/enquiries/notification";
 import { readLimitedJson } from "@/lib/enquiries/read-limited-json";
 import { parseEnquiry } from "@/lib/enquiries/validation";
 
-type FailureCode = "INVALID_ORIGIN" | "PAYLOAD_TOO_LARGE" | "INVALID_JSON" | "SERVICE_UNAVAILABLE" | "DEPENDENCY_ERROR" | "RATE_LIMITED" | "IDEMPOTENCY_CONFLICT";
+type FailureCode = "VERIFICATION_FAILED" | "INVALID_ORIGIN" | "PAYLOAD_TOO_LARGE" | "INVALID_JSON" | "SERVICE_UNAVAILABLE" | "DEPENDENCY_ERROR" | "RATE_LIMITED" | "IDEMPOTENCY_CONFLICT";
 
 function failure(code: FailureCode, status: number) {
   return NextResponse.json({ ok: false, code }, { status });
@@ -17,6 +18,9 @@ export async function POST(request: Request) {
   const body = await readLimitedJson(request, 16_384);
   if (!body.ok) return body.reason === "too_large" ? failure("PAYLOAD_TOO_LARGE", 413) : failure("INVALID_JSON", 400);
 
+  const fields = body.value as Record<string, unknown> | null;
+  const ipHash = await verifySubmission(request, fields?.["cf-turnstile-response"], fields?.kind === "quote" ? "quote" : "contact");
+  if (!ipHash) return failure("VERIFICATION_FAILED", 403);
   const parsed = parseEnquiry(body.value);
   if (!parsed.ok && "bot" in parsed) return NextResponse.json({ ok: true }, { status: 202 });
   if (!parsed.ok) {
@@ -36,8 +40,6 @@ export async function POST(request: Request) {
   }
 
   try {
-    const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-    const ipHash = await hmacSha256Hex(hashSecret, forwarded);
     const payloadFingerprint = await fingerprintEnquiry(parsed.value, hashSecret);
     const notification = createEnquiryNotification(parsed.value.idempotencyKey);
     const headers: Record<string, string> = { apikey: serviceKey, "content-type": "application/json" };

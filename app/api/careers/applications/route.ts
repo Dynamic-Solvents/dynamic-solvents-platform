@@ -1,3 +1,4 @@
+import { reserveCareerAttempt, verifySubmission } from "../../../../lib/public-form-guard";
 import { createHash, randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { careersAdmin, privateResponseHeaders, sameOrigin } from "../../../../lib/careers/server";
@@ -21,9 +22,15 @@ export async function POST(request: Request) {
     const body = new Uint8Array(length); let offset = 0;
     for (const chunk of chunks) { body.set(chunk, offset); offset += chunk.byteLength; }
     const form = await new Request(request.url, { method: "POST", headers: { "content-type": request.headers.get("content-type") ?? "" }, body }).formData();
+    const ipHash = await verifySubmission(request, form.get("cf-turnstile-response"), "careers");
+    if (!ipHash) return NextResponse.json({ error: "Please complete verification and try again." }, { status: 403, headers });
     const vacancyId = identifier(form.get("vacancyId"));
     const applicant = parseApplicant({ name: form.get("name"), email: form.get("email"), phone: form.get("phone"), coverNote: form.get("coverNote"), consent: form.get("consent") === "on" });
     const bytes = await parseCv(form.get("cv") as File);
+    const reservation = await reserveCareerAttempt(ipHash);
+    if (reservation !== 204) return NextResponse.json({
+      error: reservation === 429 ? "Too many applications. Please wait before trying again." : "Applications are temporarily unavailable.",
+    }, { status: reservation, headers });
     const admin = careersAdmin();
     const { data: vacancy, error: vacancyError } = await admin.from("published_career_vacancies").select("id").eq("id", vacancyId).maybeSingle();
     if (vacancyError || !vacancy) return NextResponse.json({ error: "This vacancy is closed." }, { status: 409, headers });
