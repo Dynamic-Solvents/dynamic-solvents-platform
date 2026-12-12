@@ -13,6 +13,19 @@ assert.equal(config.preview_urls, true);
 assert.equal(config.keep_vars, true);
 assert.equal(config.observability?.enabled, true);
 assert.ok(!config.account_id);
+const limiter = JSON.parse(await readFile("wrangler.career-limit.jsonc", "utf8"));
+assert.equal(limiter.name, "dynamic-solvents-career-limit");
+assert.equal(limiter.main, "./worker/career-limit.ts");
+assert.equal(limiter.workers_dev, false);
+assert.equal(limiter.preview_urls, false);
+assert.deepEqual(limiter.routes, []);
+assert.equal(limiter.route, undefined);
+assert.deepEqual(limiter.triggers?.crons ?? [], []);
+assert.deepEqual(limiter.migrations, [{ tag: "v1", new_sqlite_classes: ["CareerLimit"] }]);
+assert.deepEqual(config.migrations ?? [], [], "Keep class registration off the public Worker");
+assert.deepEqual(config.durable_objects?.bindings, [
+  { name: "CAREER_LIMIT", class_name: "CareerLimit", script_name: limiter.name },
+]);
 assert.deepEqual(config.triggers?.crons ?? [], []);
 assert.equal((await stat(resolve(server, config.main))).isFile(), true);
 assert.equal(config.d1_databases?.length ?? 0, 0, "The database remains in Supabase.");

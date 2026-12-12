@@ -1,11 +1,18 @@
 // Run after build:cloudflare with an October-compatible Miniflare runtime.
 // No remote bindings. Every outgoing fetch terminates at this synthetic sink.
 import assert from "node:assert/strict";
-import { readdirSync } from "node:fs";
+import { build } from "esbuild";
+import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { convertV4MiniflareOptions, Miniflare, Response as LocalResponse } from "miniflare";
 
 const root = resolve("dist/server");
+const config = JSON.parse(readFileSync(resolve(root, "wrangler.json"), "utf8"));
+const limiter = JSON.parse(readFileSync("wrangler.career-limit.jsonc", "utf8"));
+const [binding] = config.durable_objects.bindings;
+assert.equal(binding.script_name, limiter.name);
+assert.equal(binding.class_name, limiter.migrations[0].new_sqlite_classes[0]);
+const compiled = await build({ entryPoints: [limiter.main], bundle: true, write: false, format: "esm" });
 const files = ["index.js", ...readdirSync(root, { recursive: true }).filter(p => p.endsWith(".js") && p !== "index.js")];
 const id = "00000000-0000-4000-8000-000000000001";
 const calls = [];
@@ -21,7 +28,9 @@ const runtime = new Miniflare(convertV4MiniflareOptions({ workers: [{
     NEXT_PUBLIC_SUPABASE_URL: "https://fixture.invalid", SUPABASE_SERVICE_ROLE_KEY: "test-only",
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "placeholder", ENQUIRY_ORGANIZATION_ID: id,
   },
-  durableObjects: { CAREER_LIMIT: { className: "CareerLimit", useSQLite: true } },
+  durableObjects: {
+    [binding.name]: { className: binding.class_name, scriptName: binding.script_name, useSQLite: true },
+  },
   outboundService: async request => {
     const url = new URL(request.url);
     if (url.href === "https://challenges.cloudflare.com/turnstile/v0/siteverify") {
@@ -53,6 +62,12 @@ const runtime = new Miniflare(convertV4MiniflareOptions({ workers: [{
     calls.push("enquiry");
     return LocalResponse.json(hashes.length > 5 ? { rate_limited: true } : { enquiry_id: id });
   },
+}, {
+  name: limiter.name,
+  compatibilityDate: limiter.compatibility_date,
+  modules: [{ type: "ESModule", path: "limiter.js", contents: compiled.outputFiles[0].text }],
+  durableObjects: { LOCAL: { className: binding.class_name, useSQLite: true } },
+  outboundService: () => { throw new Error("Private limiter attempted an outbound request"); },
 }] }));
 
 try {
