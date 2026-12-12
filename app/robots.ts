@@ -1,13 +1,9 @@
 import type { MetadataRoute } from "next";
+import { PRIVATE_PATHS, siteUrl } from "./site-url";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: ["/api/", "/auth/", "/login", "/staff-login", "/operations"],
-      },
-    ],
+    rules: [{ userAgent: "*", allow: "/", disallow: PRIVATE_PATHS }],
+    sitemap: new URL("/sitemap.xml", siteUrl()).toString(),
   };
 }
