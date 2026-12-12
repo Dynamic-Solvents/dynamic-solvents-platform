@@ -19,11 +19,10 @@ export const metadata: Metadata = {
   metadataBase: siteUrl(),
   title: { default: "Dynamic Solvents | Southern Africa Logistics", template: "%s | Dynamic Solvents" },
   description,
-  icons: { icon: "/dynamic-solvents-icon.png", shortcut: "/dynamic-solvents-icon.png" },
   openGraph: { title: "Dynamic Solvents | Southern Africa Logistics", description, images: [{ url: "/media/social-sharing.png", width: 1200, height: 630 }], type: "website" },
   twitter: { card: "summary_large_image", title: "Dynamic Solvents | Southern Africa Logistics", description, images: ["/media/social-sharing.png"] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}<RevealRoot /></body></html>;
+  return <html lang="en"><head><link rel="icon" href="/dynamic-solvents-icon.png" /></head><body>{children}<RevealRoot /></body></html>;
 }
