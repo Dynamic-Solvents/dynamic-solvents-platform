@@ -30,6 +30,7 @@ export function Turnstile({ action }: { action: "contact" | "quote" | "careers" 
   useEffect(() => {
     let active = true;
     let id: string | undefined;
+    let observer: ResizeObserver | undefined;
     async function mount() {
       const response = await fetch("/api/turnstile", { cache: "no-store" });
       const { sitekey } = await response.json() as { sitekey?: string };
@@ -37,19 +38,31 @@ export function Turnstile({ action }: { action: "contact" | "quote" | "careers" 
       if (!active) return;
       const widget = await loadWidget();
       if (!active || !container.current) return;
-      id = widget.render(container.current, {
-        sitekey, action, size: "flexible",
-        callback: () => { if (active) setFailed(false); },
-        "error-callback": () => { if (active) setFailed(true); },
+      const host = container.current;
+      let size: "compact" | "flexible" | undefined;
+      // The flexible iframe has a 300px minimum. Measure inside the form padding.
+      observer = new ResizeObserver(([entry]) => {
+        if (!active || !entry.contentRect.width) return;
+        const next = entry.contentRect.width < 300 ? "compact" : "flexible";
+        if (next === size) return;
+        if (id !== undefined) widget.remove(id);
+        size = next;
+        id = widget.render(host, {
+          sitekey, action, size,
+          callback: () => { if (active) setFailed(false); },
+          "error-callback": () => { if (active) setFailed(true); },
+        });
       });
+      observer.observe(host);
     }
     mount().catch(() => { if (active) setFailed(true); });
     return () => {
       active = false;
+      observer?.disconnect();
       if (id !== undefined) window.turnstile?.remove(id);
     };
   }, [action]);
-  return <div className="full">
+  return <div className="full" style={{ minWidth: 0, contain: "inline-size" }}>
     <div ref={container} />
     {failed && <p role="status">Verification is unavailable. Refresh the page or contact us directly.</p>}
   </div>;

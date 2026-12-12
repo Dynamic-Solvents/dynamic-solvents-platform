@@ -207,3 +207,42 @@ test("public launch shows a workspace closure page and keeps public entry points
     expect((await request.get(path)).status(), path).toBe(200);
   }
 });
+
+test("Turnstile fits a 320px phone and resizes without duplicate widgets", async ({ page }) => {
+  await page.route("**/api/turnstile", route => route.fulfill({ json: { sitekey: "fixture" } }));
+  await page.route("https://challenges.cloudflare.com/turnstile/v0/api.js?*", route => route.fulfill({
+    contentType: "application/javascript",
+    body: `
+      const widgets = new Map();
+      window.turnstile = {
+        render(host, { size, action }) {
+          const frame = document.createElement("iframe");
+          frame.title = "Synthetic " + action;
+          frame.dataset.size = size;
+          frame.style.cssText = "display:block;border:0;" + (size === "compact"
+            ? "width:150px;height:140px" : "width:100%;min-width:300px;height:65px");
+          host.appendChild(frame);
+          const id = crypto.randomUUID();
+          widgets.set(id, frame);
+          return id;
+        },
+        remove(id) { widgets.get(id).remove(); widgets.delete(id); }
+      };
+    `,
+  }));
+  for (const [path, action] of [["/contact", "contact"], ["/request-a-quote", "quote"]]) {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto(path);
+    const frame = page.getByTitle("Synthetic " + action);
+    for (const width of [320, 390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect(frame).toHaveAttribute("data-size", width === 320 ? "compact" : "flexible");
+      await expect(frame).toHaveCount(1);
+      await frame.scrollIntoViewIfNeeded();
+      await expect(frame).toBeInViewport({ ratio: 1 });
+      const box = await frame.boundingBox();
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+    }
+  }
+});
