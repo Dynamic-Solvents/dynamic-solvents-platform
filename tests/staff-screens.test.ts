@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import test from "node:test";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { StaffBoard } from "../app/staff/StaffBoard";
+import { StaffBoard, todayHeadline } from "../app/staff/StaffBoard";
 import { STAFF_SCREENS, deadlineState, rankWork, matchesQueue, matchesSearch, ownershipGap, staffQueuePage, type StaffWorkspaceItem } from "../lib/operations/staff-workspace";
 
 const now=Date.parse("2026-12-05T09:00:00+02:00");
@@ -171,4 +171,26 @@ test("shipments board shows every active stage, a search box and the stage track
   assert.match(empty,/0 active shipments/);
   assert.match(empty,/Nothing in this queue/);
   assert.equal(STAFF_SCREENS.find(s=>s.id==="jobs")?.label,"Shipments");
+});
+
+test("port deadlines show a table with free-until, owner and backup, and never guess a missing hour",()=>{
+  const passed: StaffWorkspaceItem={...item,id:"deadline:2",title:"Terminal storage",reference:"WO-2041"};
+  const unknown: StaffWorkspaceItem={...item,id:"deadline:3",title:"Carrier detention",reference:"WO-2039",
+    dueAt:null,timelineAt:null,tone:"time_unknown",state:"Time unknown",owner:"T. Dlamini"};
+  const html=renderToStaticMarkup(createElement(StaffBoard,{screen:"deadlines",items:[passed,unknown],initialNow:now,role:"staff",staffId:"staff",readOnly:true}));
+  assert.match(html,/<table>/);
+  assert.match(html,/<th scope="col">Free until<\/th>/);
+  assert.match(html,/Passed · 05 Dec, 08:30 SAST/);
+  assert.match(html,/<th scope="row">WO-2039<\/th><td>Carrier detention<\/td><td class="sw-free-until"><strong>Time unknown<\/strong>/);
+  assert.match(html,/T\. Dlamini · L\. Mokoena/);
+  assert.doesNotMatch(html,/ds-lanes/);
+  assert.equal((html.match(/aria-pressed="true"[^>]*>Open/g)??[]).length,1);
+});
+
+test("today greets by SAST time of day and counts what needs the person",()=>{
+  assert.equal(todayHeadline(Date.parse("2026-12-05T07:42:00+02:00"),9),"Good morning. 9 things need you today.");
+  assert.equal(todayHeadline(Date.parse("2026-12-05T13:00:00+02:00"),1),"Good afternoon. 1 thing needs you today.");
+  assert.equal(todayHeadline(Date.parse("2026-12-05T19:30:00+02:00"),0),"Good evening. Nothing needs you right now.");
+  const html=renderToStaticMarkup(createElement(StaffBoard,{screen:"today",items:[item],initialNow:now,role:"staff",staffId:"staff",readOnly:true}));
+  assert.match(html,/<h2>Good morning\. 1 thing needs you today\.<\/h2>/);
 });

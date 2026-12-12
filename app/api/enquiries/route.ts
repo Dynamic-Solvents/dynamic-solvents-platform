@@ -28,19 +28,30 @@ export async function POST(request: Request) {
   const hashSecret = process.env.ENQUIRY_HASH_SECRET;
   if (!url || !serviceKey || !hashSecret) return failure("SERVICE_UNAVAILABLE", 503);
 
+  // The October RPC takes a server-owned tenant argument. The current schema
+  // routes internally. Never infer tenancy from a request or retry another RPC.
+  const organizationId = process.env.ENQUIRY_ORGANIZATION_ID;
+  if (organizationId !== undefined && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(organizationId)) {
+    return failure("SERVICE_UNAVAILABLE", 503);
+  }
+
   try {
     const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
     const ipHash = await hmacSha256Hex(hashSecret, forwarded);
     const payloadFingerprint = await fingerprintEnquiry(parsed.value, hashSecret);
     const notification = createEnquiryNotification(parsed.value.idempotencyKey);
+    const headers: Record<string, string> = { apikey: serviceKey, "content-type": "application/json" };
+    // Modern secret API keys are not JWTs; use apikey while retaining legacy authentication.
+    if (!serviceKey.startsWith("sb_secret_")) headers.authorization = `Bearer ${serviceKey}`;
     const response = await fetch(`${url}/rest/v1/rpc/submit_public_enquiry`, {
       method: "POST",
-      headers: { apikey: serviceKey, authorization: `Bearer ${serviceKey}`, "content-type": "application/json" },
+      headers,
       body: JSON.stringify({
         p_enquiry: parsed.value,
         p_ip_hash: ipHash,
         p_payload_fingerprint: payloadFingerprint,
         p_notification: notification,
+        ...(organizationId ? { p_organization_id: organizationId } : {}),
       }),
       cache: "no-store",
     });

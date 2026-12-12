@@ -6,7 +6,7 @@ import { runEnquiryTick, type EnquirySchedulerEnv } from "./enquiry-scheduler";
 interface Env extends EnquirySchedulerEnv {
   ASSETS?: Fetcher;
   DB: D1Database;
-  IMAGES: {
+  IMAGES?: {
     input(stream: ReadableStream): {
       transform(options: Record<string, unknown>): {
         output(options: { format: string; quality: number }): Promise<{ response(): Response }>;
@@ -39,18 +39,19 @@ const worker = {
       // Local preview and current Sites configuration do not provide an ASSETS
       // binding. Images are delivered directly by app/site-image.tsx; fail
       // closed for stale optimizer URLs instead of throwing a runtime overlay.
-      if (!env.ASSETS) {
+      if (!env.ASSETS || !env.IMAGES) {
         return new Response("Image optimisation is not configured.", {
           status: 404,
           headers: { "cache-control": "no-store" },
         });
       }
       const assets = env.ASSETS;
+      const images = env.IMAGES;
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
       return handleImageOptimization(request, {
         fetchAsset: (path) => assets.fetch(new Request(new URL(path, request.url))),
         transformImage: async (body, { width, format, quality }) => {
-          const result = await env.IMAGES.input(body).transform(width > 0 ? { width } : {}).output({ format, quality });
+          const result = await images.input(body).transform(width > 0 ? { width } : {}).output({ format, quality });
           return result.response();
         },
       }, allowedWidths);
