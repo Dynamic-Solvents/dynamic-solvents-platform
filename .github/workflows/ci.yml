@@ -59,6 +59,10 @@ jobs:
       - name: Verify operator task flow across browser device profiles
         run: npm run test:operator-devices
 
+      # This rebuilds dist. Keep it after all ordinary Sites browser checks.
+      - name: Build Cloudflare bundle, check bindings and test rendered output
+        run: npm run test:cloudflare
+
   dependency-audit:
     name: Dependency audit
     runs-on: ubuntu-latest
