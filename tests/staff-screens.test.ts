@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import test from "node:test";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { StaffBoard } from "../app/staff/StaffBoard";
+import { StaffBoard, todayHeadline } from "../app/staff/StaffBoard";
 import { STAFF_SCREENS, deadlineState, rankWork, matchesQueue, matchesSearch, ownershipGap, staffQueuePage, type StaffWorkspaceItem } from "../lib/operations/staff-workspace";
 
 const now=Date.parse("2026-12-05T09:00:00+02:00");
@@ -171,4 +171,12 @@ test("shipments board shows every active stage, a search box and the stage track
   assert.match(empty,/0 active shipments/);
   assert.match(empty,/Nothing in this queue/);
   assert.equal(STAFF_SCREENS.find(s=>s.id==="jobs")?.label,"Shipments");
+});
+
+test("today greets by SAST time of day and counts what needs the person",()=>{
+  assert.equal(todayHeadline(Date.parse("2026-12-05T07:42:00+02:00"),9),"Good morning. 9 things need you today.");
+  assert.equal(todayHeadline(Date.parse("2026-12-05T13:00:00+02:00"),1),"Good afternoon. 1 thing needs you today.");
+  assert.equal(todayHeadline(Date.parse("2026-12-05T19:30:00+02:00"),0),"Good evening. Nothing needs you right now.");
+  const html=renderToStaticMarkup(createElement(StaffBoard,{screen:"today",items:[item],initialNow:now,role:"staff",staffId:"staff",readOnly:true}));
+  assert.match(html,/<h2>Good morning\. 1 thing needs you today\.<\/h2>/);
 });
