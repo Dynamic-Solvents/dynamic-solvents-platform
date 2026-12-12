@@ -134,6 +134,6 @@ test("sign out asks first and only posts to the existing clean-up", async () => 
   const html = renderToStaticMarkup(<SignOutConfirm />);
   assert.match(html, /aria-expanded="false"/);
   assert.match(html, /role="dialog"[^>]*hidden=""/);
-  assert.match(html, /<form action="\/api\/auth\/logout" method="post"/);
+  assert.match(html, /<form[^>]*action="\/api\/auth\/logout"[^>]*method="post"/);
   assert.doesNotMatch(html, /href="[^"]*logout/);
 });
