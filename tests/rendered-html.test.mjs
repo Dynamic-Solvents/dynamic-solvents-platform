@@ -22,6 +22,34 @@ async function render(path = "/", env = {
   );
 }
 
+test("bundled API failures emit a single safe event per request", async (t) => {
+  const entries = [];
+  t.mock.method(console, "info", (...args) => entries.push(args));
+  for (const path of ["/api/operations?fixture=private", "/api/client/jobs/private", "/api/staff"]) {
+    const response = await render(path);
+    assert.equal(response.status, 503);
+  }
+  const { default: worker } = await import("../dist/server/index.js");
+  for (const path of ["/api/enquiries", "/api/careers/applications"]) {
+    const response = await worker.fetch(new Request("http://localhost" + path + "?test=private", {
+      method: "POST", headers: { origin: "https://fixture.invalid" }, body: "private",
+    }), {}, { waitUntil() {}, passThroughOnException() {} });
+    assert.equal(response.status, 403);
+  }
+  assert.equal(entries.length, 5);
+  const routes = ["other_api", "other_api", "other_api", "enquiries", "career_applications"];
+  const ids = new Set();
+  for (const args of entries) {
+    assert.equal(args.length, 1);
+    const entry = JSON.parse(args[0]);
+    assert.match(entry.id, /^[a-f0-9-]{36}$/);
+    const route = routes.shift();
+    assert.deepEqual(entry, { route, status: route === "other_api" ? 503 : 403, outcome: "error", id: entry.id });
+    ids.add(entry.id);
+  }
+  assert.equal(ids.size, 5);
+});
+
 test("server-renders the Dynamic Solvents homepage and primary navigation", async () => {
   const response = await render();
   assert.equal(response.status, 200);

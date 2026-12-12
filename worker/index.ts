@@ -3,6 +3,8 @@ import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } fr
 import handler from "vinext/server/app-router-entry";
 import { runEnquiryTick, type EnquirySchedulerEnv } from "./enquiry-scheduler";
 
+import { observeApi, observeTick } from "./outcomes";
+
 interface Env extends EnquirySchedulerEnv {
   ASSETS?: Fetcher;
   DB: D1Database;
@@ -28,12 +30,14 @@ interface ExecutionContext {
 
 const worker = {
   async scheduled(event: { cron: string }, env: Env): Promise<void> {
-    const result = await runEnquiryTick(event.cron, env);
-    if (result.failed) throw new Error("Enquiry tick completed with recorded queue errors");
+    await observeTick(() => runEnquiryTick(event.cron, env));
   },
 
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/")) {
+      return observeApi(url.pathname, () => handler.fetch(request, env, ctx));
+    }
 
     if (url.pathname === "/_vinext/image") {
       // Local preview and current Sites configuration do not provide an ASSETS
