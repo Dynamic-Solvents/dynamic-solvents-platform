@@ -1,6 +1,7 @@
-import { useId, type ButtonHTMLAttributes, type CSSProperties, type InputHTMLAttributes, type ReactNode } from "react";
+import { useId, type ButtonHTMLAttributes, type Ref, type CSSProperties, type InputHTMLAttributes, type ReactNode } from "react";
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  ref?: Ref<HTMLButtonElement>;
   variant?: "primary" | "secondary" | "outline-light" | "ink";
 };
 
@@ -95,6 +96,7 @@ export function Lanes({ title, description, lanes, ticks, now, unknown, selected
     {lanes.map(lane => <div className="ds-lane-row" key={lane.id}>
       <h3>{lane.name}</h3>
       <ul className="ds-lane-track" data-now={showNow || undefined}>
+        {!lane.entries.length && <li className="ds-lane-empty">none</li>}
         {[...lane.entries].sort((a, b) => a.column - b.column).map(entry =>
           <li key={entry.id} style={{ gridColumn: timelineColumn(entry.column, entry.span) }}>
             <button type="button" className="ds-pill ds-status ds-lane-chip" data-status={entry.status} aria-pressed={selectedId === entry.id} onClick={() => onSelect(entry.id)}>

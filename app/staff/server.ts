@@ -2,7 +2,7 @@ import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 import { getStaffMembership } from "../../lib/supabase/auth";
 import { createSupabaseServerClient } from "../../lib/supabase/server";
-import { canOpenStaffWorkspace, CLOCK_LABELS, deadlineState, rankWork,
+import { canOpenStaffWorkspace, CLOCK_LABELS, deadlineState, rankWork, STAGE_LABELS,
   type StaffScreen, type StaffWorkspaceItem } from "../../lib/operations/staff-workspace";
 
 export const staffWorkspaceIdentity = cache(async () => {
@@ -85,10 +85,11 @@ export async function loadStaffWorkspace(screen: StaffScreen, page: number) {
       state,jobId:d.job_id,canVerify:clean && d.status === "needs_review" && d.source === "upload" });
   }
   for (const j of (jobs?.data ?? []).slice(0,pageSize)) {
-    items.push({ id:`job:${j.id}`, recordId:j.id, kind:"job", lane:human(j.status), title:j.job_number,
+    const stage = STAGE_LABELS[j.status] ?? human(j.status);
+    items.push({ id:`job:${j.id}`, recordId:j.id, kind:"job", lane:stage, title:j.job_number,
       reference:`${j.movement_count} movement${j.movement_count === 1 ? "" : "s"}`, ...pickOwnership(j),
       dueAt:null,timelineAt:j.updated_at,escalation:j.escalation_level ?? 0,tone:(j.escalation_level ?? 0)>0 ? "high" : "ready",
-      state:human(j.status),jobId:j.id,version:j.version,jobStage:j.status });
+      state:stage,jobId:j.id,version:j.version,jobStage:j.status });
   }
   return { unavailable:false as const, items: rankWork(items,now), now,
     more:[clocks,alerts,intake,jobs].some(r => (r?.data?.length ?? 0)>pageSize) && page<10_000,

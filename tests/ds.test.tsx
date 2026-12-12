@@ -128,3 +128,12 @@ test("scroll reveal hides content only after the client marks html.reveal-ready,
   const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
   assert.match(layout, /<RevealRoot \/>/);
 });
+
+test("sign out asks first and only posts to the existing clean-up", async () => {
+  const { SignOutConfirm } = await import("../app/ds/SignOutConfirm");
+  const html = renderToStaticMarkup(<SignOutConfirm />);
+  assert.match(html, /aria-expanded="false"/);
+  assert.match(html, /role="dialog"[^>]*hidden=""/);
+  assert.match(html, /<form[^>]*action="\/api\/auth\/logout"[^>]*method="post"/);
+  assert.doesNotMatch(html, /href="[^"]*logout/);
+});

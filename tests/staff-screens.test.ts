@@ -6,7 +6,7 @@ import test from "node:test";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { StaffBoard } from "../app/staff/StaffBoard";
-import { STAFF_SCREENS, deadlineState, rankWork, matchesQueue, ownershipGap, staffQueuePage, type StaffWorkspaceItem } from "../lib/operations/staff-workspace";
+import { STAFF_SCREENS, deadlineState, rankWork, matchesQueue, matchesSearch, ownershipGap, staffQueuePage, type StaffWorkspaceItem } from "../lib/operations/staff-workspace";
 
 const now=Date.parse("2026-12-05T09:00:00+02:00");
 const item: StaffWorkspaceItem={id:"deadline:1",recordId:"1",kind:"deadline",lane:"Port deadlines",title:"Terminal storage",
@@ -150,4 +150,25 @@ test("staff read models preserve role, assurance and tenant scope with no client
       assert.deepEqual(acl,{anon:false,staff_write:false,staff_read:true});
     }
   } finally { await db.close(); }
+});
+
+test("shipments board shows every active stage, a search box and the stage tracker",()=>{
+  const job: StaffWorkspaceItem={...item,id:"job:9",recordId:"9",kind:"job",lane:"Awaiting prerequisites",title:"WO-2041",
+    reference:"3 movements",dueAt:null,timelineAt:"2026-12-05T08:00:00+02:00",tone:"high",state:"Awaiting prerequisites",
+    jobStage:"awaiting_prerequisites",version:1};
+  const html=renderToStaticMarkup(createElement(StaffBoard,{screen:"jobs",items:[job],initialNow:now,role:"staff",staffId:"staff",readOnly:true}));
+  assert.match(html,/1 active shipment</);
+  for(const stage of ["Received · 0","Needs verification · 0","Awaiting prerequisites · 1","Delivered · returned · 0"])
+    assert.ok(html.includes(stage),stage);
+  assert.doesNotMatch(html,/<h3>(?:Closed|Cancelled)/);
+  assert.match(html,/class="ds-lane-empty">none</);
+  assert.match(html,/<label for="sw-shipment-search">Search shipments on this page<\/label>/);
+  assert.match(html,/aria-current="step"[^>]*>.*?Prereqs/);
+  assert.equal((html.match(/data-state="done"/g)??[]).length,3);
+  assert.ok(matchesSearch(job,"wo-2041") && matchesSearch(job,"mokoena") && matchesSearch(job,"prereq"));
+  assert.ok(!matchesSearch(job,"WO-2050"));
+  const empty=renderToStaticMarkup(createElement(StaffBoard,{screen:"jobs",items:[],initialNow:now,role:"staff",staffId:"staff",readOnly:true}));
+  assert.match(empty,/0 active shipments/);
+  assert.match(empty,/Nothing in this queue/);
+  assert.equal(STAFF_SCREENS.find(s=>s.id==="jobs")?.label,"Shipments");
 });

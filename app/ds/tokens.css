@@ -156,6 +156,7 @@
   flex-direction: column; justify-content: center; align-items: flex-start;
   width: 100%; text-align: start; cursor: pointer;
 }
+.ds-lane-empty { grid-column: 1 / span 3; align-self: center; color: var(--ds-meta); font-size: .75rem; }
 .ds-lane-chip small { font: inherit; font-size: .75rem; font-weight: 600; }
 .ds-lane-chip[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ds-navy); }
 .ds-lane-chip:hover, .ds-ranked-item:hover strong { text-decoration: underline; text-underline-offset: .2em; }
@@ -263,3 +264,20 @@
   }
   .reveal-ready [data-reveal] { animation: none; transition: none; transform: none; opacity: 1; }
 }
+
+/* Sign out with a confirm panel that grows from the button (200 ms). */
+.ds-signout { position: relative; display: inline-block; }
+.ds-signout-panel {
+  position: absolute; z-index: 30; inset-block-end: calc(100% + 8px); inset-inline-start: 0;
+  inline-size: min(18rem, calc(100vw - 32px)); display: grid; gap: 8px; padding: 14px;
+  background: var(--ds-white); color: var(--ds-ink); border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-panel, 16px); box-shadow: 0 12px 32px rgba(11, 42, 74, .16);
+  transform-origin: bottom left; animation: ds-signout-open 200ms ease-out;
+}
+.ds-signout-panel[hidden] { display: none; }
+.ds-signout[data-placement="below"] .ds-signout-panel { inset-block: calc(100% + 8px) auto; inset-inline: auto 0; transform-origin: top right; }
+.ds-signout-title { margin: 0; font-weight: 700; }
+.ds-signout-note { margin: 0; color: var(--ds-muted); font-size: .875rem; }
+.ds-signout-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@keyframes ds-signout-open { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .ds-signout-panel { animation: none; } }
