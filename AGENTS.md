@@ -25,7 +25,7 @@ Next 16 + React 19 on vinext (Cloudflare Workers), Supabase (Postgres, Auth, Sto
 5. Never commit secrets or real customer, shipment, staff or driver data. Use the fictional cast (Harbourline Fresh, WO-20xx, A. Jacobs, L. Mokoena).
 6. Never deploy or change production settings, environment values or vendor accounts.
 7. Never skip, delete or weaken a test to get green.
-8. One piece of work = one branch and one draft PR, under about 800 changed lines, body from `.github/pull_request_template.md`. Lint, test and build pass before it leaves draft. The owner merges; agents never do.
+8. One piece of work = one branch and one draft PR, under about 800 changed lines, body from `.github/pull_request_template.md`. Lint, test and build pass before it leaves draft. Claude or Codex may squash-merge once every check is green on the exact head commit and there are no conflicts. Anything touching production, migrations, secrets or vendor settings still waits for the owner.
 9. A decision the docs don't give: stop and ask (write **QUESTION:** in the PR). Changing an AR or D decision needs the owner.
 10. UI: matches the board, motion removed under `prefers-reduced-motion`, visible focus, AA contrast, 44 px touch targets.
 
