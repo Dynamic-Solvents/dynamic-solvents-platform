@@ -22,6 +22,34 @@ async function render(path = "/", env = {
   );
 }
 
+test("bundled API failures emit a single safe event per request", async (t) => {
+  const entries = [];
+  t.mock.method(console, "info", (...args) => entries.push(args));
+  for (const path of ["/api/operations?fixture=private", "/api/client/jobs/private", "/api/staff"]) {
+    const response = await render(path);
+    assert.equal(response.status, 503);
+  }
+  const { default: worker } = await import("../dist/server/index.js");
+  for (const path of ["/api/enquiries", "/api/careers/applications"]) {
+    const response = await worker.fetch(new Request("http://localhost" + path + "?test=private", {
+      method: "POST", headers: { origin: "https://fixture.invalid" }, body: "private",
+    }), {}, { waitUntil() {}, passThroughOnException() {} });
+    assert.equal(response.status, 403);
+  }
+  assert.equal(entries.length, 5);
+  const routes = ["other_api", "other_api", "other_api", "enquiries", "career_applications"];
+  const ids = new Set();
+  for (const args of entries) {
+    assert.equal(args.length, 1);
+    const entry = JSON.parse(args[0]);
+    assert.match(entry.id, /^[a-f0-9-]{36}$/);
+    const route = routes.shift();
+    assert.deepEqual(entry, { route, status: route === "other_api" ? 503 : 403, outcome: "error", id: entry.id });
+    ids.add(entry.id);
+  }
+  assert.equal(ids.size, 5);
+});
+
 test("server-renders the Dynamic Solvents homepage and primary navigation", async () => {
   const response = await render();
   assert.equal(response.status, 200);
@@ -89,4 +117,29 @@ test("the image optimizer fails closed without its transformation binding", asyn
   const response = await render("/_vinext/image?url=%2Flogo.png&w=640&q=75");
   assert.equal(response.status, 404);
   assert.equal(response.headers.get("cache-control"), "no-store");
+});
+
+test("built Worker protects pages, redirects, closed APIs and errors like static assets", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const manifest = await readFile(new URL("../dist/client/_headers", import.meta.url), "utf8");
+  const [glob, ...rules] = manifest.trim().split("\n");
+  assert.equal(glob, "/*");
+  assert.equal(rules.length, 5);
+  for (const [path, status] of [["/", 200], ["/login", 303], ["/api/operations", 503],
+    ["/_vinext/image", 404], ["/missing-fixture", 404]]) {
+    const response = await render(path);
+    assert.equal(response.status, status, path);
+    for (const line of rules) {
+      const [name, ...parts] = line.trim().split(": ");
+      const value = parts.join(": ");
+      const expected = name === "Referrer-Policy" && [303, 503].includes(status) ? "no-referrer" : value;
+      assert.equal(response.headers.get(name), expected, path + " " + name);
+    }
+    const csp = response.headers.get("content-security-policy");
+    assert.match(csp, /frame-ancestors 'none'/);
+    assert.match(csp, /frame-src https:\/\/challenges\.cloudflare\.com;/);
+    assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+    assert.equal(response.headers.get("strict-transport-security"), "max-age=31536000");
+    await response.body?.cancel();
+  }
 });
