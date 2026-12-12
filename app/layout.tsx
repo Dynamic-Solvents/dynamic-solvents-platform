@@ -10,10 +10,13 @@ import "@fontsource/archivo/latin-600-italic.css";
 import "./ds/tokens.css";
 import "./inner-pages.css";
 import { RevealRoot } from "./ds/RevealRoot";
+import { siteUrl } from "./site-url";
 
 const description = "Containerised, bulk, reefer, bonded and regulated cargo logistics across Southern Africa.";
 
 export const metadata: Metadata = {
+  // Share previews (WhatsApp, LinkedIn) need absolute image URLs.
+  metadataBase: siteUrl(),
   title: { default: "Dynamic Solvents | Southern Africa Logistics", template: "%s | Dynamic Solvents" },
   description,
   icons: { icon: "/dynamic-solvents-icon.png", shortcut: "/dynamic-solvents-icon.png" },
