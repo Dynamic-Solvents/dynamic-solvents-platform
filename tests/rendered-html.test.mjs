@@ -84,3 +84,9 @@ test("server-renders the Services phone crop without changing the desktop hero",
   assert.match(picture, /fetchpriority="high"/i);
   assert.match(picture, /loading="eager"/);
 });
+
+test("the image optimizer fails closed without its transformation binding", async () => {
+  const response = await render("/_vinext/image?url=%2Flogo.png&w=640&q=75");
+  assert.equal(response.status, 404);
+  assert.equal(response.headers.get("cache-control"), "no-store");
+});
