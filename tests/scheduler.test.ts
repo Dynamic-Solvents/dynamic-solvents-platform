@@ -75,3 +75,30 @@ test("scheduled tick uses committed outboxes and never invokes mail when no enqu
   assert.match(body.subject,/Duty director/);
   assert.doesNotMatch(JSON.stringify(committed.mail),/Not for email/);
 });
+
+test("safe outcome boundary records one event without running a scheduler or mailer", async (t) => {
+  const { observeApi, observeTick } = await import("../worker/outcomes");
+  const records: string[] = [];
+  t.mock.method(console, "info", (entry: string) => records.push(entry));
+  await observeApi("/api/enquiries", async () => new Response(null, { status: 201 }));
+  assert.equal(records.length, 0);
+  for (const state of ["disabled", "handoff_not_ready", "ran"] as const) {
+    await observeTick(async () => ({ state, failed: 0 }));
+  }
+  await assert.rejects(observeTick(async () => ({ state: "ran", failed: 1 })), /queue errors/);
+  const fail = async () => { throw new Error("private upstream detail"); };
+  await assert.rejects(observeTick(fail), /^Error: Enquiry scheduler failed$/);
+  await observeApi("/api/enquiries", async () => new Response("private", { status: 429 }));
+  await observeApi("/api/careers/applications", fail);
+  const events = records.map(line => JSON.parse(line));
+  assert.deepEqual(events.map(e => [e.route, e.status, e.outcome]), [
+    ["enquiry_scheduler", 204, "disabled"], ["enquiry_scheduler", 204, "handoff_not_ready"],
+    ["enquiry_scheduler", 200, "ran"], ["enquiry_scheduler", 500, "queue_errors"],
+    ["enquiry_scheduler", 500, "failed"], ["enquiries", 429, "error"], ["career_applications", 500, "error"],
+  ]);
+  for (const e of events) {
+    assert.deepEqual(Object.keys(e).sort(), ["id", "outcome", "route", "status"]);
+    assert.match(e.id, /^[a-f0-9-]{36}$/);
+  }
+  assert.equal(new Set(events.map(e => e.id)).size, events.length);
+});
