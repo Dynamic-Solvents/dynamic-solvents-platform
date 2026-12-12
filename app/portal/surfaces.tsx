@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Block, Button, NavStrip, Pill, StateBlock } from "../ds";
+import { Block, NavStrip, Pill, SignOutConfirm, StateBlock } from "../ds";
 import { InviteForm, RequestForm, type JobOption } from "./forms";
 import type { FormResult } from "./actions";
 
@@ -30,7 +30,7 @@ export function PortalFrame({ identity, active, children }: { identity?: Identit
       {identity && <>
         <nav aria-label="Client portal">{links.map(({ name, href }) =>
           <Link key={href} href={href} aria-current={active === href ? "page" : undefined}>{name}</Link>)}</nav>
-        <form action="/api/auth/logout" method="post"><Button type="submit" variant="secondary">Sign out</Button></form>
+        <SignOutConfirm placement="below" />
       </>}
     </header>
     <main id="portal-main" className="wp8-main">{children}</main>
