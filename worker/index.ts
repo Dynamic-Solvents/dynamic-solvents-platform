@@ -1,3 +1,4 @@
+import { secureResponse } from "./response-headers";
 /** Cloudflare Worker entry point for the vinext-starter template. */
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
@@ -61,4 +62,15 @@ const worker = {
   },
 };
 
-export default worker;
+export default {
+  ...worker,
+  async fetch(request: Request, env: Env, ctx: ExecutionContext) {
+    try {
+      return secureResponse(await worker.fetch(request, env, ctx));
+    } catch {
+      return secureResponse(new Response("Internal server error", {
+        status: 500, headers: { "cache-control": "no-store" },
+      }));
+    }
+  },
+};
