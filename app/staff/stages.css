@@ -18,3 +18,17 @@
 @media (max-width: 640px) {
   .sw-stages ol { grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: 10px; }
 }
+
+/* Port deadlines table (board CDeadlines). */
+.sw-table-scroll { overflow-x: auto; }
+.sw-deadline-table table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.sw-deadline-table :is(th,td) { text-align: start; padding: 12px; border-block-end: 1px solid var(--ds-line); vertical-align: middle; }
+.sw-deadline-table thead th { font-size: .75rem; font-weight: 600; color: var(--ds-meta); }
+.sw-deadline-table tbody th { font-weight: 700; }
+.sw-deadline-table tr[data-selected] { background: var(--ds-blue-50); }
+.sw-free-until { display: grid; gap: 2px; }
+.sw-free-until small { color: var(--ds-meta); font-size: .75rem; }
+.sw-deadline-table tr[data-tone="critical"] .sw-free-until strong { color: var(--ds-critical-text); }
+.sw-deadline-table tr[data-tone="time_unknown"] .sw-free-until strong { color: var(--ds-amber-text); }
+.sw-deadline-table td:last-child { text-align: end; }
+.sw-table-note { margin: 12px 0 0; color: var(--ds-meta); font-size: .75rem; }
