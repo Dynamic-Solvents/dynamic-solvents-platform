@@ -163,3 +163,47 @@ for (const viewport of [{ width: 820, height: 1180 }, { width: 1024, height: 136
     });
   }
 }
+
+test("public launch shows a workspace closure page and keeps public entry points available", async ({ page, request }) => {
+  for (const path of ["/login", "/staff-login", "/operations", "/portal", "/client", "/staff",
+    "/login/reset", "/operations/people", "/portal/invitation", "/staff/today", "/auth/callback", "/auth/confirm"]) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(303);
+    expect(new URL(response.headers()["location"], response.url()).pathname, path).toBe("/workspace-closed");
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/login");
+  await expect(page.getByRole("heading", { name: "Workspace closed for now" })).toBeVisible();
+  await page.keyboard.press("Tab");
+  const home = page.getByRole("link", { name: "Back to the website" });
+  await expect(home).toBeFocused();
+  expect((await home.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/$/);
+
+  for (const path of ["/api/operations", "/api/operations/jobs", "/api/client", "/api/staff", "/api/staff/invitations"]) {
+    for (const method of ["GET", "POST"]) {
+      const response = await request.fetch(path, { method, maxRedirects: 0 });
+      expect(response.status(), path).toBe(503);
+      expect(await response.json()).toEqual({ error: "Workspace access is temporarily unavailable." });
+      expect(response.headers()["cache-control"]).toContain("no-store");
+    }
+  }
+
+  for (const [path, method] of [
+    ["/api/careers/admin", "GET"], ["/api/careers/admin", "PATCH"],
+    ["/api/careers/admin/cv/00000000-0000-4000-8000-000000000001", "GET"],
+    ["/api/careers/vacancies", "POST"],
+  ]) {
+    const response = await request.fetch(path, { method, maxRedirects: 0 });
+    expect(response.status(), path).toBe(503);
+    expect(response.headers()["cache-control"]).toContain("no-store");
+    expect(await response.json()).toEqual({ error: "Workspace access is temporarily unavailable." });
+  }
+
+  for (const path of ["/contact", "/request-a-quote", "/careers", "/driver/"]) {
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
+});
