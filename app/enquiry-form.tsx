@@ -1,5 +1,7 @@
 "use client";
 
+import { Turnstile } from "./Turnstile";
+import { parseEnquiry } from "../lib/enquiries/validation";
 import { ChangeEvent, FormEvent, ReactNode, useEffect, useRef, useState } from "react";
 
 type FieldErrors = Record<string, string>;
@@ -28,6 +30,7 @@ const fieldLabels: Record<string, string> = {
 };
 
 const errorMessages: Record<string, string> = {
+  VERIFICATION_FAILED: "Please complete verification and try again.",
   INVALID_ORIGIN: "We could not verify this form submission. Refresh the page and try again.",
   INVALID_JSON: "We could not read the form submission. Please try again.",
   PAYLOAD_TOO_LARGE: "Please shorten the information in the form and try again.",
@@ -42,6 +45,7 @@ function isFormField(target: EventTarget | null): target is HTMLInputElement | H
 }
 
 export function EnquiryForm({ kind, className, children }: { kind: "contact" | "quote"; className: string; children: ReactNode }) {
+  const [attempt, setAttempt] = useState(0);
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -121,6 +125,13 @@ export function EnquiryForm({ kind, className, children }: { kind: "contact" | "
       consent: entries.consent === "on",
     };
 
+    const validation = parseEnquiry(payload);
+    if (!validation.ok && "fieldErrors" in validation) {
+      setFieldErrors(validation.fieldErrors);
+      setStatus("error");
+      setMessage("Please correct the highlighted details before sending.");
+      return;
+    }
     try {
       const response = await fetch("/api/enquiries", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
       const result = await response.json() as ApiResult;
@@ -144,6 +155,8 @@ export function EnquiryForm({ kind, className, children }: { kind: "contact" | "
     } catch {
       setStatus("error");
       setMessage("We could not send your enquiry right now. Please try again or contact us directly.");
+    } finally {
+      setAttempt(value => value + 1);
     }
   }
 
@@ -157,6 +170,7 @@ export function EnquiryForm({ kind, className, children }: { kind: "contact" | "
       </li>)}</ul>
     </div>}
     {children}
+    <Turnstile key={attempt} action={kind} />
     <button className="button button-primary submit-button" type="submit" disabled={status === "sending"}>
       {status === "sending" ? "Sending…" : "Send enquiry"}
     </button>

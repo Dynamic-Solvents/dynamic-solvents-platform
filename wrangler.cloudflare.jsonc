@@ -14,6 +14,11 @@
   "vars": {
     "NEXT_PUBLIC_SITE_URL": "https://dynamicsolvents.co.za"
   },
+  "durable_objects": {
+    "bindings": [
+      { "name": "CAREER_LIMIT", "class_name": "CareerLimit", "script_name": "dynamic-solvents-career-limit" }
+    ]
+  },
   "assets": {
     "binding": "ASSETS"
   },
