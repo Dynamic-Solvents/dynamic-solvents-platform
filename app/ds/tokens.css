@@ -156,6 +156,7 @@
   flex-direction: column; justify-content: center; align-items: flex-start;
   width: 100%; text-align: start; cursor: pointer;
 }
+.ds-lane-empty { grid-column: 1 / span 3; align-self: center; color: var(--ds-meta); font-size: .75rem; }
 .ds-lane-chip small { font: inherit; font-size: .75rem; font-weight: 600; }
 .ds-lane-chip[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ds-navy); }
 .ds-lane-chip:hover, .ds-ranked-item:hover strong { text-decoration: underline; text-underline-offset: .2em; }

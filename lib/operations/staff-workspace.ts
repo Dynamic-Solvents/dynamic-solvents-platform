@@ -1,13 +1,36 @@
 import type { StatusTone } from "../../app/ds/components";
-import type { ClientMembershipRole, PortalRole } from "../domain/generated";
+import { SHIPMENT_STATUSES, type ClientMembershipRole, type PortalRole } from "../domain/generated";
 
 export const STAFF_SCREENS = [
   { id: "today", label: "Today", path: "/staff/today" },
   { id: "intake", label: "Intake & review", path: "/staff/intake" },
-  { id: "jobs", label: "Jobs", path: "/staff/jobs" },
+  { id: "jobs", label: "Shipments", path: "/staff/jobs" },
   { id: "deadlines", label: "Port deadlines", path: "/staff/deadlines" },
 ] as const;
 export type StaffScreen = typeof STAFF_SCREENS[number]["id"];
+/** Active shipment stages in order; closed and cancelled stay off the board. */
+export const ACTIVE_STAGES = SHIPMENT_STATUSES.filter(stage => stage !== "closed" && stage !== "cancelled");
+export const STAGE_LABELS: Readonly<Record<string, string>> = {
+  received: "Received", needs_verification: "Needs verification", planned: "Planned",
+  awaiting_prerequisites: "Awaiting prerequisites", ready_for_action: "Ready for action",
+  transport_booked: "Transport booked", driver_dispatched: "Driver dispatched",
+  collected_gate_confirmed: "Collected · gate confirmed", delivered_returned: "Delivered · returned",
+  closed: "Closed", cancelled: "Cancelled",
+};
+export const STAGE_SHORT: Readonly<Record<string, string>> = {
+  received: "Received", needs_verification: "Verify", planned: "Planned", awaiting_prerequisites: "Prereqs",
+  ready_for_action: "Ready", transport_booked: "Booked", driver_dispatched: "Dispatched",
+  collected_gate_confirmed: "Collected", delivered_returned: "Delivered",
+};
+
+/** Case-insensitive match on reference, title, owner, backup and stage, for searching the loaded page. */
+export function matchesSearch(item: Pick<StaffWorkspaceItem, "title" | "reference" | "owner" | "backup" | "state">, query: string) {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return true;
+  return [item.title, item.reference, item.owner, item.backup, item.state]
+    .some(value => value?.toLowerCase().includes(needle));
+}
+
 export function staffQueuePage(value: string | string[] | undefined) {
   if (typeof value !== "string" || !/^[1-9][0-9]{0,6}$/.test(value)) return 1;
   const page = Number(value);

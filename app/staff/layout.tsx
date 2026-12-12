@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { WorkspaceShell } from "./WorkspaceShell";
 import { staffWorkspaceIdentity } from "./server";
 import "./workspace.css";
+import "./stages.css";
 
 export const metadata: Metadata = {
   title:"Staff workspace | Dynamic Solvents",

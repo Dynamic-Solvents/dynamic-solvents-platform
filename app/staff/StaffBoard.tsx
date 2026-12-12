@@ -1,7 +1,8 @@
 "use client";
 import { useActionState, useEffect, useState } from "react";
 import { Button, DetailPanel, Lanes, NavStrip, RankedList, StateBlock } from "../ds/components";
-import { CLOCK_LABELS, deadlineState, dueTime, matchesQueue, ownershipGap, rankWork,
+import { ACTIVE_STAGES, CLOCK_LABELS, deadlineState, dueTime, matchesQueue, matchesSearch, ownershipGap, rankWork,
+  STAGE_LABELS, STAGE_SHORT,
   type StaffScreen, type StaffWorkspaceItem } from "../../lib/operations/staff-workspace";
 import { type PortalRole } from "../../lib/domain/generated";
 import type { StaffActionResult } from "./actions";
@@ -15,7 +16,8 @@ const settings = {
     lanes:["Port deadlines","Open alerts","Intake & review"] },
   intake: { heading:"Intake & review", view:"Document intake", caption:"Scanning comes first. Only clean documents can be reviewed.", rank:"Review queue",
     lanes:["Scanning","Needs review","Scan blocked","Rejected"] },
-  jobs: { heading:"Jobs", view:"Jobs by stage", caption:"Stages reflect the job records. Dispatch belongs on a separate board.", rank:"Jobs · ranked by risk",lanes:[] },
+  jobs: { heading:"Shipments", view:"Where every shipment is", caption:"One lane per stage. Select a shipment to open it below. Closed and cancelled shipments are hidden here.",
+    rank:"Shipments · ranked by risk", lanes:ACTIVE_STAGES.map(stage => STAGE_LABELS[stage]) },
   deadlines: { heading:"Port deadlines", view:"Deadline clocks", caption:"Storage, demurrage and detention are separate clocks. Unconfirmed times never appear as real cutoffs.",
     rank:"Deadlines · ranked by risk", lanes:Object.values(CLOCK_LABELS) },
 } as const;
@@ -36,7 +38,21 @@ function detailText(item:StaffWorkspaceItem){
   if (item.kind==="deadline") return "Only a verified deadline with clean evidence is shown as a confirmed cutoff.";
   if (item.kind==="alert") return "Acknowledging in the workspace records the action. Delivery of an email does not count.";
   if (item.kind==="intake") return "Check the original document before verifying. Parser suggestions do not count as evidence.";
-  return "Review this job’s recorded stage and who is responsible before moving it forward.";
+  return "Review this shipment’s recorded stage and who is responsible before moving it forward.";
+}
+
+function StageTracker({ stage }: { stage:string }) {
+  const current = ACTIVE_STAGES.indexOf(stage as typeof ACTIVE_STAGES[number]);
+  if (current < 0) return null;
+  return <div className="sw-stages">
+    <p className="sw-stages-head"><strong>Stage · {STAGE_LABELS[stage]}</strong><code>{stage}</code></p>
+    <ol aria-label="Shipment stages">{ACTIVE_STAGES.map((name,index) =>
+      <li key={name} data-state={index<current ? "done" : index===current ? "current" : "next"}
+        aria-current={index===current ? "step" : undefined}>
+        <span aria-hidden="true">{index+1}</span>{STAGE_SHORT[name]}
+        {index<current && <span className="sw-visually-hidden"> (done)</span>}
+      </li>)}</ol>
+  </div>;
 }
 
 function ItemAction({ item, staffId, role, runStaffAction }: { item:StaffWorkspaceItem; staffId:string; role:PortalRole; runStaffAction:Action }) {
@@ -67,6 +83,7 @@ export function StaffBoard({ screen, items, initialNow, role, staffId, page=1, m
   const [now,setNow] = useState(initialNow);
   const [filter,setFilter] = useState<typeof filters[number]["key"]>("all");
   const [clock,setClock] = useState("");
+  const [search,setSearch] = useState("");
   const [selected,setSelected] = useState<string>();
   useEffect(() => {
     if (readOnly) return;
@@ -76,13 +93,14 @@ export function StaffBoard({ screen, items, initialNow, role, staffId, page=1, m
   const queue = rankWork(items.map(item => item.kind==="deadline" ? {
     ...item, tone:deadlineState(item.dueAt,now).tone, state:deadlineState(item.dueAt,now).label,
   } : item),now);
-  const visible = queue.filter(item => matchesQueue(item,filter,staffId) && (!clock || item.lane===clock));
+  const visible = queue.filter(item => matchesQueue(item,filter,staffId) && (!clock || item.lane===clock)
+    && (screen!=="jobs" || matchesSearch(item,search)));
   const active = visible.find(x => x.id===selected) ?? visible[0];
   const unknown = visible.filter(x => x.kind==="deadline" && !x.dueAt);
   const baseLanes = screen==="deadlines" ? clockFilters.filter(kind => visible.some(item => item.lane===kind && item.timelineAt)) : config.lanes;
   const laneNames = [...new Set([...baseLanes,...visible.filter(x => x.timelineAt || screen==="jobs").map(x => x.lane)])];
   const lanes = laneNames.filter(name => !clock || name===clock).map(name => ({
-    id:name,name,entries:visible.filter(x => x.lane===name && (x.timelineAt || screen==="jobs")).map((x,index) => {
+    id:name,name:screen==="jobs" ? `${name} · ${visible.filter(x => x.lane===name).length}` : name,entries:visible.filter(x => x.lane===name && (x.timelineAt || screen==="jobs")).map((x,index) => {
       const when = dueTime(x.timelineAt);
       return { id:x.id,label:x.kind==="deadline" ? `${x.reference} · ${x.title}` : x.title,status:x.tone,
         span:3, column:screen==="jobs" ? 1+(index%4)*3 : when === null ? 1 : 1+Math.min(9,Math.floor(position(when)*12/100)),
@@ -98,7 +116,8 @@ export function StaffBoard({ screen, items, initialNow, role, staffId, page=1, m
   return <div className={`sw-board sw-${screen}`}>
     <h1 className="sw-heading">{config.heading}</h1>
     <NavStrip eyebrow={`${fullTime.format(now)} SAST · Staff workspace`}
-      title={screen==="today" ? "What needs attention today" : config.heading} counts={counts}/>
+      title={screen==="today" ? "What needs attention today"
+        : screen==="jobs" ? `${queue.length} active shipment${queue.length===1 ? "" : "s"}` : config.heading} counts={counts}/>
     {(page>1 || more) && <nav aria-label="Work queue pages" className="sw-page-nav">
       {page>1 && <a className="sw-text-link" href={`?page=${page-1}`}>Previous page</a>}
       <span>Page {page} · Counts reflect this page only</span>
@@ -108,7 +127,12 @@ export function StaffBoard({ screen, items, initialNow, role, staffId, page=1, m
       <Button variant="secondary" aria-pressed={!clock} onClick={() => setClock("")}>All clocks</Button>
       {clockFilters.map(kind => <Button key={kind} variant="secondary" aria-pressed={clock===kind} onClick={() => setClock(kind)}>{kind}</Button>)}
     </nav>}
-    {!!visible.length && <Lanes title={config.view} description={config.caption} lanes={lanes}
+    {screen==="jobs" && <div className="sw-search">
+      <label htmlFor="sw-shipment-search">Search shipments on this page</label>
+      <input id="sw-shipment-search" type="search" value={search} autoComplete="off"
+        placeholder="WO number, owner, backup or stage" onChange={event => setSearch(event.target.value)}/>
+    </div>}
+    {(!!visible.length || screen==="jobs") && <Lanes title={config.view} description={config.caption} lanes={lanes}
       ticks={screen==="jobs" ? [] : north} unknown={unknown.map(x => ({id:x.id,label:`${x.reference} · ${x.title}`}))}
       now={screen==="jobs" ? undefined : { label:`Now ${timeOnly.format(now)} SAST`,percent:position(now) }}
       selectedId={active?.id} onSelect={setSelected}/>}
@@ -129,6 +153,7 @@ export function StaffBoard({ screen, items, initialNow, role, staffId, page=1, m
             <div><dt>Due</dt><dd>{dueLabel(active)}</dd></div>
             <div><dt>Escalation</dt><dd>{active.escalation ? `Level ${active.escalation}` : "Not escalated"}</dd></div>
           </dl>
+          {active.kind==="job" && active.jobStage && <StageTracker stage={active.jobStage}/>}
           <p>{detailText(active)}</p>
           {!readOnly && runStaffAction && <ItemAction key={active.id} item={active} staffId={staffId} role={role} runStaffAction={runStaffAction}/>}
         </DetailPanel>}
