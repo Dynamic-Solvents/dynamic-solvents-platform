@@ -173,6 +173,20 @@ test("shipments board shows every active stage, a search box and the stage track
   assert.equal(STAFF_SCREENS.find(s=>s.id==="jobs")?.label,"Shipments");
 });
 
+test("port deadlines show a table with free-until, owner and backup, and never guess a missing hour",()=>{
+  const passed: StaffWorkspaceItem={...item,id:"deadline:2",title:"Terminal storage",reference:"WO-2041"};
+  const unknown: StaffWorkspaceItem={...item,id:"deadline:3",title:"Carrier detention",reference:"WO-2039",
+    dueAt:null,timelineAt:null,tone:"time_unknown",state:"Time unknown",owner:"T. Dlamini"};
+  const html=renderToStaticMarkup(createElement(StaffBoard,{screen:"deadlines",items:[passed,unknown],initialNow:now,role:"staff",staffId:"staff",readOnly:true}));
+  assert.match(html,/<table>/);
+  assert.match(html,/<th scope="col">Free until<\/th>/);
+  assert.match(html,/Passed · 05 Dec, 08:30 SAST/);
+  assert.match(html,/<th scope="row">WO-2039<\/th><td>Carrier detention<\/td><td class="sw-free-until"><strong>Time unknown<\/strong>/);
+  assert.match(html,/T\. Dlamini · L\. Mokoena/);
+  assert.doesNotMatch(html,/ds-lanes/);
+  assert.equal((html.match(/aria-pressed="true"[^>]*>Open/g)??[]).length,1);
+});
+
 test("today greets by SAST time of day and counts what needs the person",()=>{
   assert.equal(todayHeadline(Date.parse("2026-12-05T07:42:00+02:00"),9),"Good morning. 9 things need you today.");
   assert.equal(todayHeadline(Date.parse("2026-12-05T13:00:00+02:00"),1),"Good afternoon. 1 thing needs you today.");

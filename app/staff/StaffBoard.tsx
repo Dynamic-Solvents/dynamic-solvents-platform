@@ -48,6 +48,34 @@ function detailText(item:StaffWorkspaceItem){
   return "Review this shipment’s recorded stage and who is responsible before moving it forward.";
 }
 
+function DeadlineTable({ items, selectedId, onSelect }: {
+  items:readonly StaffWorkspaceItem[]; selectedId?:string; onSelect:(id:string) => void;
+}) {
+  return <section className="ds-block sw-deadline-table" aria-labelledby="sw-deadlines-title">
+    <div className="ds-section-head"><h2 id="sw-deadlines-title">Deadline clocks</h2>
+      <p>Storage, demurrage and detention are separate clocks. Select a row to see it below.</p></div>
+    <div className="sw-table-scroll"><table>
+      <thead><tr><th scope="col">Shipment</th><th scope="col">Clock</th><th scope="col">Free until</th>
+        <th scope="col">Owner · backup</th><th scope="col"><span className="sw-visually-hidden">Select</span></th></tr></thead>
+      <tbody>{items.map(x => {
+        const due = dueTime(x.dueAt);
+        return <tr key={x.id} data-selected={selectedId===x.id || undefined} data-tone={x.tone}>
+          <th scope="row">{x.reference}</th>
+          <td>{x.title}</td>
+          <td className="sw-free-until">{due === null
+            ? <><strong>Time unknown</strong><small>No hour recorded, so none is guessed</small></>
+            : <><strong>{x.tone==="critical" ? `Passed · ${fullTime.format(due)} SAST` : `${fullTime.format(due)} SAST`}</strong>
+              <small>{x.state}</small></>}</td>
+          <td>{x.owner ?? "Owner missing"} · {x.backup ?? "backup missing"}</td>
+          <td><Button variant={selectedId===x.id ? "primary" : "secondary"} aria-pressed={selectedId===x.id}
+            onClick={() => onSelect(x.id)}>Open<span className="sw-visually-hidden"> {x.reference} {x.title}</span></Button></td>
+        </tr>;
+      })}</tbody>
+    </table></div>
+    <p className="sw-table-note">A date without an hour is never shown as a guessed time, and an unconfirmed time is never shown as a real cutoff.</p>
+  </section>;
+}
+
 function StageTracker({ stage }: { stage:string }) {
   const current = ACTIVE_STAGES.indexOf(stage as typeof ACTIVE_STAGES[number]);
   if (current < 0) return null;
@@ -139,7 +167,8 @@ export function StaffBoard({ screen, items, initialNow, role, staffId, page=1, m
       <input id="sw-shipment-search" type="search" value={search} autoComplete="off"
         placeholder="WO number, owner, backup or stage" onChange={event => setSearch(event.target.value)}/>
     </div>}
-    {(!!visible.length || screen==="jobs") && <Lanes title={config.view} description={config.caption} lanes={lanes}
+    {screen==="deadlines" && !!visible.length && <DeadlineTable items={visible} selectedId={active?.id} onSelect={setSelected}/>}
+    {screen!=="deadlines" && (!!visible.length || screen==="jobs") && <Lanes title={config.view} description={config.caption} lanes={lanes}
       ticks={screen==="jobs" ? [] : north} unknown={unknown.map(x => ({id:x.id,label:`${x.reference} · ${x.title}`}))}
       now={screen==="jobs" ? undefined : { label:`Now ${timeOnly.format(now)} SAST`,percent:position(now) }}
       selectedId={active?.id} onSelect={setSelected}/>}
