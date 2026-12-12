@@ -1,0 +1,20 @@
+/* Shipments board: search box and stage tracker (board PortalShipments). */
+.sw-search { display: grid; gap: 6px; max-width: 34rem; }
+.sw-search label { font-weight: 600; }
+.sw-search input { min-height: var(--ds-target); font-size: var(--ds-input-size); padding-inline: 12px;
+  border: 1px solid var(--ds-interactive-border); border-radius: var(--ds-radius-control); background: var(--ds-white); color: var(--ds-ink); }
+.sw-stages { border-radius: var(--ds-radius-control); background: var(--ds-frame); padding: 12px 14px; }
+.sw-stages-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 0 0 10px; }
+.sw-stages-head code { color: var(--ds-meta); font-size: .75rem; }
+.sw-stages ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9,minmax(0,1fr)); gap: 4px; }
+.sw-stages li { display: grid; justify-items: center; gap: 4px; text-align: center; font-size: .75rem; color: var(--ds-meta); }
+.sw-stages li > span[aria-hidden] { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  font-weight: 700; background: var(--ds-white); border: 1px solid var(--ds-control-border); }
+.sw-stages li[data-state="done"] { color: var(--ds-ink); }
+.sw-stages li[data-state="done"] > span[aria-hidden] { background: var(--ds-navy); color: var(--ds-white); border-color: var(--ds-navy); }
+.sw-stages li[data-state="current"] { color: var(--ds-ink); font-weight: 700; }
+.sw-stages li[data-state="current"] > span[aria-hidden] { background: var(--ds-brand); color: var(--ds-navy); border-color: var(--ds-navy); }
+.sw-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) {
+  .sw-stages ol { grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: 10px; }
+}
