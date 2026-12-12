@@ -9,7 +9,7 @@
 .sp-blue h1 em{font-weight:600;color:#0B2A4A}
 .sp-lede{font-size:18px;line-height:1.5;max-width:520px;margin:18px 0 26px;color:#0C1118}
 .sp-acts{display:flex;gap:10px;flex-wrap:wrap}
-.sp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:14px 22px;border-radius:999px;border:1px solid transparent;font:600 16px/1 'Inter Tight',sans-serif;text-decoration:none;cursor:pointer;background:#0C1118;color:#fff}
+.sp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:14px 22px;border-radius:999px;border:1px solid transparent;font:600 16px/1 'Inter Tight','Inter Tight Fallback',sans-serif;text-decoration:none;cursor:pointer;background:#0C1118;color:#fff}
 .sp-btn[data-variant=secondary]{background:#fff;color:#0C1118;border-color:#C9D6E3}
 .sp-btn:focus-visible,.sp-quick a:focus-visible,.sp-foot a:focus-visible{outline:3px solid #0B2A4A;outline-offset:3px}
 .sp-ref{position:relative;display:inline-flex;margin-top:18px;font:13px ui-monospace,Menlo,monospace;background:rgba(255,255,255,.55);border-radius:999px;padding:6px 12px}
