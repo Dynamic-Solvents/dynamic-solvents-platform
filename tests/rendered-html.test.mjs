@@ -90,3 +90,28 @@ test("the image optimizer fails closed without its transformation binding", asyn
   assert.equal(response.status, 404);
   assert.equal(response.headers.get("cache-control"), "no-store");
 });
+
+test("built Worker protects pages, redirects, closed APIs and errors like static assets", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const manifest = await readFile(new URL("../dist/client/_headers", import.meta.url), "utf8");
+  const [glob, ...rules] = manifest.trim().split("\n");
+  assert.equal(glob, "/*");
+  assert.equal(rules.length, 5);
+  for (const [path, status] of [["/", 200], ["/login", 303], ["/api/operations", 503],
+    ["/_vinext/image", 404], ["/missing-fixture", 404]]) {
+    const response = await render(path);
+    assert.equal(response.status, status, path);
+    for (const line of rules) {
+      const [name, ...parts] = line.trim().split(": ");
+      const value = parts.join(": ");
+      const expected = name === "Referrer-Policy" && [303, 503].includes(status) ? "no-referrer" : value;
+      assert.equal(response.headers.get(name), expected, path + " " + name);
+    }
+    const csp = response.headers.get("content-security-policy");
+    assert.match(csp, /frame-ancestors 'none'/);
+    assert.match(csp, /frame-src https:\/\/challenges\.cloudflare\.com;/);
+    assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+    assert.equal(response.headers.get("strict-transport-security"), "max-age=31536000");
+    await response.body?.cancel();
+  }
+});
