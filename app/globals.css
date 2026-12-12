@@ -228,8 +228,8 @@ h2{font-size:clamp(2rem,3.5vw,3.35rem)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 /* Editorial direction — selected concept 01 */
-body{font-family:"Inter Tight",Arial,sans-serif;background:#fff;color:var(--ink)}
-h1,h2,h3{font-family:"Archivo",Arial,sans-serif}
+body{font-family:"Inter Tight","Inter Tight Fallback",Arial,sans-serif;background:#fff;color:var(--ink)}
+h1,h2,h3{font-family:"Archivo","Archivo Fallback",Arial,sans-serif}
 .site-header{position:relative;box-shadow:none;border:0;background:#fff}
 .header-inner{height:74px;width:min(1420px,calc(100% - 58px));gap:26px}
 .brand{width:88px;height:64px}
@@ -311,7 +311,7 @@ h1,h2,h3{font-family:"Archivo",Arial,sans-serif}
 .regional-hero .hero-media:after{background:linear-gradient(90deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.46) 37%,rgba(255,255,255,.05) 68%,rgba(255,255,255,.02) 100%)}
 .regional-hero .hero-title{left:max(38px,calc((100vw - 1420px)/2 + 30px));top:15%;max-width:min(850px,calc(100% - 96px))}
 .regional-hero .hero-title .eyebrow{color:#243f5f;font-size:.74rem;letter-spacing:.12em;margin-bottom:20px}
-.regional-hero .hero-title h1{max-width:850px;margin:0;color:#132c4a;font-family:"Archivo",Arial,sans-serif;font-size:clamp(3.25rem,6.3vw,5.4rem);font-weight:800;line-height:.9;letter-spacing:-.075em;text-transform:uppercase}
+.regional-hero .hero-title h1{max-width:850px;margin:0;color:#132c4a;font-family:"Archivo","Archivo Fallback",Arial,sans-serif;font-size:clamp(3.25rem,6.3vw,5.4rem);font-weight:800;line-height:.9;letter-spacing:-.075em;text-transform:uppercase}
 .regional-hero .hero-title h1 i{color:#245383;font-style:normal}
 .regional-hero .hero-summary{max-width:550px;margin:24px 0 12px;color:#243b54;font-size:1.05rem;line-height:1.5}
 .regional-hero .hero-title strong{display:block;color:#223a53;font-size:.78rem;font-weight:700;letter-spacing:.03em;text-transform:none}

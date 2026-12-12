@@ -1,3 +1,14 @@
+/* Fallback faces sized to match the web fonts, so text keeps its size and line breaks when the
+   web font swaps in (cuts layout shift). Values measured against Arial-metric fonts with fontTools. */
+@font-face { font-family: "Archivo Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  font-weight: 600 750; size-adjust: 98.24%; ascent-override: 89.37%; descent-override: 21.38%; line-gap-override: 0%; }
+@font-face { font-family: "Archivo Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  font-weight: 751 900; size-adjust: 103.09%; ascent-override: 85.17%; descent-override: 20.37%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Tight Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  font-weight: 100 550; size-adjust: 96.44%; ascent-override: 100.45%; descent-override: 25.01%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Tight Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  font-weight: 551 900; size-adjust: 94.69%; ascent-override: 102.32%; descent-override: 25.47%; line-gap-override: 0%; }
+
 /* Tideline D-028–D-034. Names are isolated from the existing public and portal styles. */
 :root {
   --ds-blue-50: #eef7ff;
@@ -31,8 +42,8 @@
   --ds-unknown-text: var(--ds-muted);
   --ds-expected-bg: var(--ds-blue-50);
   --ds-expected-text: var(--ds-link);
-  --ds-font-display: "Archivo", Arial, sans-serif;
-  --ds-font-body: "Inter Tight", Arial, sans-serif;
+  --ds-font-display: "Archivo", "Archivo Fallback", Arial, sans-serif;
+  --ds-font-body: "Inter Tight", "Inter Tight Fallback", Arial, sans-serif;
   --ds-workspace-size: 0.875rem;
   --ds-public-size: clamp(1.0625rem, 1vw, 1.1875rem);
   --ds-input-size: 1rem;
