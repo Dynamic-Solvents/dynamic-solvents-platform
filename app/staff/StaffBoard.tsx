@@ -27,6 +27,13 @@ function position(time:number) {
   const [hour,minute] = timeOnly.format(time).split(":").map(Number);
   return Math.min(100, Math.max(0, (hour+minute/60-6)/12*100));
 }
+/** Board PortalBC headline, e.g. "Good morning. 9 things need you today." Hour is read in SAST. */
+export function todayHeadline(now:number, count:number) {
+  const hour = Number(timeOnly.format(now).split(":")[0]);
+  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+  if (!count) return `${greeting}. Nothing needs you right now.`;
+  return `${greeting}. ${count} ${count===1 ? "thing needs" : "things need"} you today.`;
+}
 function description(item: StaffWorkspaceItem) {
   return `${item.reference} · Owner: ${item.owner ?? "missing"} · Backup: ${item.backup ?? "missing"}`;
 }
@@ -144,7 +151,7 @@ export function StaffBoard({ screen, items, initialNow, role, staffId, page=1, m
   return <div className={`sw-board sw-${screen}`}>
     <h1 className="sw-heading">{config.heading}</h1>
     <NavStrip eyebrow={`${fullTime.format(now)} SAST · Staff workspace`}
-      title={screen==="today" ? "What needs attention today"
+      title={screen==="today" ? todayHeadline(now,queue.length)
         : screen==="jobs" ? `${queue.length} active shipment${queue.length===1 ? "" : "s"}` : config.heading} counts={counts}/>
     {(page>1 || more) && <nav aria-label="Work queue pages" className="sw-page-nav">
       {page>1 && <a className="sw-text-link" href={`?page=${page-1}`}>Previous page</a>}
