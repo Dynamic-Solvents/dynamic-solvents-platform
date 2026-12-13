@@ -589,6 +589,24 @@ h1,h2,h3{font-family:"Archivo","Archivo Fallback",Arial,sans-serif}
   min-inline-size:0;min-height:44px;font-size:1rem;color:var(--ds-ink);border-color:var(--ds-interactive-border);border-radius:var(--ds-radius-control);background:var(--ds-white)
 }
 .tideline :is(.quote-form,.contact-form,.career-form) label:has(input[type=checkbox]){min-height:44px;align-items:center}
+/* Quote and contact fields share one height, padding, weight and border (13 Dec 2026). Fields used to
+   inherit the label's 800 weight, the select kept its own shorter box and a second native caret, and
+   browser autofill painted filled fields blue. */
+.tideline :is(.quote-form,.contact-form) :is(input:not([type=checkbox]),select,textarea){box-sizing:border-box;font-family:inherit;font-weight:400;font-size:1rem;line-height:1.4;color:var(--ds-ink);background-color:var(--ds-white);border:1px solid var(--ds-interactive-border);border-radius:var(--ds-radius-control);margin:0}
+.tideline :is(.quote-form,.contact-form) :is(input:not([type=checkbox]),select){block-size:52px;min-block-size:52px;padding:0 16px}
+.tideline :is(.quote-form,.contact-form) textarea{min-block-size:132px;padding:14px 16px;resize:vertical}
+.tideline :is(.quote-form,.contact-form) select{appearance:none;-webkit-appearance:none;padding-inline-end:48px;cursor:pointer;text-overflow:ellipsis}
+.tideline :is(.quote-form,.contact-form) select:invalid{color:#5f6b7a}
+.tideline :is(.quote-form,.contact-form) option{color:var(--ds-ink)}
+.tideline :is(.quote-form,.contact-form) ::placeholder{color:#5f6b7a;opacity:1;font-weight:400}
+.tideline :is(.quote-form,.contact-form) input[type=date]{position:relative;padding-inline-end:48px}
+.tideline :is(.quote-form,.contact-form) input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0 0 0 auto;width:48px;height:100%;margin:0;opacity:0;cursor:pointer}
+.tideline :is(.quote-form,.contact-form) label>svg{position:absolute;inset-inline-end:16px;bottom:16px;width:20px;height:20px;color:var(--ds-ink);pointer-events:none}
+.tideline :is(.quote-form,.contact-form) :is(input,select,textarea):autofill{box-shadow:0 0 0 100px var(--ds-white) inset;-webkit-text-fill-color:var(--ds-ink);caret-color:var(--ds-ink)}
+.tideline :is(.quote-form,.contact-form) :is(input,select,textarea):-webkit-autofill{box-shadow:0 0 0 100px var(--ds-white) inset;-webkit-text-fill-color:var(--ds-ink);caret-color:var(--ds-ink)}
+.tideline :is(.quote-form,.contact-form) :is(input,select,textarea):autofill:focus{box-shadow:0 0 0 100px var(--ds-white) inset,0 0 0 3px rgba(86,174,255,.28)}
+.tideline :is(.quote-form,.contact-form) :is(input,select,textarea):-webkit-autofill:focus{box-shadow:0 0 0 100px var(--ds-white) inset,0 0 0 3px rgba(86,174,255,.28)}
+.tideline :is(.quote-form,.contact-form) [aria-invalid="true"]{border-color:var(--ds-critical-text)}
 .tideline :is(.quote-form,.contact-form,.career-form) [aria-invalid="true"]{border-color:var(--ds-critical-text)}
 .tideline :is(.quote-form,.contact-form,.career-form) .form-errors{background:var(--ds-critical-bg);color:var(--ds-critical-text);border-radius:var(--ds-radius-control)}
 .tideline .form-errors button{min-height:44px}

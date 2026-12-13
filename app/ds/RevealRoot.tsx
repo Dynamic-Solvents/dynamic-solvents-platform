@@ -18,9 +18,9 @@ export function RevealRoot() {
         entry.target.classList.add("is-revealed");
         observer.unobserve(entry.target);
       }
-    // Start just before an element enters the viewport, so it has finished fading in by the time
-      // it is seen, even when scrolling fast.
-    }, { threshold: 0, rootMargin: "0px 0px 15% 0px" });
+      // Start once an element is 10% of a screen inside the bottom edge, so the reveal plays where
+      // it can be seen. (Starting below the edge finished every reveal before it came into view.)
+    }, { threshold: 0, rootMargin: "0px 0px -10% 0px" });
     const watch = (scope: Document | Element) => scope.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-revealed)").forEach((element) => {
       // Anything already on screen at start shows straight away, so the first view never flashes.
       const box = element.getBoundingClientRect();

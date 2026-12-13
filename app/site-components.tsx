@@ -45,7 +45,6 @@ const nav = [
   ["Industries", "/industries"],
   ["Safety & Compliance", "/safety-compliance"],
   ["Resources", "/resources"],
-  ["FAQs", "/#faqs"],
   ["Careers", "/careers"],
   ["Contact", "/contact"],
 ];

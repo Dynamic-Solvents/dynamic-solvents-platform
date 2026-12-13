@@ -246,3 +246,49 @@ test("Turnstile fits a 320px phone and resizes without duplicate widgets", async
     }
   }
 });
+
+test("scroll reveals play where they can be seen, and are skipped under reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/about", { waitUntil: "networkidle" });
+  await expect(page.locator("html")).toHaveClass(/reveal-ready/);
+  const target = page.locator("[data-reveal]").filter({ hasText: "Trust is earned" }).first();
+  // Below the fold and not yet revealed: hidden (after its out-of-view fade to the start state), waiting for the reader.
+  expect(await target.evaluate((element) => element.classList.contains("is-revealed"))).toBe(false);
+  await expect.poll(() => target.evaluate((element) => getComputedStyle(element).opacity), { timeout: 3000 }).toBe("0");
+  // Just under the bottom edge it still waits, so the movement is not spent out of view.
+  await target.evaluate((element) => scrollTo(0, scrollY + element.getBoundingClientRect().top - innerHeight + 20));
+  await page.waitForTimeout(250);
+  expect(await target.evaluate((element) => element.classList.contains("is-revealed"))).toBe(false);
+  await target.evaluate((element) => element.scrollIntoView({ block: "center" }));
+  await expect(target).toHaveClass(/is-revealed/);
+  // Mid-way through a slow reveal it is still moving, then it settles fully.
+  await page.waitForTimeout(250);
+  expect(Number(await target.evaluate((element) => getComputedStyle(element).opacity))).toBeLessThan(1);
+  await expect.poll(() => target.evaluate((element) => getComputedStyle(element).opacity), { timeout: 3000 }).toBe("1");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/about", { waitUntil: "networkidle" });
+  const hidden = await page.locator("[data-reveal]").evaluateAll((elements) => elements.filter((element) => getComputedStyle(element).opacity !== "1").length);
+  expect(hidden).toBe(0);
+});
+
+test("the header has no FAQs link and the footer still reaches the homepage FAQs", async ({ page }) => {
+  await page.goto("/about", { waitUntil: "networkidle" });
+  await expect(page.locator("header").getByRole("link", { name: "FAQs" })).toHaveCount(0);
+  await expect(page.locator('footer a[href="/#faqs"]')).toHaveCount(2);
+});
+
+for (const [path, formSelector] of [["/request-a-quote", "form.quote-form"], ["/contact", "form.contact-form"]]) {
+  test(`${path} fields share one height, weight and border`, async ({ page }) => {
+    await page.goto(path, { waitUntil: "networkidle" });
+    const fields = await page.locator(`${formSelector} :is(input:not([type=checkbox]):not([type=hidden]), select)`).evaluateAll((elements) => elements
+      .filter((element) => element.getClientRects().length > 0)
+      .map((element) => { const style = getComputedStyle(element); return { name: element.getAttribute("name"), height: Math.round(element.getBoundingClientRect().height), weight: style.fontWeight, border: style.borderTopWidth + " " + style.borderTopColor, paddingLeft: style.paddingLeft, radius: style.borderTopLeftRadius }; }));
+    expect(fields.length).toBeGreaterThan(2);
+    for (const field of fields) expect(field, field.name).toMatchObject({ height: 52, weight: "400", border: fields[0].border, paddingLeft: fields[0].paddingLeft, radius: fields[0].radius });
+    const textarea = await page.locator(`${formSelector} textarea`).first().evaluate((element) => getComputedStyle(element).fontWeight);
+    expect(textarea).toBe("400");
+    // The select shows only the site's own caret: the browser's arrow is turned off.
+    expect(await page.locator(`${formSelector} select`).first().evaluate((element) => getComputedStyle(element).appearance)).toBe("none");
+  });
+}
