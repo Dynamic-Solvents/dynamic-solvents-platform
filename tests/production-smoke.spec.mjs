@@ -252,8 +252,9 @@ test("scroll reveals play where they can be seen, and are skipped under reduced 
   await page.goto("/about", { waitUntil: "networkidle" });
   await expect(page.locator("html")).toHaveClass(/reveal-ready/);
   const target = page.locator("[data-reveal]").filter({ hasText: "Trust is earned" }).first();
-  // Below the fold and not yet revealed: hidden, waiting for the reader.
-  expect(await target.evaluate((element) => [element.classList.contains("is-revealed"), getComputedStyle(element).opacity])).toEqual([false, "0"]);
+  // Below the fold and not yet revealed: hidden (after its out-of-view fade to the start state), waiting for the reader.
+  expect(await target.evaluate((element) => element.classList.contains("is-revealed"))).toBe(false);
+  await expect.poll(() => target.evaluate((element) => getComputedStyle(element).opacity), { timeout: 3000 }).toBe("0");
   // Just under the bottom edge it still waits, so the movement is not spent out of view.
   await target.evaluate((element) => scrollTo(0, scrollY + element.getBoundingClientRect().top - innerHeight + 20));
   await page.waitForTimeout(250);
