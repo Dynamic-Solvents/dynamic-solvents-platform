@@ -1,0 +1,144 @@
+# Owner-run release step G3 from docs/release/go-live-runbook.md.
+# Uploads one reviewed commit as a new version of dynamic-solvents-public with
+# zero traffic. It never deploys, promotes, rolls back or changes triggers;
+# switching traffic stays a separate owner step.
+name: Upload public release (no traffic)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_sha:
+        description: Full 40-character commit on main to upload
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upload-public-release
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    name: Upload a version of dynamic-solvents-public without traffic
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # Environment secrets: CLOUDFLARE_API_TOKEN (Workers Scripts edit, this
+    # account only) and CLOUDFLARE_ACCOUNT_ID. Limit the environment to main.
+    environment: cloudflare-upload
+
+    steps:
+      - name: Check the requested commit format
+        env:
+          RELEASE_SHA: ${{ inputs.release_sha }}
+        run: |
+          if [[ ! "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::release_sha must be a full 40-character lowercase commit"
+            exit 1
+          fi
+
+      - name: Check out the release commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ inputs.release_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Confirm the commit is on main
+        env:
+          RELEASE_SHA: ${{ inputs.release_sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
+          git merge-base --is-ancestor "$RELEASE_SHA" origin/main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22.13.0
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Confirm the locked Wrangler version
+        run: test "$(node -p 'require("./node_modules/wrangler/package.json").version')" = 4.131.0
+
+      # No runtime secrets are present during the build.
+      - name: Build Cloudflare bundle, check bindings and test rendered output
+        run: npm run test:cloudflare
+
+      - name: Check the generated public manifest
+        run: |
+          node -e '
+            const c = require("./dist/server/wrangler.json");
+            const fail = (m) => { console.error("::error::" + m); process.exit(1); };
+            if (c.name !== "dynamic-solvents-public") fail("unexpected Worker name");
+            if ((c.migrations ?? []).length) fail("public release must not carry Durable Object migrations");
+            if ((c.triggers?.crons ?? []).length) fail("public release must not add cron triggers");
+            const dos = c.durable_objects?.bindings ?? [];
+            const limit = dos.find((b) => b.name === "CAREER_LIMIT");
+            if (!limit || limit.class_name !== "CareerLimit" || limit.script_name !== "dynamic-solvents-career-limit") {
+              fail("CAREER_LIMIT must target CareerLimit on dynamic-solvents-career-limit");
+            }
+            if (c.assets?.binding !== "ASSETS") fail("ASSETS binding missing");
+            console.log("Manifest checks passed");
+          '
+
+      - name: Upload the version with zero traffic
+        id: upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          RELEASE_SHA: ${{ inputs.release_sha }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          set +e
+          ./node_modules/.bin/wrangler versions upload \
+            --config dist/server/wrangler.json \
+            --name dynamic-solvents-public \
+            --keep-vars \
+            --tag "${RELEASE_SHA:0:12}" \
+            --message "Upload ${RELEASE_SHA:0:12} with no traffic" > "$RUNNER_TEMP/upload.log" 2>&1
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ]; then
+            echo "::error::Upload failed with exit code $status"
+            tail -n 30 "$RUNNER_TEMP/upload.log"
+            exit "$status"
+          fi
+          version_id="$(grep -oE 'Worker Version ID: [0-9a-f-]{36}' "$RUNNER_TEMP/upload.log" | awk '{print $4}')"
+          if [ -z "$version_id" ]; then
+            echo "::error::Upload finished but no version ID was reported"
+            exit 1
+          fi
+          echo "version_id=$version_id" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Uploaded with zero traffic"
+            echo
+            echo "- Commit: \`$RELEASE_SHA\`"
+            echo "- New version: \`$version_id\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Confirm live traffic did not move
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NEW_VERSION: ${{ steps.upload.outputs.version_id }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          ./node_modules/.bin/wrangler deployments status \
+            --config dist/server/wrangler.json \
+            --name dynamic-solvents-public \
+            --json > "$RUNNER_TEMP/status.json"
+          node -e '
+            const d = require(process.argv[1]);
+            const lines = d.versions.map((v) => "- Serving: " + v.version_id + " at " + v.percentage + "%");
+            console.log(lines.join("\n"));
+            if (d.versions.some((v) => v.version_id === process.env.NEW_VERSION)) {
+              console.error("::error::The new version is receiving traffic");
+              process.exit(1);
+            }
+          ' "$RUNNER_TEMP/status.json" | tee -a "$GITHUB_STEP_SUMMARY"

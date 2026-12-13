@@ -78,6 +78,8 @@ Use the same verified build and local Wrangler 4.131.0 in the private authentica
 ./node_modules/.bin/wrangler versions upload --config dist/server/wrangler.json --name dynamic-solvents-public --keep-vars
 ```
 
+Or run the same upload from GitHub: Actions → **Upload public release (no traffic)** → Run workflow on `main` with the full release commit. It builds that commit with no runtime secrets, checks the manifest, uploads with `--keep-vars` and confirms live traffic did not move. It reads `CLOUDFLARE_API_TOKEN` (Account → Workers Scripts → Edit, this account only) and `CLOUDFLARE_ACCOUNT_ID` from the `cloudflare-upload` environment, limited to `main`. It never deploys.
+
 **G4. Hold at zero.** Record the returned version privately as `NEW_VERSION`. Confirm the old version still receives 100% and repeat the binding check on both. Confirm the protected URL is associated with the candidate through dashboard metadata. Do not send test requests, forms or sign-ins to the live domains or a production-bound Version URL. Complete all browser and mail-sink checks in isolated QA. If any gate is uncertain, leave traffic unchanged.
 
 **G5. Owner only, promote after sign-off.** Confirm `NEW_VERSION` matches G4 and `ROLLBACK_VERSION` still matches P2. Run only after explicit business approval.
