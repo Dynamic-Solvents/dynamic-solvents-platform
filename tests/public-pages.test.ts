@@ -227,7 +227,7 @@ test("public pages keep their snapshot and legal pages render the approved versi
   }
 });
 
-test("FAQs live on the homepage, the nav and footer jump there, and /faqs redirects", async () => {
+test("FAQs live on the homepage, the footer jumps there, the header has no FAQs link, and /faqs redirects", async () => {
   const restore = isolateCareerData();
   try {
     const { homeFaqs, moreFaqs } = await import("../app/faq-content");
@@ -260,7 +260,8 @@ test("FAQs live on the homepage, the nav and footer jump there, and /faqs redire
     for (const path of ["/", "/about", "/services", "/resources", "/contact", "/legal/privacy"]) {
       const html = await (await get(path)).text();
       const navLinks = [...extract(html, "header").matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/g)].filter(([, , label]) => stripFragment(label) === "FAQs").map(([, a]) => attribute(a, "href"));
-      assert.deepEqual(navLinks, ["/#faqs"], `${path} header FAQs link`);
+      // 13 Dec 2026 (owner request): the FAQs button is removed from the header completely.
+      assert.deepEqual(navLinks, [], `${path} header has no FAQs link`);
       const footer = extract(html, "footer");
       assert.doesNotMatch(footer, /href="\/faqs"/, `${path} footer has no old /faqs link`);
       assert.equal((footer.match(/href="\/#faqs"/g) ?? []).length, 2, `${path} footer FAQs links`);

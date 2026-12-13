@@ -22,12 +22,9 @@ async function landed(page, label) {
 
 for (const [name, viewport] of [["desktop", { width: 1440, height: 900 }], ["laptop", { width: 1100, height: 800 }], ["phone", { width: 390, height: 844 }]]) {
   const page = await browser.newPage({ viewport, isMobile: name === "phone", hasTouch: name === "phone" });
-  for (const from of ["/", "/about", "/services"]) {
-    await page.goto(base + from, { waitUntil: "networkidle" });
-    if (name === "phone") { await page.click(".menu-button"); await page.click('.mobile-nav a[href="/#faqs"]'); }
-    else await page.click('.desktop-nav a[href="/#faqs"]');
-    await landed(page, `${name} nav from ${from}`);
-  }
+  // 13 Dec 2026 (owner request): the header has no FAQs link; the footer and Resources still jump there.
+  await page.goto(base + "/about", { waitUntil: "networkidle" });
+  check(await page.locator('header a[href="/#faqs"]').count() === 0, `${name}: header has no FAQs link`);
   await page.goto(base + "/contact", { waitUntil: "networkidle" });
   await page.click('footer a[href="/#faqs"] >> nth=0');
   await landed(page, `${name} footer from /contact`);
