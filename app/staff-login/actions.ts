@@ -9,7 +9,7 @@ import { createSupabaseServerClient } from "../../lib/supabase/server";
 
 export type AuthActionState = { message?: string; title?: string };
 export type ResetRequestState = { message?: string; sent?: boolean; email?: string; sentAt?: number };
-export type UpdatePasswordState = { message?: string; done?: boolean; email?: string };
+export type UpdatePasswordState = { message?: string };
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -89,5 +89,5 @@ export async function updatePassword(_state: UpdatePasswordState, formData: Form
 
   // Recovery: end every session, including this one, so the new password is used everywhere.
   await client.auth.signOut({ scope: "global" });
-  return { done: true, email: user.email };
+  redirect("/login");
 }

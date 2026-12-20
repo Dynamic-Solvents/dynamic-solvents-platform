@@ -23,6 +23,16 @@ test("login uses password auth and does not expose public registration", async (
   assert.doesNotMatch(`${page}\n${actions}`, /signUp\s*\(/);
 });
 
+test("successful password recovery signs out and redirects to login from the server action", async () => {
+  const [actions, page] = await Promise.all([
+    readFile(new URL("app/staff-login/actions.ts", root), "utf8"),
+    readFile(new URL("app/login/reset/page.tsx", root), "utf8"),
+  ]);
+
+  assert.match(actions, /await client\.auth\.signOut\(\{ scope: "global" \}\);\s*redirect\("\/login"\)/);
+  assert.match(page, /if \(!user\?\.email\) redirect\("\/login\/forgot\?expired=1"\)/);
+});
+
 test("operations checks the user and active membership on the server", async () => {
   const [page, auth] = await Promise.all([
     readFile(new URL("app/operations/page.tsx", root), "utf8"),
