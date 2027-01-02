@@ -42,9 +42,9 @@ test("Client projections, command receipts, named ETA audit, and team invitation
       client_organization_id,primary_owner_membership_id,backup_owner_membership_id)
       values($1,$3,'JOB-2041','Synthetic','bulk','domestic','accepted','Synthetic cargo',$4,$6,$7),
       ($2,$3,'JOB-2042','Synthetic','bulk','domestic','accepted','Synthetic cargo',$5,$6,$7)`,[aJob,bJob,org,a,b,owner,backup]);
-    const as = async <T,>(uid: string, fn: () => Promise<T>, role = "authenticated") => {
+    const as = async <T,>(uid: string, fn: () => Promise<T>, role = "authenticated", aal: string | null = "aal2") => {
       await db.exec(role === "service_role" ? "set role service_role" : "set role authenticated");
-      await query("select set_config('request.jwt.claim.sub',$1,false),set_config('request.jwt.claims',$2,false)",[uid,'{"aal":"aal2"}']);
+      await query("select set_config('request.jwt.claim.sub',$1,false),set_config('request.jwt.claims',$2,false)",[uid, JSON.stringify(aal === null ? {} : { aal })]);
       try { return await fn(); } finally { await db.exec("reset role"); }
     };
     const list = async (sql: string, params: unknown[] = []) => (await query(sql, params)).rows;
@@ -74,6 +74,25 @@ test("Client projections, command receipts, named ETA audit, and team invitation
     assert.deepEqual(await as(aAdmin,()=>list("select confirmed_eta,eta_confirmed_by from public.wp8_client_shipments")),
       [{confirmed_eta:null,eta_confirmed_by:null}]);
     const command = (name: string, payload: object) => list("select public.command_client_publication($1,$2,$3::jsonb)",[owner,name,JSON.stringify(payload)]);
+    // Direct authenticated RPCs must enforce the same AAL2 boundary as the portal.
+    const directorUser = randomUUID(), directorMember = randomUUID();
+    await query("insert into auth.users(id,email,email_confirmed_at) values($1,'director@example.invalid',now())",[directorUser]);
+    await query(`insert into public.organization_memberships(id,organization_id,user_id,role,display_name)
+      values($1,$2,$3,'director','Director C. Jacobs')`,[directorMember,org,directorUser]);
+    const direct = (membership: string, name: string, payload: object) => list(
+      "select public.command_client_publication($1,$2,$3::jsonb)",[membership,name,JSON.stringify(payload)]);
+    const auditBefore = await list("select id from public.audit_events order by id");
+    for (const [user, member] of [[staff,owner],[directorUser,directorMember]]) {
+      for (const aal of [null,"aal1"]) {
+        for (const name of ["link_job","milestone","share","revoke_share"]) {
+          await assert.rejects(as(user, () => direct(member,name,{jobId:aJob,clientId:b}),"authenticated",aal),/Authenticator required/);
+        }
+      }
+    }
+    assert.deepEqual(await list("select id from public.audit_events order by id"),auditBefore);
+    await as(directorUser, () => direct(directorMember,"link_job",{jobId:bJob,clientId:b}));
+    // A user cannot claim a different privileged membership even with AAL2.
+    await assert.rejects(as(aAdmin, () => direct(owner,"link_job",{jobId:aJob,clientId:b})),/Staff access required/);
     await as(staff, () => command("milestone", { jobId:aJob, label:"Confirmed schedule", etaAt:"2026-12-08T12:30:00Z", confirmedEtaAt:"2026-12-08T12:30:00Z" }));
     const confirmed = await as(aAdmin,()=>list("select eta_confirmed_by,confirmed_eta is not null as confirmed from public.wp8_client_shipments"));
     assert.deepEqual(confirmed,[{ eta_confirmed_by:"Coordinator A. Jacobs",confirmed:true }]);
